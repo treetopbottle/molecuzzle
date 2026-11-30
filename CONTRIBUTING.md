@@ -21,4 +21,21 @@ How we work, for people and coding agents. The details of each task are in [`doc
 
 - The specification says what the software does now, does not include history but may include reasons for design decisions
 - Decisions record choices that were made, their alternatives, and the cost
-- Be brief: write what is needed, and no more
+- Be brief: leave out what is not needed. Do not pack more into a sentence to make the text shorter
+
+### Style
+
+Write plain English that a high school student can read.
+
+- One idea per sentence. Join two short sentences if they belong together, so the text does not become choppy
+- Put important information in its own sentence, never between commas or brackets
+- At most one comma per sentence, except in a list of short items. Three or more longer items become bullets
+- Use a full stop instead of a semicolon
+- Say who does what: "Reset removes the Bonds", not "which removes what was kept"
+- Use common words. Use domain terms exactly as the spec defines them
+- Be specific: say what happens, so the reader does not have to guess
+- Put a condition first, then the result: "If the value is missing, Puzzle 1 opens"
+
+Not: "A solved Puzzle keeps its Bonds, with nothing to undo, so it opens again solved, until it is reset, which removes what was kept."
+
+But: "A solved Puzzle keeps its Bonds and opens again as solved. Solving removes the undo history, so Undo is disabled. Reset removes the saved Bonds."
