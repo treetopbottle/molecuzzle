@@ -20,7 +20,7 @@ export const DARK = {
     "accent-2": "#7dd3ff",
     "button-hover": "#24304a",
     "primary": "#1f6f5c",
-    // the status line, the Solved badge and the counts over the budget
+    // the status line, the Solved badge and the counts over the Bond Budget
     "good-line": "rgba(60,224,180,.6)",
     "good-text": "#b9f7e4",
     "warn": "#ffb347",
@@ -28,10 +28,10 @@ export const DARK = {
     "warn-text": "#ffe0b3",
     "toast": "#2a3550",
     "toast-line": "#3d4b72",
-    // the Board: its points, Dotted lines, Bonds and the shine on the balls
+    // the Board: its points, Slots, Bonds and the shine on the balls
     "cell": "rgba(255,255,255,.09)",
-    "dotted": "rgba(201,211,230,.22)",
-    "dotted-hover": "rgba(125,211,255,.7)",
+    "slot": "rgba(201,211,230,.22)",
+    "slot-hover": "rgba(125,211,255,.7)",
     "bond": "#c9d3e6",
     "bond-hover": "#fff",
     "focus-hit": "rgba(125,211,255,.14)",

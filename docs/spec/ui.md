@@ -19,7 +19,7 @@ Example (Page.01), Puzzle 1 at the start, and Puzzle 3 solved:
 ### Layout
 
 - Screens: wider than 820 px, the Board is left of the panel; narrower, the Board is above it; the page never scrolls sideways (Layout.01)
-- Touch: tapping a Dotted line or Bond works as a click (Layout.02)
+- Touch: tapping a Slot, empty or with a Bond, works as a click (Layout.02)
 
 Example (Layout.01), on a phone:
 
@@ -27,13 +27,15 @@ Example (Layout.01), on a phone:
 
 ## Board
 
+The Board is the drawing of the open Puzzle with its Puzzle Progress.
+
 ### Board
 
-- Drawing: each Atom is a ball with its Element's symbol: O red, N blue, C dark grey, S yellow, F light green, Cl green, Br dark red and I violet. Its hydrogens ([Puzzle.07](puzzle.md#puzzle)) are small white balls with an H, each on a short thin line from the Atom, on the diagonals below it and then the one above it on the left, where no Dotted line runs; they can't be clicked, and don't pulse with their Atom. A Dotted line is drawn dotted; a single, double and triple Bond as one, two and three lines (Board.01)
+- Drawing: each Atom is a ball with its Element's symbol: O red, N blue, C dark grey, S yellow, F light green, Cl green, Br dark red and I violet. Its hydrogens ([Puzzle.07](puzzle.md#puzzle)) are small white balls with an H, each on a short thin line from the Atom, on the diagonals below it and then the one above it on the left, where no Slot runs; they can't be clicked, and don't pulse with their Atom. An empty Slot is drawn as a dotted line; a single, double and triple Bond as one, two and three lines (Board.01)
 - Hidden: an Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)): it has no badge, and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)); the Player counts its Bonds and hydrogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)) (Board.02)
-- Solved: when the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse, unless the browser asks for reduced motion; a Puzzle that opens solved ([Progress.06](storage.md#progress)) doesn't pulse (Board.03)
-- Counts: under the Board, in the box of the status line and below its text, left aligned, a line "Bonds <used> of <budget>" ([Valence.03](puzzle.md#valence), [Puzzle.09](puzzle.md#puzzle)), a `role="img"` named "Bonds used, of the budget: <used> of <budget>"; it takes the colour of the status line, but is orange while the Player uses more than the budget, and is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown: they would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)) (Board.05)
-- Names: the Board is "Board, <rows> by <cols>"; each Atom "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur, Fluorine, Chlorine, Bromine, Iodine), and ", with <h> hydrogen(s)" after the place if it has any, and no word on what it needs; each Dotted line and Bond "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond" (Board.04)
+- Solved: when the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse, unless the browser asks for reduced motion; a Puzzle that opens solved ([GlobalProgress.06](storage.md#global-progress)) doesn't pulse (Board.03)
+- Counts: under the Board, in the box of the status line and below its text, left aligned, a line "Bonds <used> of <bond budget>" ([Valence.03](puzzle.md#valence), [Puzzle.09](puzzle.md#puzzle)), a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>"; it takes the colour of the status line, but is orange while the Player uses more than the Bond Budget, and is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown: they would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)) (Board.05)
+- Names: the Board is "Board, <rows> by <cols>"; each Atom "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur, Fluorine, Chlorine, Bromine, Iodine), and ", with <h> hydrogen(s)" after the place if it has any, and no word on what it needs; each Slot, empty or with a Bond, "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond" (Board.04)
 
 Example (Board.01, Board.02, Board.05), Puzzle 2, Acetic acid, with C═O:
 
@@ -49,11 +51,11 @@ Example (Board.02, Board.04):
 Given Puzzle 2, Acetic acid, with C═O
 Then the Atoms are "Oxygen 1,2", "Carbon 2,1, with 3 hydrogens", "Carbon 2,2" and "Oxygen 3,2, with 1 hydrogen"
 And no Atom has a badge or glows
-And the Dotted lines and Bonds are "O 1,2 to C 2,2: double bond", "C 2,1 to C 2,2: no bond"
+And the Slots are "O 1,2 to C 2,2: double bond", "C 2,1 to C 2,2: no bond"
   and "C 2,2 to O 3,2: no bond"
 ```
 
-Example (Board.05), Puzzle 2, Acetic acid, budget 4:
+Example (Board.05), Puzzle 2, Acetic acid, Bond Budget 4:
 
 ```
 Given no Bonds
@@ -66,8 +68,8 @@ Then it is "Bonds 6 of 4", in orange
 
 ### Input
 
-- Click: clicking a Dotted line or Bond makes it stronger ([Bond.01–03](puzzle.md#bond)); right-clicking makes it weaker ([Bond.06](puzzle.md#bond)) (Input.01)
-- Keys: Tab reaches each Dotted line and Bond; Enter or Space acts as a click, Backspace, Delete or - as a right-click; Ctrl+Z or Cmd+Z as Undo (Input.02)
+- Click: clicking a Slot, empty or with a Bond, makes it stronger ([Bond.01–03](puzzle.md#bond)); right-clicking makes it weaker ([Bond.06](puzzle.md#bond)) (Input.01)
+- Keys: Tab reaches each Slot, empty or with a Bond; Enter or Space acts as a click, Backspace, Delete or - as a right-click; Ctrl+Z or Cmd+Z as Undo (Input.02)
 - Actions: Undo ([Bond.08](puzzle.md#bond)), disabled with nothing to undo; Reset ([Bond.09](puzzle.md#bond)), disabled with no Bonds and nothing to undo; and Show solution (Input.03)
 - Confirm: Show solution asks "Show the solution?", and only after OK shows it ([Help.01](puzzle.md#help)) (Input.04)
 - Confirm reset: Reset asks "Reset this puzzle? Its bonds and undo history are removed.", and only after OK resets it, since that can't be undone ([Bond.09](puzzle.md#bond)) (Input.05)
@@ -105,7 +107,7 @@ Example (Input.03), with Bonds and something to undo:
 
 | Status | Text |
 |---|---|
-| empty | Click a dotted line between two atoms to bond them. |
+| empty | Click a slot between two atoms to bond them. |
 | open | Not every atom has the right number of bonds yet. |
 | pieces | Every atom has its bonds, but they form more than one molecule. Everything must join up. |
 | solved | ✓ Solved! It's <name>. |
@@ -115,7 +117,7 @@ Example (Messages.01):
 
 ```
 Given Puzzle 2, Acetic acid, with no Bonds
-Then the status line is "Click a dotted line between two atoms to bond them."
+Then the status line is "Click a slot between two atoms to bond them."
 When the Player bonds CH₃ 2,1 to C 2,2
 Then it is "Not every atom has the right number of bonds yet."
 ```
@@ -124,7 +126,7 @@ Example (Messages.02):
 
 ```
 Given the Grid of the Grid.02 example, a made-up one, with a Bond CH₂ 2,1 to CH₂ 2,3
-When the Player clicks the Dotted line O 1,2 to O 3,2
+When the Player clicks the Slot O 1,2 to O 3,2
 Then the message is "Bonds can't cross."
 ```
 
@@ -133,10 +135,10 @@ Then the message is "Bonds can't cross."
 ### Panel
 
 - Puzzle: "Puzzle <n> of <N>" between ‹ and ›, which open the previous and next Puzzle; ‹ is disabled on Puzzle 1 and › on the last. Next to it, "Unsolved" or "✓ Solved". Under it, "Difficulty <d>", the open Puzzle's difficulty ([Puzzle.05](puzzle.md#puzzle), [decision 0027](../decisions.md#0027)) (Panel.01)
-- Mystery: under the heading "Mystery molecule", until the Board is solved or shows the solution, the panel shows "?" and "Bond every atom to find out what it is." (Panel.02)
+- Mystery: under the heading "Mystery molecule", until the Puzzle Progress is solved or shows the solution, the panel shows "?" and "Bond every atom to find out what it is." (Panel.02)
 - Named: once it is, in their place the Molecule's name and its formula with subscripts, and below them its fact and "Next puzzle →", which opens the next Puzzle (not on the last) (Panel.03)
 - Rules: the panel lists the rules of the game, as in the screenshots; the one on valence points to the key: "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.", and a rule after it on the counts: "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved." (Panel.04)
-- Key: after the rule on valence, a key of the Elements the Puzzles use, C, N, O and S, each as a ball drawn as on the Board with its symbol, and as many short sticks round it as its number of bonds, 4, 3, 2 and 2, with that number beside it, named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#board)); it gets its numbers from the Glue, and the sticks are as many as that number; it wraps on a phone (Panel.05)
+- Key: after the rule on valence, a key of the Elements the Puzzles use, C, N, O and S, each as a ball drawn as on the Board with its symbol, and as many short sticks round it as its number of bonds, 4, 3, 2 and 2, with that number beside it, named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)); it gets its numbers from the Glue, and the sticks are as many as that number; it wraps on a phone (Panel.05)
 
 Example (Panel.01, Panel.02, Panel.04, Panel.05), Puzzle 2, unsolved:
 
@@ -157,7 +159,7 @@ Then "Puzzle 30 of 30", "Difficulty 67" and "Unsolved" show, and › is disabled
 
 ### List
 
-- Buttons: per Puzzle a button with its number, and ✓ if solved ([Progress.01](storage.md#progress)), named "Puzzle <n>", or "Puzzle <n>: <name>, solved" once it is; the open Puzzle is marked, and clicking a button opens its Puzzle (List.01)
+- Buttons: per Puzzle a button with its number, and ✓ if solved ([GlobalProgress.01](storage.md#global-progress)), named "Puzzle <n>", or "Puzzle <n>: <name>, solved" once it is; the open Puzzle is marked, and clicking a button opens its Puzzle (List.01)
 - Score: the header shows "Solved <k> of <N>", k the Puzzles in the game that are solved (List.02)
 
 Example (List.01), Puzzle 1 solved and Puzzle 3 open:

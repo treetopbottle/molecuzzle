@@ -1,21 +1,21 @@
-// Finds the solutions of a puzzle: Bond orders for the candidate Bonds such
+// Finds the solutions of a puzzle: Bond orders for the Slots such
 // that every Atom has exactly its valence, with its hydrogens, no Bonds
 // cross, and all Atoms join into one Molecule.
 import { ELEMENTS, MAX_ORDER } from "./elements.ts";
 import type { ElementSymbol } from "./api.ts";
-import { candidateBonds, crossings, connected, type Point } from "./grid.ts";
+import { findSlots, crossings, connected, type Point } from "./grid.ts";
 
 /**
- * The solutions, each as an order per candidate Bond, up to limit of them.
+ * The solutions, each as an order per Slot, up to limit of them.
  * An Atom's h, its hydrogens, is 0 if left out.
  */
 export function solve(atoms: (Point & { el: ElementSymbol; h?: number })[], limit = 2): number[][] {
-  const bonds = candidateBonds(atoms);
-  const cross = crossings(atoms, bonds);
+  const slots = findSlots(atoms);
+  const cross = crossings(atoms, slots);
   const need = atoms.map(a => ELEMENTS[a.el].valence - (a.h ?? 0));
-  const order = bonds.map(() => 0);
-  // Bonds not yet decided, per Atom, to prune Atoms that can't be filled.
-  const open = atoms.map((_, i) => bonds.filter(e => e.a === i || e.b === i).length);
+  const order = slots.map(() => 0);
+  // Slots not yet decided, per Atom, to prune Atoms that can't be filled.
+  const open = atoms.map((_, i) => slots.filter(e => e.a === i || e.b === i).length);
   const solutions: number[][] = [];
 
   function fillable(i: number): boolean {
@@ -24,11 +24,11 @@ export function solve(atoms: (Point & { el: ElementSymbol; h?: number })[], limi
 
   function step(k: number): void {
     if (solutions.length >= limit) return;
-    if (k === bonds.length) {
-      if (need.every(n => n === 0) && connected(atoms.length, bonds, order)) solutions.push([...order]);
+    if (k === slots.length) {
+      if (need.every(n => n === 0) && connected(atoms.length, slots, order)) solutions.push([...order]);
       return;
     }
-    const { a, b } = bonds[k];
+    const { a, b } = slots[k];
     open[a]--; open[b]--;
     const blocked = cross[k].some(j => j < k && order[j]);
     const most = blocked ? 0 : Math.min(MAX_ORDER, need[a], need[b]);

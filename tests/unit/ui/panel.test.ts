@@ -94,8 +94,8 @@ test("Panel.04 the rules of the game, the one on valence pointing to the key, an
   // The text of each rule itself, not of the key inside the rule on valence (Panel.05).
   const ownText = (li: Element) => [...li.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("");
   expect([...panel.querySelectorAll("ol > li")].map(ownText)).toEqual([
-    "Bonds run straight along a row or column, between atoms with nothing in between. The dotted lines show where they can go.",
-    "Click a dotted line to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
+    "Bonds run straight along a row or column, between atoms with nothing in between. The slots, drawn as dotted lines, show where they can go.",
+    "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
     "Bonds can't cross.",
     "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.",
     "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved.",

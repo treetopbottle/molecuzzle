@@ -6,8 +6,8 @@ import type { KeyElement, View } from "./api.ts";
 import { ELEMENTS as LOOKS } from "./elements.ts";
 
 const RULES = [
-  "Bonds run straight along a row or column, between atoms with nothing in between. The dotted lines show where they can go.",
-  "Click a dotted line to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
+  "Bonds run straight along a row or column, between atoms with nothing in between. The slots, drawn as dotted lines, show where they can go.",
+  "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
   "Bonds can't cross.",
   "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.",
   "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved.",

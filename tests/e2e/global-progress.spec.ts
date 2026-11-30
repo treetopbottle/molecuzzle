@@ -1,0 +1,103 @@
+import { test, expect } from "@playwright/test";
+import { start, openPuzzle, clickBond, bond, build, status, storedGlobalProgress, PUZZLES, GAME_URL } from "./helpers.ts";
+import { schemaErrors } from "../helpers/schemas.ts";
+
+test("GlobalProgress.01, GlobalProgress.03, GlobalProgress.06 solved puzzles and the open puzzle are kept over a reload", async ({ page }) => {
+  await start(page);
+  await build(page, PUZZLES[0]);
+  await openPuzzle(page, 2);
+  await page.reload();
+  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 30");
+  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Click a slot between two atoms to bond them.");
+  expect(await storedGlobalProgress(page)).toEqual({
+    puzzles: { acetonitrile: "solved" }, current: "acetic-acid",
+    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] } },
+  });
+});
+
+test("GlobalProgress.01, GlobalProgress.03 wrong data is left out, and Puzzle 1 opens when the open one is unknown", async ({ page }) => {
+  await start(page, { puzzles: { acetonitrile: "solved", glycine: "seen" }, current: 7 });
+  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
+  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Puzzle 3", exact: true })).toBeVisible();
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
+});
+
+test("GlobalProgress.04 the only request the page makes is for the page itself", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", request => requests.push(request.url()));
+  await start(page);
+  await build(page, PUZZLES[0]);
+  await expect(page.getByRole("status")).toHaveText("✓ Solved! It's Acetonitrile.");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
+  expect(requests).toEqual([GAME_URL, GAME_URL]);
+});
+
+test("GlobalProgress.05 a Puzzle in progress, Undo included, is kept after the browser closes", async ({ page, context }) => {
+  await start(page);
+  await clickBond(page, "1,1", "2,1");
+  await openPuzzle(page, 2);
+  expect(await storedGlobalProgress(page)).toEqual({
+    puzzles: {}, current: "acetic-acid",
+    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1]], revealed: false, undo: [[]] } },
+  });
+  await page.close();
+
+  const again = await context.newPage();
+  await start(again);
+  await openPuzzle(again, 1);
+  await expect(bond(again, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: single bond");
+  await expect(bond(again, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
+  await again.getByRole("button", { name: "Undo" }).click();
+  await expect(bond(again, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: no bond");
+  await expect(bond(again, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
+});
+
+test("GlobalProgress.05 a shown solution is still unsolved after a reload", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 7);
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Show solution" }).click();
+  await page.reload();
+  await expect(status(page)).toHaveText("Here is 1,4-Benzoquinone. Reset and build it yourself to mark it solved.");
+  await expect(page.locator("#badge")).toHaveText("Unsolved");
+  await expect(page.locator("#score")).toHaveText("Solved 0 of 30");
+});
+
+test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is Global Progress", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 2);
+  await clickBond(page, "2,1", "2,2");
+  await clickBond(page, "2,2", "3,2");
+  await page.getByRole("button", { name: "Undo" }).click();
+  await openPuzzle(page, 1);
+  await build(page, PUZZLES[0]);
+  const stored = await storedGlobalProgress(page);
+  expect(stored?.puzzleProgress).toEqual({
+    "acetic-acid": { bonds: [[1, 2, 1]], revealed: false, undo: [[]] },
+    acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] },
+  });
+  expect(schemaErrors("global-progress.schema.json", stored)).toEqual([]);
+});
+
+test("GlobalProgress.06 a solved Puzzle opens again solved, until it is reset", async ({ page }) => {
+  await start(page);
+  await build(page, PUZZLES[0]);
+  await openPuzzle(page, 2);
+  await page.reload();
+  await openPuzzle(page, 1);
+  await expect(status(page)).toHaveText("✓ Solved! It's Acetonitrile.");
+  await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: single bond");
+  await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: triple bond");
+  await expect(page.getByRole("button", { name: "Undo" })).toBeDisabled();
+
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Reset" }).click();
+  await openPuzzle(page, 2);
+  await openPuzzle(page, 1);
+  await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
+  await expect(page.locator("#badge")).toHaveText("✓ Solved");
+  expect(await storedGlobalProgress(page)).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
+});

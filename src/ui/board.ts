@@ -1,5 +1,5 @@
-// The Board: draws a game's Atoms and candidate Bonds as SVG, and turns
-// clicks and keys on a Bond into onChange(bond, +1 or -1).
+// The Board: draws a game's Atoms and Slots as SVG, and turns
+// clicks and keys on a Slot into onChange(slot, +1 or -1).
 import type { BoardModel } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 
@@ -8,7 +8,7 @@ export const CELL = 84, PAD = 46, SCALE = 1.25, HIT = 22;
 const ORDER_NAMES = ["no bond", "single bond", "double bond", "triple bond"];
 const OFFSETS = [[], [0], [-4.5, 4.5], [-8, 0, 8]];
 // Where an Atom's hydrogens go: on the diagonals below-left, below-right and
-// above-left, where no Dotted line runs.
+// above-left, where no Slot runs.
 const HYDROGENS = [[-1, 1], [1, 1], [-1, -1]], H_R = 8.5, H_AT = 28;
 
 /** A point on the Grid: its row and column. */
@@ -25,8 +25,8 @@ function el(tag: string, attrs: Record<string, string | number>, parent: Element
 export const place = (a: Point): string => `${a.r + 1},${a.c + 1}`;
 
 export function createBoard(svg: SVGSVGElement, game: BoardModel,
-  { onChange }: { onChange: (bond: number, dir: 1 | -1) => void }): { render(): void } {
-  const { puzzle, atoms, bonds } = game;
+  { onChange }: { onChange: (slot: number, dir: 1 | -1) => void }): { render(): void } {
+  const { puzzle, atoms, slots } = game;
   const xy = (a: Point): [number, number] => [PAD + a.c * CELL, PAD + a.r * CELL];
   svg.replaceChildren();
   svg.classList.remove("solved", "pulse");
@@ -41,8 +41,8 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel,
   for (let r = 0; r < puzzle.rows; r++)
     for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
 
-  const edgeEls = bonds.map((e, k) => {
-    const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-bond": k }, edgesLayer);
+  const edgeEls = slots.map((e, k) => {
+    const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-slot": k }, edgesLayer);
     const lines = el("g", {}, g);
     const [x1, y1] = xy(atoms[e.a]), [x2, y2] = xy(atoms[e.b]);
     el("rect", e.horizontal
@@ -77,7 +77,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel,
 
   function render() {
     const order = game.order;
-    bonds.forEach((e, k) => {
+    slots.forEach((e, k) => {
       const A = atoms[e.a], B = atoms[e.b], [x1, y1] = xy(A), [x2, y2] = xy(B), o = order[k];
       const [nx, ny] = e.horizontal ? [0, 1] : [1, 0];
       const { g, lines } = edgeEls[k];

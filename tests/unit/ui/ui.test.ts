@@ -8,7 +8,7 @@ import { createGame } from "../../../src/puzzle/game.ts";
 import { difficulty } from "../../../src/puzzle/difficulty.ts";
 import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import type { ChangeResult, Game, Puzzle } from "../../../src/puzzle/api.ts";
-import type { Progress } from "../../../src/storage/api.ts";
+import type { GlobalProgress } from "../../../src/storage/api.ts";
 import type { Handlers } from "../../../src/ui/api.ts";
 import { attr, one } from "../../helpers/dom.ts";
 
@@ -24,11 +24,11 @@ beforeEach(() => {
   handlers = { onChange: vi.fn(), onOpen: vi.fn(), onUndo: vi.fn(), onReset: vi.fn(), onSolve: vi.fn() };
 });
 
-const view = (index: number, game: Game, progress: Progress = { puzzles: {}, current: PUZZLES[index].id }) => ({
+const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }) => ({
   puzzles: PUZZLES, index, progress, difficulty: difficulty(PUZZLES[index]),
   status: game.status(), counts: game.counts(), done: game.done(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
 });
-function show(index: number, { progress, confirm }: { progress?: Progress; confirm?: () => boolean } = {}) {
+function show(index: number, { progress, confirm }: { progress?: GlobalProgress; confirm?: () => boolean } = {}) {
   const ui = createUi(document, handlers, { confirm: confirm ?? (() => true) });
   const game = createGame(PUZZLES[index]);
   ui.open(game);
@@ -116,7 +116,7 @@ test("Input.05 Reset asks first, and only after OK calls onReset", () => {
 });
 
 test("Messages.02 say words why a Bond isn't made, and says nothing without a reason", () => {
-  // The Grid of the Grid.02 example, which isn't a Puzzle's: its two Dotted lines cross.
+  // The Grid of the Grid.02 example, which isn't a Puzzle's: its two Slots cross.
   const crossing: Puzzle = {
     id: "crossing", name: "Crossing", formula: "C2H4O2", fact: "Not a Puzzle.", rows: 3, cols: 3,
     atoms: [["O", 0, 1, 0], ["C", 1, 0, 2], ["C", 1, 2, 2], ["O", 2, 1, 0]], solution: [],
@@ -126,11 +126,11 @@ test("Messages.02 say words why a Bond isn't made, and says nothing without a re
   ui.open(game);
   const message = () => one(document, '[role="alert"]');
   const result = (r: ChangeResult) => r; // as the game gives it
-  game.change(game.bonds.findIndex(e => e.horizontal), 1); // CH₂ 2,1 to CH₂ 2,3
+  game.change(game.slots.findIndex(e => e.horizontal), 1); // CH₂ 2,1 to CH₂ 2,3
   ui.say(result({ changed: false }));
   ui.say(result({ changed: true }));
   expect(message().textContent).toBe("");
-  ui.say(game.change(game.bonds.findIndex(e => !e.horizontal), 1)); // O 1,2 to O 3,2
+  ui.say(game.change(game.slots.findIndex(e => !e.horizontal), 1)); // O 1,2 to O 3,2
   expect(message().textContent).toBe("Bonds can't cross.");
   // @ts-expect-error a reason the game doesn't give, which the UI words as none
   ui.say({ changed: false, reason: "full", atom: 0 });
@@ -145,12 +145,12 @@ test("Panel.05 createUi gives the Elements it was made with to the key", () => {
   expect([...document.querySelectorAll("#info figure")].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
 });
 
-test("Board.05 the counts line: the Bonds used of the budget, and nothing on which Atoms are right", () => {
-  const { ui, game } = show(1, {}); // Acetic acid, budget 4
+test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing on which Atoms are right", () => {
+  const { ui, game } = show(1, {}); // Acetic acid, Bond Budget 4
   const line = () => one(document, "#counts");
   const render = () => ui.render(view(1, game));
   const make = (k: number, times: number) => { for (let n = 0; n < times; n++) game.change(k, 1); render(); };
-  const bond = (a: number, b: number) => game.bonds.findIndex(e => e.a === a && e.b === b); // O 0, CH₃ 1, C 2, OH 3
+  const bond = (a: number, b: number) => game.slots.findIndex(e => e.a === a && e.b === b); // O 0, CH₃ 1, C 2, OH 3
   expect(line().textContent).toBe("Bonds 0 of 4");
   make(bond(0, 2), 3); // O≡C
   make(bond(2, 3), 1); // C─OH
@@ -161,7 +161,7 @@ test("Board.05 the counts line: the Bonds used of the budget, and nothing on whi
   expect(line().textContent).toBe("Bonds 6 of 4");
   expect(one(line(), ".warn").textContent).toBe("Bonds 6 of 4");
   const parts = [...line().querySelectorAll("[aria-label]")];
-  expect(parts.map(e => e.getAttribute("aria-label"))).toEqual(["Bonds used, of the budget: 6 of 4"]);
+  expect(parts.map(e => e.getAttribute("aria-label"))).toEqual(["Bonds used, of the bond budget: 6 of 4"]);
   expect(parts.every(e => e.getAttribute("role") === "img")).toBe(true);
   expect(line().textContent).not.toMatch(/few|many/i); // it doesn't say whether a Bond is right
   expect(line().getAttribute("role")).toBeNull(); // the status line is the page's one status

@@ -4,7 +4,7 @@ Language-independent [JSON Schema](https://json-schema.org/)s (draft 2020-12), a
 
 ## Puzzle
 
-[puzzle.schema.json](schemas/puzzle.schema.json): one Puzzle, as in `src/puzzle/puzzles.ts` ([Puzzle.01](puzzle.md#puzzle)). Its `solution` is a [Board](#board). Each Atom is `[element, row, column, hydrogens]`, its hydrogens those bonded to it from the start ([Puzzle.07](puzzle.md#puzzle)). Also: the `id`s are unique, every Atom is inside the Grid (row below `rows`, column below `cols`) at its own point, the Atoms are in reading order, an Atom's hydrogens leave it room for at least one Bond, and the Atoms with their hydrogens are those of the formula.
+[puzzle.schema.json](schemas/puzzle.schema.json): one Puzzle, as in `src/puzzle/puzzles.ts` ([Puzzle.01](puzzle.md#puzzle)). Its `solution` is its [Bonds](#bonds). Each Atom is `[element, row, column, hydrogens]`, its hydrogens those bonded to it from the start ([Puzzle.07](puzzle.md#puzzle)). Also: the `id`s are unique, every Atom is inside the Grid (row below `rows`, column below `cols`) at its own point, the Atoms are in reading order, an Atom's hydrogens leave it room for at least one Bond, and the Atoms with their hydrogens are those of the formula.
 
 Example: Puzzle 1.
 
@@ -18,11 +18,11 @@ Example: Puzzle 1.
 }
 ```
 
-## Board
+## Bonds
 
-[board.schema.json](schemas/board.schema.json): the Bonds of a Puzzle, as `[atom, atom, order]` ([Bond.11](puzzle.md#bond)). Atoms are indexes into the Puzzle's `atoms`, the lower first, and the Bonds are in order of their first Atom, then their second. Also: each pair of Atoms is a Dotted line of the Grid, and appears once.
+[bonds.schema.json](schemas/bonds.schema.json): the Bonds of a Puzzle, as `[atom, atom, order]` ([Bond.11](puzzle.md#bond)). Atoms are indexes into the Puzzle's `atoms`, the lower first, and the Bonds are in order of their first Atom, then their second. Also: each pair of Atoms is a Slot of the Grid, and appears once.
 
-It is only the Bonds, the same for a Puzzle's solution as for a Board being played: whether the solution was shown, and the undo history, are kept next to it, in [Progress](#progress).
+The format is the same for a Puzzle's solution as for its Puzzle Progress: whether the solution was shown, and the undo history, are kept next to them, in [Global Progress](#global-progress).
 
 Example: Acetonitrile with both Bonds, the solution above.
 
@@ -30,9 +30,9 @@ Example: Acetonitrile with both Bonds, the solution above.
 [[0, 1, 1], [1, 2, 3]]
 ```
 
-## Progress
+## Global Progress
 
-[progress.schema.json](schemas/progress.schema.json): stored in the browser ([Progress.03](storage.md#progress)). Every field of Progress is optional; an entry in `boards` has all three. `boards` has an entry only for a Puzzle in progress ([Progress.05](storage.md#progress)) or solved ([Progress.06](storage.md#progress)), and is left out when there is none; each Board in it is one of that Puzzle's. A Puzzle's id is its `id` in `src/puzzle/puzzles.ts`, e.g. `acetic-acid`.
+[global-progress.schema.json](schemas/global-progress.schema.json): stored in the browser ([GlobalProgress.03](storage.md#global-progress)). Every field of Global Progress is optional; an entry in `puzzleProgress` has all three. `puzzleProgress` has an entry only for a Puzzle in progress ([GlobalProgress.05](storage.md#global-progress)) or solved ([GlobalProgress.06](storage.md#global-progress)), and is left out when there is none; the Bonds in it are of that Puzzle. A Puzzle's id is its `id` in `src/puzzle/puzzles.ts`, e.g. `acetic-acid`.
 
 Example: Puzzles 1 and 2 solved, and Puzzle 3 open, with C═O made in two clicks.
 
@@ -40,7 +40,7 @@ Example: Puzzles 1 and 2 solved, and Puzzle 3 open, with C═O made in two click
 {
   "puzzles": { "acetonitrile": "solved", "acetic-acid": "solved" },
   "current": "glycine",
-  "boards": {
+  "puzzleProgress": {
     "glycine": { "bonds": [[2, 4, 2]], "revealed": false, "undo": [[], [[2, 4, 1]]] }
   }
 }

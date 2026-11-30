@@ -2,10 +2,10 @@
 // wasn't made.
 import type { PuzzleInfo, SayResult, Status } from "./api.ts";
 
-/** The status line for the Board's status. */
+/** The status line for the Puzzle Progress's status. */
 export function statusText(status: Status, puzzle: Pick<PuzzleInfo, "name">): string {
   switch (status.kind) {
-    case "empty": return "Click a dotted line between two atoms to bond them.";
+    case "empty": return "Click a slot between two atoms to bond them.";
     case "open": return "Not every atom has the right number of bonds yet.";
     case "pieces": return "Every atom has its bonds, but they form more than one molecule. Everything must join up.";
     case "solved": return `✓ Solved! It's ${puzzle.name}.`;

@@ -20,7 +20,7 @@ beforeEach(() => {
 const labels = (selector: string) => [...svg.querySelectorAll(selector)].map(e => e.getAttribute("aria-label"));
 const edge = (name: string) => {
   const found = [...svg.querySelectorAll(".edge")].find(e => attr(e, "aria-label").startsWith(name));
-  if (!found) throw new Error(`no Dotted line ${name}`);
+  if (!found) throw new Error(`no Slot ${name}`);
   return found;
 };
 
@@ -43,7 +43,7 @@ describe("Board", () => {
     expect(inHue(200, 240)(color("N"))).toBe(true);
     expect(hue(color("C"))).toBeNull();
     expect(lightness(color("C"))).toBeLessThan(0.4);
-    expect(inHue(52, 65)(color("S"))).toBe(true); // away from the orange of the counts line when over the budget
+    expect(inHue(52, 65)(color("S"))).toBe(true); // away from the orange of the counts line when over the Bond Budget
     expect(lightness(color("S"))).toBeGreaterThanOrEqual(0.5);
     expect(green(color("F")) && green(color("Cl"))).toBe(true);
     expect(lightness(color("F"))).toBeGreaterThan(lightness(color("Cl")) + 0.1);
@@ -52,7 +52,7 @@ describe("Board", () => {
     expect(inHue(260, 300)(color("I"))).toBe(true);
   });
 
-  test("Board.01, Board.04 names the Board, each Atom with its hydrogens and no word on what it needs, and each dotted line", () => {
+  test("Board.01, Board.04 names the Board, each Atom with its hydrogens and no word on what it needs, and each Slot", () => {
     createBoard(svg, createGame(aceticAcid), { onChange() {} });
     expect(svg.getAttribute("aria-label")).toBe("Board, 3 by 2");
     expect(labels(".atom")).toEqual([
@@ -103,7 +103,7 @@ describe("Board", () => {
     expect(svg.querySelectorAll(".atom .fixed")).toHaveLength(4);
   });
 
-  test("Board.01 on every Puzzle, the hydrogens can't be clicked: they aren't focusable, and are outside every Dotted line's hit area", () => {
+  test("Board.01 on every Puzzle, the hydrogens can't be clicked: they aren't focusable, and are outside every Slot's hit area", () => {
     let checked = 0;
     for (const p of PUZZLES) {
       createBoard(svg, createGame(p), { onChange() {} });
@@ -119,7 +119,7 @@ describe("Board", () => {
     expect(checked).toBe(PUZZLES.reduce((n, p) => n + p.atoms.reduce((m, a) => m + a[3], 0), 0));
   });
 
-  test("Board.04 Acetic acid with C═O: its Atoms with their hydrogens, and its Dotted lines and Bonds", () => {
+  test("Board.04 Acetic acid with C═O: its Atoms with their hydrogens, and its Slots and Bonds", () => {
     const game = createGame(aceticAcid);
     const board = createBoard(svg, game, { onChange() {} });
     click(game, "1,2", "2,2", 2);

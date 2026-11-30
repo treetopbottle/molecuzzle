@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { findLayout } from "../../../src/puzzle/generate.ts";
-import { candidateBonds } from "../../../src/puzzle/grid.ts";
+import { findSlots } from "../../../src/puzzle/grid.ts";
 import { solve } from "../../../src/puzzle/solver.ts";
 
 test("Generate.01 finds the layout of Acetonitrile on which it is the only solution, its Atoms with their hydrogens", () => {
@@ -17,9 +17,9 @@ test("Generate.03 finds a layout of Caffeine, with its two rings, in 200 tries: 
   expect(layout.rows).toBeLessThanOrEqual(6);
   expect(layout.cols).toBeLessThanOrEqual(5);
   const atoms = layout.atoms.map(([el, r, c, h]) => ({ el, r, c, h }));
-  const bonds = candidateBonds(atoms), solutions = solve(atoms, 2);
+  const slots = findSlots(atoms), solutions = solve(atoms, 2);
   expect(solutions).toHaveLength(1);
-  const made = bonds.flatMap((e, k) => (solutions[0][k] ? [[e.a, e.b, solutions[0][k]].join()] : []));
+  const made = slots.flatMap((e, k) => (solutions[0][k] ? [[e.a, e.b, solutions[0][k]].join()] : []));
   expect(made.sort()).toEqual(layout.solution.map(String).sort());
   expect(atoms.map(a => a.el + a.h).sort()).toEqual(["C0", "C0", "C0", "C0", "C1", "C3", "C3", "C3", "N0", "N0", "N0", "N0", "O0", "O0"]);
 });

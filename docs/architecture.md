@@ -8,7 +8,7 @@ Each diagram shows the files of one component; an arrow is an import. Arrows are
 
 ## Glue
 
-`browser.ts` is the only file using the browser's globals: it makes the dependencies and starts `app.ts`, which wires the components together. `app.ts`'s `AppDeps` is what it is given: the Puzzles, `createGame`, the store and `createUi`, each typed by its component's `api.ts`. Where they meet, `tsc` checks that one component's types fit the other's: a game fits the UI's `BoardModel`, the Puzzle's status, counts and change result fit the UI's, a Puzzle and Progress fit what the UI shows of them, and the Puzzle's `Saved` and Storage's `BoardEntry` fit each other both ways. In `browser.ts`, it checks that the UI has a look for each Element of the key.
+`browser.ts` is the only file using the browser's globals: it makes the dependencies and starts `app.ts`, which wires the components together. `app.ts`'s `AppDeps` is what it is given: the Puzzles, `createGame`, the store and `createUi`, each typed by its component's `api.ts`. Where they meet, `tsc` checks that one component's types fit the other's: a game fits the UI's `BoardModel`, the Puzzle's status, counts and change result fit the UI's, a Puzzle and Global Progress fit what the UI shows of them, and the Puzzle's `Saved` and Storage's `PuzzleProgressEntry` fit each other both ways. In `browser.ts`, it checks that the UI has a look for each Element of the key.
 
 ## UI
 
@@ -16,7 +16,7 @@ Each diagram shows the files of one component; an arrow is an import. Arrows are
 
 `ui.ts` owns all the interface components on the webpage and when the Player does something it calls the handlers provided by `app.ts`.
 
-`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders; it needs a `BoardModel`, what the Board reads of a game, and the status, counts, change result, Puzzles, Progress and key Elements, in the UI's terms. Its `LookSymbol` is the symbols `elements.ts` has a look for, so `tsc` checks that the UI can draw each of the Puzzle's Elements.
+`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders; it needs a `BoardModel`, what the Board reads of a game, and the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the symbols `elements.ts` has a look for, so `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
 
 ## Puzzle
 
-The Puzzles and the rules. `game.ts` keeps the Bonds of a Board and gives its status, its counts and budget, and the reasons.
+The Puzzles and the rules. `game.ts` keeps the Puzzle Progress and gives its status, its counts and Bond Budget, and the reasons.
 
 `solver.ts`, `generate.ts` and `removed.ts` are not part of the game itself: `scripts/generate.ts` uses `generate.ts` to find new layouts and `difficulty.ts` to score them, and the tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`, and `removed.ts`, the Puzzles taken out of the game, to keep them out; the tests check the layouts in both. The Glue's `app.ts` uses `difficulty.ts` too, through `api.ts`, for the difficulty the panel shows.
 
@@ -77,4 +77,4 @@ flowchart TD
 
 ## Storage
 
-Two files, so no diagram: `progress.ts` loads and updates the Progress in the storage it is given. `localStorage` is used at the moment. `api.ts` offers the `Progress`, with its `BoardEntry`s, and the `Store` that `createProgressStore` makes, and `markSolved`; it needs a `KeyValueStorage`, which `localStorage` fits.
+Two files, so no diagram: `global-progress.ts` loads and updates the Global Progress in the storage it is given. `localStorage` is used at the moment. `api.ts` offers the `GlobalProgress`, with its `PuzzleProgressEntry`s, and the `Store` that `createGlobalProgressStore` makes, and `markSolved`; it needs a `KeyValueStorage`, which `localStorage` fits.

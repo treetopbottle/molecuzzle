@@ -1,14 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { createGame } from "../../../src/puzzle/game.ts";
 import { ELEMENTS } from "../../../src/puzzle/elements.ts";
-import type { Atom, Board, Puzzle } from "../../../src/puzzle/api.ts";
+import type { Atom, Bonds, Puzzle } from "../../../src/puzzle/api.ts";
 import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import { draw, click, build } from "../../helpers/draw.ts";
 import { puzzle } from "../../helpers/puzzles.ts";
 import { schemaErrors } from "../../helpers/schemas.ts";
 
 // The Grid of the Grid.02 example, which isn't a Puzzle's: O at 1,2 and 3,2,
-// and CH₂ at 2,1 and 2,3. Its two Dotted lines cross, so it has no solution.
+// and CH₂ at 2,1 and 2,3. Its two Slots cross, so it has no solution.
 const crossing: Puzzle = {
   id: "crossing", name: "Crossing", formula: "C2H4O2", fact: "Not a Puzzle.",
   rows: 3, cols: 3,
@@ -50,7 +50,7 @@ C
 N
 `);
     expect(game.undo()).toBe(true);
-    expect(game.board()).toEqual([]);
+    expect(game.bonds()).toEqual([]);
     expect(game.undo()).toBe(false);
   });
 
@@ -59,7 +59,7 @@ N
     const game = createGame(serine, { bonds: serine.solution, revealed: true, undo: [[]] });
     expect(game.status()).toEqual({ kind: "revealed" });
     expect(game.undo()).toBe(true);
-    expect(game.board()).toEqual([]);
+    expect(game.bonds()).toEqual([]);
   });
 
   test("Help.01 with no Bonds, the solution doesn't count as shown, also after Undo", () => {
@@ -70,17 +70,17 @@ N
     expect(game.status()).toEqual({ kind: "solved" });
   });
 
-  test("Bond.08, Bond.10 a solved Board starts with nothing to undo", () => {
+  test("Bond.08, Bond.10 a solved Puzzle Progress starts with nothing to undo", () => {
     const acetonitrile = puzzle("acetonitrile");
     const game = createGame(acetonitrile, { bonds: acetonitrile.solution, revealed: false, undo: [[]] });
     expect(game.status()).toEqual({ kind: "solved" });
     expect(game.canUndo).toBe(false);
   });
 
-  test.each<[string, string, Board, Board[]]>([
-    ["a Bond that isn't on a Dotted line, Acetonitrile's [[0, 2, 1]]", "acetonitrile", [[0, 2, 1]], [[]]],
+  test.each<[string, string, Bonds, Bonds[]]>([
+    ["a Bond that isn't in a Slot, Acetonitrile's [[0, 2, 1]]", "acetonitrile", [[0, 2, 1]], [[]]],
     ["a pair of Atoms bonded twice", "acetonitrile", [[0, 1, 1], [0, 1, 1]], [[]]],
-    ["such a Board in the undo history", "acetonitrile", [[0, 1, 1]], [[], [[0, 2, 1]]]],
+    ["such Bonds in the undo history", "acetonitrile", [[0, 1, 1]], [[], [[0, 2, 1]]]],
   ])("Puzzle.03 with %s, it starts with no Bonds, nothing to undo and the solution not shown", (_, id, bonds, undo) => {
     const game = createGame(puzzle(id), { bonds, revealed: true, undo });
     expect(game.order.some(Boolean)).toBe(false);
@@ -112,16 +112,16 @@ describe("Hydrogens", () => {
     expect(needs()).toEqual([2, 1, 4, 1]);
   });
 
-  test("Puzzle.03 a Board with an Atom that has too many Bonds, CH₃═C, starts where it was left", () => {
+  test("Puzzle.03 a Puzzle Progress with an Atom that has too many Bonds, CH₃═C, starts where it was left", () => {
     const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 2]], revealed: false, undo: [[]] });
-    expect(game.board()).toEqual([[1, 2, 2]]);
+    expect(game.bonds()).toEqual([[1, 2, 2]]);
     expect(game.canUndo).toBe(true);
-    expect(game.counts()).toEqual({ used: 2, budget: 4, few: 3, many: 1 });
+    expect(game.counts()).toEqual({ used: 2, bondBudget: 4, few: 3, many: 1 });
   });
 
-  test("Puzzle.03 a Board whose Atoms have room for their Bonds next to their hydrogens starts where it was left", () => {
+  test("Puzzle.03 a Puzzle Progress whose Atoms have room for their Bonds next to their hydrogens starts where it was left", () => {
     const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 1]], revealed: false, undo: [[]] }); // CH₃─C
-    expect(game.board()).toEqual([[1, 2, 1]]);
+    expect(game.bonds()).toEqual([[1, 2, 1]]);
     expect(game.canUndo).toBe(true);
   });
 });
@@ -157,7 +157,7 @@ C···CH₂
 O
 `);
     const orders = [];
-    for (let n = 0; n < 3; n++) { click(game, "1,1", "1,2"); orders.push(game.order[game.bonds.findIndex(e => e.a === 0 && e.b === 1)]); }
+    for (let n = 0; n < 3; n++) { click(game, "1,1", "1,2"); orders.push(game.order[game.slots.findIndex(e => e.a === 0 && e.b === 1)]); }
     expect(orders).toEqual([2, 3, 0]);
   });
 
@@ -174,13 +174,13 @@ CH₂─────CH₂
 `);
   });
 
-  test("Bond.06 Acetonitrile, with a triple Bond C 2,1 to N 3,1, made weaker twice is a double, then a single Bond; on a Dotted line it does nothing", () => {
+  test("Bond.06 Acetonitrile, with a triple Bond C 2,1 to N 3,1, made weaker twice is a double, then a single Bond; on an empty Slot it does nothing", () => {
     const game = createGame(puzzle("acetonitrile"));
     click(game, "2,1", "3,1", 3);
     click(game, "2,1", "3,1", 1, -1);
-    expect(game.board()).toEqual([[1, 2, 2]]);
+    expect(game.bonds()).toEqual([[1, 2, 2]]);
     click(game, "2,1", "3,1", 1, -1);
-    expect(game.board()).toEqual([[1, 2, 1]]);
+    expect(game.bonds()).toEqual([[1, 2, 1]]);
     expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: false });
   });
 
@@ -191,7 +191,7 @@ CH₂─────CH₂
     let undone = 0;
     while (game.undo()) undone++;
     expect(undone).toBe(100);
-    expect(game.board()).toEqual([[1, 2, 1]]);
+    expect(game.bonds()).toEqual([[1, 2, 1]]);
     expect(game.undo()).toBe(false);
   });
 
@@ -242,42 +242,42 @@ CH₃─C
     game.showSolution();
     expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: false });
     expect(game.undo()).toBe(true);
-    expect(game.board()).toEqual([[0, 1, 1]]);
+    expect(game.bonds()).toEqual([[0, 1, 1]]);
     game.showSolution();
     expect(game.reset()).toBe(true);
     expect(game.status()).toEqual({ kind: "empty" });
   });
 
-  test("Bond.11 Acetonitrile, with CH₃ 1,1 to C 2,1, has the Board [[0, 1, 1]]", () => {
+  test("Bond.11 Acetonitrile, with CH₃ 1,1 to C 2,1, has the Bonds [[0, 1, 1]]", () => {
     const game = createGame(puzzle("acetonitrile"));
-    expect(game.board()).toEqual([]);
+    expect(game.bonds()).toEqual([]);
     click(game, "1,1", "2,1");
-    expect(game.board()).toEqual([[0, 1, 1]]);
-    expect(schemaErrors("board.schema.json", game.board())).toEqual([]);
+    expect(game.bonds()).toEqual([[0, 1, 1]]);
+    expect(schemaErrors("bonds.schema.json", game.bonds())).toEqual([]);
   });
 
-  test.each(PUZZLES)("Bond.11 after Show solution, the Board of $name is its solution", p => {
+  test.each(PUZZLES)("Bond.11 after Show solution, the Bonds of $name are its solution", p => {
     const game = createGame(p);
     game.showSolution();
-    const board = game.board();
-    expect(schemaErrors("board.schema.json", board)).toEqual([]);
-    expect(board.every(([a, b]) => a < b)).toBe(true);
-    expect(board.every(([a, b], i) => i === 0 || a > board[i - 1][0] || (a === board[i - 1][0] && b > board[i - 1][1]))).toBe(true);
-    expect(board).toEqual(p.solution);
+    const bonds = game.bonds();
+    expect(schemaErrors("bonds.schema.json", bonds)).toEqual([]);
+    expect(bonds.every(([a, b]) => a < b)).toBe(true);
+    expect(bonds.every(([a, b], i) => i === 0 || a > bonds[i - 1][0] || (a === bonds[i - 1][0] && b > bonds[i - 1][1]))).toBe(true);
+    expect(bonds).toEqual(p.solution);
   });
 });
 
 describe("Valence", () => {
-  test("Valence.03 Acetic acid, budget 4: no Bonds are 4 Atoms with too few; O≡C and C─OH are 1 too few, 1 too many and 4 used; more Bonds are over the budget", () => {
+  test("Valence.03 Acetic acid, Bond Budget 4: no Bonds are 4 Atoms with too few; O≡C and C─OH are 1 too few, 1 too many and 4 used; more Bonds are over the Bond Budget", () => {
     const game = createGame(puzzle("acetic-acid"));
-    expect(game.counts()).toEqual({ used: 0, budget: 4, few: 4, many: 0 });
+    expect(game.counts()).toEqual({ used: 0, bondBudget: 4, few: 4, many: 0 });
     click(game, "1,2", "2,2", 3);
     click(game, "2,2", "3,2");
     expect(game.atoms.map((_, i) => game.remaining(i))).toEqual([-1, 1, 0, 0]);
-    expect(game.counts()).toEqual({ used: 4, budget: 4, few: 1, many: 1 });
+    expect(game.counts()).toEqual({ used: 4, bondBudget: 4, few: 1, many: 1 });
     click(game, "2,2", "3,2");
     click(game, "2,1", "2,2");
-    expect(game.counts()).toEqual({ used: 6, budget: 4, few: 0, many: 3 });
+    expect(game.counts()).toEqual({ used: 6, bondBudget: 4, few: 0, many: 3 });
   });
 
   test("Valence.01 each Element needs the Bonds of the table of valences", () => {
@@ -299,11 +299,11 @@ describe("Valence", () => {
 });
 
 describe("Check", () => {
-  test("Check.04 at the budget, Acetic acid isn't solved while an Atom has too many Bonds: O≡C and C─OH", () => {
+  test("Check.04 at the Bond Budget, Acetic acid isn't solved while an Atom has too many Bonds: O≡C and C─OH", () => {
     const game = createGame(puzzle("acetic-acid"));
     click(game, "1,2", "2,2", 3);
     click(game, "2,2", "3,2");
-    expect(game.counts()).toEqual({ used: 4, budget: 4, few: 1, many: 1 });
+    expect(game.counts()).toEqual({ used: 4, bondBudget: 4, few: 1, many: 1 });
     expect(game.status()).toEqual({ kind: "open", few: 1, many: 1 });
   });
 
@@ -338,7 +338,7 @@ OH──OH
 });
 
 describe("Saved", () => {
-  test("Puzzle.03 saved() is the Board, whether the solution was shown, and the undo history", () => {
+  test("Puzzle.03 saved() is the Bonds, whether the solution was shown, and the undo history", () => {
     const game = createGame(puzzle("acetonitrile"));
     expect(game.saved()).toBeNull();
     click(game, "1,1", "2,1");
@@ -385,7 +385,7 @@ describe("Help", () => {
     expect(game.status()).toEqual({ kind: "solved" });
   });
 
-  test("Help.01 show solution bonds the solution, marked as revealed, and Undo goes back to the Board before it", () => {
+  test("Help.01 show solution bonds the solution, marked as revealed, and Undo goes back to the Puzzle Progress before it", () => {
     const game = createGame(puzzle("serine"));
     click(game, "1,1", "2,1");
     game.showSolution();
@@ -412,7 +412,7 @@ O
     expect(game.status()).toEqual({ kind: "open", few: 6, many: 0 });
   });
 
-  test("Help.02 once the Board has no Bonds again, building it counts as solved", () => {
+  test("Help.02 once the Puzzle Progress has no Bonds again, building it counts as solved", () => {
     const game = createGame(puzzle("acetonitrile"));
     click(game, "1,1", "2,1");
     game.showSolution();
@@ -424,7 +424,7 @@ O
     expect(game.status().kind).toBe("solved");
   });
 
-  test("Help.01 showing the solution of a Board already solved keeps it solved", () => {
+  test("Help.01 showing the solution of a Puzzle Progress already solved keeps it solved", () => {
     const game = createGame(puzzle("acetonitrile"));
     build(game);
     game.showSolution();

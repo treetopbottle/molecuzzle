@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 test("Messages.01 the status line says what is left to do: Acetic acid", async ({ page }) => {
   await openPuzzle(page, 2);
-  await expect(status(page)).toHaveText("Click a dotted line between two atoms to bond them.");
+  await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await clickBond(page, "2,1", "2,2");
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
 });
@@ -22,7 +22,7 @@ test("Messages.01 every Atom complete, but in two pieces, in orange: Glycerol wi
   expect((await colors(status(page))).every(isOrange)).toBe(true);
 });
 
-test("Board.03, Messages.01, Panel.01, Panel.03, List.02, Progress.01 building the molecule solves the puzzle and names it", async ({ page }) => {
+test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 building the molecule solves the puzzle and names it", async ({ page }) => {
   await openPuzzle(page, 3);
   await build(page, PUZZLES[2]);
   await expect(status(page)).toHaveText("✓ Solved! It's Glycine.");
@@ -75,7 +75,7 @@ test("Input.04, Messages.01, Panel.01, List.01, List.02 Show solution asks first
   await openPuzzle(page, 7);
   page.once("dialog", dialog => dialog.dismiss());
   await page.getByRole("button", { name: "Show solution" }).click();
-  await expect(status(page)).toHaveText("Click a dotted line between two atoms to bond them.");
+  await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   page.once("dialog", dialog => {
     expect(dialog.message()).toBe("Show the solution?");
     dialog.accept();

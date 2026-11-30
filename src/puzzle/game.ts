@@ -1,18 +1,18 @@
 // The state of one puzzle being played: Bond orders, undo history and its
 // status. No DOM, and no text for the Player: the UI words the statuses and
 // reasons.
-import type { Board, ChangeResult, Counts, Game, Puzzle, Saved, Status } from "./api.ts";
+import type { Bonds, ChangeResult, Counts, Game, Puzzle, Saved, Status } from "./api.ts";
 import { ELEMENTS, MAX_ORDER } from "./elements.ts";
-import { candidateBonds, crosses, connected } from "./grid.ts";
+import { crosses, connected, findSlots } from "./grid.ts";
 
 export const UNDO_LIMIT = 100;
 
 /**
  * A Puzzle being played. It starts with no Bonds, or where it was left:
  * { bonds, revealed, undo } as saved() gave them, of the shape the schema
- * says, as Storage checks it. If that Board, or one in its history, can't be
+ * says, as Storage checks it. If those Bonds, or any in its history, can't be
  * on the Grid, it starts with no Bonds, nothing to undo and the solution not
- * shown. A solved Board starts with nothing to undo, since solving ends the
+ * shown. A solved Puzzle Progress starts with nothing to undo, since solving ends the
  * undo history.
  */
 export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = false, undo: past = [] }: Partial<Saved> = {}): Game {
@@ -20,30 +20,30 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   const atoms = puzzle.atoms.map(([el, r, c, h]) => ({ el, r, c, h }));
   /** The Bonds an Atom takes from other Atoms: its valence minus its hydrogens. */
   const room = (i: number) => ELEMENTS[atoms[i].el].valence - atoms[i].h;
-  const bonds = candidateBonds(atoms);
-  const empty = () => bonds.map(() => 0);
+  const slots = findSlots(atoms);
+  const empty = () => slots.map(() => 0);
 
-  const bondCount = (i: number, o: number[]) => bonds.reduce((t, e, k) => t + (e.a === i || e.b === i ? o[k] : 0), 0);
+  const bondCount = (i: number, o: number[]) => slots.reduce((t, e, k) => t + (e.a === i || e.b === i ? o[k] : 0), 0);
 
   /**
-   * A Board as Bond orders per candidate Bond, or null if it can't be on the
-   * Grid: a Bond on no Dotted line, a pair bonded twice, or Bonds that cross.
-   * Its shape was checked by whoever stored it.
+   * Bonds as a Bond order per Slot, or null if they can't be on the Grid: a
+   * Bond in no Slot, a pair bonded twice, or Bonds that cross. Their shape was
+   * checked by whoever stored them.
    */
-  function orders(board: Board): number[] | null {
+  function orders(bonds: Bonds): number[] | null {
     const o = empty();
-    for (const [a, b, n] of board) {
-      const k = bonds.findIndex(e => e.a === a && e.b === b);
+    for (const [a, b, n] of bonds) {
+      const k = slots.findIndex(e => e.a === a && e.b === b);
       if (k < 0 || o[k]) return null;
       o[k] = n;
     }
-    if (o.some((n, k) => n && o.some((m, j) => m && crosses(atoms, bonds[k], bonds[j])))) return null;
+    if (o.some((n, k) => n && o.some((m, j) => m && crosses(atoms, slots[k], slots[j])))) return null;
     return o;
   }
 
   let order = empty();
   let history: number[][] = [];
-  let revealed = false; // the solution was shown, and the Board wasn't emptied since
+  let revealed = false; // the solution was shown, and the Puzzle Progress wasn't emptied since
   if (left !== undefined) {
     const now = orders(left), before = past.map(orders);
     const valid = before.filter(o => o !== null);
@@ -57,11 +57,11 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   /** What an Atom still needs: below 0 when it has too many Bonds. */
   const remaining = (i: number) => room(i) - bondCount(i, order);
   // The Bonds of the solution: half of what the Atoms need together (Puzzle.09).
-  const budget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
+  const bondBudget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
 
-  /** The Bonds used, the budget, and the Atoms with too few and with too many Bonds (Valence.03). */
+  /** The Bonds used, the Bond Budget, and the Atoms with too few and with too many Bonds (Valence.03). */
   const counts = (): Counts => ({
-    used: order.reduce((t, n) => t + n, 0), budget,
+    used: order.reduce((t, n) => t + n, 0), bondBudget,
     few: atoms.filter((_, i) => remaining(i) > 0).length,
     many: atoms.filter((_, i) => remaining(i) < 0).length,
   });
@@ -70,7 +70,7 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
     const { few, many } = counts();
     if (!order.some(Boolean)) return { kind: "empty" };
     if (few || many) return { kind: "open", few, many };
-    if (!connected(atoms.length, bonds, order)) return { kind: "pieces" };
+    if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
     return { kind: revealed ? "revealed" : "solved" };
   }
   const done = () => ["solved", "revealed"].includes(status().kind);
@@ -84,18 +84,18 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   }
 
   /**
-   * Makes candidate Bond k one stronger (dir +1) or weaker (dir -1). Stronger
+   * Makes the Bond in Slot k one stronger (dir +1) or weaker (dir -1). Stronger
    * past a triple Bond removes it, whatever its Atoms have. When a Bond can't
    * be made, the reason is "crossing"; other changes that change nothing have
    * no reason.
    */
   function change(k: number, dir: 1 | -1): ChangeResult {
     if (done()) return { changed: false };
-    const e = bonds[k], cur = order[k];
+    const e = slots[k], cur = order[k];
     let next = cur + dir;
     if (dir > 0 && next > MAX_ORDER) next = 0;
     if (next < 0 || next === cur) return { changed: false };
-    if (cur === 0 && bonds.some((f, j) => order[j] && crosses(atoms, e, f)))
+    if (cur === 0 && slots.some((f, j) => order[j] && crosses(atoms, e, f)))
       return { changed: false, reason: "crossing" };
     const copy = [...order];
     copy[k] = next;
@@ -122,7 +122,7 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   }
 
   function showSolution() {
-    const next = bonds.map(e => {
+    const next = slots.map(e => {
       const s = puzzle.solution.find(([a, b]) => (a === e.a && b === e.b) || (a === e.b && b === e.a));
       return s ? s[2] : 0;
     });
@@ -131,14 +131,14 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   }
 
   /**
-   * The Bonds as a Board: [atom, atom, order]. The candidate Bonds are
-   * already by first Atom, then second, since the Atoms are in reading order.
+   * A Bond order per Slot as Bonds: [atom, atom, order]. The Slots are already
+   * by first Atom, then second, since the Atoms are in reading order.
    */
-  const toBoard = (o: number[]): Board => bonds.flatMap((e, k): Board => {
+  const toBonds = (o: number[]): Bonds => slots.flatMap((e, k): Bonds => {
     const n = o[k];
     return n === 1 || n === 2 || n === 3 ? [[e.a, e.b, n]] : [];
   });
-  const board = () => toBoard(order);
+  const bonds = () => toBonds(order);
 
   /**
    * Where the Puzzle was left, for createGame: { bonds, revealed, undo }, the
@@ -147,13 +147,13 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
    */
   function saved(): Saved | null {
     if (!order.some(Boolean) && !history.length) return null;
-    return { bonds: board(), revealed, undo: history.map(toBoard) };
+    return { bonds: bonds(), revealed, undo: history.map(toBonds) };
   }
 
   return {
-    puzzle, atoms, bonds,
+    puzzle, atoms, slots,
     get order() { return [...order]; },
     get canUndo() { return history.length > 0; },
-    remaining, budget, counts, status, done, change, undo, reset, showSolution, board, saved,
+    remaining, bondBudget, counts, status, done, change, undo, reset, showSolution, bonds, saved,
   };
 }

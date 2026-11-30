@@ -2,14 +2,14 @@ import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 import { expect, type Locator, type Page } from "@playwright/test";
 import type { Puzzle } from "../../src/puzzle/api.ts";
-import type { Progress } from "../../src/storage/api.ts";
+import type { GlobalProgress } from "../../src/storage/api.ts";
 import { PUZZLES } from "../../src/puzzle/puzzles.ts";
-import { STORAGE_KEY } from "../../src/storage/progress.ts";
+import { STORAGE_KEY } from "../../src/storage/global-progress.ts";
 
 export { PUZZLES, STORAGE_KEY };
 export const GAME_URL = pathToFileURL(resolve("dist/index.html")).href;
 
-/** Opens the game, with this Progress stored first, if given: also data that isn't one, as the tests of wrong data store. */
+/** Opens the game, with this Global Progress stored first, if given: also data that isn't one, as the tests of wrong data store. */
 export async function start(page: Page, progress?: unknown): Promise<void> {
   await page.goto(GAME_URL);
   if (progress) {
@@ -69,8 +69,8 @@ export function viewport(page: Page): { width: number; height: number } {
 
 export const status = (page: Page): Locator => page.getByRole("status");
 
-/** The Progress the page stored, or null for none. */
-export const storedProgress = (page: Page): Promise<Progress | null> =>
+/** The Global Progress the page stored, or null for none. */
+export const storedGlobalProgress = (page: Page): Promise<GlobalProgress | null> =>
   page.evaluate(key => JSON.parse(localStorage.getItem(key) ?? "null"), STORAGE_KEY);
 
 /** The text and border colours of an element, each as [r, g, b]. */

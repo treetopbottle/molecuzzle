@@ -5,7 +5,7 @@
 export type ElementSymbol = "H" | "C" | "N" | "O" | "S" | "F" | "Cl" | "Br" | "I";
 
 /** The Bonds of a Puzzle as [atom, atom, order], by first Atom, then second. */
-export type Board = [number, number, 1 | 2 | 3][];
+export type Bonds = [number, number, 1 | 2 | 3][];
 
 /** A Puzzle, as puzzle.schema.json says: its Atoms are [symbol, row, column, hydrogens], in reading order. */
 export interface Puzzle {
@@ -16,14 +16,14 @@ export interface Puzzle {
   rows: number;
   cols: number;
   atoms: [Exclude<ElementSymbol, "H">, number, number, number][];
-  solution: Board;
+  solution: Bonds;
 }
 
-/** Where a Puzzle was left: its Board, whether its solution was shown, and the Boards to undo, oldest first. */
+/** Where a Puzzle was left: its Bonds, whether its solution was shown, and the Bonds to go back to with Undo, oldest first. */
 export interface Saved {
-  bonds: Board;
+  bonds: Bonds;
   revealed: boolean;
-  undo: Board[];
+  undo: Bonds[];
 }
 
 /** An Atom of a game: its symbol, row, column and hydrogens. */
@@ -34,14 +34,14 @@ export interface Atom {
   h: number;
 }
 
-/** A Dotted line: from Atom a to the nearest Atom b to its right (horizontal) or below. */
-export interface Candidate {
+/** A Slot: from Atom a to the nearest Atom b to its right (horizontal) or below. */
+export interface Slot {
   a: number;
   b: number;
   horizontal: boolean;
 }
 
-/** A Board's status; open has the Atoms with too few and with too many Bonds. */
+/** A Puzzle Progress's status; open has the Atoms with too few and with too many Bonds. */
 export type Status =
   | { kind: "empty" }
   | { kind: "open"; few: number; many: number }
@@ -55,10 +55,10 @@ export interface ChangeResult {
   reason?: "crossing";
 }
 
-/** The Bonds used, the budget, and the Atoms with too few and with too many Bonds. */
+/** The Bonds used, the Bond Budget, and the Atoms with too few and with too many Bonds. */
 export interface Counts {
   used: number;
-  budget: number;
+  bondBudget: number;
   few: number;
   many: number;
 }
@@ -67,14 +67,13 @@ export interface Counts {
 export interface Game {
   puzzle: Puzzle;
   atoms: Atom[];
-  /** The Dotted lines, the candidate Bonds. */
-  bonds: Candidate[];
-  /** Each candidate Bond's order, 0 for none. */
+  slots: Slot[];
+  /** Each Slot's Bond order, 0 for none. */
   readonly order: number[];
   readonly canUndo: boolean;
   /** What Atom i still needs: below 0 when it has too many Bonds. */
   remaining(i: number): number;
-  budget: number;
+  bondBudget: number;
   counts(): Counts;
   status(): Status;
   done(): boolean;
@@ -82,7 +81,7 @@ export interface Game {
   undo(): boolean;
   reset(): boolean;
   showSolution(): void;
-  board(): Board;
+  bonds(): Bonds;
   /** Null with no Bonds and nothing to undo. */
   saved(): Saved | null;
 }

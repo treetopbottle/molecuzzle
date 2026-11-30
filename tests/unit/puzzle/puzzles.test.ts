@@ -3,21 +3,21 @@ import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import { ELEMENTS } from "../../../src/puzzle/elements.ts";
 import { solve } from "../../../src/puzzle/solver.ts";
 import { createGame } from "../../../src/puzzle/game.ts";
-import { difficulty, dottedLines } from "../../../src/puzzle/difficulty.ts";
+import { difficulty, countSlots } from "../../../src/puzzle/difficulty.ts";
 import { schemaErrors } from "../../helpers/schemas.ts";
 import { atomCount, formulaCount } from "../../helpers/formula.ts";
 import { PUZZLE_SYMBOLS } from "../../helpers/puzzles.ts";
 
 describe("Puzzle.01 the puzzles", () => {
-  test("Puzzle.09 each budget is the Bonds of its solution, and half of what its Atoms need", () => {
-    const budgets = PUZZLES.map(p => {
+  test("Puzzle.09 each Bond Budget is the Bonds of its solution, and half of what its Atoms need", () => {
+    const bondBudgets = PUZZLES.map(p => {
       const game = createGame(p), needs = game.atoms.reduce((t, _, i) => t + game.remaining(i), 0);
-      expect(game.budget).toBe(p.solution.reduce((t, [, , n]) => t + n, 0));
-      expect(game.budget * 2).toBe(needs);
-      return game.budget;
+      expect(game.bondBudget).toBe(p.solution.reduce((t, [, , n]) => t + n, 0));
+      expect(game.bondBudget * 2).toBe(needs);
+      return game.bondBudget;
     });
-    expect(budgets[1]).toBe(4); // Acetic acid
-    expect(budgets).toHaveLength(30);
+    expect(bondBudgets[1]).toBe(4); // Acetic acid
+    expect(bondBudgets).toHaveLength(30);
   });
 
   test("Puzzle.05 are the 30 of the spec's table, with their difficulty, in order of difficulty", () => {
@@ -100,7 +100,7 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   test("Puzzle.08 every Puzzle after the first three has at least 2 loops", () => {
-    expect(PUZZLES.slice(0, 3).map(p => dottedLines(p).loops)).toEqual([0, 0, 1]);
-    expect(PUZZLES.slice(3).filter(p => dottedLines(p).loops < 2).map(p => p.name)).toEqual([]);
+    expect(PUZZLES.slice(0, 3).map(p => countSlots(p).loops)).toEqual([0, 0, 1]);
+    expect(PUZZLES.slice(3).filter(p => countSlots(p).loops < 2).map(p => p.name)).toEqual([]);
   });
 });

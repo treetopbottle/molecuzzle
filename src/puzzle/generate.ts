@@ -1,10 +1,10 @@
 // Searches for a Grid layout of a Molecule that makes a Puzzle with exactly
 // one solution. For the developer, through scripts/generate.ts: its errors
 // are not for the Player.
-import { candidateBonds, crossings } from "./grid.ts";
+import { findSlots, crossings } from "./grid.ts";
 import { solve } from "./solver.ts";
 import { ELEMENTS } from "./elements.ts";
-import type { Atom, Candidate, ElementSymbol, Puzzle } from "./api.ts";
+import type { Atom, ElementSymbol, Puzzle, Slot } from "./api.ts";
 
 type Point = [number, number];
 /** An Atom of the Molecule, before it has a place: its Element and its hydrogens. */
@@ -126,21 +126,21 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
     return { atoms, rows: r1 - r0 + 1, cols: c1 - c0 + 1 };
   }
 
-  function check(p: Layout): { cand: Candidate[] } | null {
-    const cand = candidateBonds(p.atoms);
-    const order = cand.map(() => 0);
+  function check(p: Layout): { slots: Slot[] } | null {
+    const slots = findSlots(p.atoms);
+    const order = slots.map(() => 0);
     for (const e of bonds) {
-      const k = cand.findIndex(f => (f.a === e.a && f.b === e.b) || (f.a === e.b && f.b === e.a));
+      const k = slots.findIndex(f => (f.a === e.a && f.b === e.b) || (f.a === e.b && f.b === e.a));
       if (k < 0) return null;
       order[k] = e.order;
     }
-    const cross = crossings(p.atoms, cand);
+    const cross = crossings(p.atoms, slots);
     if (order.some((o, k) => o && cross[k].some(j => order[j]))) return null;
     // Exactly one solution, and it is these Bonds: Bonds that don't give each
     // Atom its valence, with its hydrogens, never are.
     const solutions = solve(p.atoms, 2);
     if (solutions.length !== 1 || solutions[0].some((o, k) => o !== order[k])) return null;
-    return { cand };
+    return { slots };
   }
 
   let best: (Layout & { score: number }) | null = null;
@@ -149,13 +149,13 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
     if (!p) continue;
     const ok = check(p);
     if (!ok) continue;
-    const score = (ok.cand.length - bonds.length) * 10 - p.rows * p.cols;
+    const score = (ok.slots.length - bonds.length) * 10 - p.rows * p.cols;
     if (!best || score > best.score) best = { ...p, score };
   }
   if (!best) return null;
   const { atoms } = best;
 
-  // The Atoms in reading order, and the Bonds as a Board.
+  // The Atoms in reading order, and the Bonds as a Puzzle's solution.
   const idx = atoms.map((_, i) => i).sort((i, j) => atoms[i].r - atoms[j].r || atoms[i].c - atoms[j].c);
   const rank = (i: number) => idx.indexOf(i);
   return {

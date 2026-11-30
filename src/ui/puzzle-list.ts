@@ -1,8 +1,8 @@
 // The list of puzzles: one button per puzzle, with ✓ if solved.
-import type { ProgressView, PuzzleInfo } from "./api.ts";
+import type { GlobalProgressView, PuzzleInfo } from "./api.ts";
 
 /** current is the index of the open puzzle. */
-export function renderPuzzleList(list: HTMLOListElement, puzzles: Pick<PuzzleInfo, "id" | "name">[], progress: ProgressView,
+export function renderPuzzleList(list: HTMLOListElement, puzzles: Pick<PuzzleInfo, "id" | "name">[], progress: GlobalProgressView,
   current: number, onPick: (index: number) => void): void {
   const doc = list.ownerDocument;
   list.replaceChildren(...puzzles.map((p, i) => {

@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await start(page);
 });
 
-// No Puzzle has Dotted lines that cross, so "Bonds can't cross." is tested
+// No Puzzle has Slots that cross, so "Bonds can't cross." is tested
 // only in the unit tests, on a made-up Grid (Bond.05, Messages.02).
 
 test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ page }) => {
@@ -24,7 +24,7 @@ test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Gly
   await expect(bond(page, "1,1", "1,2")).toHaveAccessibleName("O 1,1 to N 1,2: single bond");
 });
 
-test("Input.01 right-click makes a Bond one weaker, and does nothing to a dotted line", async ({ page }) => {
+test("Input.01 right-click makes a Bond one weaker, and does nothing to an empty Slot", async ({ page }) => {
   await openPuzzle(page, 1);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
@@ -80,7 +80,7 @@ test("Input.02, Input.03 Reset removes every Bond and the undo history", async (
   await clickBond(page, "2,2", "3,2");
   page.once("dialog", dialog => dialog.accept());
   await reset.click();
-  await expect(status(page)).toHaveText("Click a dotted line between two atoms to bond them.");
+  await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(reset).toBeDisabled();
   await expect(undo).toBeDisabled();
   await page.keyboard.press("ControlOrMeta+z");
@@ -88,7 +88,7 @@ test("Input.02, Input.03 Reset removes every Bond and the undo history", async (
   await expect(bond(page, "2,2", "3,2")).toHaveAccessibleName("C 2,2 to O 3,2: no bond");
 });
 
-test("Board.05 the line under the Board counts the Bonds used of the budget, and nothing on which Atoms are right: Acetic acid", async ({ page }) => {
+test("Board.05 the line under the Board counts the Bonds used of the Bond Budget, and nothing on which Atoms are right: Acetic acid", async ({ page }) => {
   await openPuzzle(page, 2);
   const counts = page.locator("#counts");
   await expect(counts).toHaveText("Bonds 0 of 4");
@@ -103,7 +103,7 @@ test("Board.05 the line under the Board counts the Bonds used of the budget, and
   await clickBond(page, "2,1", "2,2");               // CH₃─C
   await expect(counts).toHaveText("Bonds 6 of 4");
   await expect(counts.locator(".warn")).toHaveText("Bonds 6 of 4");
-  await expect(page.getByLabel("Bonds used, of the budget: 6 of 4")).toBeVisible();
+  await expect(page.getByLabel("Bonds used, of the bond budget: 6 of 4")).toBeVisible();
 });
 
 test("Board.02, Board.04 Atoms are named with their hydrogens, and show nothing of what they need, also when complete", async ({ page }) => {

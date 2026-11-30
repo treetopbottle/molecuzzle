@@ -8,7 +8,7 @@ test("First day", async ({ page }) => {
   await start(page);
   await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("?");
-  await expect(status(page)).toHaveText("Click a dotted line between two atoms to bond them.");
+  await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.getByRole("group", { name: "Board, 3 by 1" })).toMatchAriaSnapshot(`
     - 'button "C 1,1 to C 2,1: no bond"'
     - 'button "C 2,1 to N 3,1: no bond"'
@@ -18,7 +18,7 @@ test("First day", async ({ page }) => {
   `);
   await expect(page.locator("#board .hydrogen")).toHaveCount(3);
 
-  // The top dotted line, then three clicks for a triple Bond, and it is Acetonitrile.
+  // The top slot, then three clicks for a triple Bond, and it is Acetonitrile.
   await clickBond(page, "1,1", "2,1");
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#counts")).toHaveText("Bonds 1 of 4");

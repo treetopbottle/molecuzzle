@@ -10,13 +10,13 @@ import { applyTheme } from "./theme.ts";
 
 const STATUS_CLASS: Partial<Record<string, string>> = { solved: "good", revealed: "good", pieces: "warn" };
 
-/** The counts line of Board.05: the Bonds used of the budget; not which Atoms are right. */
-function renderCounts(line: HTMLElement, { used, budget }: Counts): void {
+/** The counts line of Board.05: the Bonds used of the Bond Budget; not which Atoms are right. */
+function renderCounts(line: HTMLElement, { used, bondBudget }: Counts): void {
   const span = line.ownerDocument.createElement("span");
-  span.textContent = `Bonds ${used} of ${budget}`;
+  span.textContent = `Bonds ${used} of ${bondBudget}`;
   span.setAttribute("role", "img");
-  span.setAttribute("aria-label", `Bonds used, of the budget: ${used} of ${budget}`);
-  span.classList.toggle("warn", used > budget);
+  span.setAttribute("aria-label", `Bonds used, of the bond budget: ${used} of ${bondBudget}`);
+  span.classList.toggle("warn", used > bondBudget);
   line.replaceChildren(span);
 }
 

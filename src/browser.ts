@@ -2,7 +2,7 @@
 // dependencies and starts the app.
 import { startApp } from "./app.ts";
 import { PUZZLES, createGame, ELEMENTS } from "./puzzle/api.ts";
-import { createProgressStore } from "./storage/api.ts";
+import { createGlobalProgressStore } from "./storage/api.ts";
 import { createUi } from "./ui/api.ts";
 
 // The Elements of the key in the panel, in its order: each with the number of Bonds it needs.
@@ -10,4 +10,4 @@ const KEY = (["C", "N", "O", "S"] as const).map(symbol => ({ symbol, valence: EL
 
 let storage: Storage | undefined;
 try { storage = window.localStorage; } catch { /* blocked: play without saving */ }
-startApp({ puzzles: PUZZLES, createGame, store: createProgressStore(storage), createUi: handlers => createUi(document, handlers, { elements: KEY }) });
+startApp({ puzzles: PUZZLES, createGame, store: createGlobalProgressStore(storage), createUi: handlers => createUi(document, handlers, { elements: KEY }) });

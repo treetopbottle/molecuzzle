@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { start, openPuzzle, build, PUZZLES, storedProgress, GAME_URL } from "./helpers.ts";
+import { start, openPuzzle } from "./helpers.ts";
 
 test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hidden", async ({ page }) => {
   await start(page);
@@ -65,37 +65,4 @@ test("Panel.01, List.01, List.02 the list and the badge show what is solved", as
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
   await openPuzzle(page, 2);
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-});
-
-test("Progress.01, Progress.03, Progress.06 solved puzzles and the open puzzle are kept over a reload", async ({ page }) => {
-  await start(page);
-  await build(page, PUZZLES[0]);
-  await openPuzzle(page, 2);
-  await page.reload();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 30");
-  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
-  await expect(page.getByRole("status")).toHaveText("Click a dotted line between two atoms to bond them.");
-  expect(await storedProgress(page)).toEqual({
-    puzzles: { acetonitrile: "solved" }, current: "acetic-acid",
-    boards: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] } },
-  });
-});
-
-test("Progress.01, Progress.03 wrong data is left out, and Puzzle 1 opens when the open one is unknown", async ({ page }) => {
-  await start(page, { puzzles: { acetonitrile: "solved", glycine: "seen" }, current: 7 });
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
-  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Puzzle 3", exact: true })).toBeVisible();
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
-});
-
-test("Progress.04 the only request the page makes is for the page itself", async ({ page }) => {
-  const requests: string[] = [];
-  page.on("request", request => requests.push(request.url()));
-  await start(page);
-  await build(page, PUZZLES[0]);
-  await expect(page.getByRole("status")).toHaveText("✓ Solved! It's Acetonitrile.");
-  await page.reload();
-  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
-  expect(requests).toEqual([GAME_URL, GAME_URL]);
 });

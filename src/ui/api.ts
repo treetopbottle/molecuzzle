@@ -5,17 +5,17 @@ import type { ELEMENTS } from "./elements.ts";
 /** An Element the UI has a look for. */
 export type LookSymbol = keyof typeof ELEMENTS;
 
-/** A Board's status, as the UI words it. */
+/** A Puzzle Progress's status, as the UI words it. */
 export interface Status {
   kind: "empty" | "open" | "pieces" | "solved" | "revealed";
 }
 
-/** What the Board draws of a game: its Grid, its Atoms, its Dotted lines and their orders, and whether it is solved. */
+/** What the Board draws of a game: its Grid, its Atoms, its Slots and their orders, and whether it is solved. */
 export interface BoardModel {
   puzzle: { rows: number; cols: number };
   atoms: { el: LookSymbol; r: number; c: number; h: number }[];
-  bonds: { a: number; b: number; horizontal: boolean }[];
-  /** Each Dotted line's Bond order, 0 for none. */
+  slots: { a: number; b: number; horizontal: boolean }[];
+  /** Each Slot's Bond order, 0 for none. */
   readonly order: number[];
   status(): Status;
 }
@@ -34,14 +34,14 @@ export interface PuzzleInfo {
 }
 
 /** Which Puzzles are solved, by id. */
-export interface ProgressView {
+export interface GlobalProgressView {
   puzzles: Record<string, string>;
 }
 
-/** The Bonds used, and the budget. */
+/** The Bonds used, and the Bond Budget. */
 export interface Counts {
   used: number;
-  budget: number;
+  bondBudget: number;
 }
 
 /** An Element of the key in the panel, with the number of Bonds it needs. */
@@ -67,7 +67,7 @@ export interface Handlers {
 export interface View {
   puzzles: PuzzleInfo[];
   index: number;
-  progress: ProgressView;
+  progress: GlobalProgressView;
   status: Status;
   counts: Counts;
   difficulty: number;

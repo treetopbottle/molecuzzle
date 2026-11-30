@@ -8,7 +8,7 @@ const ajv = new Ajv2020({ allErrors: true });
 for (const file of readdirSync(dir).filter(f => f.endsWith(".schema.json")))
   ajv.addSchema(JSON.parse(readFileSync(new URL(file, dir), "utf8")));
 
-/** What doesn't fit the schema in this file, e.g. "board.schema.json"; [] if it all fits. */
+/** What doesn't fit the schema in this file, e.g. "bonds.schema.json"; [] if it all fits. */
 export function schemaErrors(file: string, data: unknown): string[] {
   const validate = ajv.getSchema(file);
   if (!validate) throw new Error(`no schema ${file}`);

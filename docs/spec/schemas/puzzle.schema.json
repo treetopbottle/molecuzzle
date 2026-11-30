@@ -6,7 +6,7 @@
   "required": ["id", "name", "formula", "fact", "rows", "cols", "atoms", "solution"],
   "additionalProperties": false,
   "properties": {
-    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Unique, used in Progress" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Unique, used in Global Progress" },
     "name": { "type": "string", "minLength": 1, "description": "The Molecule's name" },
     "formula": { "type": "string", "pattern": "^([A-Z][a-z]?[0-9]*)+$", "description": "Element symbols with counts, e.g. C2H5NO2" },
     "fact": { "type": "string", "minLength": 1 },
@@ -28,6 +28,6 @@
         "minItems": 4
       }
     },
-    "solution": { "$ref": "board.schema.json" }
+    "solution": { "$ref": "bonds.schema.json" }
   }
 }

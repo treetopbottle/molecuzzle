@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import { start, clickBond, bond, box, openPuzzle, viewport } from "./helpers.ts";
 
-test("Layout.02 tapping a dotted line bonds, as a click does", async ({ page }) => {
+test("Layout.02 tapping an empty Slot bonds, as a click does", async ({ page }) => {
   await start(page);
   await clickBond(page, "1,1", "2,1", { tap: true });
   await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: single bond");

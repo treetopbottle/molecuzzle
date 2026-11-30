@@ -48,10 +48,10 @@ p { margin: 0; }
 
 .cell { fill: var(--cell); }
 .edge { outline: none; }
-.edge .maybe { stroke: var(--dotted); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.edge .maybe { stroke: var(--slot); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
 .edge .vis { stroke: var(--bond); stroke-width: 3.4; stroke-linecap: round; }
 .edge .hit { fill: transparent; cursor: pointer; }
-.edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--dotted-hover); }
+.edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
 .edge:hover .vis, .edge:focus-visible .vis { stroke: var(--bond-hover); }
 .edge:focus-visible .hit { fill: var(--focus-hit); }
 .atom { pointer-events: none; }
