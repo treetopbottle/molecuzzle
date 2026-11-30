@@ -1,6 +1,6 @@
 # Molecuzzle
 
-A puzzle game in the browser where you bond atoms on a grid until they form a real molecule; TypeScript, built into one HTML file.
+A puzzle game in the browser where you bond atoms on a grid until they form a real molecule.
 
 **Play it: <https://treetopbottle.github.io/molecuzzle/>** (built from `main`)
 
@@ -8,28 +8,28 @@ A puzzle game in the browser where you bond atoms on a grid until they form a re
 
 Mission: create a fun puzzle game with atoms and molecules.
 
-Vision: hundres of puzzles to solve of varying difficulty levels.
+Vision: hundreds of puzzles to solve of varying difficulty levels.
 
 ## Who?
 
-Roles, capitalized, each with an example the spec can reuse:
+Roles, with an example that can be used in the specification. Roles are capitalized.
 
-- Player: a person playing the game on a browser, using a computer or phone; Tom, a chemist
+- Player: a person playing the game on a desktop or mobile browser; Tom, a chemist
 
 ## What?
 
-Domain entities, capitalized, each with an example the spec can reuse:
+Domain entities, with an example that can be used in the specification. Domain entities are capitalized.
 
-- Puzzle: a Grid with Atoms, whose Bonds can be filled in only one way, into a named Molecule; Puzzle 3, Glycine, C₂H₅NO₂
-- Element: a type of atom, with the number of Bonds it needs (its valence); Carbon, 4 Bonds
-- Atom: a single Element at a point on the Grid, with the hydrogens bonded to it from the start; the C with 2 hydrogens at row 2, column 2 in Glycine
+- Atom: a single Element; C, the carbon atom
+- Element: a type of Atom, with the number of Bonds it needs (its valence); Carbon, 4 Bonds
+- Bond: a link between two Atoms, single, double or triple; a C=O double Bond
 - Molecule: Atoms are connected by Bonds into one molecule; Acetic acid C₂H₄O₂
-- Grid: the rows and columns of points the Atoms of a Puzzle sit on; Glycine's Grid of 3 rows and 2 columns
-- Dotted line: where a Bond can go, from an Atom to the nearest Atom in the same row or column; the dotted line from OH 1,1 to NH₂ 1,2 in Glycine
-- Board: a Puzzle being played, with the Bonds the Player has made; Acetic acid with only C═O
-- Budget: the number of Bonds the solution of a Puzzle makes, a double Bond counting 2; the Player may use more, but then the Puzzle isn't solved; Acetic acid, 4
-- Bond: a link along a Dotted line between two Atoms, single, double or triple; the C=O double Bond in Acetic acid
-- Progress: which Puzzles are solved, the open Puzzle, and the Boards of Puzzles in progress or solved; stored in the browser
+- Puzzle: Atoms on a Grid that can be bonded in exactly one way to form a molecule; Puzzle 3, Glycine, C₂H₅NO₂
+- Grid: the rows and columns that the Atoms in a Puzzle can be on; Glycine's Grid of 3 rows and 2 columns
+- Slot: a possible bond between an Atom and the nearest Atom in the same row or column; the dotted line from OH 1,1 to NH₂ 1,2 in Glycine
+- Puzzle Progress: a Puzzle with all the Bonds the Player has made already; Acetic acid with only C═O
+- Global Progress: the progress of all puzzles for a Player that is saved in the browser
+- Bond Budget: the number of Bonds that the solution of a Puzzle uses, a double Bond counting as two bonds; Acetic acid, 4
 
 ## Where things are
 
@@ -39,14 +39,14 @@ Domain entities, capitalized, each with an example the spec can reuse:
 - `tests/`: `unit/`, `e2e/`, `helpers/`
 - `prototypes/`: try-outs of other puzzle modes, outside the spec
 - [docs/spec/](docs/spec/README.md): the specification for the software, with its schemas
-- [docs/architecture.md](docs/architecture.md): how the files in `src/` fit together, per component
+- [docs/architecture.md](docs/architecture.md): the components of the project and how they are connected
 - [docs/decisions.md](docs/decisions.md): any decisions made about the project
 - [docs/plans/](docs/plans/README.md): the backlog, including specific plans for implementing features/slices
 - [docs/workflow/](docs/workflow/): documentation of the development process
 
 ### How `src/` fits together
 
-The three components ([decision 0011](docs/decisions.md#0011)) and the Glue, `browser.ts` and `app.ts`, which wires them together and is not a component: it adds nothing of its own. An arrow is an import: the components don't import each other, only the Glue imports them, each through its `api.ts` ([decision 0028](docs/decisions.md#0028)). The files of each component are in [docs/architecture.md](docs/architecture.md).
+The three components ([decision 0011](docs/decisions.md#0011)) and the Glue, `browser.ts` and `app.ts`, which wires them together. An arrow is an import: the components don't import each other, only the Glue imports them. They are imported through `api.ts` ([decision 0028](docs/decisions.md#0028)). More details on the components can be found in [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart TD
@@ -62,7 +62,7 @@ flowchart TD
 
 ## Development
 
-Commands are run in this folder, with Node.js 22.18 or newer (an even-numbered release), and Podman (or Docker) for the screenshots:
+Useful commands during development. The commands are run in this folder. Use Node.js 22.18 or newer (an even-numbered release) and Podman (or Docker) for the screenshots:
 
 - Install: `npm install`
 - Build: `npm run build` writes `dist/index.html`, the whole game in one file; open it in a browser, no server needed.
@@ -76,10 +76,8 @@ Commands are run in this folder, with Node.js 22.18 or newer (an even-numbered r
 
 ## Branch builds
 
-Every push builds `dist/index.html` on GitHub Actions and, if the build succeeds, publishes it to GitHub Pages (via the `gh-pages` branch). The tests don't run there, so a branch build may have failing tests: run `npm run check` before pushing.
+Every push builds `dist/index.html` on GitHub Actions and publishes it to GitHub Pages via the `gh-pages` branch. GitHub Pages is the staging environment; there is no production yet. The checks don't run before publishing: run `npm run check` before merging to `main` ([decision 0010](docs/decisions.md#0010)).
 
 - `main`: <https://treetopbottle.github.io/molecuzzle/>
 - any other branch: `https://treetopbottle.github.io/molecuzzle/branches/<branch>/`, with characters other than letters, digits, `.`, `_` and `-` replaced by `-` (`feature/x` becomes `feature-x`); all of them are listed at <https://treetopbottle.github.io/molecuzzle/branches/>
 - deleting a branch removes its build
-
-Setup, once: after the first run has made the `gh-pages` branch, set Settings → Pages → Source to "Deploy from a branch", branch `gh-pages`, folder `/ (root)`.

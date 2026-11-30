@@ -2,6 +2,9 @@
 # GitHub Pages: main at the root, other branches in branches/<name>/. Tests
 # don't run here: `npm run check` must pass before merging to main (decision 0010).
 # A deleted branch's build is removed. See "Branch builds" in README.md.
+#
+# Setup, once: after the first run has made the gh-pages branch, set Settings →
+# Pages → Source to "Deploy from a branch", branch gh-pages, folder / (root).
 name: Pages
 
 on:

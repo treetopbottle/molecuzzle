@@ -154,10 +154,10 @@ GitHub Actions builds every push, and `scripts/publish-pages.sh` commits the bui
 
 Accepted (2026-11-15)
 
-The Pages workflow doesn't run the tests: every branch that builds is published. Failing checks, those of `npm run check` and any added to it later, block merging to `main`, and so the build at the root of the site, which is production. `npm run check` must pass before a merge to `main`.
+The Pages workflow doesn't run the tests: every branch that builds is published. GitHub Pages is staging, the build of `main` at the root of the site included; there is no production yet. Failing checks, those of `npm run check` and any added to it later, block merging to `main`, and so production, once there is one that `main` is deployed to. `npm run check` must pass before a merge to `main`.
 
-- **Why:** a branch build is continuous delivery: it is there to try a change, also one that doesn't pass its checks yet, while it is fixed. Production is what Players get, so only that has to pass every check.
-- **Cost:** a branch build can be broken. Nothing on GitHub enforces the checks yet: they are run by hand before merging, and a push straight to `main` is published without them.
+- **Why:** a branch build is continuous delivery: it is there to try a change, also one that doesn't pass its checks yet, while it is fixed. `main` is what production will be deployed from, so only that has to pass every check.
+- **Cost:** a branch build can be broken. Nothing on GitHub enforces the checks yet: they are run by hand before merging, and a push straight to `main` is published to GitHub Pages without them.
 - **Alternatives:** run the tests in the Pages workflow and publish only passing builds: a change with a failing check can't be tried from a link. Run the checks on GitHub and require them for `main`: enforced, but with few or no pull requests not worth setting up yet.
 
 <a id="0011"></a>
