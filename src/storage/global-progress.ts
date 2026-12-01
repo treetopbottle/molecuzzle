@@ -1,4 +1,4 @@
-// Global Progress, kept in the browser. Works without storage: then nothing is kept.
+// Global Progress, kept in the browser. Works without storage: then changes are only kept in memory.
 import type { Bond, GlobalProgress, KeyValueStorage, PuzzleProgressEntry, Store } from "./api.ts";
 
 export const STORAGE_KEY = "molecuzzle-v5";
@@ -47,7 +47,7 @@ export function createGlobalProgressStore(storage: KeyValueStorage | undefined):
   }
   function update(change: (p: GlobalProgress) => GlobalProgress) {
     progress = change(progress ?? load());
-    try { storage?.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* no storage: keep nothing */ }
+    try { storage?.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch { /* no storage: only kept in memory */ }
     return progress;
   }
   return { load, update };

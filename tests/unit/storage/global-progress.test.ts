@@ -99,7 +99,7 @@ describe("Global Progress", () => {
       .toEqual({ puzzles: {}, current: null });
   });
 
-  test("GlobalProgress.02 without storage, or when it throws, nothing is kept and nothing fails", () => {
+  test("GlobalProgress.02 without storage, or when it throws, changes are only kept in memory and nothing fails", () => {
     const broken = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
     const store = createGlobalProgressStore(broken);
     expect(store.load()).toEqual({ puzzles: {}, current: null });
