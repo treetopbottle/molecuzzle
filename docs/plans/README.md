@@ -1,8 +1,8 @@
 # Plans
 
-One folder per feature or slice of work, `NN-<slug>/`: the plan is its `README.md` and every review is a separate file. Finished plans stay as history.
+There is one folder per feature or slice of work, `NN-<slug>/`. The plan is its `README.md` and every review is a separate file. Finished plans stay as history.
 
-The bond grid game, its tests and the move to the GAAD template's latest layout were done on request, without a plan; the [spec](../spec/README.md) and [decisions](../decisions.md) describe them as they are.
+The bond grid game, its tests and the move to the GAAD template's latest layout were done on request, without a plan. The [spec](../spec/README.md) and [decisions](../decisions.md) describe them as they are.
 
 | Plan | Status |
 |---|---|
@@ -18,24 +18,24 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 
 ## Backlog
 
-Contains features, slices or small tasks to work on, in order of importance.
+The backlog contains features, slices or small tasks to work on, in order of importance.
 
-- More diverse molecules with different atoms, F, Cl, Br, I could used in the same way that H is: automatically added to the puzzle, because they only have a valence of one.
-- Warn the player when progress isn't saved in the browser (UI element)
-- Deploy `main` automatically to a production environment; GitHub Pages is staging. Run `npm run check` on GitHub first, so a failing check blocks the deploy.
-- A hex grid, with Atoms in the cell centres, or diagonals on the square grid: up to 6 (or 8) neighbours instead of 4, so Atoms with 5 or 6 Bonds fit, such as P in PCl₅ and S in SF₆. Diagonals cross in every square; the hex grid doesn't, but every Puzzle's layout has to be generated again.
-- A more complicated valence model: formal charges, and Elements with more than one valence (S 2, 4 or 6; P 3 or 5), for Molecules such as carbon monoxide (⁻C≡O⁺), nitro groups and nitric acid. Each Atom still shows the one number of Bonds it needs (N⁺ needs 4, O⁻ needs 1), so Puzzles stay logic with one solution; letting the Player choose an Atom's valence would leave few Grids with exactly one solution. Goes against [decision 0001](../decisions.md#0001).
-- A test that no Puzzle's layout is another's, or nearly so, turned, flipped or with other symbols of the same need, valence minus hydrogens ([decisions 0020 and 0022](../decisions.md#0022)): with the look-alikes removed, it needs no exceptions.
-- Puzzles with F, Cl, Br or I, which have none since plan 07: Molecules whose loops don't close on the one-Bond halogens ([decision 0024](../decisions.md#0024)). Biotin has an S in its ring.
-- A difficulty from a solver that plays like a Player: the Slots its obvious moves leave open ([decision 0024](../decisions.md#0024)). Plan 07 chose its Puzzles with such a script, not kept; in the game's tests it could keep a new Puzzle from being solved by the obvious moves alone.
-- A hint that marks the Atoms with too few or too many Bonds, for [decision 0025](../decisions.md#0025): limited per Puzzle (3?), shown on its button, with a mark in Global Progress for a Puzzle solved with hints.
-- Moving between Slots with the arrow keys, instead of only Tab.
-- Clicking the open Puzzle in the Puzzles list opens it again, which stops the pulse of a Puzzle just solved; it could do nothing (review of step 2 of plan 03).
-- The buttons of the Puzzles list keep one width: a solved one, "11 ✓", is wider, so the buttons after it in its row are out of line with the rows above and below (review of step 4 of plan 04).
-- The Puzzles list keeps focus: it rebuilds its buttons on every render, so the button the Player clicked or tabbed to loses focus (review of step 7 of plan 02).
-- Import and export Global Progress, e.g. as a file or a code to paste, to move it to another browser or device, or keep it when site data is cleared ([decision 0005](../decisions.md#0005)).
-- `scripts/generate.ts` says "1 loop", not "1 loops", in its comment for a layout with one loop (review of step 4 of plan 07).
-- `scripts/generate.ts` stops with a message for Bonds that don't join into one Molecule, such as `CH3:a-OH:a CH3:b-OH:b`, which now end in a TypeError (review of step 3 of plan 04).
-- Formatting and linting: there are none yet. Add a formatter and a linter (Biome alone, or Prettier with ESLint) and run them in `npm run check`.
-- Use event sourcing for undo history
-- Detect cycles in undo history: when the same actions are done in a row and that leads to the same state as before the latest actions are removed from the undo. For example, cycling through zero, one, two, and three bonds between two atoms.
+- More diverse Molecules with different Atoms. F, Cl, Br and I could be used in the same way as H: automatically added to the Puzzle, because they only have a valence of one.
+- Warn the Player when progress isn't saved in the browser (UI element).
+- Deploy `main` automatically to a production environment. GitHub Pages is staging. Run `npm run check` on GitHub first, so that a failing check blocks the deploy.
+- A hex grid with Atoms in the cell centres, or diagonals on the square grid. An Atom then has up to 6 (or 8) neighbours instead of 4. Atoms with 5 or 6 Bonds fit, such as P in PCl₅ and S in SF₆. Diagonals cross in every square. The hex grid doesn't have this problem, but every Puzzle's layout has to be generated again.
+- A more complicated valence model with formal charges and Elements that have more than one valence (S 2, 4 or 6 and P 3 or 5). This allows Molecules such as carbon monoxide (⁻C≡O⁺), nitro groups and nitric acid. Each Atom still shows the one number of Bonds it needs (N⁺ needs 4, O⁻ needs 1), so Puzzles stay logic with one solution. If the Player could choose an Atom's valence, few Grids would have exactly one solution. This goes against [decision 0001](../decisions.md#0001).
+- A test that no Puzzle's layout is the same as another's, or nearly so. Layouts also count as the same if they are turned, flipped or have other symbols of the same need, which is valence minus hydrogens ([decisions 0020 and 0022](../decisions.md#0022)). The look-alikes are removed, so the test needs no exceptions.
+- Puzzles with F, Cl, Br or I. There have been none since plan 07. They need Molecules whose loops don't close on the one-Bond halogens ([decision 0024](../decisions.md#0024)). Biotin has an S in its ring.
+- A difficulty from a solver that plays like a Player: the number of Slots that its obvious moves leave open ([decision 0024](../decisions.md#0024)). Plan 07 chose its Puzzles with such a script, which was not kept. As part of the game's tests, it could keep out a new Puzzle that the obvious moves alone solve.
+- A hint that marks the Atoms with too few or too many Bonds, for [decision 0025](../decisions.md#0025). Hints are limited per Puzzle (3?) and the limit is shown on the button. Global Progress has a mark for a Puzzle solved with hints.
+- Moving between Slots with the arrow keys instead of only Tab.
+- Clicking the open Puzzle in the Puzzles list opens it again. This stops the pulse of a Puzzle that was just solved. The click could do nothing instead (review of step 2 of plan 03).
+- The buttons of the Puzzles list keep one width. Now a solved one, "11 ✓", is wider. The buttons after it in its row are then out of line with the rows above and below (review of step 4 of plan 04).
+- The Puzzles list keeps focus. Now it rebuilds its buttons on every render, so the button that the Player clicked or tabbed to loses focus (review of step 7 of plan 02).
+- Import and export Global Progress, e.g. as a file or a code to paste. The Player can then move it to another browser or device, or keep it when site data is cleared ([decision 0005](../decisions.md#0005)).
+- `scripts/generate.ts` says "1 loop" instead of "1 loops" in its comment for a layout with one loop (review of step 4 of plan 07).
+- `scripts/generate.ts` stops with a message for Bonds that don't join into one Molecule, such as `CH3:a-OH:a CH3:b-OH:b`. Now these end in a TypeError (review of step 3 of plan 04).
+- Formatting and linting. There are none yet. Add a formatter and a linter (Biome alone, or Prettier with ESLint) and run them in `npm run check`.
+- Use event sourcing for undo history.
+- Detect cycles in the undo history. If the same actions are done in a row and lead to the same state as before, the latest actions are removed from the undo history. An example is cycling through zero, one, two and three Bonds between two Atoms.

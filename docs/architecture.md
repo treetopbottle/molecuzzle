@@ -2,21 +2,35 @@
 
 This file describes how the files in `src/` fit together. It is split by component ([decision 0011](decisions.md#0011)) with the addition of Glue that ties it all together.
 
-Each component has an `api.ts`, its interface ([decision 0028](decisions.md#0028)): the types of what it offers and of what it needs from the others, in its own terms, and the values the Glue uses, re-exported. The Glue imports only `app.ts` and the `api.ts` files, and a component imports only from its own folder; `tests/unit/imports.test.ts` checks both.
+Each component has an `api.ts`, which is its interface ([decision 0028](decisions.md#0028)). It contains, in the component's own terms:
 
-Each diagram shows the files of one component; an arrow is an import. Arrows are annotated with what happens at runtime (callbacks, the page loading files, the browser's storage). The component's files take their types from its `api.ts`, which the diagrams leave out.
+- the types of what the component offers
+- the types of what it needs from the other components
+- the values that the Glue uses, re-exported
+
+The Glue imports only `app.ts` and the `api.ts` files. A component imports only from its own folder. `tests/unit/imports.test.ts` checks both.
+
+Each diagram shows the files of one component. An arrow is an import. Arrows are annotated with what happens at runtime (callbacks, the page loading files, the browser's storage). The files of a component take their types from its `api.ts`. The diagrams leave this out.
 
 ## Glue
 
-`browser.ts` is the only file using the browser's globals: it makes the dependencies and starts `app.ts`, which wires the components together. `app.ts`'s `AppDeps` is what it is given: the Puzzles, `createGame`, the store and `createUi`, each typed by its component's `api.ts`. Where they meet, `tsc` checks that one component's types fit the other's: a game fits the UI's `BoardModel`, the Puzzle's status, counts and change result fit the UI's, a Puzzle and Global Progress fit what the UI shows of them, and the Puzzle's `Saved` and Storage's `PuzzleProgressEntry` fit each other both ways. In `browser.ts`, it checks that the UI has a look for each Element of the key.
+`browser.ts` is the only file that uses the browser's globals. It makes the dependencies and starts `app.ts`, which wires the components together. The type `AppDeps` in `app.ts` is what it is given: the Puzzles, `createGame`, the store and `createUi`. Each is typed by the `api.ts` of its component.
+
+`tsc` checks that the types of the components fit each other where they meet:
+
+- A game fits the UI's `BoardModel`.
+- The Puzzle's status, counts and change result fit the UI's.
+- A Puzzle and Global Progress fit what the UI shows of them.
+- The Puzzle's `Saved` and Storage's `PuzzleProgressEntry` fit each other both ways.
+- The UI has a look for each Element of the key, which is checked in `browser.ts`.
 
 ## UI
 
-`index.html` is the page and loads `style.css` and the Glue's `browser.ts`; nothing imports them. `style.css` has no colours of its own: `theme.ts` holds the look, its colours, font and corners, which `ui.ts` sets as CSS variables, and the colours and sizes of the balls, which `elements.ts` takes ([decision 0030](decisions.md#0030)).
+`index.html` is the page. It loads `style.css` and the Glue's `browser.ts`. Nothing imports these. `style.css` has no colours of its own. `theme.ts` holds the look ([decision 0030](decisions.md#0030)). It has the colours, font and corners, which `ui.ts` sets as CSS variables. It also has the colours and sizes of the balls, which `elements.ts` takes.
 
-`ui.ts` owns all the interface components on the webpage and when the Player does something it calls the handlers provided by `app.ts`.
+`ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`.
 
-`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders; it needs a `BoardModel`, what the Board reads of a game, and the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the symbols `elements.ts` has a look for, so `tsc` checks that the UI can draw each of the Puzzle's Elements.
+`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
 ```mermaid
 flowchart TD
@@ -43,11 +57,18 @@ flowchart TD
 
 ## Puzzle
 
-The Puzzles and the rules. `game.ts` keeps the Puzzle Progress and gives its status, its counts and Bond Budget, and the reasons.
+This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progress. It gives the status, the counts, the Bond Budget and the reasons.
 
-`solver.ts`, `generate.ts` and `removed.ts` are not part of the game itself: `scripts/generate.ts` uses `generate.ts` to find new layouts and `difficulty.ts` to score them, and the tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`, and `removed.ts`, the Puzzles taken out of the game, to keep them out; the tests check the layouts in both. The Glue's `app.ts` uses `difficulty.ts` too, through `api.ts`, for the difficulty the panel shows.
+`solver.ts`, `generate.ts` and `removed.ts` are not part of the game itself:
 
-`api.ts` offers the `Puzzle`, the `Game` that `createGame` makes of it, with its status, counts and change result, and `Saved`, where a game was left; and it re-exports `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
+- `scripts/generate.ts` uses `generate.ts` to find new layouts and `difficulty.ts` to score them.
+- The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`.
+- `removed.ts` has the Puzzles taken out of the game. The tests use it to keep them out.
+- The tests check the layouts in both `puzzles.ts` and `removed.ts`.
+
+The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows.
+
+`api.ts` offers the `Puzzle` and the `Game` that `createGame` makes of it, with its status, counts and change result. It also offers `Saved`, which is where a game was left. It re-exports `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
 
 ```mermaid
 flowchart TD
@@ -77,4 +98,4 @@ flowchart TD
 
 ## Storage
 
-Two files, so no diagram: `global-progress.ts` loads and updates the Global Progress in the storage it is given. `localStorage` is used at the moment. `api.ts` offers the `GlobalProgress`, with its `PuzzleProgressEntry`s, and the `Store` that `createGlobalProgressStore` makes, and `markSolved`; it needs a `KeyValueStorage`, which `localStorage` fits.
+This component has two files, so there is no diagram. `global-progress.ts` loads and updates the Global Progress in the storage it is given. `localStorage` is used at the moment. `api.ts` offers `markSolved` and the `GlobalProgress` with its `PuzzleProgressEntry`s. It also offers the `Store`, which `createGlobalProgressStore` makes. It needs a `KeyValueStorage`, which `localStorage` fits.

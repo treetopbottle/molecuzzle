@@ -1,14 +1,14 @@
 # Implement a step
 
-One step of an active plan at a time. Read the step, the plan's Design and the spec rules it names. If something is unclear, ask first. A step with no rule ids skips (a).
+Implement one step of an active plan at a time. Read the step, the plan's Design and the spec rules that the step names. If something is unclear, ask first. If a step has no rule ids, skip (a).
 
-A bug fix or small task needs no plan: do it as one step, with the same checkpoints and review.
+A bug fix or small task needs no plan. Do it as one step, with the same checkpoints and review.
 
 ## (a) Tests
 
-1. Write one test per behavior, with the expected result written by hand from the spec.
-2. Run the tests. The new ones should fail, or not compile, for the reason the step expects.
-3. **Checkpoint.** Show the tests, each rule id matched to its test. Wait for an OK, then commit.
+1. Write one test per behavior. Write the expected result by hand from the spec.
+2. Run the tests. The new ones should fail or not compile, for the reason that the step expects.
+3. **Checkpoint.** Show the tests and match each rule id to its test. Wait for an OK, then commit.
 
 ## (b) Implementation
 
@@ -18,10 +18,10 @@ A bug fix or small task needs no plan: do it as one step, with the same checkpoi
 
 ## Review
 
-[Review](review.md) the step's commits. Deal with the findings in new commits. Then mark the step `[DONE]` in the plan, linking the review.
+[Review](review.md) the step's commits. Deal with the findings in new commits. Then mark the step `[DONE]` in the plan and link the review.
 
 ## Checks
 
 - The README's Development commands run clean.
-- Each rule id the step names has a test, or the check its rule names.
+- Each rule id that the step names has a test, or the check that its rule names.
 - Each expected result matches the spec's example for its rule.

@@ -1,28 +1,56 @@
 # Specification
 
-The functional specification of Molecuzzle from a user perspective, using examples for further clarification. Roles and domain entities can be found in the [README](../../README.md); the reasons are in the [decisions](../decisions.md).
+This is the functional specification of Molecuzzle from the perspective of the Player. Examples make it clearer. The roles and domain entities are in the [README](../../README.md). The reasons are in the [decisions](../decisions.md).
 
-The features are in one file per component ([decision 0011](../decisions.md#0011)):
+The features are split into one file per component ([decision 0011](../decisions.md#0011)):
 
 - [puzzle.md](puzzle.md): the Puzzles and the rules of the game
-- [storage.md](storage.md): what is kept in the browser, where, how and who can read it
+- [storage.md](storage.md): what the game stores, where and how it is stored, and who can read it
 - [ui.md](ui.md): what the Player sees and does, with screenshots
 
-`src/app.ts` wires them into the game; what it does is in the features it wires, such as [GlobalProgress.01](storage.md#global-progress), so it has no features of its own. Each feature lists its rules. A rule has an id, `<Feature>.<NN>`, unique over all files, and an example. Each rule is tested by a unit, component or end-to-end test whose name starts with its id.
+`src/app.ts` wires the components into the game. It has no features of its own, because what it does is part of the features it wires, such as [GlobalProgress.01](storage.md#global-progress).
 
-A general narrative is used to describe a typical usage flow, see [narratives.md](./narratives.md).
+Each feature lists its rules. A rule has an example and an id. The id is `<Feature>.<NN>` and is unique over all files. Each rule is tested by a unit, component or end-to-end test. The name of that test starts with the id of the rule.
+
+A general narrative describes how the game is typically used, see [narratives.md](./narratives.md).
 
 ## Scope
 
-In scope: Puzzles on a Grid, where the Player fills in the Bonds so every Atom has exactly its valence ([decision 0001](../decisions.md#0001)), with every hydrogen bonded to its Atom from the start, drawn beside it ([decision 0023](../decisions.md#0023)), and each Puzzle has exactly one solution ([decision 0008](../decisions.md#0008)); seeing a solution; Global Progress kept in the browser ([decision 0005](../decisions.md#0005)).
+In scope:
 
-Left out: building freely without a Grid, recognising other Molecules (Isomers), charges and ions, Elements other than H, C, N, O, S and the halogens F, Cl, Br and I (the game knows them, but no Puzzle uses them and the key leaves them out), stereochemistry, 3D shapes, and saving Global Progress anywhere but the browser. Other puzzle modes are in `prototypes/`, outside this spec.
+- Puzzles on a Grid, where the Player fills in the Bonds so that every Atom has exactly its valence ([decision 0001](../decisions.md#0001))
+- hydrogens that are bonded to their Atom from the start and drawn beside it ([decision 0023](../decisions.md#0023))
+- exactly one solution for each Puzzle ([decision 0008](../decisions.md#0008))
+- seeing a solution
+- Global Progress kept in the browser ([decision 0005](../decisions.md#0005))
+
+Left out:
+
+- building freely without a Grid
+- recognising other Molecules (Isomers)
+- charges and ions
+- Elements other than H, C, N, O, S and the halogens F, Cl, Br and I
+- stereochemistry
+- 3D shapes
+- saving Global Progress anywhere but the browser
+
+The game knows the halogens, but no Puzzle uses them and the key leaves them out. Other puzzle modes are in `prototypes/`, outside this spec.
 
 ## Examples
 
-The examples fit inline, or are screenshots. The formats of a Puzzle, its Bonds and the stored Global Progress are in [schemas.md](schemas.md).
+The examples are inline or are screenshots. The formats of a Puzzle, its Bonds and the stored Global Progress are in [schemas.md](schemas.md).
 
-Boards in examples are drawn as text, as the unit tests do: Atoms by their label as in a formula, their Element and then their hydrogens (C, CH₂, OH, NH₂), at the Grid points, `·` an empty Slot, `─ │` single, `═ ║` double, and `≡ ⦀` triple Bonds. Places are written "row,column", counted from 1. Every Grid point is as wide as the longest label on the Board, with a shorter label in its first characters, so the columns are one character more apart; a Slot, empty or with a Bond, along a row fills every character between its two labels, and one along a column runs under their first characters. Glycine, with no Bonds and solved:
+Boards in examples are drawn as text, in the same way as in the unit tests:
+
+- Atoms are drawn at the Grid points by their label as in a formula: their Element and then their hydrogens (C, CH₂, OH, NH₂).
+- `·` is an empty Slot.
+- `─ │` are single Bonds, `═ ║` double Bonds and `≡ ⦀` triple Bonds.
+- Places are written "row,column", counted from 1.
+- Every Grid point is as wide as the longest label on the Board. A shorter label is in the first characters of its Grid point. The distance between two columns is that width plus one character.
+- A Slot along a row fills every character between its two labels, both when it is empty and when it has a Bond.
+- A Slot along a column runs under the first characters of its labels.
+
+Example: Glycine, with no Bonds and solved.
 
 ```
   OH··NH₂            OH··NH₂

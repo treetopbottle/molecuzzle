@@ -1,20 +1,29 @@
 # Puzzle
 
-The Puzzles and the rules of the game: where Bonds can go, how they change, and when a Puzzle is solved. The rules give a status or a reason, not text: the [UI](ui.md) words and shows them ([decision 0011](../decisions.md#0011)).
+This file describes the Puzzles and the rules of the game: where Bonds can go, how they change and when a Puzzle is solved. The rules give a status or a reason, but no text. The [UI](ui.md) turns these into text and shows it ([decision 0011](../decisions.md#0011)).
 
 ## Puzzles
 
 ### Puzzle
 
-- Puzzles: there are 30, in the order of the table below: by difficulty ([Puzzle.05](#puzzle)), easiest first, and a new Puzzle after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each is a [Puzzle](schemas.md#puzzle), gives exactly the Atoms and hydrogens of its formula, each Atom at its own point on the Grid, and has exactly one solution, its `solution` ([decision 0008](../decisions.md#0008)) (Puzzle.01)
-- Start: a Puzzle starts with no Bonds (Puzzle.02)
-- Go on: a Puzzle can also start where it was left: from its [Bonds](schemas.md#bonds), whether the solution was shown ([Help.01](#help)), and its undo history. If those Bonds, or any in its history, can't be on its Grid, it starts with no Bonds, nothing to undo and the solution not shown: a Bond that isn't in a Slot, a pair of Atoms bonded twice, or Bonds that cross; an Atom with more Bonds than it needs is fine ([decision 0025](../decisions.md#0025)) (Puzzle.03)
-- Size: every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)) (Puzzle.04)
-- Difficulty: a Puzzle's difficulty is the number of its Slots, plus twice the number of those its solution leaves empty. Each Slot is a connection to look at, and each empty one a Bond to rule out; a ring that is only traced leaves none empty, so it isn't a choice ([decision 0021](../decisions.md#0021)) (Puzzle.05)
-- Removed: Puzzles taken out of the game are kept, in the table of removed Puzzles below and in `src/puzzle/removed.ts`; no Puzzle has the id or the formula of a removed one ([decision 0022](../decisions.md#0022)). Each is a [Puzzle](schemas.md#puzzle) with exactly one solution, as Puzzle.01, Puzzle.04 and Puzzle.07 ask, but not in the game's order, and with any number of loops; Ammonia and Water are one Atom each, with no room for a Bond and an empty solution ([decision 0023](../decisions.md#0023)) (Puzzle.06)
-- Hydrogens: an Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid, and no change touches them ([decision 0023](../decisions.md#0023)) (Puzzle.07)
-- Loops: every Puzzle after the first three has at least 2 loops ([decision 0024](../decisions.md#0024)) (Puzzle.08)
-- Bond Budget: a Puzzle's Bond Budget is the number of Bonds its solution makes, a double Bond counting 2 and a triple 3: half of what its Atoms need together. It isn't stored, and it is not a limit: the Player can use more ([decision 0025](../decisions.md#0025)) (Puzzle.09)
+- Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
+  - is in the format of a [Puzzle](schemas.md#puzzle)
+  - has exactly the Atoms and hydrogens of its formula
+  - has each Atom at its own point on the Grid
+  - has exactly one solution, its `solution` ([decision 0008](../decisions.md#0008))
+- Start (Puzzle.02): A Puzzle starts with no Bonds.
+- Go on (Puzzle.03): A Puzzle can also start where the Player left it. It then starts with its saved [Bonds](schemas.md#bonds), its undo history, and whether the solution was shown ([Help.01](#help)). If its Bonds or any in its undo history can't be on its Grid, it starts with no Bonds, nothing to undo and the solution not shown. Bonds can't be on the Grid if:
+  - a Bond isn't in a Slot
+  - a pair of Atoms is bonded twice
+  - Bonds cross
+
+  An Atom with more Bonds than it needs is fine ([decision 0025](../decisions.md#0025)).
+- Size (Puzzle.04): Every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)).
+- Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. Each Slot is a connection to look at. Each empty Slot is also a Bond to rule out. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
+- Removed (Puzzle.06): Puzzles that were taken out of the game are kept. They are in the table of removed Puzzles below and in `src/puzzle/removed.ts`. No Puzzle has the id or the formula of a removed Puzzle ([decision 0022](../decisions.md#0022)). Each removed Puzzle is in the format of a [Puzzle](schemas.md#puzzle) and has exactly one solution. It follows Puzzle.01, Puzzle.04 and Puzzle.07, but it has no place in the game's order and can have any number of loops. Ammonia and Water each have one Atom with no room for a Bond, so their solution is empty ([decision 0023](../decisions.md#0023)).
+- Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
+- Loops (Puzzle.08): Every Puzzle after the first three has at least 2 loops ([decision 0024](../decisions.md#0024)).
+- Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
@@ -49,19 +58,19 @@ The Puzzles and the rules of the game: where Bonds can go, how they change, and 
 | 29 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
 | 30 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
 
-Removed Puzzles, which aren't added again, and why, in the layout each had when it was removed:
+This table lists the removed Puzzles and why each was removed. The reason is about the layout that the Puzzle had at that moment. Removed Puzzles aren't added again.
 
 | Molecule | Formula | Why |
 |---|---|---|
-| Ammonia | NH₃ | No empty Slot, nothing to rule out |
-| Carbon disulfide | CS₂ | 3 Atoms in a row, with nothing to rule out |
-| Chloroform | CHCl₃ | One C with four neighbours, nothing to rule out |
+| Ammonia | NH₃ | No empty Slot and nothing to rule out |
+| Carbon disulfide | CS₂ | 3 Atoms in a row and nothing to rule out |
+| Chloroform | CHCl₃ | One C with four neighbours and nothing to rule out |
 | Methanethiol | CH₄S | Methanol's layout, with S for O |
 | Phosgene | CCl₂O | Formaldehyde's layout, with Cl for H |
 | Vinyl chloride | C₂H₃Cl | Ethylene's layout, with Cl for an H |
 | Tetrafluoroethylene | C₂F₄ | Ethylene's layout, with F for H |
 | Iodoethane | C₂H₅I | Halothane's layout, with other symbols |
-| Water | H₂O | With its hydrogens on its Atom, one Atom and nothing to bond |
+| Water | H₂O | Its hydrogens are on its Atom, so it is one Atom with nothing to bond |
 | Hydrogen cyanide | HCN | Two Atoms and one Slot |
 | Formaldehyde | CH₂O | Two Atoms and one Slot |
 | Methanol | CH₄O | Two Atoms and one Slot |
@@ -75,12 +84,12 @@ Removed Puzzles, which aren't added again, and why, in the layout each had when 
 | Ethyl acetate | C₄H₈O₂ | One loop, closed on its CH₃ |
 | Alanine | C₃H₇NO₂ | One loop, closed on its CH₃ |
 | Cysteine | C₃H₇NO₂S | Serine's layout, with S for O |
-| Threonine | C₄H₉NO₃ | Its loops close on CH₃ and OH; in the layout tried, the obvious moves leave nothing to choose |
-| Valine | C₅H₁₁NO₂ | Its loops close on its two CH₃; in the layout tried, the obvious moves leave nothing to choose |
-| Cyclohexanol | C₆H₁₂O | A plain ring of single Bonds on a narrow ladder, with one empty Slot: the Player traces the ring, with nothing to rule out; found too easy in play |
-| Cyclohexane-1,4-dione | C₆H₈O₂ | The same ring, with two C═O at its ends, each with a single Slot; found too easy in play |
+| Threonine | C₄H₉NO₃ | Its loops close on CH₃ and OH. In the layout tried, the obvious moves leave nothing to choose |
+| Valine | C₅H₁₁NO₂ | Its loops close on its two CH₃. In the layout tried, the obvious moves leave nothing to choose |
+| Cyclohexanol | C₆H₁₂O | A plain ring of single Bonds on a narrow ladder with one empty Slot. The Player traces the ring and has nothing to rule out. It was too easy in play |
+| Cyclohexane-1,4-dione | C₆H₈O₂ | The same ring with two C═O at its ends, each with a single Slot. It was too easy in play |
 
-The Grids, solutions and facts are in `src/puzzle/puzzles.ts`.
+The Grids, solutions and facts of the Puzzles are in `src/puzzle/puzzles.ts`.
 
 Example (Puzzle.01, Puzzle.02):
 
@@ -98,6 +107,17 @@ And its one solution is
   CH₃─C
       │
       OH
+```
+
+Example (Puzzle.03):
+
+```
+Given Puzzle 1, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
+Then it starts with a single Bond CH₃ 1,1 to C 2,1, and no other
+When the last change is undone
+Then there are no Bonds
+Given the Bonds [[0, 2, 1]] instead, which aren't in a Slot
+Then it starts with no Bonds, and nothing to undo
 ```
 
 Example (Puzzle.04):
@@ -138,31 +158,26 @@ Given Puzzle 6, Glycerol, with 6 Atoms and 7 Slots
 Then it has 7 − 6 + 1 = 2 loops
 ```
 
-### Generate
-
-- Layout: `node scripts/generate.ts "<bonds>" [tries] [maxRows] [maxCols] [seed]` searches for a Grid of at most `maxRows` by `maxCols`, 6 by 5 if they are left out ([Puzzle.04](#puzzle)), on which the Molecule with these Bonds is the only solution, and prints its `rows`, `cols`, `atoms` and `solution` as in a [Puzzle](schemas.md#puzzle), the Atoms in reading order, and its difficulty ([Puzzle.05](#puzzle)); the same arguments print the same layout (Generate.01)
-- None: if it can't read a Bond, or a Bond has an Atom whose Element is H or isn't in the [table of valences](#bonding), or whose hydrogens leave it no room for a Bond, it stops with "can't read <bond>", and if no try has exactly one solution, these Bonds, with "no unique layout found": so also for Bonds that don't give each Atom its valence (Generate.02)
-- Rings: as it places each Atom in line with its partners already placed, inside the Grid, and goes back when one has no place, it finds layouts of Molecules with several rings, which Atoms placed as a tree rarely close ([decision 0026](../decisions.md#0026)) (Generate.03)
-
-Bonds are written between labelled Atoms, `-` `=` `#` a single, double and triple Bond. A label is the Atom as in a formula, its Element and then its hydrogens, such as `C`, `CH3`, `OH` or `NH2`; Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
-
-Example (Puzzle.03):
-
-```
-Given Puzzle 1, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
-Then it starts with a single Bond CH₃ 1,1 to C 2,1, and no other
-When the last change is undone
-Then there are no Bonds
-Given the Bonds [[0, 2, 1]] instead, which aren't in a Slot
-Then it starts with no Bonds, and nothing to undo
-```
-
 Example (Puzzle.09):
 
 ```
 Given Puzzle 2, Acetic acid, whose solution is C═O, CH₃─C and C─OH
 Then its Bond Budget is 2 + 1 + 1 = 4, half of 2 + 1 + 4 + 1 = 8, what its Atoms need
 ```
+
+### Generate
+
+- Layout (Generate.01): `node scripts/generate.ts "<bonds>" [tries] [maxRows] [maxCols] [seed]` searches for a Grid on which the Molecule with these Bonds is the only solution. The Grid is at most `maxRows` by `maxCols`. If these are left out, the Grid is at most 6 by 5 ([Puzzle.04](#puzzle)). The script prints the `rows`, `cols`, `atoms` and `solution` as in a [Puzzle](schemas.md#puzzle). The Atoms are in reading order. The script also prints the difficulty ([Puzzle.05](#puzzle)). The same arguments print the same layout.
+- None (Generate.02): The script stops with "can't read <bond>" if:
+  - it can't read the Bond
+  - the Bond has an Atom whose Element is H
+  - the Bond has an Atom whose Element isn't in the [table of valences](#bonding)
+  - the Bond has an Atom whose hydrogens leave it no room for a Bond
+
+  If no try has exactly one solution that is these Bonds, the script stops with "no unique layout found". This also happens if the Bonds don't give each Atom its valence.
+- Rings (Generate.03): The script places each Atom inside the Grid, in line with its partners that are already placed. If an Atom has no place, the script goes back. This way it finds layouts of Molecules with several rings. Placing Atoms as a tree rarely closes such rings ([decision 0026](../decisions.md#0026)).
+
+Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element and then its hydrogens, such as `C`, `CH3`, `OH` or `NH2`. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
 Example (Generate.01):
 
@@ -185,7 +200,7 @@ Given the Bonds "CH3-C C~N"
 Then it stops with "can't read C~N"
 ```
 
-Example (Generate.02), an Element the game doesn't have:
+Example (Generate.02): an Element that the game doesn't have.
 
 ```
 Given the Bonds "CH3-Xx"
@@ -203,12 +218,12 @@ Then it stops with "can't read CH3-Xx"
 | N | 3 |
 | C | 4 |
 
-H is only ever a hydrogen on an Atom ([Puzzle.07](#puzzle)). An Atom's bond count is the sum of its Bonds: single 1, double 2, triple 3. It needs its valence, minus its hydrogens, minus its bond count, which is below 0 when it has too many ([Valence.01](#valence)).
+H is only ever a hydrogen on an Atom ([Puzzle.07](#puzzle)). An Atom's bond count is the sum of its Bonds. A single Bond counts as 1, a double Bond as 2 and a triple Bond as 3. An Atom needs its valence, minus its hydrogens, minus its bond count. If it has too many Bonds, this number is below 0 ([Valence.01](#valence)).
 
 ### Grid
 
-- Slots: from each Atom to the nearest Atom in the same row, and in the same column, with no Atom in between (Grid.01)
-- Crossing: a Slot along a row and one along a column cross when they meet at a point that is not one of their Atoms (Grid.02)
+- Slots (Grid.01): A Slot goes from an Atom to the nearest Atom in the same row or in the same column. There is no Atom in between.
+- Crossing (Grid.02): A Slot along a row and a Slot along a column cross if they meet at a point that is not one of their Atoms.
 
 Example (Grid.01):
 
@@ -222,7 +237,7 @@ Then the Board is
   O
 ```
 
-Example (Grid.02), on a Grid that isn't a Puzzle's:
+Example (Grid.02): a Grid that isn't a Puzzle's.
 
 ```
 Given a Grid of 3 by 3, with O at 1,2 and 3,2, and CH₂ at 2,1 and 2,3
@@ -240,16 +255,16 @@ Then the Slots OH 1,1 to NH₂ 1,2 and OH 1,1 to C 2,1 meet at OH 1,1, and don't
 
 A change makes an empty Slot or a Bond one stronger or one weaker.
 
-- Bond: stronger on an empty Slot bonds its Atoms with a single Bond (Bond.01)
-- Stronger: stronger on a Bond makes it single to double, double to triple (Bond.02)
-- Wrap: stronger on a triple Bond removes it, whatever its Atoms have (Bond.03)
-- Over: an Atom can have more Bonds than it needs, and the Player can use more Bonds than the Bond Budget ([Puzzle.09](#puzzle)); then the Puzzle isn't solved ([Check.04](#check)) (Bond.04)
-- No crossing: stronger on an empty Slot that crosses a Bond makes no Bond; the reason is `crossing`, the only reason given when a Bond isn't made (Bond.05)
-- Weaker: weaker on a Bond makes it single to none, double to single, triple to double; on an empty Slot it does nothing (Bond.06)
-- Undo restores the Bonds as they were before the last change, up to 100 changes back in this Puzzle, since it was last reset or solved: with each change past 100, the oldest is forgotten. With nothing to undo it does nothing (Bond.08)
-- Reset removes every Bond and the undo history; with neither, it does nothing ([decision 0015](../decisions.md#0015)) (Bond.09)
-- Done: while the Puzzle Progress is solved or shows the solution, changes don't change Bonds; Reset still works, and Undo while it shows the solution. Solving removes the undo history (Bond.10)
-- State: the Bonds are in the format of [Bonds](schemas.md#bonds) (Bond.11)
+- Bond (Bond.01): If the Player makes an empty Slot stronger, its Atoms get a single Bond.
+- Stronger (Bond.02): If the Player makes a Bond stronger, a single Bond becomes double and a double Bond becomes triple.
+- Wrap (Bond.03): If the Player makes a triple Bond stronger, it is removed. The other Bonds of its Atoms don't matter.
+- Over (Bond.04): An Atom can have more Bonds than it needs. The Player can also use more Bonds than the Bond Budget ([Puzzle.09](#puzzle)). In both cases the Puzzle isn't solved ([Check.04](#check)).
+- No crossing (Bond.05): If the Player makes an empty Slot stronger that crosses a Bond, no Bond is made. The reason is `crossing`. This is the only reason that is given when a Bond isn't made.
+- Weaker (Bond.06): If the Player makes a Bond weaker, a triple Bond becomes double, a double Bond becomes single and a single Bond is removed. Making an empty Slot weaker does nothing.
+- Undo (Bond.08): Undo restores the Bonds as they were before the last change. It goes back up to 100 changes in this Puzzle, counted since the Puzzle was last reset or solved. With each change past 100, the oldest one is forgotten. If there is nothing to undo, Undo does nothing.
+- Reset (Bond.09): Reset removes every Bond and the undo history. If there are no Bonds and nothing to undo, Reset does nothing ([decision 0015](../decisions.md#0015)).
+- Done (Bond.10): While the Puzzle Progress is solved or shows the solution, changes don't change Bonds. Reset still works. Undo still works while the Puzzle Progress shows the solution. Solving removes the undo history.
+- State (Bond.11): The Bonds are in the format of [Bonds](schemas.md#bonds).
 
 Example (Bond.01, Bond.02, Bond.03):
 
@@ -269,7 +284,7 @@ When it is made stronger three more times
 Then it is a double Bond, a triple Bond, and then no Bond
 ```
 
-Example (Bond.05), on the Grid of the Grid.02 example:
+Example (Bond.05): the Grid of the Grid.02 example.
 
 ```
 Given a Bond CH₂ 2,1 to CH₂ 2,3
@@ -320,9 +335,14 @@ Then the Bonds are [[0, 1, 1]]
 
 ### Valence
 
-- Needs: each Atom needs its Element's valence, in the table above, minus its hydrogens ([Puzzle.07](#puzzle)), minus its bond count; below 0 it has too many Bonds (Valence.01)
-- Complete: an Atom that needs none is complete (Valence.02)
-- Count: the Atoms with too few Bonds, those that need more than 0, and the Atoms with too many, those that need less than 0; and the Bonds used, the sum of all bond counts halved, that is the sum of the orders of the Bonds; the UI shows only the Bonds used ([decision 0025](../decisions.md#0025)) (Valence.03)
+- Needs (Valence.01): Each Atom needs its Element's valence in the table above, minus its hydrogens ([Puzzle.07](#puzzle)), minus its bond count. If this is below 0, the Atom has too many Bonds.
+- Complete (Valence.02): An Atom that needs none is complete.
+- Count (Valence.03): The game counts:
+  - the Atoms with too few Bonds, which need more than 0
+  - the Atoms with too many Bonds, which need less than 0
+  - the Bonds used, which is half the sum of all bond counts and also the sum of the orders of the Bonds
+
+  The UI shows only the Bonds used ([decision 0025](../decisions.md#0025)).
 
 Example:
 
@@ -333,7 +353,7 @@ When C═O is made
 Then C needs 2, and O is complete
 ```
 
-Example (Valence.03), Puzzle 2, Acetic acid, with a Bond Budget of 4 ([Puzzle.09](#puzzle)):
+Example (Valence.03): Puzzle 2, Acetic acid, with a Bond Budget of 4 ([Puzzle.09](#puzzle)).
 
 ```
 Given Puzzle 2, Acetic acid, with no Bonds
@@ -347,12 +367,12 @@ And 1 Atom has too few Bonds, 1 has too many, and 4 Bonds are used, as many as t
 
 ### Check
 
-After every change to the Bonds, the status is the first that applies:
+After every change to the Bonds, the status is the first of these that applies:
 
-- Empty: no Bonds (Check.01)
-- Open: some Atom has too few Bonds or too many ([Valence.03](#valence)), with how many of each (Check.02)
-- Pieces: every Atom complete, but in more than one piece (Check.03)
-- Solved: every Atom complete, in one piece; the Puzzle is solved, and so the Bonds used are the Bond Budget ([Puzzle.09](#puzzle)) (Check.04)
+- Empty (Check.01): There are no Bonds.
+- Open (Check.02): Some Atoms have too few or too many Bonds ([Valence.03](#valence)). The status says how many of each.
+- Pieces (Check.03): Every Atom is complete, but the Atoms are in more than one piece.
+- Solved (Check.04): Every Atom is complete and the Atoms are in one piece. The Puzzle is solved. The Bonds used are then equal to the Bond Budget ([Puzzle.09](#puzzle)).
 
 Example (Check.01, Check.02):
 
@@ -386,8 +406,8 @@ Then the status is solved
 
 ### Help
 
-- Show solution: the Puzzle Progress becomes the solution, and the solution was shown until the Puzzle Progress has no Bonds again, also when Undo goes back past it. While it was, a Puzzle Progress with every Atom complete in one piece has the status `revealed` instead of solved: the Puzzle isn't solved ([decision 0004](../decisions.md#0004)). On a Puzzle Progress that is already solved, the status stays solved (Help.01)
-- Retry: once the Puzzle Progress has no Bonds again, building the Molecule solves the Puzzle as usual (Help.02)
+- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved.
+- Retry (Help.02): Once the Puzzle Progress has no Bonds again, building the Molecule solves the Puzzle as usual.
 
 Example (Help.01, Help.02):
 
