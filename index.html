@@ -56,10 +56,10 @@ p { margin: 0; }
 
 .cell { fill: var(--cell); }
 .edge { outline: none; }
-.edge .maybe { stroke: var(--dotted); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.edge .maybe { stroke: var(--slot); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
 .edge .vis { stroke: var(--bond); stroke-width: 3.4; stroke-linecap: round; }
 .edge .hit { fill: transparent; cursor: pointer; }
-.edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--dotted-hover); }
+.edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
 .edge:hover .vis, .edge:focus-visible .vis { stroke: var(--bond-hover); }
 .edge:focus-visible .hit { fill: var(--focus-hit); }
 .atom { pointer-events: none; }
@@ -106,13 +106,13 @@ p { margin: 0; }
 <script>
 "use strict";
 (() => {
-  // src/storage/progress.ts
-  var STORAGE_KEY = "molecuzzle-v4";
+  // src/storage/global-progress.ts
+  var STORAGE_KEY = "molecuzzle-v5";
   var UNDO_MAX = 100;
   var isObject = (x) => typeof x === "object" && x !== null && !Array.isArray(x);
   var isIndex = (x) => typeof x === "number" && Number.isInteger(x) && x >= 0;
-  var isBoard = (b) => Array.isArray(b) && b.every((bond) => Array.isArray(bond) && bond.length === 3 && isIndex(bond[0]) && isIndex(bond[1]) && [1, 2, 3].includes(bond[2]));
-  var isEntry = (e) => isObject(e) && isBoard(e.bonds) && typeof e.revealed === "boolean" && Array.isArray(e.undo) && e.undo.length <= UNDO_MAX && e.undo.every(isBoard);
+  var isBonds = (b) => Array.isArray(b) && b.every((bond) => Array.isArray(bond) && bond.length === 3 && isIndex(bond[0]) && isIndex(bond[1]) && [1, 2, 3].includes(bond[2]));
+  var isEntry = (e) => isObject(e) && isBonds(e.bonds) && typeof e.revealed === "boolean" && Array.isArray(e.undo) && e.undo.length <= UNDO_MAX && e.undo.every(isBonds);
   function read(storage2) {
     const empty = { puzzles: {}, current: null };
     try {
@@ -122,14 +122,14 @@ p { margin: 0; }
       for (const [id, state] of Object.entries(isObject(data.puzzles) ? data.puzzles : {}))
         if (state === "solved") puzzles[id] = state;
       const progress = { puzzles, current: typeof data.current === "string" ? data.current : null };
-      const boards = Object.fromEntries(Object.entries(isObject(data.boards) ? data.boards : {}).filter((entry) => isEntry(entry[1])));
-      if (Object.keys(boards).length) progress.boards = boards;
+      const puzzleProgress = Object.fromEntries(Object.entries(isObject(data.puzzleProgress) ? data.puzzleProgress : {}).filter((entry) => isEntry(entry[1])));
+      if (Object.keys(puzzleProgress).length) progress.puzzleProgress = puzzleProgress;
       return progress;
     } catch {
       return empty;
     }
   }
-  function createProgressStore(storage2) {
+  function createGlobalProgressStore(storage2) {
     let progress;
     function load() {
       progress = read(storage2);
@@ -469,18 +469,18 @@ p { margin: 0; }
   var MAX_ORDER = 3;
 
   // src/puzzle/grid.ts
-  function candidateBonds(atoms) {
-    const bonds = [];
+  function findSlots(atoms) {
+    const slots = [];
     atoms.forEach((a, i) => {
       let right = -1, down = -1;
       atoms.forEach((b, j) => {
         if (b.r === a.r && b.c > a.c && (right < 0 || b.c < atoms[right].c)) right = j;
         if (b.c === a.c && b.r > a.r && (down < 0 || b.r < atoms[down].r)) down = j;
       });
-      if (right >= 0) bonds.push({ a: i, b: right, horizontal: true });
-      if (down >= 0) bonds.push({ a: i, b: down, horizontal: false });
+      if (right >= 0) slots.push({ a: i, b: right, horizontal: true });
+      if (down >= 0) slots.push({ a: i, b: down, horizontal: false });
     });
-    return bonds;
+    return slots;
   }
   function crosses(atoms, e, f) {
     if (e.horizontal === f.horizontal) return false;
@@ -488,11 +488,11 @@ p { margin: 0; }
     const r = atoms[h.a].r, c = atoms[v.a].c;
     return c > atoms[h.a].c && c < atoms[h.b].c && r > atoms[v.a].r && r < atoms[v.b].r;
   }
-  function connected(atomCount, bonds, order) {
+  function connected(atomCount, slots, order) {
     if (atomCount === 0) return true;
     const seen = /* @__PURE__ */ new Set([0]), queue = [0];
     for (let u = queue.pop(); u !== void 0; u = queue.pop()) {
-      bonds.forEach((e, k) => {
+      slots.forEach((e, k) => {
         if (!order[k] || e.a !== u && e.b !== u) return;
         const v = e.a === u ? e.b : e.a;
         if (!seen.has(v)) {
@@ -509,17 +509,17 @@ p { margin: 0; }
   function createGame(puzzle, { bonds: left, revealed: shown = false, undo: past = [] } = {}) {
     const atoms = puzzle.atoms.map(([el2, r, c, h]) => ({ el: el2, r, c, h }));
     const room = (i) => ELEMENTS[atoms[i].el].valence - atoms[i].h;
-    const bonds = candidateBonds(atoms);
-    const empty = () => bonds.map(() => 0);
-    const bondCount = (i, o) => bonds.reduce((t, e, k) => t + (e.a === i || e.b === i ? o[k] : 0), 0);
-    function orders(board2) {
+    const slots = findSlots(atoms);
+    const empty = () => slots.map(() => 0);
+    const bondCount = (i, o) => slots.reduce((t, e, k) => t + (e.a === i || e.b === i ? o[k] : 0), 0);
+    function orders(bonds2) {
       const o = empty();
-      for (const [a, b, n] of board2) {
-        const k = bonds.findIndex((e) => e.a === a && e.b === b);
+      for (const [a, b, n] of bonds2) {
+        const k = slots.findIndex((e) => e.a === a && e.b === b);
         if (k < 0 || o[k]) return null;
         o[k] = n;
       }
-      if (o.some((n, k) => n && o.some((m, j) => m && crosses(atoms, bonds[k], bonds[j])))) return null;
+      if (o.some((n, k) => n && o.some((m, j) => m && crosses(atoms, slots[k], slots[j])))) return null;
       return o;
     }
     let order = empty();
@@ -535,10 +535,10 @@ p { margin: 0; }
       }
     }
     const remaining = (i) => room(i) - bondCount(i, order);
-    const budget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
+    const bondBudget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
     const counts = () => ({
       used: order.reduce((t, n) => t + n, 0),
-      budget,
+      bondBudget,
       few: atoms.filter((_, i) => remaining(i) > 0).length,
       many: atoms.filter((_, i) => remaining(i) < 0).length
     });
@@ -546,7 +546,7 @@ p { margin: 0; }
       const { few, many } = counts();
       if (!order.some(Boolean)) return { kind: "empty" };
       if (few || many) return { kind: "open", few, many };
-      if (!connected(atoms.length, bonds, order)) return { kind: "pieces" };
+      if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
       return { kind: revealed ? "revealed" : "solved" };
     }
     const done = () => ["solved", "revealed"].includes(status().kind);
@@ -559,11 +559,11 @@ p { margin: 0; }
     }
     function change(k, dir) {
       if (done()) return { changed: false };
-      const e = bonds[k], cur = order[k];
+      const e = slots[k], cur = order[k];
       let next = cur + dir;
       if (dir > 0 && next > MAX_ORDER) next = 0;
       if (next < 0 || next === cur) return { changed: false };
-      if (cur === 0 && bonds.some((f, j) => order[j] && crosses(atoms, e, f)))
+      if (cur === 0 && slots.some((f, j) => order[j] && crosses(atoms, e, f)))
         return { changed: false, reason: "crossing" };
       const copy = [...order];
       copy[k] = next;
@@ -586,26 +586,26 @@ p { margin: 0; }
       return true;
     }
     function showSolution() {
-      const next = bonds.map((e) => {
+      const next = slots.map((e) => {
         const s = puzzle.solution.find(([a, b]) => a === e.a && b === e.b || a === e.b && b === e.a);
         return s ? s[2] : 0;
       });
       if (!done()) revealed = true;
       if (next.some((o, k) => o !== order[k])) commit(next);
     }
-    const toBoard = (o) => bonds.flatMap((e, k) => {
+    const toBonds = (o) => slots.flatMap((e, k) => {
       const n = o[k];
       return n === 1 || n === 2 || n === 3 ? [[e.a, e.b, n]] : [];
     });
-    const board = () => toBoard(order);
+    const bonds = () => toBonds(order);
     function saved() {
       if (!order.some(Boolean) && !history.length) return null;
-      return { bonds: board(), revealed, undo: history.map(toBoard) };
+      return { bonds: bonds(), revealed, undo: history.map(toBonds) };
     }
     return {
       puzzle,
       atoms,
-      bonds,
+      slots,
       get order() {
         return [...order];
       },
@@ -613,7 +613,7 @@ p { margin: 0; }
         return history.length > 0;
       },
       remaining,
-      budget,
+      bondBudget,
       counts,
       status,
       done,
@@ -621,19 +621,19 @@ p { margin: 0; }
       undo,
       reset,
       showSolution,
-      board,
+      bonds,
       saved
     };
   }
 
   // src/puzzle/difficulty.ts
-  function dottedLines({ atoms }) {
-    const dotted = candidateBonds(atoms.map(([el2, r, c]) => ({ el: el2, r, c }))).length;
-    return { dotted, loops: dotted - atoms.length + 1 };
+  function countSlots({ atoms }) {
+    const slots = findSlots(atoms.map(([el2, r, c]) => ({ el: el2, r, c }))).length;
+    return { slots, loops: slots - atoms.length + 1 };
   }
   function difficulty(puzzle) {
-    const { dotted } = dottedLines(puzzle);
-    return dotted + 2 * (dotted - puzzle.solution.length);
+    const { slots } = countSlots(puzzle);
+    return slots + 2 * (slots - puzzle.solution.length);
   }
 
   // src/app.ts
@@ -661,10 +661,10 @@ p { margin: 0; }
     });
     function withEntry(p) {
       const id = puzzles[index].id, saved = game.saved();
-      const { boards = {}, ...rest } = p;
-      const { [id]: _, ...others } = boards;
+      const { puzzleProgress = {}, ...rest } = p;
+      const { [id]: _, ...others } = puzzleProgress;
       const next = saved ? { ...others, [id]: saved } : others;
-      return Object.keys(next).length ? { ...rest, boards: next } : rest;
+      return Object.keys(next).length ? { ...rest, puzzleProgress: next } : rest;
     }
     function keep() {
       progress = store.update(withEntry);
@@ -672,7 +672,7 @@ p { margin: 0; }
     }
     function open(i) {
       index = i;
-      const left = progress.boards?.[puzzles[i].id];
+      const left = progress.puzzleProgress?.[puzzles[i].id];
       game = createGame2(puzzles[i], left);
       progress = store.update((p) => withEntry({ ...p, current: puzzles[i].id }));
       ui.open(game);
@@ -712,7 +712,7 @@ p { margin: 0; }
       "accent-2": "#7dd3ff",
       "button-hover": "#24304a",
       "primary": "#1f6f5c",
-      // the status line, the Solved badge and the counts over the budget
+      // the status line, the Solved badge and the counts over the Bond Budget
       "good-line": "rgba(60,224,180,.6)",
       "good-text": "#b9f7e4",
       "warn": "#ffb347",
@@ -720,10 +720,10 @@ p { margin: 0; }
       "warn-text": "#ffe0b3",
       "toast": "#2a3550",
       "toast-line": "#3d4b72",
-      // the Board: its points, Dotted lines, Bonds and the shine on the balls
+      // the Board: its points, Slots, Bonds and the shine on the balls
       "cell": "rgba(255,255,255,.09)",
-      "dotted": "rgba(201,211,230,.22)",
-      "dotted-hover": "rgba(125,211,255,.7)",
+      "slot": "rgba(201,211,230,.22)",
+      "slot-hover": "rgba(125,211,255,.7)",
       "bond": "#c9d3e6",
       "bond-hover": "#fff",
       "focus-hit": "rgba(125,211,255,.14)",
@@ -789,7 +789,7 @@ p { margin: 0; }
   }
   var place = (a) => `${a.r + 1},${a.c + 1}`;
   function createBoard(svg, game, { onChange }) {
-    const { puzzle, atoms, bonds } = game;
+    const { puzzle, atoms, slots } = game;
     const xy = (a) => [PAD + a.c * CELL, PAD + a.r * CELL];
     svg.replaceChildren();
     svg.classList.remove("solved", "pulse");
@@ -802,8 +802,8 @@ p { margin: 0; }
     const cells = el("g", { "aria-hidden": "true" }, svg), edgesLayer = el("g", {}, svg), atomsLayer = el("g", {}, svg);
     for (let r = 0; r < puzzle.rows; r++)
       for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
-    const edgeEls = bonds.map((e, k) => {
-      const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-bond": k }, edgesLayer);
+    const edgeEls = slots.map((e, k) => {
+      const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-slot": k }, edgesLayer);
       const lines = el("g", {}, g);
       const [x1, y1] = xy(atoms[e.a]), [x2, y2] = xy(atoms[e.b]);
       el("rect", e.horizontal ? { class: "hit", x: x1, y: y1 - HIT / 2, width: x2 - x1, height: HIT } : { class: "hit", x: x1 - HIT / 2, y: y1, width: HIT, height: y2 - y1 }, g);
@@ -840,7 +840,7 @@ p { margin: 0; }
     });
     function render() {
       const order = game.order;
-      bonds.forEach((e, k) => {
+      slots.forEach((e, k) => {
         const A = atoms[e.a], B = atoms[e.b], [x1, y1] = xy(A), [x2, y2] = xy(B), o = order[k];
         const [nx, ny] = e.horizontal ? [0, 1] : [1, 0];
         const { g, lines } = edgeEls[k];
@@ -868,8 +868,8 @@ p { margin: 0; }
 
   // src/ui/panel.ts
   var RULES = [
-    "Bonds run straight along a row or column, between atoms with nothing in between. The dotted lines show where they can go.",
-    "Click a dotted line to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
+    "Bonds run straight along a row or column, between atoms with nothing in between. The slots, drawn as dotted lines, show where they can go.",
+    "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
     "Bonds can't cross.",
     "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.",
     "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved.",
@@ -996,7 +996,7 @@ p { margin: 0; }
   function statusText(status, puzzle) {
     switch (status.kind) {
       case "empty":
-        return "Click a dotted line between two atoms to bond them.";
+        return "Click a slot between two atoms to bond them.";
       case "open":
         return "Not every atom has the right number of bonds yet.";
       case "pieces":
@@ -1018,12 +1018,12 @@ p { margin: 0; }
 
   // src/ui/ui.ts
   var STATUS_CLASS = { solved: "good", revealed: "good", pieces: "warn" };
-  function renderCounts(line, { used, budget }) {
+  function renderCounts(line, { used, bondBudget }) {
     const span = line.ownerDocument.createElement("span");
-    span.textContent = `Bonds ${used} of ${budget}`;
+    span.textContent = `Bonds ${used} of ${bondBudget}`;
     span.setAttribute("role", "img");
-    span.setAttribute("aria-label", `Bonds used, of the budget: ${used} of ${budget}`);
-    span.classList.toggle("warn", used > budget);
+    span.setAttribute("aria-label", `Bonds used, of the bond budget: ${used} of ${bondBudget}`);
+    span.classList.toggle("warn", used > bondBudget);
     line.replaceChildren(span);
   }
   function createUi(doc, handlers, options = {}) {
@@ -1094,7 +1094,7 @@ p { margin: 0; }
     storage = window.localStorage;
   } catch {
   }
-  startApp({ puzzles: PUZZLES, createGame, store: createProgressStore(storage), createUi: (handlers) => createUi(document, handlers, { elements: KEY2 }) });
+  startApp({ puzzles: PUZZLES, createGame, store: createGlobalProgressStore(storage), createUi: (handlers) => createUi(document, handlers, { elements: KEY2 }) });
 })();
 </script>
 </body>
