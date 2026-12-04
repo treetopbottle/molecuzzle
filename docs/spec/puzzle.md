@@ -217,7 +217,7 @@ _A change makes an empty Slot or a Bond one stronger or one weaker._
 - Weaker (Bond.06): If the Player makes a Bond weaker, a triple Bond becomes double, a double Bond becomes single and a single Bond is removed. If the Player makes an empty Slot weaker, its Atoms get a triple Bond ([decision 0034](../decisions.md#0034)). The other Bonds of its Atoms don't matter.
 - Undo (Bond.08): Undo restores the Bonds as they were before the last change. It goes back up to 100 changes in a Puzzle, counted since the Puzzle was last reset or solved. With each change past 100, the oldest one is forgotten. If there is nothing to undo, Undo does nothing.
 - Reset (Bond.09): Reset removes every Bond and the undo history. If there are no Bonds and nothing to undo, Reset does nothing ([decision 0015](../decisions.md#0015)).
-- Done (Bond.10): While the Puzzle Progress is solved or shows the solution, changes don't change Bonds. Reset still works. Undo still works while the Puzzle Progress shows the solution. Solving removes the undo history.
+- Done (Bond.10): While the Puzzle Progress is solved, changes don't change Bonds. Reset still works. Solving removes the undo history.
 - State (Bond.11): The Bonds are in the format of [Bonds](schemas.md#bonds).
 
 Example (Bond.01, Bond.02, Bond.03):
@@ -344,15 +344,15 @@ Then the status is solved
 
 ### Help
 
-- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved.
-- Retry (Help.02): Once the Puzzle Progress has no Bonds again, building the Molecule solves the Puzzle as usual.
+- Show solution (Help.01): Show solution shows the solution of the Puzzle in a view of its own ([Solution.01](ui.md#solution)). It changes nothing in the Puzzle Progress. Its Bonds, its undo history and its status stay as they were ([decision 0035](../decisions.md#0035)).
+- Afterwards (Help.02): After the Player has seen the solution, building the Molecule solves the Puzzle as usual ([Check.04](#check)).
 
 Example (Help.01, Help.02):
 
 ```
-Given Puzzle 8, Serine
+Given Puzzle 8, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the solution is shown
-Then the status is revealed
-When it is reset and Serine is built
+Then the Puzzle Progress still has only that Bond, the same undo history, and the status open
+When the Player builds Serine
 Then the status is solved
 ```
