@@ -50,3 +50,14 @@ These commits have no plan, so they were checked against the spec, the decisions
 7. **note**: docs/plans/README.md:28. The backlog item on a look-alike test still cites "[decisions 0020 and 0022](../decisions.md#0022)". 0022 is now superseded by 0032, which names this test's risk in its Cost.
 
 8. **note**: process. 4bee96c and 909be81 have rule ids, but each puts the tests and the implementation in one commit. implement-a-step.md asks for a tests commit and then an implementation commit, so "the new tests fail at the tests commit" can't be checked as written. I checked it instead by running each commit's tests on its parent's code (see Checks). They fail for the expected reasons.
+
+## Outcome
+
+1. Fixed in 545fa6d: 0023 is marked partly superseded by 0032.
+2. Fixed in dd32a01.
+3. Fixed in 545fa6d: 0025's amendment gives its why and cost, and says its Cost's sentence on keeping the counts is out of date.
+4. Fixed in 545fa6d: decision 0034 records the choice, and Bond.06 links to it.
+5. Fixed in 545fa6d: 0016's header and 0031's Cost give the two reasons for the new key.
+6. Fixed in 545fa6d: the sentence is removed from 0032's Cost.
+7. Fixed in 545fa6d: the backlog item cites 0020 and 0032.
+8. Kept: tests and code in one commit is fine for work done without a plan, as the user decided.
