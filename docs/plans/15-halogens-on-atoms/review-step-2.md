@@ -81,3 +81,13 @@ So the plan's "stop" condition is not triggered.
 - No layout can break the schema's limit of 3 halogens: S has a valence of 2, and the room check keeps every Atom at 3 or fewer.
 - No new decision is needed.
 - Every Generate.01 and Generate.02 example has a test, apart from finding 2.
+
+## Outcome
+
+1. Fixed in `7d19825`: a halogen written twice isn't a label. Generate.01 says that each symbol is written once, and `generate.test.ts` has `CF2F-CH3` and `CClBrCl-CH3`.
+2. Fixed in `7d19825`: the script test checks the solution and "difficulty 1".
+3. Kept: each example is right by itself. The Puzzle.07 example is a Grid made by hand, and the Generate.01 example is what the script prints.
+4. Fixed in `7d19825`: the plan names the other three cases and says why they pass at (a).
+5. Fixed in `7d19825`: the comment names the halogens.
+6. Fixed in `7d19825`: both comments are reflowed into short sentences.
+7. Fixed in `7d19825`: Pipobroman and Idoxuridine are in `generate.test.ts`. Only Sucralose is run by hand in step 4.
