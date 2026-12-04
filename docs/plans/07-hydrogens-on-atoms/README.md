@@ -12,7 +12,7 @@ Covers:
 - UI: Board.01 and Board.04 (hydrogens drawn and named), Panel.04 (the rule on valence)
 - Storage: Progress.03 (the key `molecuzzle-v3`)
 - Every example that names a Puzzle, now on the new list: Puzzle.02, Puzzle.03, Progress.03, Grid.01–02, Bond.01–06, Bond.08–11, Valence.02, Check.01–04, Help.01–02, Progress.01, Progress.05, Progress.06, Page.01, Board.02, Input.01–03, Input.05, Messages.01–02, Panel.01–03, List.01–02, and the narrative
-- The spec's text drawings, with labels as in a formula ([README](../../spec/README.md#examples))
+- The spec's text drawings, with labels as in a formula ([README](../../spec/README.md#puzzle-text-format))
 
 Left out:
 

@@ -12,7 +12,7 @@ Covers:
 
 - Puzzle: Puzzle.01 (21 Puzzles; new ones go at the end, [decision 0018](../../decisions.md#0018)), Valence.01 (the table of valences), Generate.02 (an Element the game doesn't have stops the generator)
 - UI: Board.01 (the new Elements' colours, and a screenshot of Halothane), Board.04 (their names), Panel.04 (the rule on valence names every Element), Page.01, Panel.01, Panel.03 and List.02 (the number of Puzzles is no longer 13), List.01 (its example's header)
-- The spec's text drawings of a Board with a two-letter symbol ([README](../../spec/README.md#examples))
+- The spec's text drawings of a Board with a two-letter symbol ([README](../../spec/README.md#puzzle-text-format))
 
 Left out:
 

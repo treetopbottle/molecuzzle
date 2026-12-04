@@ -20,8 +20,11 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 
 The backlog contains features, slices or small tasks to work on, in order of importance.
 
-- More diverse Molecules with different Atoms. F, Cl, Br and I could be used in the same way as H: automatically added to the Puzzle, because they only have a valence of one.
-- Warn the Player when progress isn't saved in the browser (UI element).
+- Storage spec shouldn't say what puzzle the game shows, that's a UI spec. In general, have a good look at overlap between storage and UI spec and what belongs where.
+- Reset should get its own spec rule, not be mentioned in GlobalProgress.05-06
+- More diverse Molecules with different Atoms. F, Cl, Br and I could be used in the same way as H: automatically added to the Puzzle, because they only have a valence of one. (Requires change to spec that any atom with a valence of 1 is not part of the grid, but already bonded to the right atom.)
+- Add formal interfaces (as TypeScript types?) for the different modules. Schemas could also be defined as TypeScript types and the JSON schema could be generated from this
+- Warn the Player when progress isn't saved in the browser (UI element), for example when the browser does not support this.
 - Deploy `main` automatically to a production environment. GitHub Pages is staging. Run `npm run check` on GitHub first, so that a failing check blocks the deploy.
 - A hex grid with Atoms in the cell centres, or diagonals on the square grid. An Atom then has up to 6 (or 8) neighbours instead of 4. Atoms with 5 or 6 Bonds fit, such as P in PCl₅ and S in SF₆. Diagonals cross in every square. The hex grid doesn't have this problem, but every Puzzle's layout has to be generated again.
 - A more complicated valence model with formal charges and Elements that have more than one valence (S 2, 4 or 6 and P 3 or 5). This allows Molecules such as carbon monoxide (⁻C≡O⁺), nitro groups and nitric acid. Each Atom still shows the one number of Bonds it needs (N⁺ needs 4, O⁻ needs 1), so Puzzles stay logic with one solution. If the Player could choose an Atom's valence, few Grids would have exactly one solution. This goes against [decision 0001](../decisions.md#0001).
