@@ -53,3 +53,12 @@ Commit reviewed: 26db9dd ("docs: give Reset its own storage rule, GlobalProgress
 5. **note**, `tests/unit/app.test.ts:143-145`: in the Reset part of this test, nothing checks that the entry from before Show solution is stored just before `onReset()`. It is there, because the second `onUndo` ended the shown solution and so `onChange(1, 1)` is saved. The test fails if Reset doesn't save, so it does test the rule. Still, one `expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } })` after `onSolve()` would make it match the "And the browser stores" line of the second .07 example.
 
 6. **note**, `docs/spec/storage.md:18`, `docs/spec/storage.md:20`: GlobalProgress.07 now says outright that Reset removes what was saved before Show solution. An Undo back to no Bonds does the same: it ends the shown solution (Help.01), and the save that follows removes the entry (`app.test.ts:139-140`). Both follow from GlobalProgress.05 and Help.01, but only the Reset case is written down. A reader of GlobalProgress.05 ("What it saved before Show solution stays") could take that to hold for Undo. This is fine to keep as it is.
+
+## Outcome
+
+1. Fixed in e10d188: "Reset also removes the Bonds and undo history that the game saved before Show solution."
+2. Fixed in e10d188: the first sentence of GlobalProgress.07 links decision 0015. GlobalProgress.05 keeps its link too.
+3. Fixed in e10d188: the example starts from a new browser again.
+4. Fixed in e10d188: "Reset doesn't remove the solved mark", so it no longer repeats GlobalProgress.01.
+5. Fixed in e10d188: the test checks the stored entry before Reset.
+6. Kept: an Undo back to no Bonds follows from Help.01 and GlobalProgress.05, as the finding says.
