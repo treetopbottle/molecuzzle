@@ -83,3 +83,28 @@ What I verified:
     - `docs/architecture.md:87` labels `elements.ts` as "the Elements and their valence".
 
     Both go out of date with the fifth field and `room`.
+
+## Outcome
+
+All in `dd88f37` unless the line says kept.
+
+1. Fixed: Solution.04 and Solution.06 are in the Scope and step 4, with Prostaglandin E2 as Puzzle 36.
+2. Fixed: Halothane draws as `CF₃────CHBrCl`.
+3. Fixed: step 2 tests the three fast Puzzles against the layout of their Bonds with each halogen written as a hydrogen. Step 4 runs the three slow ones by hand. The stop condition compares Grid, Slots and difficulty.
+4. Fixed: `scripts/generate.ts` draws the halogens, with a test in `generate-script.test.ts`.
+5. Fixed: Panel.05 is in step 3 and says the key shows the Elements on the Grid.
+6. Fixed: Board.02 is in the Scope and step 3.
+7. Fixed: the halogens are of class `halogen`, and `style.css` is in step 3 (b).
+8. Fixed: 0020 is marked partly superseded by 0036.
+9. Fixed: the schema changes in step 1 (a), as spec, and its cases go in `puzzles.test.ts`.
+10. Fixed: `room` and `solve` take any `ElementSymbol`.
+11. Fixed: `PUZZLE_SYMBOLS` and the solver call in `puzzles.test.ts` are in step 1. The test of the halogens' order is said to have nothing to check until step 4.
+12. Fixed: `layout.spec.ts` and the Glucose and Serine screenshots are in step 4.
+13. Fixed: Board.01 says halogens can't be clicked or pulse, and the hit-area test covers them.
+14. Fixed: the ARIA snapshots are no longer named.
+15. Fixed: Puzzle.05 is there for the test of the table's difficulties.
+16. Kept: a split would renumber the same tests and spec examples twice. The plan says so.
+17. Fixed: the Design says the labels must stay apart, with Halomon's `CH3:mb`.
+18. Fixed: the semicolon, the two commas and "small Atoms" are gone. The unclear sentence of 0036 is removed.
+19. Fixed: 0036's first paragraph is shorter. Its Why for the field of its own is that the 30 Puzzles' data doesn't change.
+20. Fixed: `puzzles.ts`'s top comment and `architecture.md`'s label of `elements.ts` are in the plan.
