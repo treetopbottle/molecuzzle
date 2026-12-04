@@ -90,7 +90,7 @@ test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is 
   expect(schemaErrors("global-progress.schema.json", stored)).toEqual([]);
 });
 
-test("Page.02, GlobalProgress.06 a solved Puzzle opens again solved; after a reset it has no Bonds, is still marked solved, and only the mark is stored", async ({ page }) => {
+test("Page.02, GlobalProgress.06, GlobalProgress.07 a solved Puzzle opens again solved; after a reset it has no Bonds, is still marked solved, and only the mark is stored", async ({ page }) => {
   await start(page);
   await build(page, PUZZLES[0]);
   await openPuzzle(page, 2);

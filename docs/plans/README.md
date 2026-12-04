@@ -22,7 +22,6 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 
 The backlog contains features, slices or small tasks to work on, in order of importance.
 
-- Reset should get its own spec rule, not be mentioned in GlobalProgress.05-06
 - More diverse Molecules with different Atoms. F, Cl, Br and I could be used in the same way as H: automatically added to the Puzzle, because they only have a valence of one. (Requires change to spec that any atom with a valence of 1 is not part of the grid, but already bonded to the right atom.)
 - Add formal interfaces (as TypeScript types?) for the different modules. Schemas could also be defined as TypeScript types and the JSON schema could be generated from this
 - Warn the Player when progress isn't saved in the browser (UI element), for example when the browser does not support this.

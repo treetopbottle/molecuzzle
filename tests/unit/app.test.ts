@@ -102,7 +102,7 @@ test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, 
   expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false });
 });
 
-describe("GlobalProgress.05, GlobalProgress.06", () => {
+describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
   const entry = (id: string) => (store: { saved: GlobalProgress }) => store.saved.puzzleProgress?.[id];
 
   test("GlobalProgress.05 a change and Undo keep the open Puzzle's Bonds and its undo history", () => {
@@ -132,7 +132,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(store.saved.puzzles).toEqual({});
   });
 
-  test("GlobalProgress.05 Reset and Undo back to no Bonds end a shown solution, and are kept", () => {
+  test("GlobalProgress.05, GlobalProgress.07 Reset and Undo back to no Bonds end a shown solution, and are kept", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
     ui.handlers.onSolve();
@@ -146,7 +146,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   });
 
-  test("GlobalProgress.05 Reset removes what was kept, and no puzzleProgress is left", () => {
+  test("GlobalProgress.07 Reset removes what was kept, and no puzzleProgress is left", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
     ui.handlers.onChange(0, 1);
     expect(entry("acetonitrile")(store)).toBeDefined();
@@ -154,7 +154,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
   });
 
-  test("GlobalProgress.06, Page.02 solving keeps the solved Puzzle Progress, it opens again solved, and Reset removes it", () => {
+  test("GlobalProgress.06, GlobalProgress.07, Page.02 solving keeps the solved Puzzle Progress, it opens again solved, and Reset removes it", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
     const solved = { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] };
     ui.handlers.onChange(0, 1);
