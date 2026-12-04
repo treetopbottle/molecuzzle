@@ -1,6 +1,6 @@
 # 14: Show solution opens a view of its own
 
-Status: Draft
+Status: Active
 
 Asked by the user, not from the backlog. Show solution now puts the solution on the Player's Board, and from then on a built Molecule only counts as `revealed` until the Board is empty again. Instead, Show solution opens a separate solution view, as in "Solution: shown" of `prototypes/ui-redesign.html`. It opens at once, without asking first. It shows the solution and the Molecule's name, formula and fact. The Player's Board stays as it was. "← Back to my board" goes back to it, and the Player can go on from there. If the Player then builds the Molecule, the Puzzle is solved as usual ([decision 0035](../../decisions.md#0035)). The status `revealed` and its rules go away.
 
