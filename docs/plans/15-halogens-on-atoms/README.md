@@ -1,6 +1,6 @@
 # 15: Halogens on their Atoms, and six Puzzles with them
 
-Status: Draft
+Status: Active
 
 F, Cl, Br and I have a valence of 1, just as H has. They are then bonded to an Atom on the Grid from the start and drawn beside it, as hydrogens are since [decision 0023](../../decisions.md#0023). No Element with a valence of 1 is then ever on the Grid ([decision 0036](../../decisions.md#0036)). With them, six Puzzles go into the list by difficulty: Fluorouracil, Trichloroisocyanuric acid, Halomon, Pipobroman, Idoxuridine and Sucralose. The list then has 36 Puzzles, and every halogen is in at least one of them.
 
