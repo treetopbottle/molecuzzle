@@ -59,3 +59,8 @@ I ran everything in my own `git worktree` at 7d19825, under the scratchpad, with
 - No new decision is needed.
 - The Outcome has one line per finding. The only finding it keeps is a note, and that line gives the reason.
 - The plan's step 2 is marked `[DONE]` with a link to the review, in the same format as step 1 and plan 14.
+
+## Outcome
+
+1. Fixed in `8e48417`: the test of the five layouts has a timeout of 20 s.
+2. Fixed in `8e48417`: the plan says each case runs the search twice, about 1 s and 4 s.
