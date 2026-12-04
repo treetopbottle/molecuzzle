@@ -181,7 +181,7 @@ Each step also changes the tests that its change breaks, so `npm run check` pass
      - `narrative.spec.ts` as the narrative now reads, and `screenshots.spec.ts` for `solution.png`.
      - The end-to-end tests no longer accept a dialog before Show solution: `check.spec.ts:61`, `:92` and `:101`, `global-progress.spec.ts:62` and `narrative.spec.ts:47`. The dialogs of Reset stay.
    - (b) Implementation: `app.ts`, and the click on Show solution in `ui.ts`, as in the Design. Make `solution.png` and look at it against Solution.01 and Solution.02. Check that the other screenshots don't change. After this step the game never sets `revealed`.
-4. **`revealed` goes.** Bond.10, Messages.01, Panel.02, Panel.03.
+4. **`revealed` goes.** `[DONE]` ([review](review-step-4.md)) Bond.10, Messages.01, Panel.02, Panel.03.
    - (a) Tests:
      - `tests/unit/puzzle/game.test.ts`: the tests that call `showSolution` or read `revealed` (`:29`, `:57`, `:103`, `:241`, `:261`, `:372` to `:445`) become: Bond.10 on a solved Puzzle Progress, and Bond.11 and Puzzle.01 from `createGame(p, { bonds: p.solution })`. The rest go, as Help.01 and Help.02 are tested in `app.test.ts`.
      - `tests/unit/puzzle/puzzles.test.ts:85`: the solution that the solver finds is the order of `createGame(p, { bonds: p.solution })`.

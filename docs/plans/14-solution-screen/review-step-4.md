@@ -66,3 +66,11 @@ Everything else matches the plan's Design and the spec rules of step 4:
 - Panel.02 and Panel.03 lost only their case of a shown solution, so their other tests stay. The removed ui test was tagged List.02 too. List.02 is still covered by `tests/unit/ui/ui.test.ts:191`, `tests/e2e/check.spec.ts:25` and `:72`, and `tests/e2e/puzzle.spec.ts:49`.
 - The implementation commit changes only the six `src/` files that step 4 names. Storage's code, `scripts/` and `prototypes/` are unchanged. The step needs no new decision, because decision 0035 already covers removing `revealed`.
 - The commit types fit. `test:` only touches tests. `refactor:` removes behaviour that step 3 had already made unreachable, so the built page doesn't change.
+
+## Outcome
+
+1. Fixed in 0dfe567: the test checks only types. It has one `@ts-expect-error` on the game's `Status` and one on the `Status` that `statusText` takes, which is the UI's.
+2. Fixed in 0dfe567: `STATUS_CLASS` is a `Partial<Record<Status["kind"], string>>`.
+3. Kept: each place is intended, as the note says.
+4. Kept: these tests no longer depend on the removed code, and pass for that reason.
+5. Kept: step 5 changes `docs/architecture.md`.
