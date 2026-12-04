@@ -54,3 +54,13 @@ I ran everything in my own `git worktree`, with the main checkout's `node_module
 6. **note:** the Board.01 rule that halogens "don't pulse with their Atom" is only checked in a unit test, which checks that the ball doesn't have the class `.body`. The rule on hydrogens is also checked by computed style in the e2e reduced-motion test in `tests/e2e/screenshots.spec.ts:69-81`. The unit check is enough today, because the pulse CSS only selects `.pulse .atom .body`. Step 4's Halomon could extend the e2e check to `.halogen` cheaply.
 
 7. **note:** `docs/plans/15-halogens-on-atoms/README.md:101`. Step 3 (a) still says the Solution.02 test goes in `solution.test.ts`, but it is in `tests/unit/ui/board.test.ts:256`, which is the right place (see Checks). Step 1 wrote down its own change from the plan in the step text. If this one should be written down too, the plan's line can say `board.test.ts`'s `Solution` block.
+
+## Outcome
+
+1. Fixed in `50e9c44`: the names come from `ELEMENTS` in lower case, typed as `LookSymbol`.
+2. Fixed in `50e9c44`: "The small balls are drawn on …".
+3. Fixed in `50e9c44`: the halogens' order is its own sentence.
+4. Fixed in `50e9c44`: `smallOf` builds the list once, for the drawing and the name.
+5. Fixed in `50e9c44`: the helper is `smallBalls`.
+6. Moved to step 4 in `50e9c44`: the test with reduced motion checks Halomon's halogens, as the plan now says.
+7. Fixed in `50e9c44`: step 3 names the `Solution` block of `board.test.ts` and says why.
