@@ -31,6 +31,7 @@ What the Player does and what the rules are.
 - [0033: Puzzles need no loops](#0033)
 - [0034: Making an empty Slot weaker gives a triple Bond](#0034)
 - [0035: Show solution opens a view of its own, and the Player can still solve the Puzzle](#0035)
+- [0036: Halogens are drawn on their Atom, as hydrogens are](#0036)
 
 ### Technical
 
@@ -442,3 +443,22 @@ Help stays in the Puzzle's spec, because it is a rule of the game. The Glue carr
   - Show the solution in a dialog over the Board. It leaves less room for the drawing and the fact on a phone.
   - Keep the question "Show the solution?". It guards against a stray click, but it is one more step for a peek that changes nothing.
   - Give the solution view an entry in the browser's history, with the same address or a hash such as `#solution`. Then Back goes back to the Board. But "← Back to my board", Escape and "Next puzzle →" must then keep the history in step. After a reload on the view, an extra entry stays, and Back seems to do nothing.
+
+<a id="0036"></a>
+## 0036: Halogens are drawn on their Atom, as hydrogens are
+
+Accepted (2026-12-04)
+
+An Element with a valence of 1 is never on the Grid. Besides H, these are the halogens F, Cl, Br and I. Each halogen is bonded to its Atom from the start and drawn beside it as a small ball, as a hydrogen is ([0023](#0023)). A Puzzle's Atom lists its halogens in a fifth field, after its hydrogens. An Atom needs its valence minus its hydrogens and its halogens. So the need of [0020](#0020) is now also less its halogens: CF₃ and CH₃ both need 1, and a layout with one in place of the other is a look-alike.
+
+- **Why:** a halogen on the Grid is an Atom with one Bond, just as a hydrogen was. In the Puzzles before [0023](#0023), such an Atom's partner was nearly always the Atom next to it. Halothane's F, Cl and Br were among them. So a halogen on the Grid gives little to think about. On its Atom it still makes the Molecules more varied: Puzzles can have F, Cl, Br and I again, as a drug, a sweetener or a pool tablet. A fifth field leaves the 30 Puzzles as they are. Their Atoms keep their indexes, so the saved Bonds still fit and Global Progress keeps its key ([0016](#0016)).
+- **Cost:**
+  - A halogen adds no reasoning. A Puzzle with halogens plays like one with hydrogens in their place.
+  - Molecules in which a halogen is bonded to H or to another halogen, such as HCl and Cl₂, can't be Puzzles. Nor can those in which only the halogen's partner would be a question.
+  - An Atom draws up to three small balls of four more colours, with two letters on some of them.
+  - Puzzle data has two ways to give an Atom its small Atoms: a count of hydrogens and a list of halogens.
+- **Alternatives:**
+  - Keep the halogens on the Grid. [0033](#0033) allows this again, but each halogen is a Slot with an obvious Bond.
+  - One list of all the small Atoms in place of the count of hydrogens, such as `["H", "H", "Cl"]`. It is one way for both, but every Puzzle and every use of the hydrogens changes.
+  - A count per halogen, such as `{ "Cl": 2 }`. It is shorter for CCl₃, but it is one more shape in the data.
+
