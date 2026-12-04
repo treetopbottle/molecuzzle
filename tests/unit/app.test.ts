@@ -45,7 +45,7 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
   return { store, ui };
 }
 
-test("GlobalProgress.01 it opens the stored Puzzle, or Puzzle 1 if that is missing or unknown", () => {
+test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unknown", () => {
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.view().index).toBe(6);
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.game().puzzle.id).toBe("1-4-benzoquinone");
   expect(start({ puzzles: {}, current: null }).ui.view().index).toBe(0);
@@ -154,7 +154,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
   });
 
-  test("GlobalProgress.06 solving keeps the solved Puzzle Progress, it opens again solved, and Reset removes it", () => {
+  test("GlobalProgress.06, Page.02 solving keeps the solved Puzzle Progress, it opens again solved, and Reset removes it", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
     const solved = { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] };
     ui.handlers.onChange(0, 1);
@@ -174,7 +174,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
   });
 
-  test("GlobalProgress.05 opening a Puzzle goes on where it was left, and another Puzzle's Puzzle Progress stays kept", () => {
+  test("Page.02, GlobalProgress.05 opening a Puzzle goes on where it was left, and another Puzzle's Puzzle Progress stays kept", () => {
     const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], undo: [[]] };
     const { store, ui } = start({ puzzles: {}, current: "glycine", puzzleProgress: { "acetic-acid": kept } });
     expect(ui.created).toEqual([["glycine", undefined]]);

@@ -5,7 +5,7 @@ This is the functional specification of Molecuzzle from the perspective of the P
 The features are split into one file per component ([decision 0011](../decisions.md#0011)):
 
 - [puzzle.md](puzzle.md): the Puzzles and the rules of the game
-- [storage.md](storage.md): what the game stores, where and how it is stored, and who can read it
+- [storage.md](storage.md): what the game stores, when it saves it, where and how it is stored, and who can read it
 - [ui.md](ui.md): what the Player sees and does, with screenshots
 
 `src/app.ts` wires the components into the game. It has no features of its own.

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { start, openPuzzle, clickBond, bond, build, status, storedGlobalProgress, PUZZLES, GAME_URL } from "./helpers.ts";
 import { schemaErrors } from "../helpers/schemas.ts";
 
-test("GlobalProgress.01, GlobalProgress.03, GlobalProgress.06 solved puzzles and the open puzzle are kept over a reload", async ({ page }) => {
+test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open puzzle are kept over a reload", async ({ page }) => {
   await start(page);
   await build(page, PUZZLES[0]);
   await openPuzzle(page, 2);
@@ -16,7 +16,7 @@ test("GlobalProgress.01, GlobalProgress.03, GlobalProgress.06 solved puzzles and
   });
 });
 
-test("GlobalProgress.01, GlobalProgress.03 wrong data is left out, and Puzzle 1 opens when the open one is unknown", async ({ page }) => {
+test("GlobalProgress.03, Page.02 wrong data is left out, and Puzzle 1 opens when the open one is unknown", async ({ page }) => {
   await start(page, { puzzles: { acetonitrile: "solved", glycine: "seen" }, current: 7 });
   await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
   await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
@@ -62,6 +62,10 @@ test("GlobalProgress.05 a shown solution isn't saved: after a reload, Acetic aci
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Show solution" }).click();
   await expect(status(page)).toHaveText("Here is Acetic acid. Reset and build it yourself to mark it solved.");
+  expect(await storedGlobalProgress(page)).toEqual({
+    puzzles: {}, current: "acetic-acid",
+    puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } },
+  });
   await page.reload();
   await expect(bond(page, "2,1", "2,2")).toHaveAccessibleName("C 2,1 to C 2,2: single bond");
   await expect(bond(page, "1,2", "2,2")).toHaveAccessibleName("O 1,2 to C 2,2: no bond");
@@ -86,7 +90,7 @@ test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is 
   expect(schemaErrors("global-progress.schema.json", stored)).toEqual([]);
 });
 
-test("GlobalProgress.06 a solved Puzzle opens again solved, until it is reset", async ({ page }) => {
+test("Page.02, GlobalProgress.06 a solved Puzzle opens again solved; after a reset it has no Bonds, is still marked solved, and only the mark is stored", async ({ page }) => {
   await start(page);
   await build(page, PUZZLES[0]);
   await openPuzzle(page, 2);

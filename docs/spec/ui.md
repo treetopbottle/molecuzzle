@@ -21,12 +21,38 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
   - its formula or "Bond every atom to find out what it is."
   - the rules
   - the Puzzles list
+- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that the Player opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)), so a solved Puzzle shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds. Its button and the panel still show it as solved ([List.01](#list), [Panel.01](#panel)).
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 3 solved.
 
 ![The page with Puzzle 1, Acetonitrile, and no Bonds](screenshots/page-start.png)
 
 ![The page with Puzzle 3, Glycine, solved](screenshots/page-solved.png)
+
+Example (Page.02): the open Puzzle and the solved Puzzles are shown again after a reload.
+
+```
+Given a new browser
+When the Player solves Puzzle 1, opens Puzzle 2 and reloads the page
+Then Puzzle 2 is open, with no Bonds, and Puzzle 1 is solved
+When the Player opens Puzzle 1
+Then it is solved, as it was built, and Undo is disabled
+  CH₃
+  │
+  C
+  ⦀
+  N
+When the Player resets it, opens Puzzle 2 and opens Puzzle 1
+Then it has no Bonds, and "✓ Solved" shows
+```
+
+Example (Page.02): the open Puzzle is unknown.
+
+```
+Given the browser stores {"puzzles":{},"current":"no-such-puzzle"}
+When the Player opens the game
+Then Puzzle 1 is open
+```
 
 ### Layout
 
@@ -45,7 +71,7 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
 
 - Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey, S yellow, F light green, Cl green, Br dark red and I violet. Its hydrogens ([Puzzle.07](puzzle.md#puzzle)) are small white balls with an H. Each hydrogen is on a short thin line from the Atom. They are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens can't be clicked and don't pulse with their Atom. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds and hydrogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
-- Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([GlobalProgress.06](storage.md#global-progress)) doesn't pulse either.
+- Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.02](#page)) doesn't pulse either.
 - Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
@@ -152,7 +178,7 @@ Then the message is "Bonds can't cross."
 
 ### Panel
 
-- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. Next to › is "Unsolved" or "✓ Solved". Under these is "Difficulty <d>", where d is the open Puzzle's difficulty ([Puzzle.05](puzzle.md#puzzle), [decision 0027](../decisions.md#0027)).
+- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. Next to › is "✓ Solved" if the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), or else "Unsolved". Under these is "Difficulty <d>", where d is the open Puzzle's difficulty ([Puzzle.05](puzzle.md#puzzle), [decision 0027](../decisions.md#0027)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved or shows the solution, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved or shows the solution, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
@@ -179,8 +205,8 @@ Then "Puzzle 30 of 30", "Difficulty 67" and "Unsolved" show, and › is disabled
 
 ### List
 
-- Buttons (List.01): Each Puzzle has a button with its number. If the Puzzle is solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>", or "Puzzle <n>: <name>, solved" once the Puzzle is solved. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
-- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are solved.
+- Buttons (List.01): Each Puzzle has a button with its number. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>", or "Puzzle <n>: <name>, solved" once the Puzzle is marked solved. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
+- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
 
