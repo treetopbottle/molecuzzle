@@ -14,14 +14,14 @@ test("Generate.01 finds the layout of Acetonitrile on which it is the only solut
 test("Generate.01 Halothane's labels have halogens after their hydrogens, and its Atoms have them in a fifth field", () => {
   expect(findLayout("CF3-CHBrCl", { tries: 2000, maxRows: 3, maxCols: 3, seed: 1 })).toEqual({
     rows: 1, cols: 2,
-    atoms: [["C", 0, 0, 0, ["F", "F", "F"]], ["C", 0, 1, 1, ["Br", "Cl"]]],
+    atoms: [["C", 0, 0, 1, ["Br", "Cl"]], ["C", 0, 1, 0, ["F", "F", "F"]]],
     solution: [[0, 1, 1]],
   });
 });
 
 test("Generate.01 the halogens of a label may be in any order, and its Atom lists them in alphabetical order: CHClBr", () => {
   const layout = findLayout("CF3-CHClBr", { tries: 2000, maxRows: 3, maxCols: 3, seed: 1 });
-  expect(layout?.atoms.map(a => a[4])).toEqual([["F", "F", "F"], ["Br", "Cl"]]);
+  expect(layout?.atoms.map(a => a[4])).toEqual([["Br", "Cl"], ["F", "F", "F"]]);
 });
 
 // Three of plan 15's Puzzles, with their Bonds, seed, and the same Bonds with

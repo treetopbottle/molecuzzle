@@ -4,7 +4,7 @@
 import { findSlots, crossings } from "./grid.ts";
 import { solve } from "./solver.ts";
 import { ELEMENTS, room } from "./elements.ts";
-import type { Atom, ElementSymbol, GridSymbol, Puzzle, Slot } from "./api.ts";
+import type { Atom, ElementSymbol, GridSymbol, Halogen, Puzzle, Slot } from "./api.ts";
 
 type Point = [number, number];
 /** An Atom of the Molecule, before it has a place: its Element, its hydrogens and its halogens. */
@@ -14,34 +14,41 @@ type Layout = { atoms: Atom[]; rows: number; cols: number };
 
 const ORDERS: Record<string, 1 | 2 | 3> = { "-": 1, "=": 2, "#": 3 };
 const isSymbol = (s: string): s is ElementSymbol => Object.hasOwn(ELEMENTS, s);
+const isHalogen = (s: string): s is Halogen => ["F", "Cl", "Br", "I"].includes(s);
 /** Whether an Element can be on the Grid: none with a valence of 1 can (Puzzle.07). */
 const onGrid = (s: ElementSymbol): s is GridSymbol => ELEMENTS[s].valence > 1;
 
 /**
  * Bonds are written between labelled Atoms, e.g. "CH3-C C#N": a label is
- * the Atom as in a formula, its Element and then its hydrogens (C, CH3, OH),
- * and Atoms with the same label are told apart by `:` and a name after it
- * (CH2:a, CH2:b); `-` `=` `#` are a single, double and triple Bond. A Bond
- * that doesn't read so, names an Element the game doesn't have or one with a
- * valence of 1 such as H, or an Atom whose hydrogens leave it no room for a
- * Bond, throws "can't read <bond>".
+ * the Atom as in a formula, its Element, then its hydrogens and then its
+ * halogens in any order (C, CH3, OH, CF3, CHBrCl), and Atoms with the same
+ * label are told apart by `:` and a name after it (CH2:a, CH2:b); `-` `=` `#`
+ * are a single, double and triple Bond. A Bond that doesn't read so, names an
+ * Element the game doesn't have or one with a valence of 1 such as H, or an
+ * Atom whose hydrogens and halogens leave it no room for a Bond, throws
+ * "can't read <bond>".
  * Returns the best of `tries` random layouts (2000 if left out) of at most
  * maxRows by maxCols (6 by 5 if left out, as every Puzzle's Grid) whose only
  * solution is this Molecule, with these Bonds, as { rows, cols, atoms, solution }
- * of a Puzzle, the Atoms in reading order with their hydrogens; or null if
+ * of a Puzzle, the Atoms in reading order with their hydrogens and their
+ * halogens in alphabetical order; or null if
  * no try has exactly one solution. The same arguments give the same layout.
  */
 export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 5, seed = 1 } = {}): Pick<Puzzle, "rows" | "cols" | "atoms" | "solution"> | null {
   let s = seed >>> 0 || 1;
   const random = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 
-  /** A label's Element and hydrogens, or null if it isn't a label of an Atom with room for a Bond. */
+  /** A label's Element, hydrogens and halogens, or null if it isn't a label of an Atom with room for a Bond. */
   function atom(label: string): Kind | null {
-    const m = label.match(/^([A-Z][a-z]?)(H([2-9])?)?(:[A-Za-z0-9]+)?$/);
+    const m = label.match(/^([A-Z][a-z]?)(H([2-9])?)?((?:(?:Br|Cl|F|I)[2-9]?)*)(:[A-Za-z0-9]+)?$/);
     if (!m) return null;
-    const [, el, hs, count] = m, h = hs ? Number(count ?? 1) : 0;
-    if (!isSymbol(el) || !onGrid(el) || room({ el, h }) < 1) return null;
-    return { el, h, halogens: [] };
+    const [, el, hs, count, rest] = m, h = hs ? Number(count ?? 1) : 0;
+    // Each halogen as often as its count says, in alphabetical order: Br, Cl, F, I.
+    const halogens = [...rest.matchAll(/(Br|Cl|F|I)([2-9])?/g)]
+      .flatMap(([, x, n]) => (isHalogen(x) ? Array<Halogen>(Number(n ?? 1)).fill(x) : []))
+      .sort();
+    if (!isSymbol(el) || !onGrid(el) || room({ el, h, halogens }) < 1) return null;
+    return { el, h, halogens };
   }
   const labels: string[] = [], bonds: { a: number; b: number; order: 1 | 2 | 3 }[] = [];
   for (const token of text.trim().split(/\s+/)) {
@@ -163,7 +170,10 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
   const rank = (i: number) => idx.indexOf(i);
   return {
     rows: best.rows, cols: best.cols,
-    atoms: idx.map(i => [atoms[i].el, atoms[i].r, atoms[i].c, atoms[i].h]),
+    atoms: idx.map((i): Puzzle["atoms"][number] => {
+      const { el, r, c, h, halogens } = atoms[i];
+      return halogens.length ? [el, r, c, h, halogens] : [el, r, c, h];
+    }),
     solution: bonds.map((e): [number, number, 1 | 2 | 3] => {
       const [x, y] = [rank(e.a), rank(e.b)].sort((p, q) => p - q);
       return [x, y, e.order];

@@ -3,8 +3,9 @@
 //
 //   node scripts/generate.ts "CH3-C C=O C-OH" [tries] [maxRows] [maxCols] [seed]
 //
-// Bonds are written between labelled Atoms: a label is the Element and then
-// its hydrogens, as in a formula, with `:` and a name to tell Atoms with the
+// Bonds are written between labelled Atoms: a label is the Element, then its
+// hydrogens and then its halogens, as in a formula (CH3, CF3, CHBrCl), with
+// `:` and a name to tell Atoms with the
 // same label apart (CH2:a, CH2:b); `-` `=` `#` are the Bond order. The search
 // is findLayout in src/puzzle/generate.ts.
 import { findLayout } from "../src/puzzle/generate.ts";
@@ -28,13 +29,15 @@ if (!layout) { console.error("no unique layout found"); process.exit(2); }
 
 const { rows, cols, atoms, solution } = layout;
 const slots = countSlots(layout);
-// Each Atom by its label as in a formula, CH₂, and every point as wide as the
-// longest label, as in the spec's drawings: a shorter one, or · for no Atom,
-// is padded.
-const label = (el: string, h: number) => el + (h ? "H" + (h > 1 ? "₀₁₂₃₄₅₆₇₈₉"[h] : "") : "");
-const width = Math.max(...atoms.map(([el, , , h]) => label(el, h).length));
+// Each Atom by its label as in a formula, CH₂ or CHBrCl, and every point as
+// wide as the longest label, as in the spec's drawings: a shorter one, or ·
+// for no Atom, is padded.
+const count = (symbol: string, n: number) => (n ? symbol + (n > 1 ? "₀₁₂₃₄₅₆₇₈₉"[n] : "") : "");
+const label = ([el, , , h, halogens = []]: (typeof atoms)[number]) =>
+  el + count("H", h) + [...new Set(halogens)].map(x => count(x, halogens.filter(y => y === x).length)).join("");
+const width = Math.max(...atoms.map(a => label(a).length));
 const grid = Array.from({ length: rows }, (): string[] => Array(cols).fill("·"));
-for (const [el, r, c, h] of atoms) grid[r][c] = label(el, h);
+for (const a of atoms) grid[a[1]][a[2]] = label(a);
 console.log(grid.map(row => ("  // " + row.map(p => p.padEnd(width)).join(" ")).trimEnd()).join("\n"));
 console.log(`  rows: ${rows}, cols: ${cols}, // difficulty ${difficulty(layout)}: ${slots} Slots, ${slots - solution.length} empty`);
 console.log(`  atoms: [${atoms.map(a => JSON.stringify(a)).join(",")}],`);

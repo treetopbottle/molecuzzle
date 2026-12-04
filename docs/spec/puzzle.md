@@ -156,7 +156,7 @@ Example (Generate.01): Halothane, with halogens.
 
 ```
 Given the Bonds "CF3-CHBrCl", 2000 tries, at most 3 by 3, seed 1
-Then it prints rows: 1, cols: 2, atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]], solution: [[0,1,1]] and difficulty 1
+Then it prints rows: 1, cols: 2, atoms: [["C",0,0,1,["Br","Cl"]],["C",0,1,0,["F","F","F"]]], solution: [[0,1,1]] and difficulty 1
 ```
 
 Example (Generate.03):
