@@ -68,7 +68,7 @@ test("GlobalProgress.01 the open Puzzle is saved", () => {
   expect(ui.view()).toMatchObject({ index: 1, progress: store.saved });
 });
 
-test("GlobalProgress.01 a solved Puzzle is marked solved, and the UI shows it", () => {
+test("GlobalProgress.01, List.01 a solved Puzzle is marked solved, and the UI is given the mark", () => {
   const { store, ui } = start();
   const k = (a: number, b: number) => ui.game().slots.findIndex(e => e.a === a && e.b === b);
   ui.handlers.onChange(k(0, 1), 1);
@@ -115,7 +115,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], undo: [[]] });
   });
 
-  test("GlobalProgress.05 while the solution counts as shown, nothing is kept, so the Puzzle opens again as before Show solution", () => {
+  test("GlobalProgress.05, Page.02 while the solution counts as shown, nothing is kept, so the Puzzle opens again as before Show solution", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
     ui.handlers.onChange(1, 1);
@@ -166,7 +166,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true, canUndo: false, hasBonds: true });
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
-    expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false });
+    expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false, progress: { puzzles: { acetonitrile: "solved" } } });
   });
 
   test("GlobalProgress.05 an entry whose Bonds can't be on the Grid is removed when its Puzzle opens", () => {

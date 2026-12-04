@@ -344,7 +344,7 @@ Then the status is solved
 
 ### Help
 
-- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved. Whether the solution counts as shown isn't saved ([GlobalProgress.05](storage.md#global-progress)).
+- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved.
 - Retry (Help.02): Once the Puzzle Progress has no Bonds again, building the Molecule solves the Puzzle as usual.
 
 Example (Help.01, Help.02):

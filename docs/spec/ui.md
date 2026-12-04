@@ -21,7 +21,7 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
   - its formula or "Bond every atom to find out what it is."
   - the rules
   - the Puzzles list
-- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that the Player opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)), so a solved Puzzle shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds. Its button and the panel still show it as solved ([List.01](#list), [Panel.01](#panel)).
+- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#list), [Panel.01](#panel)).
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 3 solved.
 
@@ -34,7 +34,7 @@ Example (Page.02): the open Puzzle and the solved Puzzles are shown again after 
 ```
 Given a new browser
 When the Player solves Puzzle 1, opens Puzzle 2 and reloads the page
-Then Puzzle 2 is open, with no Bonds, and Puzzle 1 is solved
+Then Puzzle 2 is open, with no Bonds, and the button "Puzzle 1: Acetonitrile, solved" shows
 When the Player opens Puzzle 1
 Then it is solved, as it was built, and Undo is disabled
   CH₃
@@ -43,7 +43,7 @@ Then it is solved, as it was built, and Undo is disabled
   ⦀
   N
 When the Player resets it, opens Puzzle 2 and opens Puzzle 1
-Then it has no Bonds, and "✓ Solved" shows
+Then it has no Bonds, and "✓ Solved" and "Puzzle 1: Acetonitrile, solved" still show
 ```
 
 Example (Page.02): the open Puzzle is unknown.
@@ -178,7 +178,7 @@ Then the message is "Bonds can't cross."
 
 ### Panel
 
-- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. Next to › is "✓ Solved" if the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), or else "Unsolved". Under these is "Difficulty <d>", where d is the open Puzzle's difficulty ([Puzzle.05](puzzle.md#puzzle), [decision 0027](../decisions.md#0027)).
+- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), next to › is "✓ Solved". Otherwise it is "Unsolved". Under these is "Difficulty <d>", where d is the open Puzzle's difficulty ([Puzzle.05](puzzle.md#puzzle), [decision 0027](../decisions.md#0027)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved or shows the solution, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved or shows the solution, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
@@ -205,7 +205,7 @@ Then "Puzzle 30 of 30", "Difficulty 67" and "Unsolved" show, and › is disabled
 
 ### List
 
-- Buttons (List.01): Each Puzzle has a button with its number. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>", or "Puzzle <n>: <name>, solved" once the Puzzle is marked solved. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
+- Buttons (List.01): Each Puzzle has a button with its number. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
 - Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.

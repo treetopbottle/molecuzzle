@@ -16,7 +16,7 @@ test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open 
   });
 });
 
-test("GlobalProgress.03, Page.02 wrong data is left out, and Puzzle 1 opens when the open one is unknown", async ({ page }) => {
+test("GlobalProgress.03, Page.02 wrong data is left out, and Puzzle 1 opens when the open one is left out", async ({ page }) => {
   await start(page, { puzzles: { acetonitrile: "solved", glycine: "seen" }, current: 7 });
   await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
   await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
@@ -107,5 +107,6 @@ test("Page.02, GlobalProgress.06 a solved Puzzle opens again solved; after a res
   await openPuzzle(page, 1);
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
+  await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
   expect(await storedGlobalProgress(page)).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
 });
