@@ -46,6 +46,7 @@ How the code and its data are built.
 - [0028: Each component's interface is a file of types, in the terms of the side that uses them](#0028)
 - [0029: TypeScript, checked by tsc and run as it is](#0029)
 - [0030: The look is one theme, in `src/ui/theme.ts`](#0030)
+- [0037: New Puzzles start from SMILES, read by our own code](#0037)
 
 ### Testing and publishing
 
@@ -463,3 +464,24 @@ No Element with a valence of 1 is on the Grid. The halogens F, Cl, Br and I are 
   - One list of the hydrogens and halogens in place of the count of hydrogens, such as `["H", "H", "Cl"]`. It is one way for both, but every Puzzle and every use of the hydrogens changes.
   - A count per halogen, such as `{ "Cl": 2 }`. It is shorter for CCl₃, but it is one more shape in the data.
 
+<a id="0037"></a>
+## 0037: New Puzzles start from SMILES, read by our own code
+
+Accepted (2026-12-04)
+
+A candidate for a new Puzzle is written as a name and a SMILES, the text form of a Molecule. `scripts/candidates.ts` reads a file of them and does the rest of the work for each: its Bonds, its layout and how alike it is to the Puzzles ([Generate.04 to Generate.08](spec/puzzle.md#generate)). Our own code reads the SMILES. It reads only the part that the game can have.
+
+- **Why:**
+  - The list should grow to about 100 Puzzles, so a batch is dozens of candidates. Writing their Bonds by hand is slow, and a Bond written wrong is easy to miss.
+  - Every chemistry database gives a Molecule's SMILES, so a candidate takes a minute to add.
+  - The game has no aromatic atoms, charges or Elements with more than one valence ([0001](#0001), [0008](#0008)). So the part to read is small: about 150 lines.
+  - The look-alike check of [0020](#0020) was a script that wasn't kept, three times over. In the tool it is code with tests.
+- **Cost:**
+  - SMILES that use aromatic atoms, such as `c1ccccc1`, can't be read. They have to be written with their double Bonds, as PubChem gives them.
+  - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
+  - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best.
+  - Two more files in `src/puzzle/` that the game doesn't use, as `generate.ts` already is.
+- **Alternatives:**
+  - A chemistry library, such as OpenChemLib in JavaScript or RDKit in Python. It reads all of SMILES and could fetch structures, but it is a large dependency for the small part we need. RDKit is also another language.
+  - Keep writing Bonds by hand, with a script that only runs the seeds. Less code, but a batch of dozens stays slow.
+  - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network and its results can change.
