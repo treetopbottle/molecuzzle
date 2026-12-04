@@ -61,3 +61,14 @@ Commits reviewed:
   - In `board-halomon.png`, "Cl" and "Br" fit inside their balls with a little room. The balls are green for Cl and dark red for Br.
   - The Br of CH₂Br at 4,2 sits at the top left, near the Cl of 3,2. They don't overlap, and each ball's line clearly goes to its own Atom.
   - `list.png`, `page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png` and `panel-solved.png` show 36 buttons and "of 36". `solution.png` shows "Puzzle 9". Nothing else changed.
+
+## Outcome
+
+1. Fixed in `13b08b6`: the narrative opens on Puzzle 9.
+2. Fixed in `13b08b6`: Idoxuridine's fact ends "builds it into its DNA, which then doesn't work".
+3. Fixed in `13b08b6`: Halomon's fact says "60 lines of human tumour cells" and "No known drug had that pattern", in two sentences. The plan's table of facts now has the facts as they are in the code.
+4. Kept: the fact is accurate, as the finding says.
+5. Kept: the commit message of `74ad423` says why the test changed in (b).
+6. Fixed in `13b08b6`: the plan says the check is a test of its own, without reduced motion. It runs with the screenshots, as `npm run check` does.
+7. Fixed in `13b08b6`: Halomon's example is tagged Board.01 and Board.02. Glucose's tag stays as it was before this plan, and the examples keep the order in which they were added.
+8. Kept: the phone tests check the Grid's size, which is what Puzzle.04 asks. The weakness was there before this step.
