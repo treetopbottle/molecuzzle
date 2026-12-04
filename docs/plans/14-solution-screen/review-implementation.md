@@ -15,3 +15,11 @@ This review looks at the plan as a whole. It doesn't repeat the findings of [rev
 3. **note**: Solution.03 says the counts and the panel are as before Show solution. No test checks those two after Back. `tests/e2e/check.spec.ts:85` checks the Board and Undo, `:162` the status line and the badge. Nothing checks the counts line, or that the panel still shows "?" and doesn't name the Molecule, the case that step 4 removed with "Panel.01, List.02 a shown solution leaves the Puzzle unsolved". The risk is low: Back doesn't render again, and Help.01's test (`tests/unit/app.test.ts:122`) checks that no new view is rendered.
 4. **note**: `docs/spec/README.md:11` still says that `src/app.ts` "has no features of its own". Decision 0035 (`docs/decisions.md:429`) now says that the Glue carries out Help and that its tests are in `app.test.ts`, as for GlobalProgress.05. The outcome of finding 7 of review-decisions.md fixed 0035 but not this line, so the two disagree.
 5. **note**: `Game.done()` and `View.done` (`src/puzzle/api.ts:75`, `src/puzzle/game.ts:68`, `src/ui/api.ts:74`) now mean the same as a status of solved. They were there because a shown solution also counted as done. The Design keeps `done()` on purpose, so nothing is wrong, but a later cleanup could let the panel read `status` and drop `View.done`.
+
+## Outcome
+
+1. Fixed in 59c2a9b: the test clicks `#solutionCard button[data-open]`, and fails when the solution view's click listener is removed.
+2. Kept: the user asked to fix findings 1 and 5 only. The unit test covers the call to `scrollTo`.
+3. Kept: the user asked to fix findings 1 and 5 only. Back doesn't render again, and Help.01's test checks that no new view is rendered.
+4. Kept for now: the clash comes from 0035's wording, "the Glue carries it out". Help holds because nothing changes the game, and the Glue is only where it could break. Whether to reword 0035 or move Help to `ui.md` is the user's choice.
+5. Fixed in 3c9d2d3: `Game.done()` and `View.done` are gone, and the panel reads `status`.
