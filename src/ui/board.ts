@@ -1,6 +1,7 @@
 // The Board: draws a game's Atoms and Slots as SVG, and turns
 // clicks and keys on a Slot into onChange(slot, +1 or -1). It also draws the
-// solution of a Puzzle, with no Grid points or empty Slots, which can't be clicked.
+// solution of a Puzzle. That drawing has no Grid points or empty Slots, and it
+// can't be clicked.
 import type { BoardModel } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 

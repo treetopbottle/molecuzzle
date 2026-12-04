@@ -88,7 +88,7 @@ test("GlobalProgress.01 a Puzzle not yet solved isn't marked", () => {
   expect(store.saved.puzzles).toEqual({});
 });
 
-test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, and the UI shows the result", () => {
+test("Input.01, Input.03 changes, Undo and Reset go to the game, the UI shows the result, and Show solution goes to the UI", () => {
   const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
   ui.handlers.onChange(1, 1); // CH₃─C
   expect(ui.said.at(-1)).toEqual({ changed: true });

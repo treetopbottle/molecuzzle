@@ -186,7 +186,7 @@ Each step also changes the tests that its change breaks, so `npm run check` pass
      - `tests/unit/puzzle/game.test.ts`: the tests that call `showSolution` or read `revealed` (`:29`, `:57`, `:103`, `:241`, `:261`, `:372` to `:445`) become: Bond.10 on a solved Puzzle Progress, and Bond.11 and Puzzle.01 from `createGame(p, { bonds: p.solution })`. The rest go, as Help.01 and Help.02 are tested in `app.test.ts`.
      - `tests/unit/puzzle/puzzles.test.ts:85`: the solution that the solver finds is the order of `createGame(p, { bonds: p.solution })`.
      - `tests/unit/ui/messages.test.ts:15` (no `revealed`, Messages.01) and `tests/unit/ui/ui.test.ts:174` to `:195` (Panel.02 and Panel.03 without a shown solution). `tests/unit/draw.test.ts:10` makes the solution with `createGame`.
-     - `check.spec.ts:54`: the status line is green when solved (Messages.01).
+     - `check.spec.ts:54`: the status line is green when solved (Messages.01). Step 3 already did this, as the test would fail after it.
      - The other tests of Panel.02 and Panel.03 stay, as their rules only lose a case.
    - (b) Implementation: `puzzle/api.ts`, `game.ts`, `ui/messages.ts`, `ui/ui.ts`, `ui/api.ts` and `app.ts`'s `keep()` as in the Design.
 5. **Finish.** No rule ids. `docs/architecture.md` as in the Design. `Status: Done` in the plan and the table.

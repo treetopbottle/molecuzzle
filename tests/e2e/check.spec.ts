@@ -164,7 +164,7 @@ test("Help.01, Help.02, Solution.03 Serine: after the solution, back on the Boar
   await back(page).click();
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  await build(page, { ...PUZZLES[7], solution: PUZZLES[7].solution.slice(1) }); // NH₂─CH is there already
+  await build(page, { ...PUZZLES[7], solution: PUZZLES[7].solution.filter(([a, b]) => !(a === 0 && b === 2)) }); // NH₂─CH is there already
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
   await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
