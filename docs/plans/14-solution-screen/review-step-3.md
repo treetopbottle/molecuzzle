@@ -69,3 +69,13 @@ Everything else matches the plan's Design and the spec rules of step 3:
   - `.panel, .card` is now one rule.
   - The pulse guard is gone, and the test has a comment that explains why the drawing doesn't pulse.
 - No interfaces changed beyond the ones step 3 names. Storage, `scripts/` and `prototypes/` are unchanged. The step needs no new decision.
+
+## Outcome
+
+1. Kept: step 4 removes `revealed`, as the plan says.
+2. Fixed in cb3133c: step 4's list says that step 3 already did this.
+3. Fixed in cb3133c: the title says that Show solution goes to the UI.
+4. Kept: these tests check rules of the spec that already held.
+5. Fixed in cb3133c: the comment is wrapped again.
+6. Fixed in cb3133c: the check.spec test leaves out the Bond it made, by its Atoms, as the narrative test does.
+7. Fixed in cb3133c: the comment is split into sentences.
