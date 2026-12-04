@@ -5,11 +5,7 @@ import type { Game, Puzzle } from "../../src/puzzle/api.ts";
 import { draw } from "../helpers/draw.ts";
 import { puzzle } from "../helpers/puzzles.ts";
 
-const solved = (puzzle: Puzzle): Game => {
-  const game = createGame(puzzle);
-  game.showSolution();
-  return game;
-};
+const solved = (puzzle: Puzzle): Game => createGame(puzzle, { bonds: puzzle.solution });
 
 test("Atoms by their labels as in a formula, every point as wide as the longest: Glycine, with no Bonds and solved", () => {
   const glycine = puzzle("glycine");

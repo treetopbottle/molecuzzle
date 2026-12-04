@@ -26,8 +26,7 @@ CH₃·C
     ·
     OH
 `);
-    game.showSolution();
-    expect(draw(game)).toBe(`
+    expect(draw(createGame(puzzle("acetic-acid"), { bonds: puzzle("acetic-acid").solution }))).toBe(`
     O
     ║
 CH₃─C
@@ -52,16 +51,6 @@ N
     expect(game.undo()).toBe(true);
     expect(game.bonds()).toEqual([]);
     expect(game.undo()).toBe(false);
-  });
-
-  test("Puzzle.03 it never starts with the solution shown", () => {
-    const game = createGame(puzzle("serine"));
-    click(game, "1,1", "2,1");
-    game.showSolution();
-    game.undo();
-    expect(game.revealed).toBe(true);
-    const again = createGame(puzzle("serine"), game.saved() ?? undefined);
-    expect(again.revealed).toBe(false);
   });
 
   test("Bond.08, Bond.10 a solved Puzzle Progress starts with nothing to undo", () => {
@@ -100,7 +89,7 @@ describe("Hydrogens", () => {
     click(game, "2,1", "2,2");
     while (game.undo());
     expect(needs()).toEqual([2, 1, 4, 1]);
-    game.showSolution();
+    build(game);
     expect(needs()).toEqual([0, 0, 0, 0]);
     game.reset();
     expect(needs()).toEqual([2, 1, 4, 1]);
@@ -238,16 +227,17 @@ CH₃─C
     expect(game.status()).toEqual({ kind: "empty" });
   });
 
-  test("Bond.10 while the solution is shown, changes don't change Bonds, and Undo and Reset work", () => {
-    const game = createGame(puzzle("acetonitrile"));
-    click(game, "1,1", "2,1");
-    game.showSolution();
+  test("Bond.10 a Puzzle Progress that starts solved can't be changed, has nothing to undo, and Reset works", () => {
+    const acetonitrile = puzzle("acetonitrile");
+    const game = createGame(acetonitrile, { bonds: acetonitrile.solution });
+    expect(game.status()).toEqual({ kind: "solved" });
+    expect(game.done()).toBe(true);
     expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: false });
-    expect(game.undo()).toBe(true);
-    expect(game.bonds()).toEqual([[0, 1, 1]]);
-    game.showSolution();
+    expect(game.undo()).toBe(false);
+    expect(game.bonds()).toEqual(acetonitrile.solution);
     expect(game.reset()).toBe(true);
     expect(game.status()).toEqual({ kind: "empty" });
+    expect(game.done()).toBe(false);
   });
 
   test("Bond.11 Acetonitrile, with CH₃ 1,1 to C 2,1, has the Bonds [[0, 1, 1]]", () => {
@@ -258,9 +248,9 @@ CH₃─C
     expect(schemaErrors("bonds.schema.json", game.bonds())).toEqual([]);
   });
 
-  test.each(PUZZLES)("Bond.11 after Show solution, the Bonds of $name are its solution", p => {
-    const game = createGame(p);
-    game.showSolution();
+  test.each(PUZZLES)("Bond.11 with the Bonds of its solution, $name gives them back in order, and is solved", p => {
+    const game = createGame(p, { bonds: p.solution });
+    expect(game.status()).toEqual({ kind: "solved" });
     const bonds = game.bonds();
     expect(schemaErrors("bonds.schema.json", bonds)).toEqual([]);
     expect(bonds.every(([a, b]) => a < b)).toBe(true);
@@ -369,80 +359,4 @@ describe("Saved", () => {
     expect(again.saved()).toEqual(game.saved());
   });
 
-  test("Help.01 saved() leaves out that the solution counts as shown, also after Undo", () => {
-    const game = createGame(puzzle("serine"));
-    click(game, "1,1", "2,1");
-    game.showSolution();
-    expect(game.revealed).toBe(true);
-    expect(game.saved()).toEqual({ bonds: puzzle("serine").solution, undo: [[], [[0, 2, 1]]] });
-    game.undo();
-    expect(game.revealed).toBe(true);
-    expect(game.saved()).toEqual({ bonds: [[0, 2, 1]], undo: [[]] });
-  });
-});
-
-describe("Help", () => {
-  test("Help.01, Help.02 Serine: with the solution shown the status is revealed; reset and built, it is solved", () => {
-    const game = createGame(puzzle("serine"));
-    game.showSolution();
-    expect(game.status()).toEqual({ kind: "revealed" });
-    game.reset();
-    build(game);
-    expect(game.status()).toEqual({ kind: "solved" });
-  });
-
-  test("Help.01 show solution bonds the solution, marked as revealed, and Undo goes back to the Puzzle Progress before it", () => {
-    const game = createGame(puzzle("serine"));
-    click(game, "1,1", "2,1");
-    game.showSolution();
-    expect(game.status()).toEqual({ kind: "revealed" });
-    expect(draw(game)).toBe(`
-NH₂·OH
-│   │
-CH──CH₂
-│   ·
-C───OH
-║
-O
-`);
-    game.undo();
-    expect(draw(game)).toBe(`
-NH₂·OH
-│   ·
-CH··CH₂
-·   ·
-C···OH
-·
-O
-`);
-    expect(game.status()).toEqual({ kind: "open" });
-  });
-
-  test("Help.02 once the Puzzle Progress has no Bonds again, building it counts as solved", () => {
-    const game = createGame(puzzle("acetonitrile"));
-    click(game, "1,1", "2,1");
-    game.showSolution();
-    game.undo(); // back to one Bond: still revealed
-    click(game, "2,1", "3,1", 3);
-    expect(game.status().kind).toBe("revealed");
-    game.reset();
-    build(game);
-    expect(game.status().kind).toBe("solved");
-  });
-
-  test("Help.01 once Undo goes back to no Bonds, the solution doesn't count as shown", () => {
-    const game = createGame(puzzle("acetic-acid"));
-    game.showSolution();
-    game.undo();
-    expect(game.revealed).toBe(false);
-    build(game);
-    expect(game.status()).toEqual({ kind: "solved" });
-  });
-
-  test("Help.01 showing the solution of a Puzzle Progress already solved keeps it solved", () => {
-    const game = createGame(puzzle("acetonitrile"));
-    build(game);
-    game.showSolution();
-    expect(game.status().kind).toBe("solved");
-  });
 });

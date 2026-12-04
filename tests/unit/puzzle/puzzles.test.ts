@@ -81,9 +81,7 @@ describe("Puzzle.01 the puzzles", () => {
     test("has exactly one solution, with its hydrogens, the one it shows", () => {
       const solutions = solve(atoms, 2);
       expect(solutions).toHaveLength(1);
-      const game = createGame(p);
-      game.showSolution();
-      expect(game.order).toEqual(solutions[0]);
+      expect(createGame(p, { bonds: p.solution }).order).toEqual(solutions[0]);
     });
   });
 

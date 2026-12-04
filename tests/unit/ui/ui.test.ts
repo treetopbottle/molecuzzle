@@ -171,9 +171,9 @@ test("Board.05 the line is the same when the Puzzle is solved", () => {
   const game = createGame(PUZZLES[1]);
   const ui = createUi(document, handlers, { confirm: () => true });
   ui.open(game);
-  game.showSolution();
+  build(game);
   ui.render(view(1, game));
-  expect(game.status().kind).toBe("revealed");
+  expect(game.status().kind).toBe("solved");
   expect(one(document, "#counts").textContent).toBe("Bonds 4 of 4");
   expect(document.querySelector("#counts .warn")).toBeNull();
 });
@@ -182,18 +182,10 @@ test("Panel.01, Panel.03 ‹, › and Next puzzle → open their Puzzle", () => 
   const { ui, game } = show(1);
   button("Previous puzzle").click();
   button("Next puzzle").click();
-  game.showSolution();
+  build(game);
   ui.render(view(1, game));
   button("Next puzzle →").click();
   expect(handlers.onOpen.mock.calls).toEqual([[0], [2], [2]]);
-});
-
-test("Panel.01, List.02 a shown solution leaves the Puzzle unsolved", () => {
-  const { ui, game } = show(6); // 1,4-Benzoquinone
-  game.showSolution();
-  ui.render(view(7, game));
-  expect(one(document, "nav").textContent).toContain("Unsolved");
-  expect(one(document, "header").textContent).toContain("Solved 0 of 30");
 });
 
 test("List.01, List.02 a button per Puzzle opens it, and the header shows the score", () => {
