@@ -274,7 +274,10 @@ describe("Solution", () => {
 
   test("Solution.04 Next puzzle → goes to onOpen, and open shows the play view with focus on Show solution", () => {
     const { ui } = solution();
-    button("Next puzzle →").click();
+    // The card's own button: the panel's hidden one comes first on the page.
+    const card = one(document, "#solutionCard button[data-open]");
+    expect(card.textContent).toBe("Next puzzle →");
+    card.click();
     expect(handlers.onOpen).toHaveBeenCalledWith(8);
     const next = createGame(PUZZLES[8]);
     ui.open(next);
