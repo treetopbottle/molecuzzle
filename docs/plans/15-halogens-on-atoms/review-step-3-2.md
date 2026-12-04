@@ -32,3 +32,7 @@ I ran the checks in my own `git worktree` at 50e9c44, with the main checkout's `
    - Possible fix: "An Atom's hydrogens and halogens, for its name: …". The comment above `smallOf` (line 17) already says it plainly: "What is bonded to an Atom from the start".
 
 No other findings. Every finding from round 1 is dealt with, and the fixes add nothing wrong.
+
+## Outcome
+
+1. Fixed in `f3b2073`: "An Atom's hydrogens and halogens, for its name". The commit subject of `50e9c44` stays, as commits aren't rewritten.
