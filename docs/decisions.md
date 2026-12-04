@@ -378,7 +378,7 @@ Every colour of the page, its font and its corners are in one theme object in `s
 <a id="0031"></a>
 ## 0031: A shown solution isn't saved
 
-Accepted (2026-12-04). Superseded by [0035](#0035).
+Accepted (2026-12-04). Partly superseded by [0035](#0035): Show solution no longer changes the Puzzle Progress, so there is no rule on what is saved while the solution shows. Global Progress still has no field `revealed`, and the key stays `molecuzzle-v6`.
 
 Global Progress no longer keeps whether a Puzzle's solution was shown. While the solution counts as shown ([Help.01](spec/puzzle.md#help)), the game saves nothing for that Puzzle, so what it saved before Show solution stays ([GlobalProgress.05](spec/storage.md#global-progress)). After a reload, or after the Player comes back from another Puzzle, the Puzzle is as it was before Show solution.
 
@@ -424,17 +424,21 @@ Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unl
 
 Accepted (2026-12-04)
 
-Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). Show solution no longer asks first. The solution view is not an entry in the browser's history. This replaces [0004](#0004) and [0031](#0031).
+Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). Show solution no longer asks first. The solution view is not an entry in the browser's history ([Solution.06](spec/ui.md#solution)). This replaces [0004](#0004) and the rule of [0031](#0031) on what is saved while the solution shows. Global Progress and its key `molecuzzle-v6` stay as they are. A shown solution was never saved, so every saved entry still means the same ([0016](#0016)).
 
-- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go. Show solution needs no question, because it no longer changes the Board, and going back takes one click. The view stays out of the browser's history because the page has no addresses yet, and a reload would then have to open the view or remove the address.
+Help stays in the Puzzle's spec, because it is a rule of the game. The Glue carries it out by leaving the game alone, so its tests are in `app.test.ts`, as for [GlobalProgress.05](spec/storage.md#global-progress).
+
+- **Why:** a stuck Player can look at the answer while their Board stays as it is, with nothing to undo. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go. Show solution changes nothing on the Board, so it needs no question. Going back takes one click. The view stays out of the browser's history, because an entry there has to be kept in step by every way back.
 - **Cost:**
-  - ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. Before, a Reset or a reload after Show solution allowed that too ([0031](#0031)), so little is lost.
+  - ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. A Reset or a reload after Show solution allowed that before too ([0031](#0031)). So little is lost.
+  - The Player can't see the solution and their own Board at the same time. To fix their Board, they go back and forth between the two views.
   - The page gets a second view to build and test.
   - A stray click on Show solution shows the solution at once, so the Player sees the answer without meaning to.
-  - On a phone, the back gesture on the solution view leaves the game instead of going back to the Board. The Board is saved, so opening the game again shows it.
+  - The browser's Back on the solution view leaves the game instead of going back to the Board. This is also true of the back gesture on a phone. The Board is saved, so opening the game again shows it.
 - **Alternatives:**
-  - Keep the mark of [0004](#0004) until the Player resets. A copied solution then stays `revealed`. But a peek at an empty Board needs its own rule, and Reset must then work on an empty Board.
+  - Keep the status `revealed` until the Player resets. A copied solution then isn't marked solved. But a peek at an empty Board needs its own rule, and Reset must then work on an empty Board.
+  - A lasting mark that the solution was seen, such as a chip "Solution shown". It is one more thing to show and store. It also stays on a Puzzle that the Player solved later.
   - Keep the solution on the Board, as before. It replaces the Player's work until they Undo.
   - Show the solution in a dialog over the Board. It leaves less room for the drawing and the fact on a phone.
   - Keep the question "Show the solution?". It guards against a stray click, but it is one more step for a peek that changes nothing.
-  - Give the solution view an entry in the browser's history, so the back gesture goes back to the Board. That needs an address for the view and a rule for a reload on it.
+  - Give the solution view an entry in the browser's history, with the same address or a hash such as `#solution`. Then Back goes back to the Board. But "← Back to my board", Escape and "Next puzzle →" must then keep the history in step. After a reload on the view, an extra entry stays, and Back seems to do nothing.

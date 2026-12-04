@@ -233,7 +233,7 @@ Then Puzzle 13 opens
 - Back (Solution.03): "← Back to my board" and Escape show the play view again. The Board, the status line, the counts and the panel are as before Show solution ([Help.01](puzzle.md#help)). The Board doesn't pulse again. Focus goes to Show solution.
 - Next (Solution.04): "Next puzzle →" opens the next Puzzle on the play view, where it was left ([Page.02](#page)). Focus goes to Show solution.
 - Focus (Solution.05): When the solution view opens, the page scrolls to the top and focus goes to "← Back to my board".
-- Reload (Solution.06): The solution view isn't saved. After a reload the page shows the play view ([Page.02](#page)).
+- Reload (Solution.06): The solution view isn't saved. After a reload the page shows the play view ([Page.02](#page)). The solution view has no entry in the browser's history. So the browser's Back leaves the page, as it does on the play view.
 
 Example (Solution.01, Solution.02): the solution view of Puzzle 8, Serine.
 

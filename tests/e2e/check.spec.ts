@@ -140,7 +140,9 @@ test("Solution.04, Solution.06 a reload shows the play view, Next puzzle → ope
   await openPuzzle(page, 2);
   await clickBond(page, "2,1", "2,2");
   await openPuzzle(page, 1);
+  const entries = await page.evaluate(() => history.length);
   await showSolution(page);
+  expect(await page.evaluate(() => history.length)).toBe(entries); // no entry in the browser's history
   await page.reload();
   await expect(page.locator("#play")).toBeVisible();
   await expect(page.locator("#solution")).toBeHidden();
