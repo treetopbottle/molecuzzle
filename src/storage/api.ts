@@ -4,10 +4,9 @@
 /** A Bond: the indexes of its two Atoms, and its order. */
 export type Bond = [number, number, 1 | 2 | 3];
 
-/** A Puzzle's entry in puzzleProgress: its Bonds, whether its solution was shown, and the Bonds to go back to with Undo, oldest first. */
+/** A Puzzle's entry in puzzleProgress: its Bonds, and the Bonds to go back to with Undo, oldest first. */
 export interface PuzzleProgressEntry {
   bonds: Bond[];
-  revealed: boolean;
   undo: Bond[][];
 }
 

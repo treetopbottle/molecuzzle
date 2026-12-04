@@ -19,10 +19,9 @@ export interface Puzzle {
   solution: Bonds;
 }
 
-/** Where a Puzzle was left: its Bonds, whether its solution was shown, and the Bonds to go back to with Undo, oldest first. */
+/** Where a Puzzle was left: its Bonds, and the Bonds to go back to with Undo, oldest first. */
 export interface Saved {
   bonds: Bonds;
-  revealed: boolean;
   undo: Bonds[];
 }
 
@@ -71,6 +70,8 @@ export interface Game {
   /** Each Slot's Bond order, 0 for none. */
   readonly order: number[];
   readonly canUndo: boolean;
+  /** Whether the solution counts as shown (Help.01). saved() leaves it out. */
+  readonly revealed: boolean;
   /** What Atom i still needs: below 0 when it has too many Bonds. */
   remaining(i: number): number;
   bondBudget: number;

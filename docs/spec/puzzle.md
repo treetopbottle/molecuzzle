@@ -12,7 +12,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
   - has each Atom at its own point on the Grid
   - has exactly one solution, its `solution` ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.
-- Go on (Puzzle.03): A Puzzle can also start where the Player left it. It then starts with its saved [Bonds](schemas.md#bonds), its undo history, and whether the solution was shown ([Help.01](#help)). If its Bonds or any in its undo history can't be on its Grid, it starts with no Bonds, nothing to undo and the solution not shown. Bonds can't be on the Grid if:
+- Go on (Puzzle.03): A Puzzle can also start where the Player left it. It then starts with its saved [Bonds](schemas.md#bonds) and its undo history. If its Bonds or any in its undo history can't be on its Grid, it starts with no Bonds and nothing to undo. Bonds can't be on the Grid if:
   - a Bond isn't in a Slot
   - a pair of Atoms is bonded twice
   - Bonds cross
@@ -406,7 +406,7 @@ Then the status is solved
 
 ### Help
 
-- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved.
+- Show solution (Help.01): Show solution changes the Puzzle Progress into the solution. From then on the solution counts as shown, until the Puzzle Progress has no Bonds again. If Undo goes back to before Show solution and there are still Bonds, the solution still counts as shown. While the solution counts as shown, a Puzzle Progress with every Atom complete and in one piece has the status `revealed` instead of solved. The Puzzle isn't solved then ([decision 0004](../decisions.md#0004)). If the Puzzle Progress is already solved when the Player uses Show solution, the status stays solved. Whether the solution counts as shown isn't saved ([GlobalProgress.05](storage.md#global-progress)).
 - Retry (Help.02): Once the Puzzle Progress has no Bonds again, building the Molecule solves the Puzzle as usual.
 
 Example (Help.01, Help.02):

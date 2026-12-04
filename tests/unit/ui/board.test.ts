@@ -185,7 +185,7 @@ describe("Board", () => {
     build(first);
     board.render();
     expect(classes()).toEqual(["solved", "pulse"]);
-    const solved = createGame(aceticAcid, { bonds: aceticAcid.solution, revealed: false, undo: [] });
+    const solved = createGame(aceticAcid, { bonds: aceticAcid.solution, undo: [] });
     const again = createBoard(svg, solved, { onChange() {} });
     expect(classes()).toEqual(["solved"]);
     again.render();

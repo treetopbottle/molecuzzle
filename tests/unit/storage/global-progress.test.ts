@@ -28,15 +28,15 @@ describe("Global Progress", () => {
     expect(load(storage)).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetic-acid" });
   });
 
-  test("GlobalProgress.03 kept under the key molecuzzle-v5", () => {
+  test("GlobalProgress.03 kept under the key molecuzzle-v6", () => {
     const storage = memoryStorage();
     createGlobalProgressStore(storage).update(progress => markSolved(progress, "acetonitrile"));
-    expect(STORAGE_KEY).toBe("molecuzzle-v5");
-    expect(Object.keys(storage.data)).toEqual(["molecuzzle-v5"]);
+    expect(STORAGE_KEY).toBe("molecuzzle-v6");
+    expect(Object.keys(storage.data)).toEqual(["molecuzzle-v6"]);
   });
 
-  test("GlobalProgress.03 what is stored under molecuzzle-v4, the Global Progress of the previous release, isn't read", () => {
-    const storage = memoryStorage({ "molecuzzle-v4": '{"puzzles":{"acetonitrile":"solved"},"current":"glycine","boards":{"glycine":{"bonds":[[0,1,1]],"revealed":false,"undo":[[]]}}}' });
+  test("GlobalProgress.03 what is stored under molecuzzle-v5, the Global Progress of the previous release, isn't read", () => {
+    const storage = memoryStorage({ "molecuzzle-v5": '{"puzzles":{"acetonitrile":"solved"},"current":"glycine","puzzleProgress":{"glycine":{"bonds":[[0,1,1]],"revealed":false,"undo":[[]]}}}' });
     expect(load(storage)).toEqual({ puzzles: {}, current: null });
   });
 
@@ -52,13 +52,12 @@ describe("Global Progress", () => {
   });
 
   test("GlobalProgress.03, GlobalProgress.05 load keeps the Puzzle Progress of Puzzles in progress, and leaves out an entry that doesn't fit", () => {
-    const kept = { bonds: [[0, 1, 1]], revealed: false, undo: [[]] };
+    const kept = { bonds: [[0, 1, 1]], undo: [[]] };
     const puzzleProgress = {
       "acetic-acid": kept,
-      acetonitrile: { bonds: [], revealed: false, undo: Array.from({ length: 101 }, () => []) },
-      serine: { bonds: [[0, 1, 1]], revealed: "yes", undo: [] },
-      glycerol: { bonds: [[0, 1, 4]], revealed: false, undo: [] },
-      glycine: { bonds: [[0, 1, 1]], revealed: false },
+      acetonitrile: { bonds: [], undo: Array.from({ length: 101 }, () => []) },
+      glycerol: { bonds: [[0, 1, 4]], undo: [] },
+      glycine: { bonds: [[0, 1, 1]] },
     };
     const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify({ puzzles: {}, current: "glycerol", puzzleProgress }) });
     expect(load(storage)).toEqual({ puzzles: {}, current: "glycerol", puzzleProgress: { "acetic-acid": kept } });
@@ -66,13 +65,13 @@ describe("Global Progress", () => {
   });
 
   test.each([
-    ["a Bond of two numbers", { bonds: [[0, 1]], revealed: false, undo: [] }],
-    ["a Bond of four numbers", { bonds: [[0, 1, 1, 1]], revealed: false, undo: [] }],
-    ["a negative Atom", { bonds: [[-1, 1, 1]], revealed: false, undo: [] }],
-    ["an Atom that isn't a whole number", { bonds: [[0.5, 1, 1]], revealed: false, undo: [] }],
-    ["a Bond that isn't a list", { bonds: [5], revealed: false, undo: [] }],
-    ["undo Bonds that don't fit", { bonds: [], revealed: false, undo: [[[0, 1, 4]]] }],
-    ["an undo that isn't a list", { bonds: [], revealed: false, undo: "x" }],
+    ["a Bond of two numbers", { bonds: [[0, 1]], undo: [] }],
+    ["a Bond of four numbers", { bonds: [[0, 1, 1, 1]], undo: [] }],
+    ["a negative Atom", { bonds: [[-1, 1, 1]], undo: [] }],
+    ["an Atom that isn't a whole number", { bonds: [[0.5, 1, 1]], undo: [] }],
+    ["a Bond that isn't a list", { bonds: [5], undo: [] }],
+    ["undo Bonds that don't fit", { bonds: [], undo: [[[0, 1, 4]]] }],
+    ["an undo that isn't a list", { bonds: [], undo: "x" }],
     ["an entry of null", null],
     ["an entry that is a list", []],
   ])("GlobalProgress.03 an entry with %s is left out, and the rest still loads", (_, entry) => {
@@ -88,7 +87,7 @@ describe("Global Progress", () => {
   });
 
   test("GlobalProgress.03 puzzleProgress that doesn't fit, or has no entry left, is left out", () => {
-    for (const puzzleProgress of ["none", [], { acetonitrile: { bonds: "x", revealed: false, undo: [] } }])
+    for (const puzzleProgress of ["none", [], { acetonitrile: { bonds: "x", undo: [] } }])
       expect(load(memoryStorage({ [STORAGE_KEY]: JSON.stringify({ puzzles: {}, current: "acetonitrile", puzzleProgress }) })))
         .toEqual({ puzzles: {}, current: "acetonitrile" });
   });

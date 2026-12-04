@@ -1,15 +1,15 @@
 // Global Progress, kept in the browser. Works without storage: then changes are only kept in memory.
 import type { Bond, GlobalProgress, KeyValueStorage, PuzzleProgressEntry, Store } from "./api.ts";
 
-export const STORAGE_KEY = "molecuzzle-v5";
+export const STORAGE_KEY = "molecuzzle-v6";
 
 const UNDO_MAX = 100;
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 const isIndex = (x: unknown): x is number => typeof x === "number" && Number.isInteger(x) && x >= 0;
 const isBonds = (b: unknown): b is Bond[] => Array.isArray(b) &&
   b.every(bond => Array.isArray(bond) && bond.length === 3 && isIndex(bond[0]) && isIndex(bond[1]) && [1, 2, 3].includes(bond[2]));
-/** An entry of puzzleProgress, as the schema says: all three fields, of the right kinds. */
-const isEntry = (e: unknown): e is PuzzleProgressEntry => isObject(e) && isBonds(e.bonds) && typeof e.revealed === "boolean" &&
+/** An entry of puzzleProgress, as the schema says: both fields, of the right kinds. */
+const isEntry = (e: unknown): e is PuzzleProgressEntry => isObject(e) && isBonds(e.bonds) &&
   Array.isArray(e.undo) && e.undo.length <= UNDO_MAX && e.undo.every(isBonds);
 
 /**

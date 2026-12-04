@@ -24,16 +24,11 @@
         "type": "object",
         "required": [
           "bonds",
-          "revealed",
           "undo"
         ],
         "properties": {
           "bonds": {
             "$ref": "bonds.schema.json"
-          },
-          "revealed": {
-            "type": "boolean",
-            "description": "Whether the solution was shown since the Puzzle Progress last had no Bonds"
           },
           "undo": {
             "type": "array",

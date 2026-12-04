@@ -75,7 +75,7 @@ test("GlobalProgress.01 a solved Puzzle is marked solved, and the UI shows it", 
   for (let n = 0; n < 3; n++) ui.handlers.onChange(k(1, 2), 1);
   expect(store.saved).toEqual({
     puzzles: { acetonitrile: "solved" }, current: "acetonitrile",
-    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] } },
+    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] } },
   });
   expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true, progress: store.saved });
 });
@@ -105,16 +105,45 @@ test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, 
 describe("GlobalProgress.05, GlobalProgress.06", () => {
   const entry = (id: string) => (store: { saved: GlobalProgress }) => store.saved.puzzleProgress?.[id];
 
-  test("GlobalProgress.05 a change, Undo and Show solution keep the open Puzzle's Bonds, its undo history and whether the solution was shown", () => {
+  test("GlobalProgress.05 a change and Undo keep the open Puzzle's Bonds and its undo history", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid");
     ui.handlers.onChange(1, 1);
-    expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], revealed: false, undo: [[]] });
+    expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], undo: [[]] });
     ui.handlers.onChange(2, 1);
     ui.handlers.onUndo();
-    expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], revealed: false, undo: [[]] });
+    expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], undo: [[]] });
+  });
+
+  test("GlobalProgress.05 while the solution counts as shown, nothing is kept, so the Puzzle opens again as before Show solution", () => {
+    const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
+    const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
+    ui.handlers.onChange(1, 1);
     ui.handlers.onSolve();
-    expect(aceticAcid(store)).toEqual({ bonds: PUZZLES[1].solution, revealed: true, undo: [[], [[1, 2, 1]]] }); // Puzzle 2, Acetic acid
+    expect(ui.view()).toMatchObject({ status: { kind: "revealed" } });
+    expect(aceticAcid(store)).toEqual(before);
+    ui.handlers.onUndo(); // back to one Bond: the solution still counts as shown
+    ui.handlers.onChange(0, 1);
+    expect(aceticAcid(store)).toEqual(before);
+    ui.handlers.onOpen(0);
+    ui.handlers.onOpen(1);
+    expect(ui.created.at(-1)).toEqual(["acetic-acid", before]);
+    expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true });
+    expect(store.saved.puzzles).toEqual({});
+  });
+
+  test("GlobalProgress.05 Reset and Undo back to no Bonds end a shown solution, and are kept", () => {
+    const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
+    ui.handlers.onChange(1, 1);
+    ui.handlers.onSolve();
+    ui.handlers.onUndo();
+    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
+    ui.handlers.onUndo();
+    expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
+    ui.handlers.onChange(1, 1);
+    ui.handlers.onSolve();
+    ui.handlers.onReset();
+    expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   });
 
   test("GlobalProgress.05 Reset removes what was kept, and no puzzleProgress is left", () => {
@@ -127,7 +156,7 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
 
   test("GlobalProgress.06 solving keeps the solved Puzzle Progress, it opens again solved, and Reset removes it", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
-    const solved = { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] };
+    const solved = { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] };
     ui.handlers.onChange(0, 1);
     for (let n = 0; n < 3; n++) ui.handlers.onChange(1, 1);
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile", puzzleProgress: { acetonitrile: solved } });
@@ -141,12 +170,12 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
   });
 
   test("GlobalProgress.05 an entry whose Bonds can't be on the Grid is removed when its Puzzle opens", () => {
-    const { store } = start({ puzzles: {}, current: "acetonitrile", puzzleProgress: { acetonitrile: { bonds: [[0, 2, 1]], revealed: false, undo: [] } } });
+    const { store } = start({ puzzles: {}, current: "acetonitrile", puzzleProgress: { acetonitrile: { bonds: [[0, 2, 1]], undo: [] } } });
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
   });
 
   test("GlobalProgress.05 opening a Puzzle goes on where it was left, and another Puzzle's Puzzle Progress stays kept", () => {
-    const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], revealed: false, undo: [[]] };
+    const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], undo: [[]] };
     const { store, ui } = start({ puzzles: {}, current: "glycine", puzzleProgress: { "acetic-acid": kept } });
     expect(ui.created).toEqual([["glycine", undefined]]);
     ui.handlers.onOpen(1);
@@ -155,6 +184,6 @@ describe("GlobalProgress.05, GlobalProgress.06", () => {
     expect(ui.view().canUndo).toBe(true);
     ui.handlers.onOpen(0);
     ui.handlers.onChange(0, 1);
-    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": kept, acetonitrile: { bonds: [[0, 1, 1]], revealed: false, undo: [[]] } });
+    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": kept, acetonitrile: { bonds: [[0, 1, 1]], undo: [[]] } });
   });
 });

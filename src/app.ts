@@ -38,9 +38,13 @@ export function startApp({ puzzles, createGame, store, createUi }: AppDeps): voi
     return Object.keys(next).length ? { ...rest, puzzleProgress: next } : rest;
   }
 
-  /** Keeps the open Puzzle as it is now, and shows it. */
+  /**
+   * Keeps the open Puzzle as it is now, and shows it. While its solution
+   * counts as shown, nothing is kept, so what was kept before Show solution
+   * stays (GlobalProgress.05).
+   */
   function keep() {
-    progress = store.update(withEntry);
+    if (!game.revealed) progress = store.update(withEntry);
     update();
   }
 

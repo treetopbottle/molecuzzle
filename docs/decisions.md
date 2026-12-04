@@ -26,6 +26,7 @@ What the Player does and what the rules are.
 - [0024: Puzzles have loops](#0024)
 - [0025: Atoms don't show what they need, and may have too many Bonds](#0025)
 - [0027: The panel shows the open Puzzle's difficulty, as a number](#0027)
+- [0031: A shown solution isn't saved](#0031)
 
 ### Technical
 
@@ -86,7 +87,7 @@ No Puzzle is locked; the order, easiest first, only suggests a path.
 <a id="0004"></a>
 ## 0004: Show solution doesn't solve a Puzzle
 
-Accepted (2026-11-15). Partly superseded by [0015](#0015): Show solution writes the Puzzle Progress to Global Progress, but never a solved mark.
+Accepted (2026-11-15). Partly superseded by [0015](#0015): Show solution writes the Puzzle Progress to Global Progress, but never a solved mark. Since [0031](#0031) it writes nothing again.
 
 Show solution shows the answer on the Board and changes nothing in Global Progress: an unsolved Puzzle stays unsolved, until the Player clicks Reset and builds it.
 
@@ -196,7 +197,7 @@ The [UI spec](spec/ui.md) shows the page and its parts as screenshots. Playwrigh
 <a id="0015"></a>
 ## 0015: Every Puzzle in progress is kept, until it is solved or reset
 
-Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history.
+Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history. Partly superseded by [0031](#0031): whether the solution was shown isn't kept, and nothing is kept while it is shown.
 
 Global Progress keeps, for every Puzzle in progress, its Bonds, whether the solution was shown, and its undo history, after every change. Solving or resetting a Puzzle removes them, and its undo history in the game too: Reset can't be undone. Show solution now writes to Global Progress, but never a solved mark: the Global Progress of [0004](#0004) is the solved marks.
 
@@ -207,7 +208,7 @@ Global Progress keeps, for every Puzzle in progress, its Bonds, whether the solu
 <a id="0016"></a>
 ## 0016: Global Progress keeps its key while it only gains fields
 
-Accepted (2026-11-21). Partly superseded by [0017](#0017): the key also stays when a field holds more entries, as long as older builds still read each entry right. The key it named was `molecuzzle-v2`; [0023](#0023) changed the meaning of the stored Bonds, so Global Progress moved to `molecuzzle-v3`. The next release moved it to `molecuzzle-v4`, so that solved Puzzles are not remembered, and renaming its field `boards` to `puzzleProgress` (2026-11-30) to `molecuzzle-v5`: only testers had played, so they start again, and no code reads the old name.
+Accepted (2026-11-21). Partly superseded by [0017](#0017): the key also stays when a field holds more entries, as long as older builds still read each entry right. The key it named was `molecuzzle-v2`; [0023](#0023) changed the meaning of the stored Bonds, so Global Progress moved to `molecuzzle-v3`. The next release moved it to `molecuzzle-v4`, so that solved Puzzles are not remembered, and renaming its field `boards` to `puzzleProgress` (2026-11-30) to `molecuzzle-v5`: only testers had played, so they start again, and no code reads the old name. [0031](#0031) dropped the field `revealed` from each entry (2026-12-04), so it moved to `molecuzzle-v6`.
 
 Global Progress stays under its key when a change only adds an optional field to it, as `puzzleProgress`, then `boards`, did ([0015](#0015)). Only a field that changes its name, meaning or format gets a new key.
 
@@ -369,3 +370,14 @@ Every colour of the page, its font and its corners are in one theme object in `s
 - **Why:** the look can be changed in one file, and another theme is a copy of `DARK` with other values; its type is `DARK`'s, so `tsc` flags a theme that leaves out a value. The Board's balls are SVG attributes, which can't read CSS variables, so a theme in CSS alone would not hold them, and the tests read their colours from `elements.ts`.
 - **Cost:** `style.css` alone has no colours: the page shows them only once the script has run, and to read a rule's colour, look it up in the theme. A theme changes the screenshots ([0013](#0013)), which are then made again. No way to switch themes on the page yet.
 - **Alternatives:** the variables in a `:root` block of `style.css` or a `theme.css`, with the balls' colours left in `elements.ts`: plain CSS, but the look in two places. The balls drawn with CSS classes per Element, so all of the theme is CSS: every Element needs its rules, and the tests would read colours from CSS instead of `elements.ts`.
+
+<a id="0031"></a>
+## 0031: A shown solution isn't saved
+
+Accepted (2026-12-04)
+
+Global Progress no longer keeps whether a Puzzle's solution was shown. While the solution counts as shown ([Help.01](spec/puzzle.md#help)), the game saves nothing for that Puzzle, so what it saved before Show solution stays ([GlobalProgress.05](spec/storage.md#global-progress)). After a reload, or after the Player comes back from another Puzzle, the Puzzle is as it was before Show solution.
+
+- **Why:** a shown solution is a peek, not progress. Saving its Bonds without the mark would count it as solved after a reload ([0004](#0004)), and the mark was one more field to store and check.
+- **Cost:** after a reload the Player can't Undo back from the shown solution, and the Bonds made after Undo while it still counted as shown are lost. A Player who reloads can build the solution they saw and have it marked solved, but a Reset allows that too ([Help.02](spec/puzzle.md#help)). The entry changes format, so Global Progress moved to the key `molecuzzle-v6` and testers start again ([0016](#0016)).
+- **Alternatives:** keep the mark, as before: a reload keeps everything, but a field for a state that is only a peek. Remove the Puzzle's saved Puzzle Progress when the solution is shown: simpler to explain, but a peek wipes the Player's work after a reload.

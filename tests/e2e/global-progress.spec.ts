@@ -12,7 +12,7 @@ test("GlobalProgress.01, GlobalProgress.03, GlobalProgress.06 solved puzzles and
   await expect(page.getByRole("status")).toHaveText("Click a slot between two atoms to bond them.");
   expect(await storedGlobalProgress(page)).toEqual({
     puzzles: { acetonitrile: "solved" }, current: "acetic-acid",
-    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] } },
+    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] } },
   });
 });
 
@@ -41,7 +41,7 @@ test("GlobalProgress.05 a Puzzle in progress, Undo included, is kept after the b
   await openPuzzle(page, 2);
   expect(await storedGlobalProgress(page)).toEqual({
     puzzles: {}, current: "acetic-acid",
-    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1]], revealed: false, undo: [[]] } },
+    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1]], undo: [[]] } },
   });
   await page.close();
 
@@ -55,13 +55,17 @@ test("GlobalProgress.05 a Puzzle in progress, Undo included, is kept after the b
   await expect(bond(again, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
 });
 
-test("GlobalProgress.05 a shown solution is still unsolved after a reload", async ({ page }) => {
+test("GlobalProgress.05 a shown solution isn't saved: after a reload, Acetic acid is as before Show solution", async ({ page }) => {
   await start(page);
-  await openPuzzle(page, 7);
+  await openPuzzle(page, 2);
+  await bond(page, "2,1", "2,2").click();
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Show solution" }).click();
+  await expect(status(page)).toHaveText("Here is Acetic acid. Reset and build it yourself to mark it solved.");
   await page.reload();
-  await expect(status(page)).toHaveText("Here is 1,4-Benzoquinone. Reset and build it yourself to mark it solved.");
+  await expect(bond(page, "2,1", "2,2")).toHaveAccessibleName("C 2,1 to C 2,2: single bond");
+  await expect(bond(page, "1,2", "2,2")).toHaveAccessibleName("O 1,2 to C 2,2: no bond");
+  await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
   await expect(page.locator("#score")).toHaveText("Solved 0 of 30");
 });
@@ -76,8 +80,8 @@ test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is 
   await build(page, PUZZLES[0]);
   const stored = await storedGlobalProgress(page);
   expect(stored?.puzzleProgress).toEqual({
-    "acetic-acid": { bonds: [[1, 2, 1]], revealed: false, undo: [[]] },
-    acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] },
+    "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] },
+    acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] },
   });
   expect(schemaErrors("global-progress.schema.json", stored)).toEqual([]);
 });

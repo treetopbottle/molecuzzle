@@ -9,13 +9,13 @@ export const UNDO_LIMIT = 100;
 
 /**
  * A Puzzle being played. It starts with no Bonds, or where it was left:
- * { bonds, revealed, undo } as saved() gave them, of the shape the schema
- * says, as Storage checks it. If those Bonds, or any in its history, can't be
- * on the Grid, it starts with no Bonds, nothing to undo and the solution not
- * shown. A solved Puzzle Progress starts with nothing to undo, since solving ends the
- * undo history.
+ * { bonds, undo } as saved() gave them, of the shape the schema says, as
+ * Storage checks it. If those Bonds, or any in its history, can't be on the
+ * Grid, it starts with no Bonds and nothing to undo. A solved Puzzle Progress
+ * starts with nothing to undo, since solving ends the undo history. It never
+ * starts with the solution shown.
  */
-export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = false, undo: past = [] }: Partial<Saved> = {}): Game {
+export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Partial<Saved> = {}): Game {
   // An Atom's hydrogens are bonded from the start (Puzzle.07).
   const atoms = puzzle.atoms.map(([el, r, c, h]) => ({ el, r, c, h }));
   /** The Bonds an Atom takes from other Atoms: its valence minus its hydrogens. */
@@ -50,7 +50,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
     if (now && valid.length === before.length) {
       order = now;
       history = valid.slice(-UNDO_LIMIT);
-      revealed = shown === true && order.some(Boolean);
     }
   }
 
@@ -141,19 +140,20 @@ export function createGame(puzzle: Puzzle, { bonds: left, revealed: shown = fals
   const bonds = () => toBonds(order);
 
   /**
-   * Where the Puzzle was left, for createGame: { bonds, revealed, undo }, the
-   * undo history oldest first, also when it is solved. Null with no Bonds and
-   * nothing to undo.
+   * Where the Puzzle was left, for createGame: { bonds, undo }, the undo
+   * history oldest first, also when it is solved. Null with no Bonds and
+   * nothing to undo. Whether the solution counts as shown isn't part of it.
    */
   function saved(): Saved | null {
     if (!order.some(Boolean) && !history.length) return null;
-    return { bonds: bonds(), revealed, undo: history.map(toBonds) };
+    return { bonds: bonds(), undo: history.map(toBonds) };
   }
 
   return {
     puzzle, atoms, slots,
     get order() { return [...order]; },
     get canUndo() { return history.length > 0; },
+    get revealed() { return revealed; },
     remaining, bondBudget, counts, status, done, change, undo, reset, showSolution, bonds, saved,
   };
 }

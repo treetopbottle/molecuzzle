@@ -41,7 +41,7 @@ CH₃─C
   });
 
   test("Puzzle.03 Acetonitrile starts where it was left, and Undo goes back through its history", () => {
-    const game = createGame(puzzle("acetonitrile"), { bonds: [[0, 1, 1]], revealed: false, undo: [[]] });
+    const game = createGame(puzzle("acetonitrile"), { bonds: [[0, 1, 1]], undo: [[]] });
     expect(draw(game)).toBe(`
 CH₃
 │
@@ -54,25 +54,19 @@ N
     expect(game.undo()).toBe(false);
   });
 
-  test("Puzzle.03, Bond.10 it starts with the solution shown, if it was, and Undo still works", () => {
-    const serine = puzzle("serine");
-    const game = createGame(serine, { bonds: serine.solution, revealed: true, undo: [[]] });
-    expect(game.status()).toEqual({ kind: "revealed" });
-    expect(game.undo()).toBe(true);
-    expect(game.bonds()).toEqual([]);
-  });
-
-  test("Help.01 with no Bonds, the solution doesn't count as shown, also after Undo", () => {
-    const game = createGame(puzzle("acetic-acid"), { bonds: [], revealed: true, undo: [[[1, 2, 1]]] });
+  test("Puzzle.03 it never starts with the solution shown", () => {
+    const game = createGame(puzzle("serine"));
+    click(game, "1,1", "2,1");
+    game.showSolution();
     game.undo();
-    click(game, "1,2", "2,2", 2);
-    click(game, "2,2", "3,2");
-    expect(game.status()).toEqual({ kind: "solved" });
+    expect(game.revealed).toBe(true);
+    const again = createGame(puzzle("serine"), game.saved() ?? undefined);
+    expect(again.revealed).toBe(false);
   });
 
   test("Bond.08, Bond.10 a solved Puzzle Progress starts with nothing to undo", () => {
     const acetonitrile = puzzle("acetonitrile");
-    const game = createGame(acetonitrile, { bonds: acetonitrile.solution, revealed: false, undo: [[]] });
+    const game = createGame(acetonitrile, { bonds: acetonitrile.solution, undo: [[]] });
     expect(game.status()).toEqual({ kind: "solved" });
     expect(game.canUndo).toBe(false);
   });
@@ -81,8 +75,8 @@ N
     ["a Bond that isn't in a Slot, Acetonitrile's [[0, 2, 1]]", "acetonitrile", [[0, 2, 1]], [[]]],
     ["a pair of Atoms bonded twice", "acetonitrile", [[0, 1, 1], [0, 1, 1]], [[]]],
     ["such Bonds in the undo history", "acetonitrile", [[0, 1, 1]], [[], [[0, 2, 1]]]],
-  ])("Puzzle.03 with %s, it starts with no Bonds, nothing to undo and the solution not shown", (_, id, bonds, undo) => {
-    const game = createGame(puzzle(id), { bonds, revealed: true, undo });
+  ])("Puzzle.03 with %s, it starts with no Bonds and nothing to undo", (_, id, bonds, undo) => {
+    const game = createGame(puzzle(id), { bonds, undo });
     expect(game.order.some(Boolean)).toBe(false);
     expect(game.canUndo).toBe(false);
     build(game);
@@ -90,7 +84,7 @@ N
   });
 
   test("Puzzle.03 with Bonds that cross, on the Grid of the Grid.02 example, it starts with no Bonds and nothing to undo", () => {
-    const game = createGame(crossing, { bonds: [[0, 3, 1], [1, 2, 1]], revealed: true, undo: [[]] });
+    const game = createGame(crossing, { bonds: [[0, 3, 1], [1, 2, 1]], undo: [[]] });
     expect(game.saved()).toBeNull();
     expect(game.status()).toEqual({ kind: "empty" });
   });
@@ -113,14 +107,14 @@ describe("Hydrogens", () => {
   });
 
   test("Puzzle.03 a Puzzle Progress with an Atom that has too many Bonds, CH₃═C, starts where it was left", () => {
-    const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 2]], revealed: false, undo: [[]] });
+    const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 2]], undo: [[]] });
     expect(game.bonds()).toEqual([[1, 2, 2]]);
     expect(game.canUndo).toBe(true);
     expect(game.counts()).toEqual({ used: 2, bondBudget: 4, few: 3, many: 1 });
   });
 
   test("Puzzle.03 a Puzzle Progress whose Atoms have room for their Bonds next to their hydrogens starts where it was left", () => {
-    const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 1]], revealed: false, undo: [[]] }); // CH₃─C
+    const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 1]], undo: [[]] }); // CH₃─C
     expect(game.bonds()).toEqual([[1, 2, 1]]);
     expect(game.canUndo).toBe(true);
   });
@@ -338,12 +332,12 @@ OH──OH
 });
 
 describe("Saved", () => {
-  test("Puzzle.03 saved() is the Bonds, whether the solution was shown, and the undo history", () => {
+  test("Puzzle.03 saved() is the Bonds and the undo history", () => {
     const game = createGame(puzzle("acetonitrile"));
     expect(game.saved()).toBeNull();
     click(game, "1,1", "2,1");
     click(game, "2,1", "3,1");
-    expect(game.saved()).toEqual({ bonds: [[0, 1, 1], [1, 2, 1]], revealed: false, undo: [[], [[0, 1, 1]]] });
+    expect(game.saved()).toEqual({ bonds: [[0, 1, 1], [1, 2, 1]], undo: [[], [[0, 1, 1]]] });
     const again = createGame(puzzle("acetonitrile"), game.saved() ?? undefined);
     expect(again.saved()).toEqual(game.saved());
   });
@@ -358,20 +352,22 @@ describe("Saved", () => {
   test("Puzzle.03, Bond.10 saved() after solving is the solution, with nothing to undo, and starts solved", () => {
     const game = createGame(puzzle("acetonitrile"));
     build(game);
-    expect(game.saved()).toEqual({ bonds: [[0, 1, 1], [1, 2, 3]], revealed: false, undo: [] });
+    expect(game.saved()).toEqual({ bonds: [[0, 1, 1], [1, 2, 3]], undo: [] });
     const again = createGame(puzzle("acetonitrile"), game.saved() ?? undefined);
     expect(again.status()).toEqual({ kind: "solved" });
     expect(again.canUndo).toBe(false);
     expect(again.saved()).toEqual(game.saved());
   });
 
-  test("Help.01 saved() keeps that the solution was shown, also after Undo", () => {
+  test("Help.01 saved() leaves out that the solution counts as shown, also after Undo", () => {
     const game = createGame(puzzle("serine"));
     click(game, "1,1", "2,1");
     game.showSolution();
-    expect(game.saved()).toMatchObject({ bonds: puzzle("serine").solution, revealed: true });
+    expect(game.revealed).toBe(true);
+    expect(game.saved()).toEqual({ bonds: puzzle("serine").solution, undo: [[], [[0, 2, 1]]] });
     game.undo();
-    expect(game.saved()).toEqual({ bonds: [[0, 2, 1]], revealed: true, undo: [[]] });
+    expect(game.revealed).toBe(true);
+    expect(game.saved()).toEqual({ bonds: [[0, 2, 1]], undo: [[]] });
   });
 });
 
@@ -422,6 +418,15 @@ O
     game.reset();
     build(game);
     expect(game.status().kind).toBe("solved");
+  });
+
+  test("Help.01 once Undo goes back to no Bonds, the solution doesn't count as shown", () => {
+    const game = createGame(puzzle("acetic-acid"));
+    game.showSolution();
+    game.undo();
+    expect(game.revealed).toBe(false);
+    build(game);
+    expect(game.status()).toEqual({ kind: "solved" });
   });
 
   test("Help.01 showing the solution of a Puzzle Progress already solved keeps it solved", () => {
