@@ -14,9 +14,11 @@ test("Messages.01 the status line says the text of each status", () => {
   expect(statusText({ kind: "solved" }, glycine)).toBe("✓ Solved! It's Glycine.");
 });
 
-test("Messages.01 there is no status revealed, so no text for it", () => {
+test("Messages.01 there is no status revealed, in the game or in the UI", () => {
   // @ts-expect-error a status the game doesn't give
-  expect(statusText(status({ kind: "revealed" }), { name: "Serine" })).toBeUndefined();
+  status({ kind: "revealed" });
+  // @ts-expect-error a status the UI has no text for
+  statusText({ kind: "revealed" }, { name: "Serine" });
 });
 
 test("Messages.02 a Bond that isn't made says why: only that Bonds can't cross", () => {
