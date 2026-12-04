@@ -83,7 +83,7 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
 
 ## Steps
 
-1. **Halogens on their Atoms.** Puzzle.07, Valence.01, Puzzle.01 (its bullet on the formula); the schema.
+1. **Halogens on their Atoms.** `[DONE]` ([review](review-step-1.md), [round 2](review-step-1-2.md)) Puzzle.07, Valence.01, Puzzle.01 (its bullet on the formula), Generate.02 (its first bullet); the schema.
    - (a) Spec and tests. Puzzle.07 becomes "Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036))." Its example adds a Grid that isn't a Puzzle's: Halothane, CF₃ at 1,1 and CHBrCl at 1,2. It draws as `CF₃────CHBrCl` once bonded, as every Grid point is as wide as `CHBrCl`. Valence.01 and the text under the table of valences subtract the halogens too. The text says that H, F, Cl, Br and I are only ever on an Atom. Puzzle.01's bullet becomes "its Atoms with their hydrogens and halogens are those of its formula". This commit also changes `schemas.md`, `puzzle.schema.json` and the spec's README for the label, as they are spec. Tests:
      - `game.test.ts`: Halothane's CF₃ and CHBrCl each need 1, and one single Bond solves it.
      - `solver.test.ts`: Halothane has one solution.

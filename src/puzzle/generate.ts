@@ -38,7 +38,7 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
   let s = seed >>> 0 || 1;
   const random = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 
-  /** A label's Element, hydrogens and halogens, or null if it isn't a label of an Atom with room for a Bond. */
+  /** A label's Element, hydrogens and halogens. Null if it isn't a label of an Atom that can be on the Grid and has room for a Bond. */
   function atom(label: string): Kind | null {
     const m = label.match(/^([A-Z][a-z]?)(H([2-9])?)?((?:(?:Br|Cl|F|I)[2-9]?)*)(:[A-Za-z0-9]+)?$/);
     if (!m) return null;

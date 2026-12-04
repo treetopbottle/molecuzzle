@@ -8,7 +8,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 - Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
-  - has the Atoms of its formula with their hydrogens and halogens, and no more
+  - has Atoms that with their hydrogens and halogens are those of its formula
   - gives each Atom its own point on the Grid
   - has exactly one solution ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.

@@ -95,7 +95,7 @@ describe("Hydrogens and halogens", () => {
     expect(needs()).toEqual([2, 1, 4, 1]);
   });
 
-  test("Puzzle.07 Halothane: the C at 1,1 has 3 fluorines and the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine; each needs 1, and one single Bond solves it", () => {
+  test("Puzzle.07 Halothane: the C at 1,1 has 3 fluorines and the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine. Each needs 1, and one single Bond solves it", () => {
     const game = createGame(HALOTHANE);
     expect(game.atoms.map(a => `${a.el} ${a.h} ${a.halogens.join(",")}`)).toEqual(["C 0 F,F,F", "C 1 Br,Cl"]);
     expect(game.atoms.map((_, i) => game.remaining(i))).toEqual([1, 1]);
