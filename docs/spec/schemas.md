@@ -4,13 +4,14 @@ The formats are language-independent [JSON Schema](https://json-schema.org/)s (d
 
 ## Puzzle
 
-[puzzle.schema.json](schemas/puzzle.schema.json) describes one Puzzle, as in `src/puzzle/puzzles.ts` ([Puzzle.01](puzzle.md#puzzle)). Its `solution` is in the format of [Bonds](#bonds). Each Atom is `[element, row, column, hydrogens]`. Its hydrogens are those bonded to it from the start ([Puzzle.07](puzzle.md#puzzle)). These also hold, but the schema can't say them:
+[puzzle.schema.json](schemas/puzzle.schema.json) describes one Puzzle, as in `src/puzzle/puzzles.ts` ([Puzzle.01](puzzle.md#puzzle)). Its `solution` is in the format of [Bonds](#bonds). Each Atom is `[element, row, column, hydrogens]` or `[element, row, column, hydrogens, halogens]`. Its hydrogens and halogens are those bonded to it from the start ([Puzzle.07](puzzle.md#puzzle)). The halogens are a list such as `["Br", "Cl"]`. It is left out when the Atom has no halogens. These also hold, but the schema can't say them:
 
 - the `id`s are unique
 - every Atom is inside the Grid (row below `rows`, column below `cols`) at its own point
 - the Atoms are in reading order
-- an Atom's hydrogens leave it room for at least one Bond
-- the Atoms with their hydrogens are those of the formula
+- an Atom's halogens are in alphabetical order
+- an Atom's hydrogens and halogens leave it room for at least one Bond
+- the Atoms with their hydrogens and halogens are those of the formula
 
 Example: Puzzle 1.
 

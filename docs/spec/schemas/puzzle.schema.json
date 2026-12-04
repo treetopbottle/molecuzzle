@@ -19,10 +19,17 @@
       "items": {
         "type": "array",
         "prefixItems": [
-          { "enum": ["C", "N", "O", "S", "F", "Cl", "Br", "I"], "description": "Element" },
+          { "enum": ["C", "N", "O", "S"], "description": "Element, never one with a valence of 1" },
           { "type": "integer", "minimum": 0, "description": "Row" },
           { "type": "integer", "minimum": 0, "description": "Column" },
-          { "type": "integer", "minimum": 0, "maximum": 3, "description": "Hydrogens bonded to it from the start" }
+          { "type": "integer", "minimum": 0, "maximum": 3, "description": "Hydrogens bonded to it from the start" },
+          {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": { "enum": ["Br", "Cl", "F", "I"] },
+            "description": "Halogens bonded to it from the start, in alphabetical order; left out if it has none"
+          }
         ],
         "items": false,
         "minItems": 4

@@ -1,7 +1,7 @@
 // Draws a game's Board as text, for inline snapshots, as the spec's README
 // draws them.
 //
-//   OH··NH₂   Atoms by their label: Element, then hydrogens (C, CH₂, OH)
+//   OH··NH₂   Atoms by their label: Element, hydrogens, halogens (C, CH₂, CF₃)
 //   │   ·     Bonds: ─ │ single, ═ ║ double, ≡ ⦀ triple
 //   C───CH₂   · an empty Slot; a space where there's no Atom
 //
@@ -12,8 +12,12 @@ import type { Atom, ChangeResult, Game } from "../../src/puzzle/api.ts";
 
 const SUBSCRIPTS = "₀₁₂₃₄₅₆₇₈₉";
 
-/** An Atom as in a formula: CH₂, OH, C. */
-const label = (a: Atom): string => a.el + (a.h ? "H" + (a.h > 1 ? SUBSCRIPTS[a.h] : "") : "");
+/** A symbol and how many, as in a formula: H, H₂. */
+const count = (symbol: string, n: number): string => (n ? symbol + (n > 1 ? SUBSCRIPTS[n] : "") : "");
+
+/** An Atom as in a formula: CH₂, OH, C, CF₃, CHBrCl. Its halogens are already in alphabetical order. */
+const label = (a: Atom): string =>
+  a.el + count("H", a.h) + [...new Set(a.halogens)].map(x => count(x, a.halogens.filter(y => y === x).length)).join("");
 
 export function draw(game: Game): string {
   const { puzzle, atoms, slots } = game, order = game.order;

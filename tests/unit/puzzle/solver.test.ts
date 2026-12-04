@@ -13,6 +13,14 @@ test("finds the one way to bond Acetic acid, each Atom needing its valence minus
   expect(solve(atoms([["O", 0, 1, 0], ["C", 1, 0, 3], ["C", 1, 1, 0], ["O", 2, 1, 1]]), 5)).toEqual([[2, 1, 1]]);
 });
 
+test("finds the one way to bond Halothane, each Atom needing its valence minus its hydrogens and halogens", () => {
+  // CF₃ at 1,1 and CHBrCl at 1,2, as in the Puzzle.07 example.
+  expect(solve([
+    { el: "C", r: 0, c: 0, h: 0, halogens: ["F", "F", "F"] },
+    { el: "C", r: 0, c: 1, h: 1, halogens: ["Br", "Cl"] },
+  ], 5)).toEqual([[1]]);
+});
+
 test("finds both ways when there are two", () => {
   // Cyclobutadiene: a ring of four C, each with one H, and the double Bonds
   // on either pair of opposite sides.

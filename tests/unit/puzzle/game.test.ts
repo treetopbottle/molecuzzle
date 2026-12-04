@@ -79,7 +79,16 @@ N
   });
 });
 
-describe("Hydrogens", () => {
+// Halothane, the Grid of the Puzzle.07 example, which isn't a Puzzle's: CF₃
+// at 1,1 and CHBrCl at 1,2.
+const halothane: Puzzle = {
+  id: "halothane", name: "Halothane", formula: "C2HBrClF3", fact: "Not a Puzzle.",
+  rows: 1, cols: 2,
+  atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]],
+  solution: [[0,1,1]],
+};
+
+describe("Hydrogens and halogens", () => {
   test("Puzzle.07 Acetic acid's Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1, and no change touches them", () => {
     const game = createGame(puzzle("acetic-acid"));
     expect(game.atoms.map(a => `${a.el}${a.h}`).join(" ")).toBe("O0 C3 C0 O1");
@@ -93,6 +102,18 @@ describe("Hydrogens", () => {
     expect(needs()).toEqual([0, 0, 0, 0]);
     game.reset();
     expect(needs()).toEqual([2, 1, 4, 1]);
+  });
+
+  test("Puzzle.07 Halothane: the C at 1,1 has 3 fluorines and the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine; each needs 1, and one single Bond solves it", () => {
+    const game = createGame(halothane);
+    expect(game.atoms.map(a => `${a.el} ${a.h} ${a.halogens.join(",")}`)).toEqual(["C 0 F,F,F", "C 1 Br,Cl"]);
+    expect(game.atoms.map((_, i) => game.remaining(i))).toEqual([1, 1]);
+    expect(game.bondBudget).toBe(1);
+    click(game, "1,1", "1,2");
+    expect(draw(game)).toBe(`
+CF₃────CHBrCl
+`);
+    expect(game.status()).toEqual({ kind: "solved" });
   });
 
   test("Puzzle.03 a Puzzle Progress with an Atom that has too many Bonds, CH₃═C, starts where it was left", () => {

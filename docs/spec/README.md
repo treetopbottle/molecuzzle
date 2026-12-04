@@ -34,7 +34,7 @@ The schemas of a Puzzle, its Bonds and the stored Global Progress are in [schema
 
 The examples in the spec and the unit tests draw a Board as text.
 
-Each Atom is written as its label, the way it is written in a formula. The label is the Element followed by its hydrogens, for example C, CH₂, OH or NH₂.
+Each Atom is written as its label, the way it is written in a formula. The label is the Element, then its hydrogens and then its halogens in alphabetical order. Examples are C, CH₂, OH, NH₂, CF₃ and CHBrCl.
 
 The Slots and Bonds use these characters:
 

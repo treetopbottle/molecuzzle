@@ -8,7 +8,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 - Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
-  - contains all the Atoms of its formula and no more
+  - has the Atoms of its formula and no more, counting the hydrogens and halogens of its Atoms
   - gives each Atom its own point on the Grid
   - has exactly one solution ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.
@@ -20,7 +20,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
   An Atom with more Bonds than it needs is fine ([decision 0025](../decisions.md#0025)).
 - Size (Puzzle.04): Every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)).
 - Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
-- Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
+- Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 
 | # | Molecule | Formula | Difficulty |
@@ -110,6 +110,17 @@ Given Puzzle 2, Acetic acid
 Then its Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1
 ```
 
+Example (Puzzle.07): Halothane, a Grid that isn't a Puzzle's.
+
+```
+Given CF₃ at 1,1 and CHBrCl at 1,2
+Then the C at 1,1 has 3 fluorines, the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine, and each needs 1
+When CF₃ 1,1 to CHBrCl 1,2 is made stronger
+Then the Board is
+  CF₃────CHBrCl
+And the status is solved
+```
+
 Example (Puzzle.09):
 
 ```
@@ -172,7 +183,7 @@ Then it stops with "can't read CH3-Xx"
 | N | 3 |
 | C | 4 |
 
-H is only ever a hydrogen on an Atom ([Puzzle.07](#puzzle)). An Atom's bond count is the sum of its Bonds. A single Bond counts as 1, a double Bond as 2 and a triple Bond as 3. An Atom needs its valence, minus its hydrogens, minus its bond count. If it has too many Bonds, this number is below 0 ([Valence.01](#valence)).
+H, F, Cl, Br and I are only ever bonded to an Atom from the start ([Puzzle.07](#puzzle)). An Atom's bond count is the sum of its Bonds. A single Bond counts as 1, a double Bond as 2 and a triple Bond as 3. An Atom needs its valence minus its hydrogens, its halogens and its bond count. If it has too many Bonds, this number is below 0 ([Valence.01](#valence)).
 
 ### Grid
 
@@ -289,7 +300,7 @@ Then the Bonds are [[0, 1, 1]]
 
 ### Valence
 
-- Needs (Valence.01): Each Atom needs its Element's valence in the table above, minus its hydrogens ([Puzzle.07](#puzzle)), minus its bond count. If this is below 0, the Atom has too many Bonds.
+- Needs (Valence.01): Each Atom needs its Element's valence in the table above, minus its hydrogens and halogens ([Puzzle.07](#puzzle)) and minus its bond count. If this is below 0, the Atom has too many Bonds.
 - Complete (Valence.02): An Atom that needs none is complete.
 
 Example:

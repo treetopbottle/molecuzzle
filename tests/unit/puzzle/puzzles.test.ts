@@ -59,16 +59,17 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   describe.each(PUZZLES)("$name", p => {
-    const atoms = p.atoms.map(([el, r, c, h]) => ({ el, r, c, h }));
+    const atoms = p.atoms.map(([el, r, c, h, halogens = []]) => ({ el, r, c, h, halogens }));
 
     test("is a Puzzle, as its schema says", () => {
       expect(schemaErrors("puzzle.schema.json", p)).toEqual([]);
     });
 
-    test("Puzzle.07 gives exactly the Atoms and hydrogens of its formula, each Atom on its own grid point, in reading order, with room for a Bond", () => {
+    test("Puzzle.07 gives exactly the Atoms, hydrogens and halogens of its formula, each Atom on its own grid point, in reading order, with room for a Bond", () => {
       expect(atomCount(p)).toEqual(formulaCount(p.formula));
       expect(atoms.every(a => PUZZLE_SYMBOLS.includes(a.el) && a.r >= 0 && a.r < p.rows && a.c >= 0 && a.c < p.cols)).toBe(true);
-      expect(atoms.every(a => ELEMENTS[a.el].valence - a.h >= 1)).toBe(true);
+      expect(atoms.every(a => ELEMENTS[a.el].valence - a.h - a.halogens.length >= 1)).toBe(true);
+      expect(atoms.every(a => a.halogens.join() === [...a.halogens].sort().join())).toBe(true);
       expect(new Set(atoms.map(a => `${a.r},${a.c}`)).size).toBe(atoms.length);
       expect(atoms.every((a, i) => i === 0 || a.r > atoms[i - 1].r || (a.r === atoms[i - 1].r && a.c > atoms[i - 1].c))).toBe(true);
     });
@@ -78,7 +79,7 @@ describe("Puzzle.01 the puzzles", () => {
       expect(p.cols).toBeLessThanOrEqual(5);
     });
 
-    test("has exactly one solution, with its hydrogens, the one it shows", () => {
+    test("has exactly one solution, with its hydrogens and halogens, the one it shows", () => {
       const solutions = solve(atoms, 2);
       expect(solutions).toHaveLength(1);
       expect(createGame(p, { bonds: p.solution }).order).toEqual(solutions[0]);
@@ -91,6 +92,19 @@ describe("Puzzle.01 the puzzles", () => {
     expect([citric.name, citric.rows, citric.cols]).toEqual(["Citric acid", 6, 3]);
     expect([glcnac.name, glcnac.rows, glcnac.cols]).toEqual(["N-Acetylglucosamine", 5, 5]);
     expect([neuraminic.name, neuraminic.rows, neuraminic.cols]).toEqual(["N-Acetylneuraminic acid", 6, 5]);
+  });
+
+  test("Puzzle.07 an Atom has its halogens in a fifth field, of 1 to 3, and its Element never has a valence of 1, as the schema says", () => {
+    const halothane = {
+      id: "halothane", name: "Halothane", formula: "C2HBrClF3", fact: "Not a Puzzle.",
+      rows: 1, cols: 2, atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]], solution: [[0,1,1]],
+    };
+    expect(schemaErrors("puzzle.schema.json", halothane)).toEqual([]);
+    const withAtom = (atom: unknown[]) => ({ ...halothane, atoms: [atom, halothane.atoms[1]] });
+    expect(schemaErrors("puzzle.schema.json", withAtom(["F",0,0,0]))).not.toEqual([]);
+    expect(schemaErrors("puzzle.schema.json", withAtom(["C",0,0,0,[]]))).not.toEqual([]);
+    expect(schemaErrors("puzzle.schema.json", withAtom(["C",0,0,0,["I","I","I","I"]]))).not.toEqual([]);
+    expect(schemaErrors("puzzle.schema.json", withAtom(["C",0,0,0,["H"]]))).not.toEqual([]);
   });
 
   test("Puzzle.07 Acetic acid's Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1", () => {

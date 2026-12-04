@@ -25,6 +25,19 @@ O
 `);
 });
 
+test("Atoms with halogens, after their hydrogens: Halothane, made up, as in the Puzzle.07 example", () => {
+  const halothane: Puzzle = {
+    id: "halothane", name: "Halothane", formula: "C2HBrClF3", fact: "Not a Puzzle.",
+    rows: 1, cols: 2, atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]], solution: [[0,1,1]],
+  };
+  expect(draw(createGame(halothane))).toBe(`
+CF₃····CHBrCl
+`);
+  expect(draw(solved(halothane))).toBe(`
+CF₃────CHBrCl
+`);
+});
+
 test("a Board with no hydrogens, only one-letter symbols, is drawn one character a point: carbon dioxide, made up", () => {
   const co2: Puzzle = {
     id: "carbon-dioxide", name: "Carbon dioxide", formula: "CO2", fact: "Not a Puzzle.",
