@@ -138,18 +138,25 @@ Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
   - it can't read the Bond
   - the Bond has an Atom whose Element has a valence of 1, such as H or Cl ([Puzzle.07](#puzzle))
   - the Bond has an Atom whose Element isn't in the [table of valences](#bonding)
-  - the Bond has an Atom whose hydrogens leave it no room for a Bond
+  - the Bond has an Atom whose hydrogens and halogens leave it no room for a Bond
 
   If no try has exactly one solution that is these Bonds, the script stops with "no unique layout found". This also happens if the Bonds don't give each Atom its valence.
 - Rings (Generate.03): The script places each Atom inside the Grid, in line with its partners that are already placed. If an Atom has no place, the script goes back. This way it finds layouts of Molecules with several rings. Placing Atoms as a tree rarely closes such rings ([decision 0026](../decisions.md#0026)).
 
-Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element and then its hydrogens, such as `C`, `CH3`, `OH` or `NH2`. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
+Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
 Example (Generate.01):
 
 ```
 Given the Bonds "CH3-C C#N", 2000 tries, at most 3 by 3, seed 1
 Then it prints rows: 1, cols: 3, atoms: [["N",0,0,0],["C",0,1,0],["C",0,2,3]], solution: [[0,1,3],[1,2,1]] and difficulty 2
+```
+
+Example (Generate.01): Halothane, with halogens.
+
+```
+Given the Bonds "CF3-CHBrCl", 2000 tries, at most 3 by 3, seed 1
+Then it prints rows: 1, cols: 2, atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]], solution: [[0,1,1]] and difficulty 1
 ```
 
 Example (Generate.03):
@@ -171,6 +178,13 @@ Example (Generate.02): an Element with a valence of 1.
 ```
 Given the Bonds "Cl-CH3"
 Then it stops with "can't read Cl-CH3"
+```
+
+Example (Generate.02): halogens that leave the Atom no room for a Bond.
+
+```
+Given the Bonds "CCl4-CH3"
+Then it stops with "can't read CCl4-CH3"
 ```
 
 Example (Generate.02): an Element that the game doesn't have.

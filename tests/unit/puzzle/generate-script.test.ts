@@ -25,6 +25,15 @@ test("the script draws the layout with the Atoms' labels, every point as wide as
   ]);
 });
 
+test("Generate.01 the script prints and draws Halothane's Atoms with their halogens, every point as wide as CHBrCl", () => {
+  const { stdout, status } = run("CF3-CHBrCl", "2000", "3", "3", "1");
+  expect(status).toBe(0);
+  expect(stdout).toContain('atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]],');
+  expect(stdout.split("\n").slice(0, 1)).toEqual([
+    "  // CF₃    CHBrCl",
+  ]);
+});
+
 test("the script draws a layout with only one-letter labels, every point one character wide", () => {
   const { stdout, status } = run("O:a=O:b", "200", "3", "3", "1");
   expect(status).toBe(0);

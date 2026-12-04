@@ -11,6 +11,41 @@ test("Generate.01 finds the layout of Acetonitrile on which it is the only solut
   });
 });
 
+test("Generate.01 Halothane's labels have halogens after their hydrogens, and its Atoms have them in a fifth field", () => {
+  expect(findLayout("CF3-CHBrCl", { tries: 2000, maxRows: 3, maxCols: 3, seed: 1 })).toEqual({
+    rows: 1, cols: 2,
+    atoms: [["C", 0, 0, 0, ["F", "F", "F"]], ["C", 0, 1, 1, ["Br", "Cl"]]],
+    solution: [[0, 1, 1]],
+  });
+});
+
+test("Generate.01 the halogens of a label may be in any order, and its Atom lists them in alphabetical order: CHClBr", () => {
+  const layout = findLayout("CF3-CHClBr", { tries: 2000, maxRows: 3, maxCols: 3, seed: 1 });
+  expect(layout?.atoms.map(a => a[4])).toEqual([["F", "F", "F"], ["Br", "Cl"]]);
+});
+
+// Three of plan 15's Puzzles, with their Bonds, seed, and the same Bonds with
+// each halogen written as a hydrogen, whose labels stay apart.
+test.each([
+  ["Fluorouracil", 1,
+    "NH:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-CF:5 CF:5=CH:6 CH:6-NH:1",
+    "NH:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-CH:5f CH:5f=CH:6 CH:6-NH:1"],
+  ["Trichloroisocyanuric acid", 1,
+    "NCl:1-C:2 C:2=O:2 C:2-NCl:3 NCl:3-C:4 C:4=O:4 C:4-NCl:5 NCl:5-C:6 C:6=O:6 C:6-NCl:1",
+    "NH:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-NH:5 NH:5-C:6 C:6=O:6 C:6-NH:1"],
+  ["Halomon", 1,
+    "CH2:1=CCl:2 CCl:2-CCl:3 CCl:3-CH2Br:m CCl:3-CH2:4 CH2:4-CH2:5 CH2:5-CHBr:6 CHBr:6-CCl:7 CCl:7-CH3:8 CCl:7-CH3:m",
+    "CH2:1=CH:2 CH:2-CH:3 CH:3-CH3:mb CH:3-CH2:4 CH2:4-CH2:5 CH2:5-CH2:6 CH2:6-CH:7 CH:7-CH3:8 CH:7-CH3:m"],
+])("Generate.01 %s, at seed %i, has the layout of its Bonds with each halogen written as a hydrogen, and its halogens", (_, seed, bonds, asHydrogens) => {
+  const layout = findLayout(bonds, { seed }), plain = findLayout(asHydrogens, { seed });
+  if (!layout || !plain) throw new Error("no layout");
+  expect(layout.rows).toBe(plain.rows);
+  expect(layout.cols).toBe(plain.cols);
+  expect(layout.solution).toEqual(plain.solution);
+  expect(layout.atoms.map(([el, r, c, h, halogens = []]) => [el, r, c, h + halogens.length])).toEqual(plain.atoms);
+  expect(layout.atoms.some(a => a[4])).toBe(true);
+});
+
 test("Generate.03 finds a layout of Caffeine, with its two rings, in 200 tries: at most 6 by 5, and its one solution is these Bonds", () => {
   const layout = findLayout("N:1-C:2 C:2=O:2 C:2-N:3 N:3-C:4 C:4=C:5 C:5-C:6 C:6=O:6 C:6-N:1 C:4-N:9 N:9=CH:8 CH:8-N:7 N:7-C:5 N:1-CH3:a N:3-CH3:b N:7-CH3:c", { tries: 200, seed: 1 });
   if (!layout) throw new Error("no layout of Caffeine");
@@ -56,6 +91,10 @@ test.each([
   ["CH3-I", "I as an Element, with a valence of 1"],
   ["F-OH", "F as an Element, with a valence of 1"],
   ["CH4-C", "hydrogens that leave the Atom no room for a Bond"],
+  ["CCl4-CH3", "halogens that leave the Atom no room for a Bond"],
+  ["CH2Cl2-CH3", "hydrogens and halogens that leave the Atom no room for a Bond"],
+  ["OHF-CH3", "a hydrogen and a halogen that leave O no room for a Bond"],
+  ["CH3-CClH2", "hydrogens after its halogens"],
   ["C-OH2", "hydrogens that leave the Atom no room for a Bond, second"],
 ])("Generate.02 a Bond with %s, %s, stops it", bond => {
   expect(() => findLayout(bond)).toThrow(`can't read ${bond}`);
