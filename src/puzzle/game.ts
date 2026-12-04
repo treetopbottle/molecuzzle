@@ -58,17 +58,12 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
   // The Bonds of the solution: half of what the Atoms need together (Puzzle.09).
   const bondBudget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
 
-  /** The Bonds used, the Bond Budget, and the Atoms with too few and with too many Bonds (Valence.03). */
-  const counts = (): Counts => ({
-    used: order.reduce((t, n) => t + n, 0), bondBudget,
-    few: atoms.filter((_, i) => remaining(i) > 0).length,
-    many: atoms.filter((_, i) => remaining(i) < 0).length,
-  });
+  /** The Bonds used, counted as the Bond Budget is, and the Bond Budget (Puzzle.09). */
+  const counts = (): Counts => ({ used: order.reduce((t, n) => t + n, 0), bondBudget });
 
   function status(): Status {
-    const { few, many } = counts();
     if (!order.some(Boolean)) return { kind: "empty" };
-    if (few || many) return { kind: "open", few, many };
+    if (atoms.some((_, i) => remaining(i) !== 0)) return { kind: "open" };
     if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
     return { kind: revealed ? "revealed" : "solved" };
   }

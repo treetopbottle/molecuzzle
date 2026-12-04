@@ -91,8 +91,8 @@ test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, 
   const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
   ui.handlers.onChange(1, 1); // CH₃─C
   expect(ui.said.at(-1)).toEqual({ changed: true });
-  expect(ui.view()).toMatchObject({ status: { kind: "open", few: 3, many: 0 }, canUndo: true, hasBonds: true });
-  expect(ui.view().counts).toEqual({ used: 1, bondBudget: 4, few: 3, many: 0 }); // Board.05
+  expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true, hasBonds: true });
+  expect(ui.view().counts).toEqual({ used: 1, bondBudget: 4 }); // Board.05
   ui.handlers.onUndo();
   expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
   ui.handlers.onSolve();

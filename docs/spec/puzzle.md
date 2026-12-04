@@ -22,7 +22,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. Each Slot is a connection to look at. Each empty Slot is also a Bond to rule out. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
 - Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
 - Loops (Puzzle.08): Every Puzzle after the first three has at least 2 loops ([decision 0024](../decisions.md#0024)).
-- Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
+- Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
@@ -123,6 +123,8 @@ Example (Puzzle.09):
 ```
 Given Puzzle 2, Acetic acid, whose solution is C═O, CH₃─C and C─OH
 Then its Bond Budget is 2 + 1 + 1 = 4, half of 2 + 1 + 4 + 1 = 8, what its Atoms need
+When O≡C and C─OH are made
+Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 ```
 
 ### Generate
@@ -297,12 +299,6 @@ Then the Bonds are [[0, 1, 1]]
 
 - Needs (Valence.01): Each Atom needs its Element's valence in the table above, minus its hydrogens ([Puzzle.07](#puzzle)), minus its bond count. If this is below 0, the Atom has too many Bonds.
 - Complete (Valence.02): An Atom that needs none is complete.
-- Count (Valence.03): The game counts:
-  - the Atoms with too few Bonds, which need more than 0
-  - the Atoms with too many Bonds, which need less than 0
-  - the Bonds used, which is half the sum of all bond counts and also the sum of the orders of the Bonds
-
-  The UI shows only the Bonds used ([decision 0025](../decisions.md#0025)).
 
 Example:
 
@@ -313,16 +309,6 @@ When C═O is made
 Then C needs 2, and O is complete
 ```
 
-Example (Valence.03): Puzzle 2, Acetic acid, with a Bond Budget of 4 ([Puzzle.09](#puzzle)).
-
-```
-Given Puzzle 2, Acetic acid, with no Bonds
-Then 4 Atoms have too few Bonds, none has too many, and 0 Bonds are used
-When O≡C and C─OH are made
-Then O needs −1, CH₃ needs 1, and C and OH are complete
-And 1 Atom has too few Bonds, 1 has too many, and 4 Bonds are used, as many as the Bond Budget, and it isn't solved
-```
-
 ## Checking
 
 ### Check
@@ -330,7 +316,7 @@ And 1 Atom has too few Bonds, 1 has too many, and 4 Bonds are used, as many as t
 After every change to the Bonds, the status is the first of these that applies:
 
 - Empty (Check.01): There are no Bonds.
-- Open (Check.02): Some Atoms have too few or too many Bonds ([Valence.03](#valence)). The status says how many of each.
+- Open (Check.02): Some Atoms have too few or too many Bonds ([Valence.01](#valence)).
 - Pieces (Check.03): Every Atom is complete, but the Atoms are in more than one piece.
 - Solved (Check.04): Every Atom is complete and the Atoms are in one piece. The Puzzle is solved. The Bonds used are then equal to the Bond Budget ([Puzzle.09](#puzzle)).
 
@@ -340,7 +326,7 @@ Example (Check.01, Check.02):
 Given Puzzle 2, Acetic acid, with no Bonds
 Then the status is empty
 When CH₃ 2,1 to C 2,2 is bonded
-Then the status is open, with 3 Atoms with too few Bonds and none with too many
+Then the status is open
 ```
 
 Example (Check.03):

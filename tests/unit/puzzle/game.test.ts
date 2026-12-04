@@ -110,7 +110,7 @@ describe("Hydrogens", () => {
     const game = createGame(puzzle("acetic-acid"), { bonds: [[1, 2, 2]], undo: [[]] });
     expect(game.bonds()).toEqual([[1, 2, 2]]);
     expect(game.canUndo).toBe(true);
-    expect(game.counts()).toEqual({ used: 2, bondBudget: 4, few: 3, many: 1 });
+    expect(game.counts()).toEqual({ used: 2, bondBudget: 4 });
   });
 
   test("Puzzle.03 a Puzzle Progress whose Atoms have room for their Bonds next to their hydrogens starts where it was left", () => {
@@ -269,19 +269,21 @@ CH₃─C
   });
 });
 
-describe("Valence", () => {
-  test("Valence.03 Acetic acid, Bond Budget 4: no Bonds are 4 Atoms with too few; O≡C and C─OH are 1 too few, 1 too many and 4 used; more Bonds are over the Bond Budget", () => {
+describe("Bond Budget", () => {
+  test("Puzzle.09 Acetic acid, Bond Budget 4: the Bonds used count as the Bond Budget does; O≡C and C─OH use 4, and more Bonds go over it", () => {
     const game = createGame(puzzle("acetic-acid"));
-    expect(game.counts()).toEqual({ used: 0, bondBudget: 4, few: 4, many: 0 });
+    expect(game.counts()).toEqual({ used: 0, bondBudget: 4 });
     click(game, "1,2", "2,2", 3);
     click(game, "2,2", "3,2");
-    expect(game.atoms.map((_, i) => game.remaining(i))).toEqual([-1, 1, 0, 0]);
-    expect(game.counts()).toEqual({ used: 4, bondBudget: 4, few: 1, many: 1 });
+    expect(game.counts()).toEqual({ used: 4, bondBudget: 4 });
+    expect(game.status()).toEqual({ kind: "open" });
     click(game, "2,2", "3,2");
     click(game, "2,1", "2,2");
-    expect(game.counts()).toEqual({ used: 6, bondBudget: 4, few: 0, many: 3 });
+    expect(game.counts()).toEqual({ used: 6, bondBudget: 4 });
   });
+});
 
+describe("Valence", () => {
   test("Valence.01 each Element needs the Bonds of the table of valences", () => {
     const valences = Object.fromEntries(Object.entries(ELEMENTS).map(([el, e]) => [el, e.valence]));
     expect(valences).toEqual({ H: 1, F: 1, Cl: 1, Br: 1, I: 1, O: 2, S: 2, N: 3, C: 4 });
@@ -305,15 +307,15 @@ describe("Check", () => {
     const game = createGame(puzzle("acetic-acid"));
     click(game, "1,2", "2,2", 3);
     click(game, "2,2", "3,2");
-    expect(game.counts()).toEqual({ used: 4, bondBudget: 4, few: 1, many: 1 });
-    expect(game.status()).toEqual({ kind: "open", few: 1, many: 1 });
+    expect(game.counts()).toEqual({ used: 4, bondBudget: 4 });
+    expect(game.status()).toEqual({ kind: "open" });
   });
 
-  test("Check.01, Check.02 Acetic acid: empty with no Bonds; open, with 3 Atoms, after CH₃ 2,1 to C 2,2", () => {
+  test("Check.01, Check.02 Acetic acid: empty with no Bonds; open after CH₃ 2,1 to C 2,2", () => {
     const game = createGame(puzzle("acetic-acid"));
     expect(game.status()).toEqual({ kind: "empty" });
     click(game, "2,1", "2,2");
-    expect(game.status()).toEqual({ kind: "open", few: 3, many: 0 });
+    expect(game.status()).toEqual({ kind: "open" });
   });
 
   test("Check.03 Glycerol, with OH─OH built apart from the rest: pieces", () => {
@@ -413,7 +415,7 @@ C···OH
 ·
 O
 `);
-    expect(game.status()).toEqual({ kind: "open", few: 6, many: 0 });
+    expect(game.status()).toEqual({ kind: "open" });
   });
 
   test("Help.02 once the Puzzle Progress has no Bonds again, building it counts as solved", () => {

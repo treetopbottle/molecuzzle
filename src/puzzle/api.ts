@@ -40,10 +40,10 @@ export interface Slot {
   horizontal: boolean;
 }
 
-/** A Puzzle Progress's status; open has the Atoms with too few and with too many Bonds. */
+/** A Puzzle Progress's status. */
 export type Status =
   | { kind: "empty" }
-  | { kind: "open"; few: number; many: number }
+  | { kind: "open" }
   | { kind: "pieces" }
   | { kind: "solved" }
   | { kind: "revealed" };
@@ -54,12 +54,10 @@ export interface ChangeResult {
   reason?: "crossing";
 }
 
-/** The Bonds used, the Bond Budget, and the Atoms with too few and with too many Bonds. */
+/** The Bonds used, and the Bond Budget. */
 export interface Counts {
   used: number;
   bondBudget: number;
-  few: number;
-  many: number;
 }
 
 /** A Puzzle being played. */

@@ -309,7 +309,7 @@ A loop of Slots is a choice; without one, every Slot has to get a Bond to join t
 <a id="0025"></a>
 ## 0025: Atoms don't show what they need, and may have too many Bonds
 
-Accepted (2026-11-22). Amended (2026-11-22): the numbers of Atoms with too few and with too many Bonds are not shown.
+Accepted (2026-11-22). Amended (2026-11-22): the numbers of Atoms with too few and with too many Bonds are not shown. Amended (2026-12-04): the rules and the status no longer count them either, so Valence.03 is gone. A hint that marks those Atoms can use what each Atom needs ([Valence.01](spec/puzzle.md#valence)).
 
 An Atom shows no badge and doesn't glow when it is complete, and a Bond can be made on an Atom that has all its Bonds, so it has too many. A Puzzle has a Bond Budget, the Bonds of its solution, shown as the Bonds used of it; going over it only means the Puzzle isn't solved ([Board.02](spec/ui.md#board), [Board.05](spec/ui.md#board), [Bond.04](spec/puzzle.md#bond), [Puzzle.09](spec/puzzle.md#puzzle)). A key in the panel shows each Element's number of Bonds ([Panel.05](spec/ui.md#panel)).
 
