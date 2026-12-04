@@ -68,13 +68,13 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
 
 ### Board
 
-- Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey, S yellow, F light green, Cl green, Br dark red and I violet. Its hydrogens ([Puzzle.07](puzzle.md#puzzle)) are small white balls with an H. Each hydrogen is on a short thin line from the Atom. They are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens can't be clicked and don't pulse with their Atom. Each Grid point has a small dot. An Atom's ball covers its dot. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
-- Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds and hydrogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
+- Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey and S yellow. Its hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls, each on a short thin line from the Atom. A hydrogen is white with an H. A halogen has its Element's colour and symbol: F light green, Cl green, Br dark red and I violet. A halogen is a little larger than a hydrogen, so that two letters fit. They are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens and halogens can't be clicked and don't pulse with their Atom. Each Grid point has a small dot. An Atom's ball covers its dot. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
+- Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
 - Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.02](#page)) doesn't pulse either.
 - Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
-  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur, Fluorine, Chlorine, Bromine, Iodine). If the Atom has hydrogens, ", with <h> hydrogen(s)" comes after the place. The name doesn't say what the Atom needs.
+  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
 
 Example (Board.01, Board.02, Board.05): Puzzle 2, Acetic acid, with C═O.
@@ -93,6 +93,15 @@ Then the Atoms are "Oxygen 1,2", "Carbon 2,1, with 3 hydrogens", "Carbon 2,2" an
 And no Atom has a badge or glows
 And the Slots are "O 1,2 to C 2,2: double bond", "C 2,1 to C 2,2: no bond"
   and "C 2,2 to O 3,2: no bond"
+```
+
+Example (Board.01, Board.04): Halothane, the Grid of the [Puzzle.07](puzzle.md#puzzle) example, which isn't a Puzzle's.
+
+```
+Given CF₃ at 1,1 and CHBrCl at 1,2
+Then the C at 1,1 has three light green F balls, below it on the left, below it on the right and above it on the left
+And the C at 1,2 has an H below it on the left, a dark red Br below it on the right and a green Cl above it on the left
+And the Atoms are "Carbon 1,1, with 3 fluorines" and "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine"
 ```
 
 Example (Board.05): Puzzle 2, Acetic acid, with a Bond Budget of 4.
@@ -179,9 +188,9 @@ Then the message is "Bonds can't cross."
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
-  - The rule on valence points to the key: "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count."
+  - The rule on valence points to the key: "Each atom needs exactly its number of bonds, as in the key below. The small atoms beside it are already bonded and count."
   - The rule after it is on the counts: "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved."
-- Key (Panel.05): After the rule on valence is a key of the Elements that the Puzzles use: C, N, O and S. Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
+- Key (Panel.05): After the rule on valence is a key of the Elements on the Grid: C, N, O and S. Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
 
 Example (Panel.01, Panel.02, Panel.04, Panel.05): Puzzle 2, unsolved.
 
@@ -229,7 +238,7 @@ Then Puzzle 13 opens
   - a card with "Puzzle <n> · Difficulty <d>", the Molecule's name, its formula with subscripts, its fact, the line "Your board is kept as you left it." and the buttons "← Back to my board" and "Next puzzle →"
 
   The last Puzzle doesn't have "Next puzzle →". If the screen is wider than 820 px, the card is right of the drawing. Otherwise, the card is below the drawing. The page never scrolls sideways ([Layout.01](#layout)).
-- Drawing (Solution.02): The drawing of the solution has the Atoms and their hydrogens as on the Board ([Board.01](#board)), and the Bonds of the solution. It has no dots on the Grid points and no empty Slots. Nothing on it can be clicked, hovered or reached with Tab. It doesn't pulse. A screen reader says "Solution, <rows> by <cols>" for the drawing. It says each Atom as on the Board ([Board.04](#board)). It says each Bond as "<symbol> <place> to <symbol> <place>: <single, double or triple> bond".
+- Drawing (Solution.02): The drawing of the solution has the Atoms with their hydrogens and halogens as on the Board ([Board.01](#board)), and the Bonds of the solution. It has no dots on the Grid points and no empty Slots. Nothing on it can be clicked, hovered or reached with Tab. It doesn't pulse. A screen reader says "Solution, <rows> by <cols>" for the drawing. It says each Atom as on the Board ([Board.04](#board)). It says each Bond as "<symbol> <place> to <symbol> <place>: <single, double or triple> bond".
 - Back (Solution.03): "← Back to my board" and Escape show the play view again. The Board, the status line, the counts and the panel are as before Show solution ([Help.01](puzzle.md#help)). The Board doesn't pulse again. Focus goes to Show solution.
 - Next (Solution.04): "Next puzzle →" opens the next Puzzle on the play view, where it was left ([Page.02](#page)). Focus goes to Show solution.
 - Focus (Solution.05): When the solution view opens, the page scrolls to the top and focus goes to "← Back to my board".

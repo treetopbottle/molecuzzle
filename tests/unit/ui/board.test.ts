@@ -8,7 +8,7 @@ import { ELEMENTS as LOOKS } from "../../../src/ui/elements.ts";
 import { click, build } from "../../helpers/draw.ts";
 import { rgb, hue, lightness, inHue } from "../../helpers/colors.ts";
 import { attr, one } from "../../helpers/dom.ts";
-import { puzzle } from "../../helpers/puzzles.ts";
+import { HALOTHANE, puzzle } from "../../helpers/puzzles.ts";
 
 const aceticAcid = puzzle("acetic-acid");
 let svg: SVGSVGElement;
@@ -74,8 +74,8 @@ describe("Board", () => {
     expect(svg.querySelectorAll(".cell")).toHaveLength(3 * 2);
   });
 
-  /** Where each of the Board's hydrogens is: its Atom's place, and its centre in the svg. */
-  const hydrogens = () => [...svg.querySelectorAll(".hydrogen")].map(h => {
+  /** Where each of the Board's hydrogens is, or each of its halogens too: its Atom's place, and its centre in the svg. */
+  const hydrogens = (selector = ".hydrogen") => [...svg.querySelectorAll(selector)].map(h => {
     const at = (g: Element) => {
       const m = attr(g, "transform").match(/translate\(([-\d.]+),([-\d.]+)\)/);
       if (!m) throw new Error("no translate");
@@ -108,12 +108,34 @@ describe("Board", () => {
     expect(svg.querySelectorAll(".atom .fixed")).toHaveLength(4);
   });
 
-  test("Board.01 on every Puzzle, the hydrogens can't be clicked: they aren't focusable, and are outside every Slot's hit area", () => {
+  test("Board.01 Halothane: an Atom's halogens come after its hydrogens, as small balls of their Element's colour with its symbol, a little larger than a hydrogen", () => {
+    createBoard(svg, createGame(HALOTHANE), { onChange() {} });
+    const all = hydrogens(".hydrogen, .halogen");
+    expect(all.map(({ h, atom, dx, dy }) => [
+      attr(atom, "aria-label"), h.classList.contains("halogen") ? "halogen" : "hydrogen", one(h, "text").textContent, Math.sign(dx), Math.sign(dy),
+    ])).toEqual([
+      ["Carbon 1,1, with 3 fluorines", "halogen", "F", -1, 1],
+      ["Carbon 1,1, with 3 fluorines", "halogen", "F", 1, 1],
+      ["Carbon 1,1, with 3 fluorines", "halogen", "F", -1, -1],
+      ["Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine", "hydrogen", "H", -1, 1],
+      ["Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine", "halogen", "Br", 1, 1],
+      ["Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine", "halogen", "Cl", -1, -1],
+    ]);
+    for (const { h, atom } of all.filter(({ h }) => h.classList.contains("halogen"))) {
+      const ball = one(h, "circle"), symbol = one(h, "text").textContent as keyof typeof LOOKS;
+      expect(Number(ball.getAttribute("r"))).toBe(10.5);
+      expect([attr(ball, "fill"), attr(ball, "stroke"), attr(one(h, "text"), "fill")]).toEqual([LOOKS[symbol].color, LOOKS[symbol].stroke, LOOKS[symbol].text]);
+      expect(ball.classList.contains("body")).toBe(false); // it doesn't pulse with its Atom
+      expect(atom.querySelectorAll(".fixed")).toHaveLength(3);
+    }
+  });
+
+  test("Board.01 on every Puzzle, and on Halothane, the hydrogens and halogens can't be clicked: they aren't focusable, and are outside every Slot's hit area", () => {
     let checked = 0;
-    for (const p of PUZZLES) {
+    for (const p of [...PUZZLES, HALOTHANE]) {
       createBoard(svg, createGame(p), { onChange() {} });
       const hits = [...svg.querySelectorAll(".hit")].map(r => ["x", "y", "width", "height"].map(k => Number(r.getAttribute(k))));
-      for (const { h, x, y } of hydrogens()) {
+      for (const { h, x, y } of hydrogens(".hydrogen, .halogen")) {
         checked++;
         expect(h.closest("[tabindex], [role=button], .edge")).toBeNull();
         const r = Number(one(h, "circle").getAttribute("r"));
@@ -121,7 +143,7 @@ describe("Board", () => {
           expect(x + r <= hx || x - r >= hx + w || y + r <= hy || y - r >= hy + ht).toBe(true);
       }
     }
-    expect(checked).toBe(PUZZLES.reduce((n, p) => n + p.atoms.reduce((m, a) => m + a[3], 0), 0));
+    expect(checked).toBe([...PUZZLES, HALOTHANE].reduce((n, p) => n + p.atoms.reduce((m, a) => m + a[3] + (a[4]?.length ?? 0), 0), 0));
   });
 
   test("Board.04 Acetic acid with C═O: its Atoms with their hydrogens, and its Slots and Bonds", () => {
@@ -229,6 +251,13 @@ describe("Solution", () => {
     expect(svg.querySelectorAll(".hydrogen")).toHaveLength(5); // drawn as on the Board
     expect(svg.innerHTML).not.toContain("O 1,1 to N 1,2");
     expect(svg.querySelectorAll(".maybe")).toHaveLength(0);
+  });
+
+  test("Solution.02 the drawing of Halothane's solution has its Atoms with their hydrogens and halogens, as on the Board", () => {
+    createBoard(svg, createGame(HALOTHANE, { bonds: HALOTHANE.solution }), { solution: true });
+    expect(labels(".atom")).toEqual(["Carbon 1,1, with 3 fluorines", "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine"]);
+    expect([...svg.querySelectorAll(".halogen text")].map(t => t.textContent)).toEqual(["F", "F", "F", "Br", "Cl"]);
+    expect(svg.querySelectorAll(".hydrogen")).toHaveLength(1);
   });
 
   test("Solution.02 the drawing has no grid points, and nothing on it can be clicked, hovered or reached with Tab", () => {
