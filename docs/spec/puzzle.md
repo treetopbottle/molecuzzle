@@ -219,8 +219,8 @@ A change makes an empty Slot or a Bond one stronger or one weaker.
 - Stronger (Bond.02): If the Player makes a Bond stronger, a single Bond becomes double and a double Bond becomes triple.
 - Wrap (Bond.03): If the Player makes a triple Bond stronger, it is removed. The other Bonds of its Atoms don't matter.
 - Over (Bond.04): An Atom can have more Bonds than it needs. The Player can also use more Bonds than the Bond Budget ([Puzzle.09](#puzzle)). In both cases the Puzzle isn't solved ([Check.04](#check)).
-- No crossing (Bond.05): If the Player makes an empty Slot stronger that crosses a Bond, no Bond is made. The reason is `crossing`. This is the only reason that is given when a Bond isn't made.
-- Weaker (Bond.06): If the Player makes a Bond weaker, a triple Bond becomes double, a double Bond becomes single and a single Bond is removed. Making an empty Slot weaker does nothing.
+- No crossing (Bond.05): If an empty Slot crosses a Bond and the Player makes it stronger or weaker, no Bond is made. The reason is `crossing`. This is the only reason that is given when a Bond isn't made.
+- Weaker (Bond.06): If the Player makes a Bond weaker, a triple Bond becomes double, a double Bond becomes single and a single Bond is removed. If the Player makes an empty Slot weaker, its Atoms get a triple Bond. The other Bonds of its Atoms don't matter.
 - Undo (Bond.08): Undo restores the Bonds as they were before the last change. It goes back up to 100 changes in this Puzzle, counted since the Puzzle was last reset or solved. With each change past 100, the oldest one is forgotten. If there is nothing to undo, Undo does nothing.
 - Reset (Bond.09): Reset removes every Bond and the undo history. If there are no Bonds and nothing to undo, Reset does nothing ([decision 0015](../decisions.md#0015)).
 - Done (Bond.10): While the Puzzle Progress is solved or shows the solution, changes don't change Bonds. Reset still works. Undo still works while the Puzzle Progress shows the solution. Solving removes the undo history.
@@ -248,7 +248,7 @@ Example (Bond.05): the Grid of the Grid.02 example.
 
 ```
 Given a Bond CH₂ 2,1 to CH₂ 2,3
-When the Slot O 1,2 to O 3,2 is made stronger
+When the Slot O 1,2 to O 3,2 is made stronger, or weaker
 Then no Bond is made, and the reason is crossing
 ```
 
@@ -256,8 +256,8 @@ Example (Bond.06):
 
 ```
 Given Puzzle 1, with a triple Bond C 2,1 to N 3,1
-When it is made weaker, twice
-Then it is a double, then a single Bond
+When it is made weaker once, twice, three times, four times
+Then it is a double, a single and no Bond, and then a triple Bond again
 ```
 
 Example (Bond.08):

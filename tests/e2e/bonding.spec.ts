@@ -24,13 +24,13 @@ test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Gly
   await expect(bond(page, "1,1", "1,2")).toHaveAccessibleName("O 1,1 to N 1,2: single bond");
 });
 
-test("Input.01 right-click makes a Bond one weaker, and does nothing to an empty Slot", async ({ page }) => {
+test("Input.01 right-click makes a Bond one weaker, and an empty Slot a triple Bond", async ({ page }) => {
   await openPuzzle(page, 1);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
   await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: double bond");
   await clickBond(page, "1,1", "2,1", { button: "right" });
-  await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: no bond");
+  await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: triple bond");
 });
 
 test("Input.01, Input.02 Acetonitrile: three clicks, a right-click, Delete and Ctrl+Z", async ({ page }) => {

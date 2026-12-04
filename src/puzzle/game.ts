@@ -83,17 +83,17 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
   }
 
   /**
-   * Makes the Bond in Slot k one stronger (dir +1) or weaker (dir -1). Stronger
-   * past a triple Bond removes it, whatever its Atoms have. When a Bond can't
-   * be made, the reason is "crossing"; other changes that change nothing have
-   * no reason.
+   * Makes the Bond in Slot k one stronger (dir +1) or weaker (dir -1), and
+   * wraps: stronger past a triple Bond removes it, and weaker than no Bond is a
+   * triple Bond, whatever its Atoms have. When a Bond can't be made, the reason
+   * is "crossing"; other changes that change nothing have no reason.
    */
   function change(k: number, dir: 1 | -1): ChangeResult {
     if (done()) return { changed: false };
     const e = slots[k], cur = order[k];
     let next = cur + dir;
-    if (dir > 0 && next > MAX_ORDER) next = 0;
-    if (next < 0 || next === cur) return { changed: false };
+    if (next > MAX_ORDER) next = 0;
+    if (next < 0) next = MAX_ORDER;
     if (cur === 0 && slots.some((f, j) => order[j] && crosses(atoms, e, f)))
       return { changed: false, reason: "crossing" };
     const copy = [...order];

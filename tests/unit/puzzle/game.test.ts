@@ -155,10 +155,11 @@ O
     expect(orders).toEqual([2, 3, 0]);
   });
 
-  test("Bond.05 on the Grid of the Grid.02 example, with CH₂ 2,1 to CH₂ 2,3: stronger on O 1,2 to O 3,2 makes no Bond, with the reason crossing", () => {
+  test("Bond.05 on the Grid of the Grid.02 example, with CH₂ 2,1 to CH₂ 2,3: stronger or weaker on O 1,2 to O 3,2 makes no Bond, with the reason crossing", () => {
     const game = createGame(crossing);
     click(game, "2,1", "2,3");
     expect(click(game, "1,2", "3,2")).toEqual({ changed: false, reason: "crossing" });
+    expect(click(game, "1,2", "3,2", 1, -1)).toEqual({ changed: false, reason: "crossing" });
     expect(draw(game)).toBe(`
     O
     ·
@@ -168,14 +169,21 @@ CH₂─────CH₂
 `);
   });
 
-  test("Bond.06 Acetonitrile, with a triple Bond C 2,1 to N 3,1, made weaker twice is a double, then a single Bond; on an empty Slot it does nothing", () => {
+  test("Bond.06 Acetonitrile, with a triple Bond C 2,1 to N 3,1, made weaker 1 to 4 times is a double, a single, no Bond and a triple Bond", () => {
     const game = createGame(puzzle("acetonitrile"));
     click(game, "2,1", "3,1", 3);
-    click(game, "2,1", "3,1", 1, -1);
-    expect(game.bonds()).toEqual([[1, 2, 2]]);
-    click(game, "2,1", "3,1", 1, -1);
-    expect(game.bonds()).toEqual([[1, 2, 1]]);
-    expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: false });
+    const weaker = () => {
+      expect(click(game, "2,1", "3,1", 1, -1)).toEqual({ changed: true });
+      return game.bonds();
+    };
+    expect([weaker(), weaker(), weaker(), weaker()]).toEqual([[[1, 2, 2]], [[1, 2, 1]], [], [[1, 2, 3]]]);
+  });
+
+  test("Bond.06 an empty Slot made weaker is a triple Bond, whatever its Atoms have: CH₃ 1,1 to C 2,1 in Acetonitrile", () => {
+    const game = createGame(puzzle("acetonitrile"));
+    expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: true });
+    expect(game.bonds()).toEqual([[0, 1, 3]]);
+    expect(game.remaining(0)).toBe(-2);
   });
 
   test("Bond.08 Acetonitrile, C 2,1 to N 3,1 made stronger 101 times: Undo goes back 100 times, to a single Bond, and then does nothing", () => {
