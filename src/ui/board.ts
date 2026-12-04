@@ -17,7 +17,7 @@ const HYDROGENS = [[-1, 1], [1, 1], [-1, -1]], H_R = 8.5, HALOGEN_R = 10.5, H_AT
 /** What is bonded to an Atom from the start, in the order it is drawn: its hydrogens, then its halogens. */
 const smallOf = (a: BoardModel["atoms"][number]): LookSymbol[] => [...Array<LookSymbol>(a.h).fill("H"), ...a.halogens];
 
-/** The small Atoms of an Atom, for its name: "1 hydrogen, 1 bromine and 1 chlorine". */
+/** An Atom's hydrogens and halogens, for its name: "1 hydrogen, 1 bromine and 1 chlorine". */
 function countsOf(symbols: LookSymbol[]): string {
   const counts = [...new Set(symbols)].map(s => {
     const n = symbols.filter(x => x === s).length;
