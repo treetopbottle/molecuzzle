@@ -49,3 +49,15 @@ What I ran:
 - **0036 matches the code and the spec**: the schema's Element enum and fifth item, `GridSymbol` and `Halogen`, `room`, Puzzle.07 and Valence.01, Board.01's colours, the balls in `board.ts`, and no fifth field on the 30 older Puzzles.
 - **Choices of the plan that need no decision**, as each is in the spec with its reason or follows from an existing decision: the halogens after the hydrogens on the same three places, the radius of 10.5, the name format of Board.04, the generator refusing a halogen written twice, the six Puzzles (0020, 0021, 0008), and Global Progress keeping its key (0016, 0021).
 - **13b08b6, round 2 of step 4**: the narrative says "Puzzle 9" twice, Halomon's fact matches its source, the Halomon example's tag matches its test, the plan's facts match `puzzles.ts`, and `npm test` and `npm run typecheck` pass at HEAD.
+
+## Outcome
+
+All in `21aaa58` unless the line says kept.
+
+1. Fixed: "each halogen is an Atom whose one Bond is nearly always obvious".
+2. Fixed: the alternative says why the list won. It has one item per small ball in the Board's order, and the schema can't check the order of an object's keys.
+3. Fixed: 0036 has a Cost and an Alternative on the key.
+4. Fixed: 0020's header is corrected in place, in short sentences.
+5. Fixed: the four sentences of 0036 are reworded as suggested.
+6. Fixed for 0024: its header says the halogens have Puzzles again. Kept for 0022, as it is fully superseded by 0032. Kept for 0023, as 0036 extends it and doesn't change it.
+7. Fixed: Idoxuridine's fact ends in two sentences, in the code and the plan.
