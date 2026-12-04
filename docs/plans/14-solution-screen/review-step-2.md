@@ -43,3 +43,13 @@ Everything else matches the Design and the spec rules of the step:
 - `showSolution`, which removes `pulse` from `#board`, calls `scrollTo(0, 0)` and focuses with `preventScroll`.
 - Back and Escape go to `#btnSolve`. Ctrl+Z and Cmd+Z do nothing on the solution view, and `open()` shows `#play`.
 - `app.ts` only renames the handler, as step 2 says. The confirm before Show solution stays until step 3, as you noted.
+
+## Outcome
+
+1. Fixed in fdae5c6: `.bond .vis` gets the stroke of `.edge .vis`. The hover rules stay on `.edge`. Step 3's `solution.png` and an end-to-end test check that the Bonds show.
+2. Fixed in fdae5c6: the guard is gone. The test says that it holds because a Board created solved never pulses.
+3. Kept: the first two test rules that the spec only now writes down. The third is finding 2.
+4. Kept: step 3 adds its own tests of Page.01 and Solution.04.
+5. Kept: the h3 follows the h2 of the view, so the order is right within the view. The page has no h1 while the play view is hidden, which is minor.
+6. Fixed in fdae5c6: one rule `.panel, .card`.
+7. Fixed in fdae5c6: the comment says that the drawing has no Grid points or empty Slots.
