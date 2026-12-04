@@ -78,7 +78,7 @@ test("GlobalProgress.01, List.01 a solved Puzzle is marked solved, and the UI is
     puzzles: { acetonitrile: "solved" }, current: "acetonitrile",
     puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] } },
   });
-  expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true, progress: store.saved });
+  expect(ui.view()).toMatchObject({ status: { kind: "solved" }, progress: store.saved });
 });
 
 test("GlobalProgress.01 a Puzzle not yet solved isn't marked", () => {
@@ -131,7 +131,7 @@ describe("Help.01, Help.02", () => {
     ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
     SOLUTION.forEach((o, k) => { for (let n = k === 1 ? 1 : 0; n < o; n++) ui.handlers.onChange(k, 1); });
-    expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true });
+    expect(ui.view()).toMatchObject({ status: { kind: "solved" } });
     expect(store.saved.puzzles).toEqual({ serine: "solved" });
   });
 });
@@ -192,7 +192,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onOpen(1);
     ui.handlers.onOpen(0);
     expect(ui.created.at(-1)).toEqual(["acetonitrile", solved]);
-    expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true, canUndo: false, hasBonds: true });
+    expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
     expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false, progress: { puzzles: { acetonitrile: "solved" } } });

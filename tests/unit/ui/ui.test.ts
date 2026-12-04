@@ -27,7 +27,7 @@ beforeEach(() => {
 
 const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }) => ({
   puzzles: PUZZLES, index, progress, difficulty: difficulty(PUZZLES[index]),
-  status: game.status(), counts: game.counts(), done: game.done(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
+  status: game.status(), counts: game.counts(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
 });
 function show(index: number, { progress, confirm }: { progress?: GlobalProgress; confirm?: () => boolean } = {}) {
   const ui = createUi(document, handlers, { confirm: confirm ?? (() => true) });

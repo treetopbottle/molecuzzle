@@ -15,8 +15,8 @@ beforeEach(() => {
 
 // What the Glue gives: each Element's number of Bonds, in the order of the key.
 const elements: KeyElement[] = [{ symbol: "C", valence: 4 }, { symbol: "N", valence: 3 }, { symbol: "O", valence: 2 }, { symbol: "S", valence: 2 }];
-const view = (index: number, { solved = [], done = false, difficulty = 7 }: { solved?: string[]; done?: boolean; difficulty?: number } = {}) => ({
-  puzzles, index, done, elements, difficulty,
+const view = (index: number, { solved = [], status = "open", difficulty = 7 }: { solved?: string[]; status?: "open" | "solved"; difficulty?: number } = {}) => ({
+  puzzles, index, elements, difficulty, status: { kind: status },
   progress: { puzzles: Object.fromEntries(solved.map(id => [id, "solved"])), current: puzzles[index].id },
 });
 const button = (name: string) => {
@@ -57,7 +57,7 @@ test("Panel.01 under the nav, the open Puzzle's difficulty, changed in place", (
 });
 
 test("Panel.01 a solved Puzzle says so next to it", () => {
-  renderPanel(panel, view(10, { solved: ["glycine"], done: true }));
+  renderPanel(panel, view(10, { solved: ["glycine"], status: "solved" }));
   expect(nav()).toBe("‹ Puzzle 11 of 13 › ✓ Solved");
 });
 
@@ -71,7 +71,7 @@ test("Panel.02 until it is solved, a mystery molecule", () => {
 });
 
 test("Panel.03 once it is, its name, its formula with subscripts, its fact and Next puzzle", () => {
-  renderPanel(panel, view(10, { solved: ["glycine"], done: true }));
+  renderPanel(panel, view(10, { solved: ["glycine"], status: "solved" }));
   expect(one(panel, "h1").textContent).toBe("Glycine");
   expect(panel.textContent).not.toContain("Bond every atom to find out what it is.");
   expect(panel.innerHTML).toContain("C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>");
@@ -79,7 +79,7 @@ test("Panel.03 once it is, its name, its formula with subscripts, its fact and N
   expect(shown(button("Next puzzle →"))).toBe(true);
   expect(button("Next puzzle →").dataset.open).toBe("11");
 
-  renderPanel(panel, view(12, { done: true }));
+  renderPanel(panel, view(12, { status: "solved" }));
   expect(shown(button("Next puzzle →"))).toBeFalsy();
 });
 

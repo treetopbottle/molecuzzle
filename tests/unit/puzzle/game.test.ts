@@ -231,13 +231,11 @@ CH₃─C
     const acetonitrile = puzzle("acetonitrile");
     const game = createGame(acetonitrile, { bonds: acetonitrile.solution });
     expect(game.status()).toEqual({ kind: "solved" });
-    expect(game.done()).toBe(true);
     expect(click(game, "1,1", "2,1", 1, -1)).toEqual({ changed: false });
     expect(game.undo()).toBe(false);
     expect(game.bonds()).toEqual(acetonitrile.solution);
     expect(game.reset()).toBe(true);
     expect(game.status()).toEqual({ kind: "empty" });
-    expect(game.done()).toBe(false);
   });
 
   test("Bond.11 Acetonitrile, with CH₃ 1,1 to C 2,1, has the Bonds [[0, 1, 1]]", () => {

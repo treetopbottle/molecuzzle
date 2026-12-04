@@ -71,7 +71,6 @@ export interface View {
   status: Status;
   counts: Counts;
   difficulty: number;
-  done: boolean;
   canUndo: boolean;
   hasBonds: boolean;
 }

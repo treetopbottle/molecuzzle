@@ -72,7 +72,6 @@ export interface Game {
   bondBudget: number;
   counts(): Counts;
   status(): Status;
-  done(): boolean;
   change(k: number, dir: 1 | -1): ChangeResult;
   undo(): boolean;
   reset(): boolean;

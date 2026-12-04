@@ -90,10 +90,10 @@ function build(panel: HTMLElement, elements: KeyElement[]): void {
  * focused button keeps its focus.
  */
 export function renderPanel(panel: HTMLElement,
-  { puzzles, index, progress, done, difficulty, elements = [] }: Pick<View, "puzzles" | "index" | "progress" | "done" | "difficulty"> & { elements?: KeyElement[] }): void {
+  { puzzles, index, progress, status, difficulty, elements = [] }: Pick<View, "puzzles" | "index" | "progress" | "status" | "difficulty"> & { elements?: KeyElement[] }): void {
   if (!panel.querySelector("nav")) build(panel, elements);
   const $ = (id: string) => find(panel, `#${id}`);
-  const puzzle = puzzles[index], last = index === puzzles.length - 1;
+  const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
   const opens = (id: string, i: number, can: boolean) => {
     const button = find<HTMLButtonElement>(panel, `#${id}`);
     button.disabled = !can;
@@ -108,13 +108,13 @@ export function renderPanel(panel: HTMLElement,
   $("badge").textContent = BADGES[state] ?? "Unsolved";
   $("badge").className = `badge ${state ?? ""}`;
 
-  $("title").textContent = done ? puzzle.name : "?";
-  if (done) $("formula").replaceChildren(...formulaNodes(panel.ownerDocument, puzzle.formula));
+  $("title").textContent = solved ? puzzle.name : "?";
+  if (solved) $("formula").replaceChildren(...formulaNodes(panel.ownerDocument, puzzle.formula));
   else $("formula").textContent = "Bond every atom to find out what it is.";
   $("fact").textContent = puzzle.fact;
-  $("fact").hidden = !done;
+  $("fact").hidden = !solved;
   opens("nextPuzzle", index + 1, !last);
-  $("nextPuzzle").hidden = !done || last;
+  $("nextPuzzle").hidden = !solved || last;
 }
 
 /** Formula with its numbers as subscripts, as DOM nodes. */

@@ -65,7 +65,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
     return { kind: "solved" };
   }
-  const done = () => status().kind === "solved";
   if (status().kind === "solved") history = []; // Undo goes back only to the last solve (Bond.08, Bond.10)
 
   function commit(next: number[]): void {
@@ -81,7 +80,7 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
    * is "crossing"; other changes that change nothing have no reason.
    */
   function change(k: number, dir: 1 | -1): ChangeResult {
-    if (done()) return { changed: false };
+    if (status().kind === "solved") return { changed: false };
     const e = slots[k], cur = order[k];
     let next = cur + dir;
     if (next > MAX_ORDER) next = 0;
@@ -134,6 +133,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     puzzle, atoms, slots,
     get order() { return [...order]; },
     get canUndo() { return history.length > 0; },
-    remaining, bondBudget, counts, status, done, change, undo, reset, bonds, saved,
+    remaining, bondBudget, counts, status, change, undo, reset, bonds, saved,
   };
 }

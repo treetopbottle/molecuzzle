@@ -60,7 +60,7 @@ export function startApp({ puzzles, createGame, store, createUi }: AppDeps): voi
       progress = store.update(p => markSolved(p, puzzle.id));
     ui.render({
       puzzles, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
-      done: game.done(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
+      canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
     });
   }
 
