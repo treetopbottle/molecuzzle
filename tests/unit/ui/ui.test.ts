@@ -78,27 +78,26 @@ test("Input.03 Reset is enabled with no Bonds but something to undo", () => {
   expect(button("Reset").disabled).toBe(false);
 });
 
-test("Input.04 Show solution asks first, and only after OK calls onShowSolution", () => {
-  const answers = [false, true], confirm = vi.fn(() => answers.shift() ?? false);
+test("Input.03 Show solution calls onShowSolution at once, and asks nothing", () => {
+  const confirm = vi.fn(() => false);
   show(8, { confirm });
   button("Show solution").click();
-  expect(handlers.onShowSolution).not.toHaveBeenCalled();
-  button("Show solution").click();
   expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
-  expect(confirm.mock.calls).toEqual([["Show the solution?"], ["Show the solution?"]]);
+  expect(confirm).not.toHaveBeenCalled();
 });
 
-test("Input.04 with no confirm of its own, createUi asks with the page's window", () => {
+test("Input.05 with no confirm of its own, createUi asks with the page's window", () => {
   const confirm = vi.fn(() => true);
   vi.stubGlobal("confirm", confirm); // happy-dom's window has none
   try {
     const ui = createUi(document, handlers);
-    const game = createGame(PUZZLES[8]);
+    const game = createGame(PUZZLES[1]);
     ui.open(game);
-    ui.render(view(8, game));
-    button("Show solution").click();
-    expect(confirm.mock.calls).toEqual([["Show the solution?"]]);
-    expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
+    game.change(0, 1);
+    ui.render(view(1, game));
+    button("Reset").click();
+    expect(confirm.mock.calls).toEqual([["Reset this puzzle? Its bonds and undo history are removed."]]);
+    expect(handlers.onReset).toHaveBeenCalledTimes(1);
   } finally {
     vi.unstubAllGlobals();
   }

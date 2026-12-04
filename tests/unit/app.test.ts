@@ -96,11 +96,44 @@ test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, 
   expect(ui.view().counts).toEqual({ used: 1, bondBudget: 4 }); // Board.05
   ui.handlers.onUndo();
   expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
-  ui.handlers.onShowSolution();
-  expect(ui.view()).toMatchObject({ status: { kind: "revealed" }, done: true });
-  expect(store.saved.puzzles).toEqual({});
+  ui.handlers.onChange(1, 1);
   ui.handlers.onReset();
-  expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false });
+  expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
+  ui.handlers.onShowSolution();
+  expect(ui.solutions).toHaveLength(1);
+  expect(store.saved.puzzles).toEqual({});
+});
+
+describe("Help.01, Help.02", () => {
+  // Serine's Slots: 0 NH₂─OH, 1 NH₂─CH, 2 OH─CH₂, 3 CH─CH₂, 4 CH─C, 5 CH₂─OH, 6 C─OH, 7 C═O.
+  const SOLUTION = [0, 1, 1, 1, 1, 0, 1, 2];
+
+  test("Help.01 Show solution gives the UI the solution, and leaves the Puzzle Progress and Global Progress as they were", () => {
+    const { store, ui } = start({ puzzles: {}, current: "serine" });
+    ui.handlers.onChange(1, 1); // NH₂ 1,1 to CH 2,1
+    const saved = structuredClone(store.saved), views = ui.views.length;
+    ui.handlers.onShowSolution();
+    const shown = last(ui.solutions);
+    expect(shown.order).toEqual(SOLUTION);
+    expect(shown.status().kind).toBe("solved");
+    expect(shown).not.toBe(ui.game());
+    expect(ui.game().bonds()).toEqual([[0, 2, 1]]);
+    expect(ui.game().canUndo).toBe(true);
+    expect(ui.game().status().kind).toBe("open");
+    expect(ui.views).toHaveLength(views); // nothing to show again: nothing changed
+    expect(store.saved).toEqual(saved);
+    ui.handlers.onUndo();
+    expect(ui.game().bonds()).toEqual([]); // the undo history is as it was
+  });
+
+  test("Help.02 after the solution is shown, building Serine solves it and marks it solved", () => {
+    const { store, ui } = start({ puzzles: {}, current: "serine" });
+    ui.handlers.onChange(1, 1);
+    ui.handlers.onShowSolution();
+    SOLUTION.forEach((o, k) => { for (let n = k === 1 ? 1 : 0; n < o; n++) ui.handlers.onChange(k, 1); });
+    expect(ui.view()).toMatchObject({ status: { kind: "solved" }, done: true });
+    expect(store.saved.puzzles).toEqual({ serine: "solved" });
+  });
 });
 
 describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
@@ -116,34 +149,28 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], undo: [[]] });
   });
 
-  test("GlobalProgress.05, Page.02 while the solution counts as shown, nothing is kept, so the Puzzle opens again as before Show solution", () => {
+  test("GlobalProgress.05, Page.02 showing the solution saves nothing new, and the Puzzle opens again as it was", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
     ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
-    expect(ui.view()).toMatchObject({ status: { kind: "revealed" } });
-    expect(aceticAcid(store)).toEqual(before);
-    ui.handlers.onUndo(); // back to one Bond: the solution still counts as shown
-    ui.handlers.onChange(0, 1);
-    expect(aceticAcid(store)).toEqual(before);
+    expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid", puzzleProgress: { "acetic-acid": before } });
     ui.handlers.onOpen(0);
     ui.handlers.onOpen(1);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", before]);
     expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true });
-    expect(store.saved.puzzles).toEqual({});
+    expect(aceticAcid(store)).toEqual(before);
   });
 
-  test("GlobalProgress.05, GlobalProgress.07 Reset and Undo back to no Bonds end a shown solution, and are kept", () => {
+  test("GlobalProgress.05, GlobalProgress.07 after the solution is shown, a change, Undo and Reset are kept as before", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
+    ui.handlers.onChange(0, 1);
+    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[0, 2, 1], [1, 2, 1]], undo: [[], [[1, 2, 1]]] } });
     ui.handlers.onUndo();
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
-    ui.handlers.onUndo();
-    expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
-    ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
-    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   });

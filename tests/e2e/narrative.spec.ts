@@ -43,13 +43,16 @@ test("First day", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveText("");
   await expect(page.locator("#counts")).not.toContainText("many"); // nothing says the OH has one too many
 
-  // Stuck, Noor looks at the solution, resets, and builds Serine alone.
-  page.once("dialog", dialog => dialog.accept());
+  // Stuck, Noor reads the solution. Back on the board, Noor removes the extra
+  // bond on the OH and builds the rest of Serine, which marks it solved.
   await page.getByRole("button", { name: "Show solution" }).click();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 8");
+  await expect(page.getByRole("heading", { name: "Serine" })).toBeVisible();
+  await page.getByRole("button", { name: "← Back to my board" }).click();
+  await expect(bond(page, "1,1", "1,2")).toHaveAccessibleName("N 1,1 to O 1,2: single bond");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  page.once("dialog", dialog => dialog.accept());
-  await page.getByRole("button", { name: "Reset" }).click();
-  await build(page, PUZZLES[7]);
+  await clickBond(page, "1,1", "1,2", { button: "right" });
+  await build(page, { ...PUZZLES[7], solution: PUZZLES[7].solution.filter(([a, b]) => !(a === 1 && b === 3)) }); // OH─CH₂ is there already
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
 
   // The next day, in the same browser, the game opens on Puzzle 8, still showing Serine.

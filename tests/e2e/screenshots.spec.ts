@@ -58,6 +58,14 @@ test.describe("at 1280×800", () => {
     await expect(page.locator("#puzzles").locator("..")).toHaveScreenshot("list.png");
   });
 
+  test("Solution.01, Solution.02 the solution view of Serine", async ({ page }) => {
+    await start(page);
+    await openPuzzle(page, 8);
+    await page.getByRole("button", { name: "Show solution" }).click();
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot("solution.png", { fullPage: true });
+  });
+
   test("Board.01, Board.03 with reduced motion, the solved Atoms don't pulse; their hydrogens never do", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await start(page);

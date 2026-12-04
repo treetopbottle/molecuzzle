@@ -55,18 +55,20 @@ test("GlobalProgress.05 a Puzzle in progress, Undo included, is kept after the b
   await expect(bond(again, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
 });
 
-test("GlobalProgress.05 a shown solution isn't saved: after a reload, Acetic acid is as before Show solution", async ({ page }) => {
+test("GlobalProgress.05, Solution.06 showing the solution saves nothing new, and after a reload Acetic acid shows on the play view as it was", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 2);
   await bond(page, "2,1", "2,2").click();
-  page.once("dialog", dialog => dialog.accept());
+  const stored = { puzzles: {}, current: "acetic-acid", puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } } };
   await page.getByRole("button", { name: "Show solution" }).click();
-  await expect(status(page)).toHaveText("Here is Acetic acid. Reset and build it yourself to mark it solved.");
-  expect(await storedGlobalProgress(page)).toEqual({
-    puzzles: {}, current: "acetic-acid",
-    puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } },
-  });
+  await expect(page.locator("#solution")).toBeVisible();
+  expect(await storedGlobalProgress(page)).toEqual(stored);
+  await page.getByRole("button", { name: "← Back to my board" }).click();
+  expect(await storedGlobalProgress(page)).toEqual(stored);
+  await page.getByRole("button", { name: "Show solution" }).click();
   await page.reload();
+  await expect(page.locator("#play")).toBeVisible();
+  await expect(page.locator("#solution")).toBeHidden();
   await expect(bond(page, "2,1", "2,2")).toHaveAccessibleName("C 2,1 to C 2,2: single bond");
   await expect(bond(page, "1,2", "2,2")).toHaveAccessibleName("O 1,2 to C 2,2: no bond");
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");

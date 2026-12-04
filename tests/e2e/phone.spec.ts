@@ -38,3 +38,15 @@ for (const [number, name, board] of [[12, "Glucose's, the widest", "Board, 3 by 
     expect(counts.y).toBeGreaterThanOrEqual(status.y + status.height);
     expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);
   });
+
+for (const [number, name] of [[12, "Glucose's, the widest"], [30, "Prostaglandin E2's, with the most Atoms"]] as const)
+  test(`Solution.01 on a phone, the solution view of ${name} doesn't scroll sideways`, async ({ page }) => {
+    await start(page);
+    await openPuzzle(page, number);
+    await page.getByRole("button", { name: "Show solution" }).click();
+    await expect(page.locator("#solutionCard")).toBeVisible();
+    const { width } = viewport(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const card = await box(page.locator("#solutionCard"));
+    expect(card.x + card.width).toBeLessThanOrEqual(width);
+  });
