@@ -142,6 +142,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
     ui.handlers.onSolve();
+    expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   });

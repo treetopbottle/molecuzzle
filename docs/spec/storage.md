@@ -17,7 +17,7 @@ This file says what the game stores, when it saves it, where and how it is store
 
   While the solution counts as shown ([Help.01](puzzle.md#help)), the game saves nothing for that Puzzle. What it saved before Show solution stays. A shown solution is never saved, so it can't count as solved after a reload ([decision 0031](../decisions.md#0031)).
 - Solved (GlobalProgress.06): If the status of a Puzzle is solved ([Check.04](puzzle.md#check)), the game keeps its Bonds ([decision 0017](../decisions.md#0017)). The undo history is saved as empty, because solving removes it ([Bond.10](puzzle.md#bond)).
-- Reset (GlobalProgress.07): When the Player resets a Puzzle ([Bond.09](puzzle.md#bond)), the game removes its saved Puzzle Progress. This also removes what was saved before Show solution ([Help.01](puzzle.md#help)). A Puzzle that is marked solved stays marked solved ([decision 0017](../decisions.md#0017)).
+- Reset (GlobalProgress.07): When the Player resets a Puzzle ([Bond.09](puzzle.md#bond)), the game removes its saved Puzzle Progress ([decision 0015](../decisions.md#0015)). Reset also removes the Bonds and undo history that the game saved before Show solution ([Help.01](puzzle.md#help)). Reset doesn't remove the solved mark ([decision 0017](../decisions.md#0017)).
 
 Example (GlobalProgress.01): the solved mark and the open Puzzle are saved.
 
@@ -73,8 +73,8 @@ Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonit
 Example (GlobalProgress.07): Reset removes the Bonds of a solved Puzzle, but not its mark.
 
 ```
-Given Puzzle 1, Acetonitrile, solved
-When the Player resets it
+Given a new browser
+When the Player solves Puzzle 1, Acetonitrile, and resets it
 Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile"}
 ```
 
