@@ -31,7 +31,7 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
     - complementary:
       - navigation "Puzzle":
         - button "Previous puzzle"
-        - text: Puzzle 3 of 30
+        - text: Puzzle 3 of 36
         - button "Next puzzle"
         - text: ✓ Solved
       - paragraph: Difficulty 7
@@ -46,9 +46,9 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
       - paragraph: Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.
       - button "Next puzzle →"
   `);
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 36");
   await page.getByRole("button", { name: "Next puzzle →" }).click();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 4 of 30");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 4 of 36");
 });
 
 test("Messages.01 the status line is green when solved", async ({ page }) => {
@@ -60,8 +60,8 @@ test("Messages.01 the status line is green when solved", async ({ page }) => {
 });
 
 test("Panel.03 the last puzzle has no Next puzzle button", async ({ page }) => {
-  await openPuzzle(page, 30);
-  await build(page, PUZZLES[29]);
+  await openPuzzle(page, 36);
+  await build(page, PUZZLES[35]);
   await expect(status(page)).toHaveText("✓ Solved! It's Prostaglandin E2.");
   await expect(page.getByRole("button", { name: "Next puzzle →" })).toBeHidden();
 });
@@ -78,17 +78,17 @@ test("Input.03, Page.01, List.02 Show solution opens the solution view at once, 
   await showSolution(page);
   await expect(page.locator("#solution")).toBeVisible();
   await expect(page.locator("#play")).toBeHidden();
-  await expect(page.locator("#score")).toHaveText("Solved 0 of 30");
+  await expect(page.locator("#score")).toHaveText("Solved 0 of 36");
   expect(dialogs).toEqual([]);
 });
 
 test("Solution.01, Solution.03, Solution.05, Input.02 Serine: the solution view, Ctrl+Z does nothing there, and Escape goes back", async ({ page }) => {
-  await openPuzzle(page, 8);
+  await openPuzzle(page, 9);
   await clickBond(page, "1,1", "2,1");
   await showSolution(page);
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 8");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 9");
   await expect(page.locator("#solutionCard")).toMatchAriaSnapshot(`
-    - paragraph: Puzzle 8 · Difficulty 12
+    - paragraph: Puzzle 9 · Difficulty 12
     - heading "Serine" [level=3]
     - paragraph:
       - text: C
@@ -97,7 +97,7 @@ test("Solution.01, Solution.03, Solution.05, Input.02 Serine: the solution view,
       - subscript: "7"
       - text: "NO"
       - subscript: "3"
-    - paragraph: ${PUZZLES[7].fact}
+    - paragraph: ${PUZZLES[8].fact}
     - paragraph: Your board is kept as you left it.
     - button "← Back to my board"
     - button "Next puzzle →"
@@ -146,30 +146,30 @@ test("Solution.04, Solution.06 a reload shows the play view, Next puzzle → ope
   await page.reload();
   await expect(page.locator("#play")).toBeVisible();
   await expect(page.locator("#solution")).toBeHidden();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 36");
   await showSolution(page);
   await page.getByRole("button", { name: "Next puzzle →" }).click();
   await expect(page.locator("#play")).toBeVisible();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 30");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 36");
   await expect(bond(page, "2,1", "2,2")).toHaveAccessibleName("C 2,1 to C 2,2: single bond");
   await expect(page.getByRole("button", { name: "Show solution" })).toBeFocused();
-  await openPuzzle(page, 30);
+  await openPuzzle(page, 36);
   await showSolution(page);
   await expect(back(page)).toBeVisible();
   await expect(page.getByRole("button", { name: "Next puzzle →" })).toHaveCount(0);
 });
 
 test("Help.01, Help.02, Solution.03 Serine: after the solution, back on the Board, building it marks it solved", async ({ page }) => {
-  await openPuzzle(page, 8);
+  await openPuzzle(page, 9);
   await clickBond(page, "1,1", "2,1");
   await showSolution(page);
   await back(page).click();
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  await build(page, { ...PUZZLES[7], solution: PUZZLES[7].solution.filter(([a, b]) => !(a === 0 && b === 2)) }); // NH₂─CH is there already
+  await build(page, { ...PUZZLES[8], solution: PUZZLES[8].solution.filter(([a, b]) => !(a === 0 && b === 2)) }); // NH₂─CH is there already
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 36");
 });
 
 test("Board.03 a solved Puzzle that opens again doesn't pulse, also right after solving another", async ({ page }) => {

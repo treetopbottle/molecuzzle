@@ -17,10 +17,10 @@ describe("Puzzle.01 the puzzles", () => {
       return game.bondBudget;
     });
     expect(bondBudgets[1]).toBe(4); // Acetic acid
-    expect(bondBudgets).toHaveLength(30);
+    expect(bondBudgets).toHaveLength(36);
   });
 
-  test("Puzzle.05 are the 30 of the spec's table, with their difficulty, in order of difficulty", () => {
+  test("Puzzle.05 are the 36 of the spec's table, with their difficulty, in order of difficulty", () => {
     expect(PUZZLES.map(p => `${p.name} ${p.formula} ${difficulty(p)}`)).toEqual([
       "Acetonitrile C2H3N 2",
       "Acetic acid C2H4O2 3",
@@ -29,13 +29,18 @@ describe("Puzzle.01 the puzzles", () => {
       "Cyclohexene C6H10 9",
       "Glycerol C3H8O3 11",
       "1,4-Benzoquinone C6H4O2 11",
+      "Fluorouracil C4H3FN2O2 11",
       "Serine C3H7NO3 12",
+      "Trichloroisocyanuric acid C3Cl3N3O3 15",
       "Malic acid C4H6O5 17",
       "Tartaric acid C4H6O6 21",
       "Glutamic acid C5H9NO4 21",
+      "Halomon C10H15Br2Cl3 21",
       "Glucose C6H12O6 24",
+      "Pipobroman C10H16Br2N2O2 26",
       "Citric acid C6H8O7 27",
       "Biotin C10H16N2O3S 32",
+      "Idoxuridine C9H11IN2O5 32",
       "N-Acetylglucosamine C8H15NO6 33",
       "Cystine C6H12N2O4S2 34",
       "Pantothenic acid C9H17NO5 35",
@@ -44,6 +49,7 @@ describe("Puzzle.01 the puzzles", () => {
       "Streptozotocin C8H15N3O7 42",
       "Tetraglycine C8H14N4O5 43",
       "Abscisic acid C15H20O4 43",
+      "Sucralose C12H19Cl3O8 45",
       "N-Acetylneuraminic acid C11H19NO9 51",
       "Retinol C20H30O 51",
       "Glutathione C10H17N3O6S 52",
@@ -87,7 +93,7 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   test("Puzzle.04 Glucose, Citric acid, N-Acetylglucosamine and N-Acetylneuraminic acid have Grids of 3 rows and 5 columns, 6 rows and 3 columns, 5 rows and 5 columns, and 6 rows and 5 columns", () => {
-    const [glucose, citric, glcnac, neuraminic] = [PUZZLES[11], PUZZLES[12], PUZZLES[14], PUZZLES[22]];
+    const [glucose, citric, glcnac, neuraminic] = [PUZZLES[14], PUZZLES[16], PUZZLES[19], PUZZLES[28]];
     expect([glucose.name, glucose.rows, glucose.cols]).toEqual(["Glucose", 3, 5]);
     expect([citric.name, citric.rows, citric.cols]).toEqual(["Citric acid", 6, 3]);
     expect([glcnac.name, glcnac.rows, glcnac.cols]).toEqual(["N-Acetylglucosamine", 5, 5]);

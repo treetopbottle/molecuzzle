@@ -193,9 +193,9 @@ test("List.01, List.02 a button per Puzzle opens it, and the header shows the sc
   const list = one(document, '[aria-label="Puzzles"]');
   expect([...list.querySelectorAll("button")].slice(0, 3).map(b => b.getAttribute("aria-label")))
     .toEqual(["Puzzle 1: Acetonitrile, solved", "Puzzle 2", "Puzzle 3"]);
-  expect(list.querySelectorAll("button")).toHaveLength(30);
+  expect(list.querySelectorAll("button")).toHaveLength(36);
   expect(attr(one(list, '[aria-current="true"]'), "aria-label")).toBe("Puzzle 3");
-  expect(one(document, "header").textContent).toContain("Solved 1 of 30");
+  expect(one(document, "header").textContent).toContain("Solved 1 of 36");
   button("Puzzle 13").click();
   expect(handlers.onOpen).toHaveBeenCalledWith(12);
 });
@@ -205,21 +205,21 @@ describe("Solution", () => {
   const focused = () => document.activeElement?.id;
   /** Serine, with a Bond NH₂ 1,1 to CH 2,1, and its solution view open. */
   function solution() {
-    const { ui, game } = show(7);
+    const { ui, game } = show(8);
     game.change(1, 1);
-    ui.render(view(7, game));
+    ui.render(view(8, game));
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    ui.showSolution(createGame(PUZZLES[7], { bonds: PUZZLES[7].solution }));
+    ui.showSolution(createGame(PUZZLES[8], { bonds: PUZZLES[8].solution }));
     return { ui, game, scrollTo };
   }
 
   test("Page.01, Solution.01 the page opens on the play view, and showSolution shows the solution view instead", () => {
-    show(7);
+    show(8);
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     solution();
     expect([shows("play"), shows("solution")]).toEqual([false, true]);
-    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 8");
-    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 8 · Difficulty 12");
+    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 9");
+    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 9 · Difficulty 12");
     expect(attr(one(document, "#solutionBoard"), "aria-label")).toBe("Solution, 4 by 2");
     expect(document.querySelectorAll("#solutionBoard .bond")).toHaveLength(6);
   });
@@ -278,18 +278,18 @@ describe("Solution", () => {
     const card = one(document, "#solutionCard button[data-open]");
     expect(card.textContent).toBe("Next puzzle →");
     card.click();
-    expect(handlers.onOpen).toHaveBeenCalledWith(8);
-    const next = createGame(PUZZLES[8]);
+    expect(handlers.onOpen).toHaveBeenCalledWith(9);
+    const next = createGame(PUZZLES[9]);
     ui.open(next);
-    ui.render(view(8, next));
+    ui.render(view(9, next));
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     expect(focused()).toBe("btnSolve");
   });
 
   test("Solution.04 open on the play view leaves focus where it is", () => {
-    const { ui } = show(7);
+    const { ui } = show(8);
     button("Next puzzle").focus();
-    ui.open(createGame(PUZZLES[8]));
+    ui.open(createGame(PUZZLES[9]));
     expect(focused()).toBe("next");
   });
 });

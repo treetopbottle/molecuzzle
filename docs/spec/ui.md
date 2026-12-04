@@ -81,9 +81,13 @@ Example (Board.01, Board.02, Board.05): Puzzle 2, Acetic acid, with C═O.
 
 ![The Board of Acetic acid with a double Bond from C to O](screenshots/board.png)
 
-Example (Board.01, Board.02, Board.05): Puzzle 12, Glucose, with no Bonds.
+Example (Board.01, Board.02, Board.05): Puzzle 15, Glucose, with no Bonds.
 
 ![The Board of Glucose, its C and O Atoms with their hydrogens](screenshots/board-glucose.png)
+
+Example (Board.01, Board.02, Board.05): Puzzle 14, Halomon, with no Bonds.
+
+![The Board of Halomon, its C Atoms with their hydrogens and their green Cl and dark red Br halogens](screenshots/board-halomon.png)
 
 Example (Board.02, Board.04):
 
@@ -205,8 +209,8 @@ Example (Panel.01):
 ```
 Given Puzzle 1 is open
 Then ‹ is disabled, and "Difficulty 2" shows
-When the Player clicks › and then opens Puzzle 30
-Then "Puzzle 30 of 30", "Difficulty 67" and "Unsolved" show, and › is disabled
+When the Player clicks › and then opens Puzzle 36
+Then "Puzzle 36 of 36", "Difficulty 67" and "Unsolved" show, and › is disabled
 ```
 
 ### List
@@ -223,7 +227,7 @@ Example (List.01, List.02):
 ```
 Given Puzzle 1 is solved
 When the Player opens the game
-Then the list has "Puzzle 1: Acetonitrile, solved", "Puzzle 2", "Puzzle 3", and the header "Solved 1 of 30"
+Then the list has "Puzzle 1: Acetonitrile, solved", "Puzzle 2", "Puzzle 3", and the header "Solved 1 of 36"
 When the Player clicks "Puzzle 13"
 Then Puzzle 13 opens
 ```
@@ -244,16 +248,16 @@ Then Puzzle 13 opens
 - Focus (Solution.05): When the solution view opens, the page scrolls to the top and focus goes to "← Back to my board".
 - Reload (Solution.06): The solution view isn't saved. After a reload the page shows the play view ([Page.02](#page)). The solution view has no entry in the browser's history. So the browser's Back leaves the page, as it does on the play view.
 
-Example (Solution.01, Solution.02): the solution view of Puzzle 8, Serine.
+Example (Solution.01, Solution.02): the solution view of Puzzle 9, Serine.
 
 ![The solution view of Serine, the drawing left of the card](screenshots/solution.png)
 
 Example (Solution.01, Solution.03, Solution.05, Input.02):
 
 ```
-Given Puzzle 8, Serine, with a Bond NH₂ 1,1 to CH 2,1
+Given Puzzle 9, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the Player clicks Show solution
-Then the heading is "The solution of Puzzle 8", the card shows "Puzzle 8 · Difficulty 12", "Serine" and C₃H₇NO₃
+Then the heading is "The solution of Puzzle 9", the card shows "Puzzle 9 · Difficulty 12", "Serine" and C₃H₇NO₃
 And focus is on "← Back to my board"
 When the Player presses Ctrl+Z
 Then nothing changes
@@ -279,7 +283,7 @@ When the Player reloads the page
 Then Puzzle 1 shows on the play view
 When the Player shows the solution again and clicks "Next puzzle →"
 Then Puzzle 2 shows on the play view
-Given Puzzle 30, Prostaglandin E2
+Given Puzzle 36, Prostaglandin E2
 When the Player shows the solution
 Then there is no "Next puzzle →"
 ```

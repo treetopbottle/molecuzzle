@@ -7,7 +7,7 @@ test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open 
   await build(page, PUZZLES[0]);
   await openPuzzle(page, 2);
   await page.reload();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 30");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 36");
   await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Click a slot between two atoms to bond them.");
   expect(await storedGlobalProgress(page)).toEqual({
@@ -18,10 +18,10 @@ test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open 
 
 test("GlobalProgress.03, Page.02 wrong data is left out, and Puzzle 1 opens when the open one is left out", async ({ page }) => {
   await start(page, { puzzles: { acetonitrile: "solved", glycine: "seen" }, current: 7 });
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 30");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 36");
   await expect(page.getByRole("button", { name: "Puzzle 1: Acetonitrile, solved" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Puzzle 3", exact: true })).toBeVisible();
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 30");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 36");
 });
 
 test("GlobalProgress.04 the only request the page makes is for the page itself", async ({ page }) => {
@@ -73,7 +73,7 @@ test("GlobalProgress.05, Solution.06 showing the solution saves nothing new, and
   await expect(bond(page, "1,2", "2,2")).toHaveAccessibleName("O 1,2 to C 2,2: no bond");
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  await expect(page.locator("#score")).toHaveText("Solved 0 of 30");
+  await expect(page.locator("#score")).toHaveText("Solved 0 of 36");
 });
 
 test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is Global Progress", async ({ page }) => {

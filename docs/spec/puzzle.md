@@ -6,7 +6,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 ### Puzzle
 
-- Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
+- Puzzles (Puzzle.01): There are 36 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
   - matches its formula: its Atoms with their hydrogens and halogens are those of the formula
   - gives each Atom its own point on the Grid
@@ -32,29 +32,35 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 | 5 | Cyclohexene | C₆H₁₀ | 9 |
 | 6 | Glycerol | C₃H₈O₃ | 11 |
 | 7 | 1,4-Benzoquinone | C₆H₄O₂ | 11 |
-| 8 | Serine | C₃H₇NO₃ | 12 |
-| 9 | Malic acid | C₄H₆O₅ | 17 |
-| 10 | Tartaric acid | C₄H₆O₆ | 21 |
-| 11 | Glutamic acid | C₅H₉NO₄ | 21 |
-| 12 | Glucose | C₆H₁₂O₆ | 24 |
-| 13 | Citric acid | C₆H₈O₇ | 27 |
-| 14 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
-| 15 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
-| 16 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
-| 17 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
-| 18 | Uridine | C₉H₁₂N₂O₆ | 36 |
-| 19 | Carnosine | C₉H₁₄N₄O₃ | 37 |
-| 20 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
-| 21 | Tetraglycine | C₈H₁₄N₄O₅ | 43 |
-| 22 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
-| 23 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
-| 24 | Retinol | C₂₀H₃₀O | 51 |
-| 25 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
-| 26 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
-| 27 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
-| 28 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
-| 29 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
-| 30 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
+| 8 | Fluorouracil | C₄H₃FN₂O₂ | 11 |
+| 9 | Serine | C₃H₇NO₃ | 12 |
+| 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 |
+| 11 | Malic acid | C₄H₆O₅ | 17 |
+| 12 | Tartaric acid | C₄H₆O₆ | 21 |
+| 13 | Glutamic acid | C₅H₉NO₄ | 21 |
+| 14 | Halomon | C₁₀H₁₅Br₂Cl₃ | 21 |
+| 15 | Glucose | C₆H₁₂O₆ | 24 |
+| 16 | Pipobroman | C₁₀H₁₆Br₂N₂O₂ | 26 |
+| 17 | Citric acid | C₆H₈O₇ | 27 |
+| 18 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
+| 19 | Idoxuridine | C₉H₁₁IN₂O₅ | 32 |
+| 20 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
+| 21 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
+| 22 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
+| 23 | Uridine | C₉H₁₂N₂O₆ | 36 |
+| 24 | Carnosine | C₉H₁₄N₄O₃ | 37 |
+| 25 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
+| 26 | Tetraglycine | C₈H₁₄N₄O₅ | 43 |
+| 27 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
+| 28 | Sucralose | C₁₂H₁₉Cl₃O₈ | 45 |
+| 29 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
+| 30 | Retinol | C₂₀H₃₀O | 51 |
+| 31 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
+| 32 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
+| 33 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
+| 34 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
+| 35 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
+| 36 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
 
 The Grids, solutions and facts of the Puzzles are in `src/puzzle/puzzles.ts`.
 
@@ -90,7 +96,7 @@ Then it starts with no Bonds, and nothing to undo
 Example (Puzzle.04):
 
 ```
-Given Puzzle 12, Glucose, Puzzle 13, Citric acid, Puzzle 15, N-Acetylglucosamine, and Puzzle 23, N-Acetylneuraminic acid
+Given Puzzle 15, Glucose, Puzzle 17, Citric acid, Puzzle 20, N-Acetylglucosamine, and Puzzle 29, N-Acetylneuraminic acid
 Then their Grids have 3 rows and 5 columns, 6 rows and 3 columns, 5 rows and 5 columns, and 6 rows and 5 columns
 ```
 
@@ -383,7 +389,7 @@ Then the status is solved
 Example (Help.01, Help.02):
 
 ```
-Given Puzzle 8, Serine, with a Bond NH₂ 1,1 to CH 2,1
+Given Puzzle 9, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the solution is shown
 Then the Puzzle Progress still has only that Bond, the same undo history, and the status open
 When the Player builds Serine

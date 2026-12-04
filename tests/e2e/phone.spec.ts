@@ -26,7 +26,7 @@ test("Page.01 on a phone, the actions end within the screen", async ({ page }) =
   expect(actions.y + actions.height).toBeLessThanOrEqual(viewport(page).height);
 });
 
-for (const [number, name, board] of [[12, "Glucose's, the widest", "Board, 3 by 5"], [13, "Citric acid's, the tallest", "Board, 6 by 3"], [15, "N-Acetylglucosamine's", "Board, 5 by 5"], [23, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [30, "Prostaglandin E2's, with the most Atoms", "Board, 6 by 5"]] as const)
+for (const [number, name, board] of [[15, "Glucose's, the widest", "Board, 3 by 5"], [17, "Citric acid's, the tallest", "Board, 6 by 3"], [20, "N-Acetylglucosamine's", "Board, 5 by 5"], [29, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [36, "Prostaglandin E2's, with the most Atoms", "Board, 6 by 5"]] as const)
   test(`Layout.01, Puzzle.04 on a phone, the largest Grids fit: ${name}, with no sideways scroll, and the Board, its status line and its counts fit the screen`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);
@@ -39,7 +39,7 @@ for (const [number, name, board] of [[12, "Glucose's, the widest", "Board, 3 by 
     expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);
   });
 
-for (const [number, name] of [[12, "Glucose's, the widest"], [30, "Prostaglandin E2's, with the most Atoms"]] as const)
+for (const [number, name] of [[15, "Glucose's, the widest"], [36, "Prostaglandin E2's, with the most Atoms"]] as const)
   test(`Solution.01 on a phone, the solution view of ${name} doesn't scroll sideways`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);

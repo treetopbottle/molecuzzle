@@ -27,8 +27,14 @@ test.describe("at 1280×800", () => {
 
   test("Board.01, Board.02 Glucose with no Bonds", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 12);
+    await openPuzzle(page, 15);
     await expect(page.locator("#play .stage")).toHaveScreenshot("board-glucose.png");
+  });
+
+  test("Board.01, Board.02 Halomon with no Bonds: its halogens beside its Atoms", async ({ page }) => {
+    await start(page);
+    await openPuzzle(page, 14);
+    await expect(page.locator("#play .stage")).toHaveScreenshot("board-halomon.png");
   });
 
   test("Input.03 the actions, with Bonds and something to undo", async ({ page }) => {
@@ -60,7 +66,7 @@ test.describe("at 1280×800", () => {
 
   test("Solution.01, Solution.02 the solution view of Serine", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 8);
+    await openPuzzle(page, 9);
     await page.getByRole("button", { name: "Show solution" }).click();
     await page.mouse.move(0, 0);
     await expect(page).toHaveScreenshot("solution.png", { fullPage: true });
@@ -79,6 +85,15 @@ test.describe("at 1280×800", () => {
     expect(await hydrogens()).toEqual(Array(6).fill("none")); // 3 balls and their H, on the CH₃
     const glows = () => page.locator("#board .hydrogen circle").evaluateAll(els => els.map(e => getComputedStyle(e).filter));
     expect(await glows()).toEqual(Array(3).fill("none"));
+  });
+
+  test("Board.01, Board.03 Halomon's halogens never pulse with their solved Atoms", async ({ page }) => {
+    await start(page);
+    await openPuzzle(page, 14);
+    await build(page, PUZZLES[13]);
+    await expect(page.locator("#board")).toHaveClass(/\bpulse\b/);
+    const halogens = () => page.locator("#board .halogen *").evaluateAll(els => els.map(e => getComputedStyle(e).animationName));
+    expect(await halogens()).toEqual(Array(10).fill("none")); // 5 balls and their symbols: 3 Cl and 2 Br
   });
 });
 
