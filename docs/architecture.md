@@ -24,11 +24,15 @@ Each diagram shows the files of one component. An arrow is an import. Arrows are
 - The Puzzle's `Saved` and Storage's `PuzzleProgressEntry` fit each other both ways.
 - The UI has a look for each Element of the key, which is checked in `browser.ts`.
 
+For Show solution, `app.ts` makes a second game from the Bonds of the Puzzle's solution. That game is solved, and the UI draws it on the solution view. The open game doesn't change ([decision 0035](decisions.md#0035)).
+
 ## UI
 
 `index.html` is the page. It loads `style.css` and the Glue's `browser.ts`. Nothing imports these. `style.css` has no colours of its own. `theme.ts` holds the look ([decision 0030](decisions.md#0030)). It has the colours, font and corners, which `ui.ts` sets as CSS variables. It also has the colours and sizes of the balls, which `elements.ts` takes.
 
-`ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`.
+`ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`. The page shows one of two views. The play view has the Board and the panel. The solution view has the drawing of the solution and a card. `solution.ts` fills the card and the view's heading.
+
+`board.ts` draws in two modes. The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers. The drawing of a solution has only the Atoms with their hydrogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
 
 `api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
@@ -36,8 +40,9 @@ Each diagram shows the files of one component. An arrow is an import. Arrows are
 flowchart TD
   api["<code>api.ts</code><br/>the UI's interface"]
   uijs["<code>ui.ts</code><br/>owns the page"]
-  board["<code>board.ts</code><br/>the Board in SVG"]
+  board["<code>board.ts</code><br/>the Board, or a solution, in SVG"]
   panel["<code>panel.ts</code><br/>the open Puzzle, the rules and the key"]
+  solution["<code>solution.ts</code><br/>the card of the solution view"]
   list["<code>puzzle-list.ts</code><br/>the list of Puzzles"]
   messages["<code>messages.ts</code><br/>the texts for the Player"]
   looks["<code>elements.ts</code><br/>how Elements look"]
@@ -47,6 +52,8 @@ flowchart TD
   api --> looks
   uijs --> board
   uijs --> panel
+  uijs --> solution
+  solution --> panel
   uijs --> list
   uijs --> messages
   board --> looks
