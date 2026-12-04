@@ -76,7 +76,7 @@ Their ids and facts (Panel.03). Step 4 checks each fact against a source before 
 | Trichloroisocyanuric acid | `trichloroisocyanuric-acid` | The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach. |
 | Halomon | `halomon` | A red seaweed makes it. In tests on 60 lines of human tumour cells, it hit brain, kidney and colon cells hardest. No known drug had that pattern. |
 | Pipobroman | `pipobroman` | An old drug for blood diseases in which the bone marrow makes too many blood cells. |
-| Idoxuridine | `idoxuridine` | In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA, which then doesn't work. |
+| Idoxuridine | `idoxuridine` | In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA. That DNA then doesn't work. |
 | Sucralose | `sucralose` | A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged. |
 
 Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and Iodopropynyl butylcarbamate. Each of their halogens already has a Puzzle near their difficulty. Gemcitabine is left out too, as it has no layout with one solution.

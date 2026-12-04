@@ -136,7 +136,7 @@ export const PUZZLES: Puzzle[] = [
   },
   {
     id: "idoxuridine", name: "Idoxuridine", formula: "C9H11IN2O5",
-    fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA, which then doesn't work.",
+    fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA. That DNA then doesn't work.",
     rows: 6, cols: 4,
     atoms: [["C",0,0,1],["C",0,2,0,["I"]],["O",1,1,0],["C",1,2,0],["N",1,3,1],["N",2,0,0],["C",2,3,0],["C",3,0,1],["C",3,1,2],["O",3,3,0],["C",4,1,1],["O",4,2,1],["O",5,0,0],["C",5,1,1],["C",5,2,2],["O",5,3,1]],
     solution: [[0,1,2],[0,5,1],[1,3,1],[2,3,2],[3,4,1],[4,6,1],[5,6,1],[5,7,1],[6,9,2],[7,8,1],[7,12,1],[8,10,1],[10,11,1],[10,13,1],[12,13,1],[13,14,1],[14,15,1]],

@@ -258,7 +258,7 @@ No Puzzle's Grid is wider than 5 columns or taller than 6 rows, and the generato
 <a id="0020"></a>
 ## 0020: New Puzzles are harder, and unlike the others
 
-Accepted (2026-11-21). Partly superseded by [0021](#0021), which measures how hard every Puzzle is, in place of a threshold for Puzzles 22 to 28, and by [0022](#0022), which removed the look-alikes of the batch before (Halothane stays, Iodoethane went). Its Puzzle numbers are those from before plan 06, and its Puzzle.05 was that threshold; the id now names the difficulty. Since [0023](#0023), "the same valence" means the same need, valence minus hydrogens: CH₂, NH and O all need 2, so Morpholine and 1,4-Dioxane are look-alikes, and its "Cl for H" no longer comes up. Partly superseded by [0036](#0036), which puts the halogens on their Atoms: the need is then valence minus hydrogens and halogens, so "Cl for H" comes up again. CH₂Cl and CH₃ both need 1.
+Accepted (2026-11-21). Partly superseded by [0021](#0021), which measures how hard every Puzzle is, in place of a threshold for Puzzles 22 to 28, and by [0022](#0022), which removed the look-alikes of the batch before (Halothane stays, Iodoethane went). Its Puzzle numbers are those from before plan 06, and its Puzzle.05 was that threshold; the id now names the difficulty. Since [0023](#0023), "the same valence" means the same need, valence minus hydrogens: CH₂, NH and O all need 2, so Morpholine and 1,4-Dioxane are look-alikes, and its "Cl for H" no longer came up until [0036](#0036). Partly superseded by [0036](#0036), which puts the halogens on their Atoms. The need is then the valence minus the hydrogens and halogens. So CH₂Cl and CH₃ both need 1.
 
 A batch of larger Puzzles is made harder by the Slots its solution leaves empty: Puzzles 22 to 28 each leave at least 5 ([Puzzle.05](spec/puzzle.md#puzzle)). And no new Puzzle's layout is another's, or nearly so, turned, flipped, or with other symbols of the same valence.
 
@@ -303,7 +303,7 @@ Every hydrogen is bonded to its Atom from the start. It isn't an Atom on the Gri
 <a id="0024"></a>
 ## 0024: Puzzles have loops
 
-Accepted (2026-11-21). Superseded by [0033](#0033). Its count of loops in the difficulty is undone by [0021](#0021) (2026-11-22): the difficulty counts empty Slots again. Its Cost is out of date on two points: S has Puzzles, such as Biotin, Cystine and Glutathione; and some Puzzles have Slots that cross, Biotin, N-Acetylneuraminic acid and Glutathione, and since plan 09 eight of its ten, so Bonds that cross come up in the game.
+Accepted (2026-11-21). Superseded by [0033](#0033). Its count of loops in the difficulty is undone by [0021](#0021) (2026-11-22): the difficulty counts empty Slots again. Its Cost is out of date on two points: S has Puzzles, such as Biotin, Cystine and Glutathione; and some Puzzles have Slots that cross, Biotin, N-Acetylneuraminic acid and Glutathione, and since plan 09 eight of its ten, so Bonds that cross come up in the game. Since [0036](#0036) the halogens have Puzzles again, on their Atoms.
 
 A loop of Slots is a choice; without one, every Slot has to get a Bond to join the Atoms up, and only the Bond orders are left to find. So every Puzzle after a tutorial of three has at least 2 loops ([Puzzle.08](spec/puzzle.md#puzzle)), and a Puzzle's difficulty was its Slots plus twice its loops: its Slots minus its Atoms plus 1.
 
@@ -452,17 +452,19 @@ Accepted (2026-12-04)
 
 No Element with a valence of 1 is on the Grid. The halogens F, Cl, Br and I are bonded to their Atom from the start, as hydrogens are ([0023](#0023), [Puzzle.07](spec/puzzle.md#puzzle)). A Puzzle gives an Atom's halogens in a field of their own, next to its count of hydrogens.
 
-- **Why:** a halogen on the Grid is an Atom with one Bond, just as a hydrogen was. In the Puzzles before [0023](#0023), such an Atom's partner was nearly always the Atom next to it. Halothane's F, Cl and Br were among them. So a halogen on the Grid gives little to think about. On its Atom it still makes the Molecules more varied: Puzzles can have F, Cl, Br and I again, as a drug, a sweetener or a pool tablet. A field of their own is left out when an Atom has no halogens. So the data of the 30 Puzzles doesn't change, and the hydrogens are read as before.
+- **Why:** a halogen on the Grid is an Atom with one Bond, just as a hydrogen was. In the Puzzles before [0023](#0023), such an Atom's partner was nearly always the Atom next to it. Halothane's F, Cl and Br were among them. So a halogen on the Grid gives little to think about. On its Atom it still makes the Molecules more varied. Puzzles can have F, Cl, Br and I again, in Molecules such as a drug, a sweetener or a pool tablet. If an Atom has no halogens, the field is left out. So the data of the 30 Puzzles doesn't change, and the hydrogens are read as before.
 - **Cost:**
   - A halogen adds no reasoning. A Puzzle with halogens plays like one with hydrogens in their place.
   - Molecules in which a halogen is bonded to H or to another halogen, such as HCl and Cl₂, can't be Puzzles.
-  - The need of [0020](#0020) is also less the halogens. So CF₃ and CH₃ both need 1, and a layout with one in place of the other is a look-alike.
-  - An Atom draws up to three small balls of four more colours, with two letters on some of them.
+  - The need of [0020](#0020) also subtracts the halogens. So CF₃ and CH₃ both need 1, and a layout with one in place of the other is a look-alike.
+  - The Board draws up to three small balls beside an Atom, of four more colours. Some of them have two letters.
+  - The key of the panel shows only the Elements on the Grid. A Player who doesn't know chemistry learns from the rule on valence that a Cl counts as one Bond, not from the key.
   - Puzzle data gives what is bonded to an Atom from the start in two ways: a count of hydrogens and a list of halogens.
 - **Alternatives:**
-  - Keep the halogens on the Grid. [0033](#0033) allows this again, but each halogen is a Slot with an obvious Bond.
+  - Keep the halogens on the Grid. [0033](#0033) allows this again, but each halogen is an Atom whose one Bond is nearly always obvious.
   - One list of the hydrogens and halogens in place of the count of hydrogens, such as `["H", "H", "Cl"]`. It is one way for both, but every Puzzle and every use of the hydrogens changes.
-  - A count per halogen, such as `{ "Cl": 2 }`. It is shorter for CCl₃, but it is one more shape in the data.
+  - A count per halogen, such as `{ "Cl": 2 }`. It is shorter for CCl₃. But a list has one item per small ball, in the order the Board draws them, and the schema can't check the order of an object's keys.
+  - Put F, Cl, Br and I in the key, with one stick each. The key would show that a halogen counts as one Bond. But the key is for the Atoms the Player bonds, and a halogen's Bond is already made, as a hydrogen's is.
 
 <a id="0037"></a>
 ## 0037: New Puzzles start from SMILES, read by our own code
