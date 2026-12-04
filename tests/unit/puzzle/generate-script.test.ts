@@ -57,6 +57,12 @@ test("Generate.02 the script stops at a Bond with an Element the game doesn't ha
   expect(status).not.toBe(0);
 });
 
+test("Generate.02 the script stops at a Bond with an Element with a valence of 1", () => {
+  const { stderr, status } = run("Cl-CH3");
+  expect(stderr.trim()).toBe("can't read Cl-CH3");
+  expect(status).not.toBe(0);
+});
+
 test("Generate.02 the script says when no unique layout is found", () => {
   const { stderr, status } = run("CH3-C C#N", "100", "1", "1");
   expect(stderr.trim()).toBe("no unique layout found");

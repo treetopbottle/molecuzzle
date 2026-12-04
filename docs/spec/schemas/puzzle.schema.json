@@ -28,7 +28,7 @@
             "minItems": 1,
             "maxItems": 3,
             "items": { "enum": ["Br", "Cl", "F", "I"] },
-            "description": "Halogens bonded to it from the start, in alphabetical order; left out if it has none"
+            "description": "Halogens bonded to it from the start, in alphabetical order. Left out if it has none"
           }
         ],
         "items": false,

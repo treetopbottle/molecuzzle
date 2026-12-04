@@ -7,7 +7,7 @@ import { ELEMENTS, room } from "./elements.ts";
 import type { Atom, ElementSymbol, GridSymbol, Puzzle, Slot } from "./api.ts";
 
 type Point = [number, number];
-/** An Atom of the Molecule, before it has a place: its Element and its hydrogens. */
+/** An Atom of the Molecule, before it has a place: its Element, its hydrogens and its halogens. */
 type Kind = Omit<Atom, "r" | "c">;
 /** A layout: its Atoms with their places, and its Grid. */
 type Layout = { atoms: Atom[]; rows: number; cols: number };
@@ -22,8 +22,9 @@ const onGrid = (s: ElementSymbol): s is GridSymbol => ELEMENTS[s].valence > 1;
  * the Atom as in a formula, its Element and then its hydrogens (C, CH3, OH),
  * and Atoms with the same label are told apart by `:` and a name after it
  * (CH2:a, CH2:b); `-` `=` `#` are a single, double and triple Bond. A Bond
- * that doesn't read so, names an Element the game doesn't have or H, or an
- * Atom whose hydrogens leave it no room for a Bond, throws "can't read <bond>".
+ * that doesn't read so, names an Element the game doesn't have or one with a
+ * valence of 1 such as H, or an Atom whose hydrogens leave it no room for a
+ * Bond, throws "can't read <bond>".
  * Returns the best of `tries` random layouts (2000 if left out) of at most
  * maxRows by maxCols (6 by 5 if left out, as every Puzzle's Grid) whose only
  * solution is this Molecule, with these Bonds, as { rows, cols, atoms, solution }

@@ -52,6 +52,9 @@ test.each([
   ["CH3-C:", "a `:` with no name"],
   ["H-C", "H as an Element"],
   ["HH-C", "H as an Element, with a hydrogen"],
+  ["Cl-CH3", "Cl as an Element, with a valence of 1"],
+  ["CH3-I", "I as an Element, with a valence of 1"],
+  ["F-OH", "F as an Element, with a valence of 1"],
   ["CH4-C", "hydrogens that leave the Atom no room for a Bond"],
   ["C-OH2", "hydrogens that leave the Atom no room for a Bond, second"],
 ])("Generate.02 a Bond with %s, %s, stops it", bond => {

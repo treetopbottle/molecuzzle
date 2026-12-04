@@ -8,7 +8,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 - Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
-  - has the Atoms of its formula and no more, counting the hydrogens and halogens of its Atoms
+  - has the Atoms of its formula with their hydrogens and halogens, and no more
   - gives each Atom its own point on the Grid
   - has exactly one solution ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.
@@ -114,7 +114,8 @@ Example (Puzzle.07): Halothane, a Grid that isn't a Puzzle's.
 
 ```
 Given CF₃ at 1,1 and CHBrCl at 1,2
-Then the C at 1,1 has 3 fluorines, the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine, and each needs 1
+Then the C at 1,1 has 3 fluorines and the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine
+And each needs 1
 When CF₃ 1,1 to CHBrCl 1,2 is made stronger
 Then the Board is
   CF₃────CHBrCl
@@ -135,7 +136,7 @@ Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 - Layout (Generate.01): `node scripts/generate.ts "<bonds>" [tries] [maxRows] [maxCols] [seed]` searches for a Grid on which the Molecule with these Bonds is the only solution. The Grid is at most `maxRows` by `maxCols`. If these are left out, the Grid is at most 6 by 5 ([Puzzle.04](#puzzle)). The script prints the `rows`, `cols`, `atoms` and `solution` as in a [Puzzle](schemas.md#puzzle). The Atoms are in reading order. The script also prints the difficulty ([Puzzle.05](#puzzle)). The same arguments print the same layout.
 - None (Generate.02): The script stops with "can't read <bond>" if:
   - it can't read the Bond
-  - the Bond has an Atom whose Element is H
+  - the Bond has an Atom whose Element has a valence of 1, such as H or Cl ([Puzzle.07](#puzzle))
   - the Bond has an Atom whose Element isn't in the [table of valences](#bonding)
   - the Bond has an Atom whose hydrogens leave it no room for a Bond
 
@@ -163,6 +164,13 @@ Example (Generate.02):
 ```
 Given the Bonds "CH3-C C~N"
 Then it stops with "can't read C~N"
+```
+
+Example (Generate.02): an Element with a valence of 1.
+
+```
+Given the Bonds "Cl-CH3"
+Then it stops with "can't read Cl-CH3"
 ```
 
 Example (Generate.02): an Element that the game doesn't have.

@@ -6,7 +6,7 @@ import { createGame } from "../../../src/puzzle/game.ts";
 import { difficulty } from "../../../src/puzzle/difficulty.ts";
 import { schemaErrors } from "../../helpers/schemas.ts";
 import { atomCount, formulaCount } from "../../helpers/formula.ts";
-import { PUZZLE_SYMBOLS } from "../../helpers/puzzles.ts";
+import { HALOTHANE, PUZZLE_SYMBOLS } from "../../helpers/puzzles.ts";
 
 describe("Puzzle.01 the puzzles", () => {
   test("Puzzle.09 each Bond Budget is the Bonds of its solution, and half of what its Atoms need", () => {
@@ -95,12 +95,8 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   test("Puzzle.07 an Atom has its halogens in a fifth field, of 1 to 3, and its Element never has a valence of 1, as the schema says", () => {
-    const halothane = {
-      id: "halothane", name: "Halothane", formula: "C2HBrClF3", fact: "Not a Puzzle.",
-      rows: 1, cols: 2, atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]], solution: [[0,1,1]],
-    };
-    expect(schemaErrors("puzzle.schema.json", halothane)).toEqual([]);
-    const withAtom = (atom: unknown[]) => ({ ...halothane, atoms: [atom, halothane.atoms[1]] });
+    expect(schemaErrors("puzzle.schema.json", HALOTHANE)).toEqual([]);
+    const withAtom = (atom: unknown[]) => ({ ...HALOTHANE, atoms: [atom, HALOTHANE.atoms[1]] });
     expect(schemaErrors("puzzle.schema.json", withAtom(["F",0,0,0]))).not.toEqual([]);
     expect(schemaErrors("puzzle.schema.json", withAtom(["C",0,0,0,[]]))).not.toEqual([]);
     expect(schemaErrors("puzzle.schema.json", withAtom(["C",0,0,0,["I","I","I","I"]]))).not.toEqual([]);

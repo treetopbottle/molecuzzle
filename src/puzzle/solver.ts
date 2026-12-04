@@ -6,8 +6,8 @@ import type { ElementSymbol, Halogen } from "./api.ts";
 import { findSlots, crossings, connected, type Point } from "./grid.ts";
 
 /**
- * The solutions, each as an order per Slot, up to limit of them. An Atom's
- * h, its hydrogens, is 0 if left out, and its halogens are none.
+ * The solutions, each as an order per Slot, up to limit of them. If an
+ * Atom's hydrogens (h) or halogens are left out, it has none.
  */
 export function solve(atoms: (Point & { el: ElementSymbol; h?: number; halogens?: readonly Halogen[] })[], limit = 2): number[][] {
   const slots = findSlots(atoms);

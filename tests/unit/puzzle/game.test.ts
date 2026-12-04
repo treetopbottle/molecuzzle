@@ -4,7 +4,7 @@ import { ELEMENTS } from "../../../src/puzzle/elements.ts";
 import type { Atom, Bonds, Puzzle } from "../../../src/puzzle/api.ts";
 import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import { draw, click, build } from "../../helpers/draw.ts";
-import { puzzle } from "../../helpers/puzzles.ts";
+import { HALOTHANE, puzzle } from "../../helpers/puzzles.ts";
 import { schemaErrors } from "../../helpers/schemas.ts";
 
 // The Grid of the Grid.02 example, which isn't a Puzzle's: O at 1,2 and 3,2,
@@ -79,15 +79,6 @@ N
   });
 });
 
-// Halothane, the Grid of the Puzzle.07 example, which isn't a Puzzle's: CF₃
-// at 1,1 and CHBrCl at 1,2.
-const halothane: Puzzle = {
-  id: "halothane", name: "Halothane", formula: "C2HBrClF3", fact: "Not a Puzzle.",
-  rows: 1, cols: 2,
-  atoms: [["C",0,0,0,["F","F","F"]],["C",0,1,1,["Br","Cl"]]],
-  solution: [[0,1,1]],
-};
-
 describe("Hydrogens and halogens", () => {
   test("Puzzle.07 Acetic acid's Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1, and no change touches them", () => {
     const game = createGame(puzzle("acetic-acid"));
@@ -105,7 +96,7 @@ describe("Hydrogens and halogens", () => {
   });
 
   test("Puzzle.07 Halothane: the C at 1,1 has 3 fluorines and the C at 1,2 has 1 hydrogen, 1 bromine and 1 chlorine; each needs 1, and one single Bond solves it", () => {
-    const game = createGame(halothane);
+    const game = createGame(HALOTHANE);
     expect(game.atoms.map(a => `${a.el} ${a.h} ${a.halogens.join(",")}`)).toEqual(["C 0 F,F,F", "C 1 Br,Cl"]);
     expect(game.atoms.map((_, i) => game.remaining(i))).toEqual([1, 1]);
     expect(game.bondBudget).toBe(1);

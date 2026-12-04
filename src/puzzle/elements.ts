@@ -18,9 +18,9 @@ export const MAX_ORDER = 3;
 
 /**
  * The Bonds an Atom takes from other Atoms: its valence minus its hydrogens
- * and its halogens, which are bonded to it from the start (Puzzle.07). Left
- * out, it has none of them. Any Element will do, so the solver's tests can
- * put H on a Grid.
+ * and its halogens, which are bonded to it from the start (Puzzle.07). If h
+ * or halogens is left out, the Atom has none. Any Element will do, so the
+ * solver's tests can put H on a Grid.
  */
 export const room = ({ el, h = 0, halogens = [] }: { el: ElementSymbol; h?: number; halogens?: readonly Halogen[] }): number =>
   ELEMENTS[el].valence - h - halogens.length;

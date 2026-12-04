@@ -13,7 +13,7 @@ export type Halogen = "F" | "Cl" | "Br" | "I";
 /** The Bonds of a Puzzle as [atom, atom, order], by first Atom, then second. */
 export type Bonds = [number, number, 1 | 2 | 3][];
 
-/** A Puzzle, as puzzle.schema.json says: its Atoms are [symbol, row, column, hydrogens], with their halogens after them if they have any, in reading order. */
+/** A Puzzle, as puzzle.schema.json says. Its Atoms are in reading order. Each is [symbol, row, column, hydrogens] and then its halogens if it has any. */
 export interface Puzzle {
   id: string;
   name: string;
@@ -31,7 +31,7 @@ export interface Saved {
   undo: Bonds[];
 }
 
-/** An Atom of a game: its symbol, row, column, hydrogens and halogens, in alphabetical order. */
+/** An Atom of a game: its symbol, row, column, hydrogens and halogens. The halogens are in alphabetical order. */
 export interface Atom {
   el: GridSymbol;
   r: number;
