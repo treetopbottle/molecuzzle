@@ -8,3 +8,8 @@ Commits reviewed: 59c2a9b and 3c9d2d3, the fixes of findings 1 and 5 of [review-
 2. **note**: The `button()` helper at `tests/unit/ui/ui.test.ts:39` still returns the first button with that text, hidden or not, the trap behind finding 1. 59c2a9b took the narrower fix. The only other click of "Next puzzle →" (`tests/unit/ui/ui.test.ts:187`) means the panel's button, which is shown there, so nothing is wrong today. But a later test on the solution view could fall into the same trap.
 
 No must-fix or should-fix findings.
+
+## Outcome
+
+1. Kept: plans stay as history, and Outcome 5 of review-implementation.md records the removal.
+2. Kept: no test is wrong today, and the comment at `tests/unit/ui/ui.test.ts:277` says why the card's button is found by its own selector.
