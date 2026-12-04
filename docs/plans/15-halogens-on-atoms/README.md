@@ -1,6 +1,6 @@
 # 15: Halogens on their Atoms, and six Puzzles with them
 
-Status: Active
+Status: Done (2026-12-04)
 
 F, Cl, Br and I have a valence of 1, just as H has. They are then bonded to an Atom on the Grid from the start and drawn beside it, as hydrogens are since [decision 0023](../../decisions.md#0023). No Element with a valence of 1 is then ever on the Grid ([decision 0036](../../decisions.md#0036)). With them, six Puzzles go into the list by difficulty: Fluorouracil, Trichloroisocyanuric acid, Halomon, Pipobroman, Idoxuridine and Sucralose. The list then has 36 Puzzles, and every halogen is in at least one of them.
 
@@ -116,6 +116,6 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
    - (b) Implementation: the six in `puzzles.ts`, each after those of the same difficulty, with its fact. Check each fact against a source first. Run `node scripts/generate.ts` for Sucralose, and check its Grid, Slots and difficulty against the table. Make `board-halomon.png`, and check on it that "Cl" and "Br" fit in their balls. Remake the screenshots that show the count, the list or Serine's number (`page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png`, `solution.png`) and look at each.
 
    This step stays whole. If it were split, the second half would renumber the same tests and spec examples again.
-5. **Finish.** No rule ids. The spec is written in steps 1 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done` in the plan and the table.
+5. **Finish.** `[DONE]` ([review of the decisions](review-decisions.md)) No rule ids. The spec is written in steps 1 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done` in the plan and the table.
 
 Each step writes its spec changes first, in its (a) commit. It also changes the end-to-end tests that its change breaks, so `npm run check` passes after it.
