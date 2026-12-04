@@ -29,6 +29,7 @@ What the Player does and what the rules are.
 - [0031: A shown solution isn't saved](#0031)
 - [0032: Removed Puzzles are deleted](#0032)
 - [0033: Puzzles need no loops](#0033)
+- [0034: Making an empty Slot weaker gives a triple Bond](#0034)
 
 ### Technical
 
@@ -210,7 +211,7 @@ Global Progress keeps, for every Puzzle in progress, its Bonds, whether the solu
 <a id="0016"></a>
 ## 0016: Global Progress keeps its key while it only gains fields
 
-Accepted (2026-11-21). Partly superseded by [0017](#0017): the key also stays when a field holds more entries, as long as older builds still read each entry right. The key it named was `molecuzzle-v2`; [0023](#0023) changed the meaning of the stored Bonds, so Global Progress moved to `molecuzzle-v3`. The next release moved it to `molecuzzle-v4`, so that solved Puzzles are not remembered, and renaming its field `boards` to `puzzleProgress` (2026-11-30) to `molecuzzle-v5`: only testers had played, so they start again, and no code reads the old name. [0031](#0031) dropped the field `revealed` from each entry (2026-12-04), so it moved to `molecuzzle-v6`.
+Accepted (2026-11-21). Partly superseded by [0017](#0017): the key also stays when a field holds more entries, as long as older builds still read each entry right. The key it named was `molecuzzle-v2`; [0023](#0023) changed the meaning of the stored Bonds, so Global Progress moved to `molecuzzle-v3`. The next release moved it to `molecuzzle-v4`, so that solved Puzzles are not remembered, and renaming its field `boards` to `puzzleProgress` (2026-11-30) to `molecuzzle-v5`: only testers had played, so they start again, and no code reads the old name. [0031](#0031) dropped the field `revealed` from each entry (2026-12-04), so it moved to `molecuzzle-v6`: older builds need the field and would drop every entry without it, and an old entry that has it set, with the solution's Bonds, would load as solved.
 
 Global Progress stays under its key when a change only adds an optional field to it, as `puzzleProgress`, then `boards`, did ([0015](#0015)). Only a field that changes its name, meaning or format gets a new key.
 
@@ -288,7 +289,7 @@ Eight easy Puzzles were taken out of the game: those with no empty Slot, nothing
 <a id="0023"></a>
 ## 0023: Hydrogens are drawn on their Atom, not placed on the Grid
 
-Accepted (2026-11-21). Amended (2026-11-22): the removed Puzzles have new layouts too.
+Accepted (2026-11-21). Amended (2026-11-22): the removed Puzzles have new layouts too. Partly superseded by [0032](#0032): the removed Puzzles are deleted, so its Cost's `removed.ts` and its amendment's new layouts for them are gone.
 
 Every hydrogen is bonded to its Atom from the start. It isn't an Atom on the Grid, and the Player can't change it; the Board draws it as a small white ball on a short thin line beside its Atom, and an Atom needs its valence minus its hydrogens in Bonds to other Atoms ([Puzzle.07](spec/puzzle.md#puzzle)).
 
@@ -310,7 +311,7 @@ A loop of Slots is a choice; without one, every Slot has to get a Bond to join t
 <a id="0025"></a>
 ## 0025: Atoms don't show what they need, and may have too many Bonds
 
-Accepted (2026-11-22). Amended (2026-11-22): the numbers of Atoms with too few and with too many Bonds are not shown. Amended (2026-12-04): the rules and the status no longer count them either, so Valence.03 is gone. A hint that marks those Atoms can use what each Atom needs ([Valence.01](spec/puzzle.md#valence)).
+Accepted (2026-11-22). Amended (2026-11-22): the numbers of Atoms with too few and with too many Bonds are not shown. Amended (2026-12-04): the rules and the status no longer count them either, so Valence.03 is gone, and its Cost's sentence that they keep them is out of date. No screen shows the counts, so they were code and tests for a hint that isn't planned yet; that hint can use what each Atom needs ([Valence.01](spec/puzzle.md#valence)), and add a rule of its own when it is made.
 
 An Atom shows no badge and doesn't glow when it is complete, and a Bond can be made on an Atom that has all its Bonds, so it has too many. A Puzzle has a Bond Budget, the Bonds of its solution, shown as the Bonds used of it; going over it only means the Puzzle isn't solved ([Board.02](spec/ui.md#board), [Board.05](spec/ui.md#board), [Bond.04](spec/puzzle.md#bond), [Puzzle.09](spec/puzzle.md#puzzle)). A key in the panel shows each Element's number of Bonds ([Panel.05](spec/ui.md#panel)).
 
@@ -381,7 +382,7 @@ Accepted (2026-12-04)
 Global Progress no longer keeps whether a Puzzle's solution was shown. While the solution counts as shown ([Help.01](spec/puzzle.md#help)), the game saves nothing for that Puzzle, so what it saved before Show solution stays ([GlobalProgress.05](spec/storage.md#global-progress)). After a reload, or after the Player comes back from another Puzzle, the Puzzle is as it was before Show solution.
 
 - **Why:** a shown solution is a peek, not progress. Saving its Bonds without the mark would count it as solved after a reload ([0004](#0004)), and the mark was one more field to store and check.
-- **Cost:** after a reload the Player can't Undo back from the shown solution, and the Bonds made after Undo while it still counted as shown are lost. A Player who reloads can build the solution they saw and have it marked solved, but a Reset allows that too ([Help.02](spec/puzzle.md#help)). The entry changes format, so Global Progress moved to the key `molecuzzle-v6` and testers start again ([0016](#0016)).
+- **Cost:** after a reload the Player can't Undo back from the shown solution, and the Bonds made after Undo while it still counted as shown are lost. A Player who reloads can build the solution they saw and have it marked solved, but a Reset allows that too ([Help.02](spec/puzzle.md#help)). Global Progress moved to the key `molecuzzle-v6` and testers start again ([0016](#0016)). The new build would read an old entry, but one saved while the solution was shown has the solution's Bonds and would open as solved; and older builds on the same origin ([0009](#0009)) need `revealed` in every entry, so they would drop every new one, which [0017](#0017) doesn't allow under the same key.
 - **Alternatives:** keep the mark, as before: a reload keeps everything, but a field for a state that is only a peek. Remove the Puzzle's saved Puzzle Progress when the solution is shown: simpler to explain, but a peek wipes the Player's work after a reload.
 
 <a id="0032"></a>
@@ -392,7 +393,7 @@ Accepted (2026-12-04)
 Puzzles that are taken out of the game are deleted, with their test. `src/puzzle/removed.ts`, its table in the spec and Puzzle.06 are gone. Nothing stops a removed Puzzle from coming back.
 
 - **Why:** the removed Puzzles were 26 layouts to keep valid and test, for a game that never shows them. Whether a new Puzzle is good enough is judged when it is made, by its difficulty ([0021](#0021)) and by how unlike the others it is ([0020](#0020)).
-- **Cost:** a Molecule that was taken out, or its isomer, can be added again by mistake. Why each one went is now only in the git history and in the plans that removed them, such as plans 06 and 07. A Player who solved a removed Puzzle still has its mark and Puzzle Progress under an id the game doesn't know, as before.
+- **Cost:** a Molecule that was taken out, or its isomer, can be added again by mistake. Why each one went is now only in the git history and in the plans that removed them, such as plans 06 and 07.
 - **Alternatives:** keep them, as in [0022](#0022): a record that keeps them out, but code and tests for Puzzles that aren't played. Keep only the table of names and reasons in the spec: no code, but a list that no test checks.
 
 <a id="0033"></a>
@@ -405,3 +406,14 @@ A Puzzle no longer needs loops of Slots. Puzzle.08, which asked for at least 2 l
 - **Why:** the difficulty already counts the Slots that the solution leaves empty, and those are the choices that loops were meant to give. A rule on loops kept out Molecules whose loops close on one-Bond Atoms, such as the halogens, though the difficulty would place them.
 - **Cost:** a Puzzle with no loop has no empty Slot, so every Slot gets a Bond and only the Bond orders are left to find. Its difficulty is low, so such Puzzles come first in the list, but nothing keeps them out.
 - **Alternatives:** keep Puzzle.08, as in [0024](#0024): fewer Puzzles that teach nothing new, but a second measure next to the difficulty. A smallest difficulty for a new Puzzle: one measure, but a number to choose.
+
+<a id="0034"></a>
+## 0034: Making an empty Slot weaker gives a triple Bond
+
+Accepted (2026-12-04)
+
+Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unless it crosses a Bond ([Bond.05](spec/puzzle.md#bond), [Bond.06](spec/puzzle.md#bond)). So a right-click, Backspace, Delete or - on an empty Slot makes a triple Bond ([Input.01](spec/ui.md#input), [Input.02](spec/ui.md#input)).
+
+- **Why:** stronger and weaker are then the same cycle, none, single, double, triple, in the two directions, and neither one ever does nothing. A triple Bond takes one change instead of three.
+- **Cost:** a stray right-click or key on an empty Slot makes a triple Bond, 3 more Bonds used, where it did nothing before; Undo takes it back. The panel's rule has to say that right-click goes the other way ([Panel.04](spec/ui.md#panel)).
+- **Alternatives:** do nothing, as before: safe, but weaker is then not the reverse of stronger. A single Bond: the same as a click, so two inputs for one thing and no way round the cycle backwards.

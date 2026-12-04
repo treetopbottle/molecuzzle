@@ -15,6 +15,7 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 | [08: Atoms don't show what they need, and a budget of Bonds](08-hidden-needs/README.md) | Done (2026-11-22) |
 | [09: Ten more Puzzles, and the difficulty in the panel](09-more-puzzles/README.md) | Done (2026-11-24) |
 | [10: The components' interfaces as types, then TypeScript](10-typescript/README.md) | Done (2026-11-28) |
+| [11: Review of the backlog items of 2026-12-04](11-review-backlog-items/README.md) | Done (2026-12-04) |
 
 ## Backlog
 
@@ -28,7 +29,7 @@ The backlog contains features, slices or small tasks to work on, in order of imp
 - Deploy `main` automatically to a production environment. GitHub Pages is staging. Run `npm run check` on GitHub first, so that a failing check blocks the deploy.
 - A hex grid with Atoms in the cell centres, or diagonals on the square grid. An Atom then has up to 6 (or 8) neighbours instead of 4. Atoms with 5 or 6 Bonds fit, such as P in PCl₅ and S in SF₆. Diagonals cross in every square. The hex grid doesn't have this problem, but every Puzzle's layout has to be generated again.
 - A more complicated valence model with formal charges and Elements that have more than one valence (S 2, 4 or 6 and P 3 or 5). This allows Molecules such as carbon monoxide (⁻C≡O⁺), nitro groups and nitric acid. Each Atom still shows the one number of Bonds it needs (N⁺ needs 4, O⁻ needs 1), so Puzzles stay logic with one solution. If the Player could choose an Atom's valence, few Grids would have exactly one solution. This goes against [decision 0001](../decisions.md#0001).
-- A test that no Puzzle's layout is the same as another's, or nearly so. Layouts also count as the same if they are turned, flipped or have other symbols of the same need, which is valence minus hydrogens ([decisions 0020 and 0022](../decisions.md#0022)). The look-alikes are removed, so the test needs no exceptions.
+- A test that no Puzzle's layout is the same as another's, or nearly so. Layouts also count as the same if they are turned, flipped or have other symbols of the same need, which is valence minus hydrogens ([decisions 0020](../decisions.md#0020) and [0032](../decisions.md#0032)). The look-alikes are deleted, so the test needs no exceptions.
 - Puzzles with F, Cl, Br or I. There have been none since plan 07. Puzzles no longer need loops ([decision 0033](../decisions.md#0033)), so the halogens can be added again.
 - A difficulty from a solver that plays like a Player: the number of Slots that its obvious moves leave open ([decision 0024](../decisions.md#0024)). Plan 07 chose its Puzzles with such a script, which was not kept. As part of the game's tests, it could keep out a new Puzzle that the obvious moves alone solve.
 - A hint that marks the Atoms with too few or too many Bonds, for [decision 0025](../decisions.md#0025). Hints are limited per Puzzle (3?) and the limit is shown on the button. Global Progress has a mark for a Puzzle solved with hints.
