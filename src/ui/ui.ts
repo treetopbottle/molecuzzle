@@ -59,7 +59,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
   $("btnReset").addEventListener("click", () => {
     if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
   });
-  $("btnSolve").addEventListener("click", () => { if (confirm("Show the solution?")) handlers.onShowSolution(); });
+  $("btnSolve").addEventListener("click", () => handlers.onShowSolution());
   doc.addEventListener("keydown", e => {
     if (solutionShows()) {
       if (e.key === "Escape") { e.preventDefault(); backToPlay(); }

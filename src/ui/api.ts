@@ -51,8 +51,7 @@ export interface KeyElement {
 }
 
 /**
- * What the Player does. onReset and onShowSolution come only after the Player
- * confirms. Properties, not methods, so tsc checks the handlers given by
+ * What the Player does. onReset comes only after the Player confirms. Properties, not methods, so tsc checks the handlers given by
  * what the UI passes them.
  */
 export interface Handlers {

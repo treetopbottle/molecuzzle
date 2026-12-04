@@ -26,7 +26,7 @@ export function startApp({ puzzles, createGame, store, createUi }: AppDeps): voi
     onOpen: open,
     onUndo() { if (game.undo()) keep(); },
     onReset() { if (game.reset()) keep(); },
-    onShowSolution() { game.showSolution(); keep(); },
+    onShowSolution() { ui.showSolution(createGame(puzzles[index], { bonds: puzzles[index].solution })); }, // the game stays as it is (Help.01)
   });
 
   /** Global Progress with the open Puzzle's saved() in puzzleProgress, or without its entry when that is null. */
