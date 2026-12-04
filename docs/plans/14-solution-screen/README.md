@@ -2,7 +2,7 @@
 
 Status: Draft
 
-Asked by the user, not from the backlog. Show solution now puts the solution on the Player's Board, and from then on a built Molecule only counts as `revealed` until the Board is empty again. Instead, Show solution opens a separate solution view, as in "Solution: shown" of `prototypes/ui-redesign.html`. It shows the solution and the Molecule's name, formula and fact. The Player's Board stays as it was. "← Back to my board" goes back to it, and the Player can go on from there. If the Player then builds the Molecule, the Puzzle is solved as usual ([decision 0035](../../decisions.md#0035)). The status `revealed` and its rules go away.
+Asked by the user, not from the backlog. Show solution now puts the solution on the Player's Board, and from then on a built Molecule only counts as `revealed` until the Board is empty again. Instead, Show solution opens a separate solution view, as in "Solution: shown" of `prototypes/ui-redesign.html`. It opens at once, without asking first. It shows the solution and the Molecule's name, formula and fact. The Player's Board stays as it was. "← Back to my board" goes back to it, and the Player can go on from there. If the Player then builds the Molecule, the Puzzle is solved as usual ([decision 0035](../../decisions.md#0035)). The status `revealed` and its rules go away.
 
 The page then has two views, the play view and the solution view. "Screen" stays the word for the Player's device, as in [Layout.01](../../spec/ui.md#layout).
 
@@ -12,7 +12,7 @@ Covers:
 
 - Puzzle: Help.01 and Help.02 (rewritten), Bond.10 (no shown solution)
 - Storage: GlobalProgress.05 and GlobalProgress.07 (their clauses on a shown solution go)
-- UI: Page.01 (two views), Board.01 (grid points), Input.02 (Ctrl+Z and Cmd+Z only on the play view), Input.03 and Input.04 (Show solution opens the solution view), Messages.01 (no `revealed`), Panel.02 and Panel.03 (no shown solution), and a new feature Solution with Solution.01 to Solution.06
+- UI: Page.01 (two views), Board.01 (grid points), Input.02 (Ctrl+Z and Cmd+Z only on the play view), Input.03 (Show solution opens the solution view), Input.04 (goes: Show solution no longer asks first), Messages.01 (no `revealed`), Panel.02 and Panel.03 (no shown solution), and a new feature Solution with Solution.01 to Solution.06
 - The narrative, and a new screenshot `solution.png`
 
 Left out:
@@ -69,7 +69,7 @@ Step 1 makes these changes to the spec, in the words below. Rules that are not n
 - Board.01 gets a sentence after the first: "Each point of the Grid is a small dot."
 - Input.02's last sentence becomes: "On the play view, Ctrl+Z and Cmd+Z work as Undo."
 - Input.03's last item becomes: "Show solution, which opens the solution view ([Help.01](puzzle.md#help))"
-- Input.04 becomes: "Confirm (Input.04): Show solution asks "Show the solution?". The solution view opens only after OK."
+- Input.04, the question "Show the solution?", goes. Its id isn't used again. Input.05, the question of Reset, stays.
 - Messages.01: the reference to Help goes. "The texts of solved and revealed are green." becomes "The text of solved is green." The row `revealed` goes from the table.
 - Panel.02 and Panel.03: "is solved or shows the solution" becomes "is solved".
 - A new section after Panel, `## Solution`, with one feature `### Solution`:
@@ -91,7 +91,7 @@ Step 1 makes these changes to the spec, in the words below. Rules that are not n
 
     ```
     Given Puzzle 8, Serine, with a Bond NH₂ 1,1 to CH 2,1
-    When the Player clicks Show solution and OK
+    When the Player clicks Show solution
     Then the heading is "The solution of Puzzle 8", the card shows "Puzzle 8 · Difficulty 12", "Serine" and C₃H₇NO₃
     And focus is on "← Back to my board"
     When the Player presses Ctrl+Z
@@ -132,7 +132,7 @@ The sentence on Show solution becomes: "Noor gets stuck, uses Show solution and 
 Interfaces that change:
 
 - `puzzle/api.ts` and `puzzle/game.ts`: `Game` loses `showSolution()` and `revealed`, and `Status` loses `{ kind: "revealed" }`. `done()` is true only when solved. `commit`, `undo` and `reset` no longer track whether the solution was shown. `createGame` keeps its arguments. A game made with the solution's Bonds, `createGame(puzzle, { bonds: puzzle.solution })`, is solved. The solution view draws it.
-- `ui/api.ts`: `Handlers.onSolve` is renamed `onShowSolution`. It still comes only after the Player confirms. `Ui` gets `showSolution(model: BoardModel): void`, which opens the solution view with the drawing of that model. It takes the Puzzle's name, formula, fact, number and difficulty from the last `View` that `render` was given. `Status` loses `revealed`. `BoardModel` stays as it is.
+- `ui/api.ts`: `Handlers.onSolve` is renamed `onShowSolution`. It comes as soon as the Player clicks Show solution, without a question. Only `onReset` still comes after the Player confirms, so `UiOptions.confirm` stays. `Ui` gets `showSolution(model: BoardModel): void`, which opens the solution view with the drawing of that model. It takes the Puzzle's name, formula, fact, number and difficulty from the last `View` that `render` was given. `Status` loses `revealed`. `BoardModel` stays as it is.
 - `app.ts`: `onShowSolution` calls `ui.showSolution(createGame(puzzle, { bonds: puzzle.solution }))` and changes nothing else. `keep()` saves always, without the check on `game.revealed`.
 - `ui/board.ts`: `createBoard(svg, game, options)` takes either `{ onChange }`, for the Player's Board as now, or `{ solution: true }`. With `solution: true`:
   - it draws no grid points and nothing for an empty Slot
@@ -143,6 +143,7 @@ Interfaces that change:
 - `ui/index.html`: the current `<main>` gets `id="play"`. After it comes `<main id="solution" hidden>` with `<h2 id="solutionTitle">`, `<div class="stage"><svg id="solutionBoard"></svg></div>` and `<section id="solutionCard" class="card">`.
 - `ui/ui.ts`:
   - `showSolution` hides `#play`, shows `#solution`, draws the drawing with `createBoard(..., { solution: true })` and calls `renderSolution`. It removes the class `pulse` from `#board`, so the Board doesn't pulse again when `#play` shows. The Board's own record that it was solved stays, so it doesn't add `pulse` back. Then it scrolls to the top and focuses `#btnBack` without scrolling.
+  - A click on Show solution calls `onShowSolution` at once.
   - Back hides `#solution`, shows `#play` and focuses `#btnSolve`.
   - `open()` always shows `#play`. If `#solution` was showing, it focuses `#btnSolve`, so "Next puzzle →" lands on the play view with focus there.
   - The keydown handler does Escape only while `#solution` shows, and Ctrl+Z and Cmd+Z only while it doesn't.
@@ -170,14 +171,16 @@ Each step also changes the tests that its change breaks, so `npm run check` pass
      - `tests/unit/app.test.ts`: its fake `Ui` gets `showSolution`, and `onSolve` is renamed at `:98`, `:122`, `:138` and `:144`. These tests don't change otherwise in this step.
      - End-to-end: the locators of `.stage` become `#play .stage`, in `layout.spec.ts:6`, `phone.spec.ts:48` and `screenshots.spec.ts:25` and `:31`. The second `.stage` would make them fail in Playwright's strict mode.
    - (b) Implementation: `ui/api.ts`, `board.ts`, `solution.ts`, `ui.ts`, `index.html` and `style.css` as in the Design. `app.ts` only renames its handler and still calls `game.showSolution()`, so the built page doesn't change yet.
-3. **Show solution opens the solution view.** Help.01, Help.02, Input.03, Input.04, Page.01, Solution.01, Solution.04, Solution.06, GlobalProgress.05, GlobalProgress.07, the narrative.
+3. **Show solution opens the solution view, without asking.** Help.01, Help.02, Input.03, Input.05, Page.01, Solution.01, Solution.04, Solution.06, GlobalProgress.05, GlobalProgress.07, the narrative.
    - (a) Tests:
      - `tests/unit/app.test.ts`: `onShowSolution` gives `ui.showSolution` a model whose `order` is the solution. It leaves the game's Bonds, undo history, status and Global Progress as they were (Help.01). After it, building Serine marks it solved (Help.02). Reset and Undo are kept as before (GlobalProgress.05, GlobalProgress.07). The tests at `:90`, `:118` and `:135` are rewritten for this.
-     - End-to-end, `check.spec.ts` (`:54` to `:99`): Show solution asks first and opens the solution view (Input.03, Input.04), the Serine example of Solution.01 and Solution.03, and Help.01 and Help.02 on the built page. The play view and the solution view never show at once (Page.01).
+     - `tests/unit/ui/ui.test.ts:80`: a click on Show solution calls `onShowSolution` at once and asks nothing (Input.03). No test keeps the id Input.04. The test at `:90` of the default `confirm` uses Reset instead (Input.05).
+     - End-to-end, `check.spec.ts` (`:54` to `:99`): Show solution opens the solution view at once, with no dialog (Input.03), the Serine example of Solution.01 and Solution.03, and Help.01 and Help.02 on the built page. The play view and the solution view never show at once (Page.01).
      - `global-progress.spec.ts:58`: showing the solution stores nothing new (GlobalProgress.05), and a reload shows the play view (Solution.06). The Acetonitrile example of Solution.04 goes in `check.spec.ts`.
      - `layout.spec.ts`: on a wide screen the card is right of the drawing, on a narrow one below it (Solution.01). `phone.spec.ts`: no sideways scrolling on the solution view.
      - `narrative.spec.ts` as the narrative now reads, and `screenshots.spec.ts` for `solution.png`.
-   - (b) Implementation: `app.ts` as in the Design. Make `solution.png` and look at it against Solution.01 and Solution.02. Check that the other screenshots don't change. After this step the game never sets `revealed`.
+     - The end-to-end tests no longer accept a dialog before Show solution: `check.spec.ts:61`, `:92` and `:101`, `global-progress.spec.ts:62` and `narrative.spec.ts:47`. The dialogs of Reset stay.
+   - (b) Implementation: `app.ts`, and the click on Show solution in `ui.ts`, as in the Design. Make `solution.png` and look at it against Solution.01 and Solution.02. Check that the other screenshots don't change. After this step the game never sets `revealed`.
 4. **`revealed` goes.** Bond.10, Messages.01, Panel.02, Panel.03.
    - (a) Tests:
      - `tests/unit/puzzle/game.test.ts`: the tests that call `showSolution` or read `revealed` (`:29`, `:57`, `:103`, `:241`, `:261`, `:372` to `:445`) become: Bond.10 on a solved Puzzle Progress, and Bond.11 and Puzzle.01 from `createGame(p, { bonds: p.solution })`. The rest go, as Help.01 and Help.02 are tested in `app.test.ts`.

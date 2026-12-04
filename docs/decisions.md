@@ -424,15 +424,17 @@ Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unl
 
 Accepted (2026-12-04)
 
-Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). The solution view is not an entry in the browser's history. This replaces [0004](#0004) and [0031](#0031).
+Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). Show solution no longer asks first. The solution view is not an entry in the browser's history. This replaces [0004](#0004) and [0031](#0031).
 
-- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go. The view stays out of the browser's history because the page has no addresses yet, and a reload would then have to open the view or remove the address.
+- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go. Show solution needs no question, because it no longer changes the Board, and going back takes one click. The view stays out of the browser's history because the page has no addresses yet, and a reload would then have to open the view or remove the address.
 - **Cost:**
   - ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. Before, a Reset or a reload after Show solution allowed that too ([0031](#0031)), so little is lost.
   - The page gets a second view to build and test.
+  - A stray click on Show solution shows the solution at once, so the Player sees the answer without meaning to.
   - On a phone, the back gesture on the solution view leaves the game instead of going back to the Board. The Board is saved, so opening the game again shows it.
 - **Alternatives:**
   - Keep the mark of [0004](#0004) until the Player resets. A copied solution then stays `revealed`. But a peek at an empty Board needs its own rule, and Reset must then work on an empty Board.
   - Keep the solution on the Board, as before. It replaces the Player's work until they Undo.
   - Show the solution in a dialog over the Board. It leaves less room for the drawing and the fact on a phone.
+  - Keep the question "Show the solution?". It guards against a stray click, but it is one more step for a peek that changes nothing.
   - Give the solution view an entry in the browser's history, so the back gesture goes back to the Board. That needs an address for the view and a rule for a reload on it.
