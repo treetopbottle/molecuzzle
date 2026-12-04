@@ -51,7 +51,7 @@ export interface KeyElement {
 }
 
 /**
- * What the Player does. onReset and onSolve come only after the Player
+ * What the Player does. onReset and onShowSolution come only after the Player
  * confirms. Properties, not methods, so tsc checks the handlers given by
  * what the UI passes them.
  */
@@ -60,7 +60,7 @@ export interface Handlers {
   onOpen: (index: number) => void;
   onUndo: () => void;
   onReset: () => void;
-  onSolve: () => void;
+  onShowSolution: () => void;
 }
 
 /** What to show, beside the Board. */
@@ -76,11 +76,16 @@ export interface View {
   hasBonds: boolean;
 }
 
-/** The page: open shows a game's Board, render what to show, say why a change made no Bond. */
+/**
+ * The page: open shows a game's Board, render what to show, say why a change
+ * made no Bond, and showSolution opens the solution view with the drawing of
+ * that model, for the Puzzle of the last view.
+ */
 export interface Ui {
   open(model: BoardModel): void;
   render(view: View): void;
   say(result: SayResult): void;
+  showSolution(model: BoardModel): void;
 }
 
 /** confirm asks the Player; elements is the key of the panel, in its order. */

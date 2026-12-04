@@ -26,7 +26,7 @@ export function startApp({ puzzles, createGame, store, createUi }: AppDeps): voi
     onOpen: open,
     onUndo() { if (game.undo()) keep(); },
     onReset() { if (game.reset()) keep(); },
-    onSolve() { game.showSolution(); keep(); },
+    onShowSolution() { game.showSolution(); keep(); },
   });
 
   /** Global Progress with the open Puzzle's saved() in puzzleProgress, or without its entry when that is null. */

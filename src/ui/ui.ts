@@ -1,10 +1,12 @@
-// The UI: owns the page, and gives it the theme. The Board, the panel, the
-// Puzzles list, the status line, the message, the buttons and Ctrl+Z. What
-// the Player does goes to the handlers; what to show comes in as a view.
+// The UI: owns the page, and gives it the theme. The play view, with the
+// Board, the panel, the Puzzles list, the status line, the message, the
+// buttons and Ctrl+Z, and the solution view, with Escape. What the Player does
+// goes to the handlers; what to show comes in as a view.
 import type { BoardModel, Counts, Handlers, SayResult, Ui, UiOptions, View } from "./api.ts";
 import { createBoard } from "./board.ts";
 import { renderPanel } from "./panel.ts";
 import { renderPuzzleList } from "./puzzle-list.ts";
+import { renderSolution } from "./solution.ts";
 import { statusText, reasonText } from "./messages.ts";
 import { applyTheme } from "./theme.ts";
 
@@ -35,30 +37,61 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     if (!e) throw new Error(`no #${id} in the page`);
     return e;
   }
-  let board: { render(): void } | undefined, toastTimer: number | undefined;
+  let board: { render(): void } | undefined, last: View | undefined, toastTimer: number | undefined;
+  const solutionShows = () => !$("solution").hidden;
 
-  $("info").addEventListener("click", e => {
-    if (!(e.target instanceof win().Element)) return;
-    const button = e.target.closest<HTMLButtonElement>("button[data-open]");
-    if (button && !button.disabled) handlers.onOpen(Number(button.dataset.open));
-  });
+  /** Shows the play view; if the solution view was showing, focus goes to Show solution (Solution.03, Solution.04). */
+  function backToPlay(): void {
+    if (!solutionShows()) return;
+    $("solution").hidden = true;
+    $("play").hidden = false;
+    $("btnSolve").focus();
+  }
+
+  for (const id of ["info", "solution"])
+    $(id).addEventListener("click", e => {
+      if (!(e.target instanceof win().Element)) return;
+      if (e.target.closest("#btnBack")) return backToPlay();
+      const button = e.target.closest<HTMLButtonElement>("button[data-open]");
+      if (button && !button.disabled) handlers.onOpen(Number(button.dataset.open));
+    });
   $("btnUndo").addEventListener("click", () => handlers.onUndo());
   $("btnReset").addEventListener("click", () => {
     if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
   });
-  $("btnSolve").addEventListener("click", () => { if (confirm("Show the solution?")) handlers.onSolve(); });
+  $("btnSolve").addEventListener("click", () => { if (confirm("Show the solution?")) handlers.onShowSolution(); });
   doc.addEventListener("keydown", e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
+    if (solutionShows()) {
+      if (e.key === "Escape") { e.preventDefault(); backToPlay(); }
+    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
   });
 
-  /** Shows a game's Board, for the Puzzle just opened. */
+  /** Shows a game's Board on the play view, for the Puzzle just opened. */
   function open(game: BoardModel): void {
+    backToPlay();
     board = createBoard($<SVGSVGElement>("board"), game, { onChange: handlers.onChange });
+  }
+
+  /**
+   * Opens the solution view with the drawing of this model, for the Puzzle of
+   * the last view. The Board stops its pulse, so it doesn't pulse again on
+   * the way back; it still knows it was solved, so it doesn't start again.
+   */
+  function showSolution(model: BoardModel): void {
+    if (!last) throw new Error("showSolution before render");
+    $("board").classList.remove("pulse");
+    createBoard($<SVGSVGElement>("solutionBoard"), model, { solution: true });
+    renderSolution($("solutionTitle"), $("solutionCard"), last);
+    $("play").hidden = true;
+    $("solution").hidden = false;
+    win().scrollTo(0, 0);
+    $("btnBack").focus({ preventScroll: true });
   }
 
   function render(view: View): void {
     const { puzzles, index, progress, status } = view;
     if (!board) throw new Error("render before open");
+    last = view;
     board.render();
     renderPanel($("info"), { ...view, elements });
     renderCounts($("counts"), view.counts);
@@ -82,5 +115,5 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     toastTimer = win().setTimeout(() => (toast.className = ""), 1800);
   }
 
-  return { open, render, say };
+  return { open, render, say, showSolution };
 }

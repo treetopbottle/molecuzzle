@@ -1,5 +1,6 @@
 // The Board: draws a game's Atoms and Slots as SVG, and turns
-// clicks and keys on a Slot into onChange(slot, +1 or -1).
+// clicks and keys on a Slot into onChange(slot, +1 or -1). It also draws the
+// solution of a Puzzle, which has only its Bonds and can't be clicked.
 import type { BoardModel } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 
@@ -24,9 +25,12 @@ function el(tag: string, attrs: Record<string, string | number>, parent: Element
 /** Where an Atom is, for people: row and column counted from 1. */
 export const place = (a: Point): string => `${a.r + 1},${a.c + 1}`;
 
-export function createBoard(svg: SVGSVGElement, game: BoardModel,
-  { onChange }: { onChange: (slot: number, dir: 1 | -1) => void }): { render(): void } {
+/** The Player's Board gives its clicks and keys to onChange; the drawing of a solution has nothing to click. */
+export type BoardOptions = { onChange: (slot: number, dir: 1 | -1) => void } | { solution: true };
+
+export function createBoard(svg: SVGSVGElement, game: BoardModel, options: BoardOptions): { render(): void } {
   const { puzzle, atoms, slots } = game;
+  const onChange = "onChange" in options ? options.onChange : undefined;
   const xy = (a: Point): [number, number] => [PAD + a.c * CELL, PAD + a.r * CELL];
   svg.replaceChildren();
   svg.classList.remove("solved", "pulse");
@@ -35,13 +39,19 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel,
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("width", String(width * SCALE));
   svg.setAttribute("role", "group");
-  svg.setAttribute("aria-label", `Board, ${puzzle.rows} by ${puzzle.cols}`);
+  svg.setAttribute("aria-label", `${onChange ? "Board" : "Solution"}, ${puzzle.rows} by ${puzzle.cols}`);
 
   const cells = el("g", { "aria-hidden": "true" }, svg), edgesLayer = el("g", {}, svg), atomsLayer = el("g", {}, svg);
-  for (let r = 0; r < puzzle.rows; r++)
-    for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
+  if (onChange)
+    for (let r = 0; r < puzzle.rows; r++)
+      for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
 
   const edgeEls = slots.map((e, k) => {
+    if (!onChange) { // a Bond of the solution: its lines only, and nothing for an empty Slot
+      if (!game.order[k]) return undefined;
+      const g = el("g", { class: "bond", role: "img" }, edgesLayer);
+      return { g, lines: g };
+    }
     const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-slot": k }, edgesLayer);
     const lines = el("g", {}, g);
     const [x1, y1] = xy(atoms[e.a]), [x2, y2] = xy(atoms[e.b]);
@@ -78,9 +88,11 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel,
   function render() {
     const order = game.order;
     slots.forEach((e, k) => {
+      const edge = edgeEls[k];
+      if (!edge) return;
       const A = atoms[e.a], B = atoms[e.b], [x1, y1] = xy(A), [x2, y2] = xy(B), o = order[k];
       const [nx, ny] = e.horizontal ? [0, 1] : [1, 0];
-      const { g, lines } = edgeEls[k];
+      const { g, lines } = edge;
       lines.replaceChildren();
       if (!o) el("line", { class: "maybe", x1, y1, x2, y2 }, lines);
       for (const d of OFFSETS[o])
@@ -97,7 +109,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel,
     svg.classList.toggle("solved", solved);
     // Pulses when a render finds it solved and the one before didn't; stays until it isn't solved.
     if (!solved) svg.classList.remove("pulse");
-    else if (!wasSolved) svg.classList.add("pulse");
+    else if (!wasSolved && onChange) svg.classList.add("pulse"); // the drawing of a solution never pulses
     wasSolved = solved;
   }
 

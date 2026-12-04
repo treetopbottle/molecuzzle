@@ -12,7 +12,7 @@
   <b>Molecuzzle</b>
   <span id="score" class="legend"></span>
 </header>
-<main>
+<main id="play">
   <section>
     <div class="stage"><svg id="board"></svg></div>
     <div id="note">
@@ -32,6 +32,11 @@
       <ol id="puzzles" class="puzzle-list" aria-label="Puzzles"></ol>
     </div>
   </aside>
+</main>
+<main id="solution" hidden>
+  <h2 id="solutionTitle"></h2>
+  <div class="stage"><svg id="solutionBoard"></svg></div>
+  <section id="solutionCard" class="card"></section>
 </main>
 <div id="toast" role="alert"></div>
 <script type="module" src="browser.ts"></script>
