@@ -30,7 +30,7 @@ What the Player does and what the rules are.
 - [0032: Removed Puzzles are deleted](#0032)
 - [0033: Puzzles need no loops](#0033)
 - [0034: Making an empty Slot weaker gives a triple Bond](#0034)
-- [0035: Show solution opens a screen of its own, and the Player can still solve the Puzzle](#0035)
+- [0035: Show solution opens a view of its own, and the Player can still solve the Puzzle](#0035)
 
 ### Technical
 
@@ -420,12 +420,19 @@ Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unl
 - **Alternatives:** do nothing, as before: safe, but weaker is then not the reverse of stronger. A single Bond: the same as a click, so two inputs for one thing and no way round the cycle backwards.
 
 <a id="0035"></a>
-## 0035: Show solution opens a screen of its own, and the Player can still solve the Puzzle
+## 0035: Show solution opens a view of its own, and the Player can still solve the Puzzle
 
 Accepted (2026-12-04)
 
-Show solution no longer puts the solution on the Player's Board. It opens a separate screen with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). This replaces [0004](#0004) and [0031](#0031).
+Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). The solution view is not an entry in the browser's history. This replaces [0004](#0004) and [0031](#0031).
 
-- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go.
-- **Cost:** ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. Before, a Reset or a reload after Show solution allowed that too ([0031](#0031)), so little is lost. The page gets a second screen to build and test.
-- **Alternatives:** keep the mark of [0004](#0004) until the Player resets: a copied solution stays `revealed`, but a peek at an empty Board needs its own rule, and Reset must then work on an empty Board. Keep the solution on the Board, as before: it replaces the Player's work until they Undo. Show the solution in a dialog over the Board: less room for the drawing and the fact on a phone.
+- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go. The view stays out of the browser's history because the page has no addresses yet, and a reload would then have to open the view or remove the address.
+- **Cost:**
+  - ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. Before, a Reset or a reload after Show solution allowed that too ([0031](#0031)), so little is lost.
+  - The page gets a second view to build and test.
+  - On a phone, the back gesture on the solution view leaves the game instead of going back to the Board. The Board is saved, so opening the game again shows it.
+- **Alternatives:**
+  - Keep the mark of [0004](#0004) until the Player resets. A copied solution then stays `revealed`. But a peek at an empty Board needs its own rule, and Reset must then work on an empty Board.
+  - Keep the solution on the Board, as before. It replaces the Player's work until they Undo.
+  - Show the solution in a dialog over the Board. It leaves less room for the drawing and the fact on a phone.
+  - Give the solution view an entry in the browser's history, so the back gesture goes back to the Board. That needs an address for the view and a rule for a reload on it.
