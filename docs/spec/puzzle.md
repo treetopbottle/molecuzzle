@@ -8,20 +8,20 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 - Puzzles (Puzzle.01): There are 30 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
-  - has exactly the Atoms and hydrogens of its formula
-  - has each Atom at its own point on the Grid
-  - has exactly one solution, its `solution` ([decision 0008](../decisions.md#0008))
+  - contains all the Atoms of its formula and no more
+  - gives each Atom its own point on the Grid
+  - has exactly one solution ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.
-- Go on (Puzzle.03): A Puzzle can also start where the Player left it. It then starts with its saved [Bonds](schemas.md#bonds) and its undo history. If its Bonds or any in its undo history can't be on its Grid, it starts with no Bonds and nothing to undo. Bonds can't be on the Grid if:
+- Continue (Puzzle.03): A Puzzle continues where the Player left it. It starts with its saved Bonds and its undo history. If the saved state of the puzzle is invalid the state is ignored, also see [GlobalProgress.03](./storage.md#global-progress). A saved state is invalid when any of the Bonds are invalid. A Bond is invalid if:
   - a Bond isn't in a Slot
-  - a pair of Atoms is bonded twice
+  - a pair of Atoms is bonded twice, that is a bond is duplicated
   - Bonds cross
 
   An Atom with more Bonds than it needs is fine ([decision 0025](../decisions.md#0025)).
 - Size (Puzzle.04): Every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)).
-- Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. Each Slot is a connection to look at. Each empty Slot is also a Bond to rule out. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
+- Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
 - Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
-- Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
+- Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
@@ -207,15 +207,15 @@ Then the Slots OH 1,1 to NH₂ 1,2 and OH 1,1 to C 2,1 meet at OH 1,1, and don't
 
 ### Bond
 
-A change makes an empty Slot or a Bond one stronger or one weaker.
+_A change makes an empty Slot or a Bond one stronger or one weaker._
 
 - Bond (Bond.01): If the Player makes an empty Slot stronger, its Atoms get a single Bond.
 - Stronger (Bond.02): If the Player makes a Bond stronger, a single Bond becomes double and a double Bond becomes triple.
-- Wrap (Bond.03): If the Player makes a triple Bond stronger, it is removed. The other Bonds of its Atoms don't matter.
-- Over (Bond.04): An Atom can have more Bonds than it needs. The Player can also use more Bonds than the Bond Budget ([Puzzle.09](#puzzle)). In both cases the Puzzle isn't solved ([Check.04](#check)).
+- Wrap (Bond.03): If the Player makes a triple Bond stronger, it is removed.
+- Over budget (Bond.04): An Atom can have more Bonds than it needs. The Player can also use more Bonds than the Bond Budget ([Puzzle.09](#puzzle)). In both cases the Puzzle isn't solved ([Check.04](#check)).
 - No crossing (Bond.05): If an empty Slot crosses a Bond and the Player makes it stronger or weaker, no Bond is made. The reason is `crossing`. This is the only reason that is given when a Bond isn't made.
 - Weaker (Bond.06): If the Player makes a Bond weaker, a triple Bond becomes double, a double Bond becomes single and a single Bond is removed. If the Player makes an empty Slot weaker, its Atoms get a triple Bond. The other Bonds of its Atoms don't matter.
-- Undo (Bond.08): Undo restores the Bonds as they were before the last change. It goes back up to 100 changes in this Puzzle, counted since the Puzzle was last reset or solved. With each change past 100, the oldest one is forgotten. If there is nothing to undo, Undo does nothing.
+- Undo (Bond.08): Undo restores the Bonds as they were before the last change. It goes back up to 100 changes in a Puzzle, counted since the Puzzle was last reset or solved. With each change past 100, the oldest one is forgotten. If there is nothing to undo, Undo does nothing.
 - Reset (Bond.09): Reset removes every Bond and the undo history. If there are no Bonds and nothing to undo, Reset does nothing ([decision 0015](../decisions.md#0015)).
 - Done (Bond.10): While the Puzzle Progress is solved or shows the solution, changes don't change Bonds. Reset still works. Undo still works while the Puzzle Progress shows the solution. Solving removes the undo history.
 - State (Bond.11): The Bonds are in the format of [Bonds](schemas.md#bonds).

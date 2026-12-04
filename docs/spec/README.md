@@ -8,9 +8,9 @@ The features are split into one file per component ([decision 0011](../decisions
 - [storage.md](storage.md): what the game stores, where and how it is stored, and who can read it
 - [ui.md](ui.md): what the Player sees and does, with screenshots
 
-`src/app.ts` wires the components into the game. It has no features of its own, because what it does is part of the features it wires, such as [GlobalProgress.01](storage.md#global-progress).
+`src/app.ts` wires the components into the game. It has no features of its own.
 
-Each feature lists its rules. A rule has an example and an id. The id is `<Feature>.<NN>` and is unique over all files. Each rule is tested by a unit, component or end-to-end test. The name of that test starts with the id of the rule.
+Each feature lists its rules. A rule has an example and an id. The id is `<Feature>.<NN>` and is unique over all files. Each rule is covered by a test. The name of that test starts with the id of the rule.
 
 A general narrative describes how the game is typically used, see [narratives.md](./narratives.md).
 
@@ -18,39 +18,44 @@ A general narrative describes how the game is typically used, see [narratives.md
 
 In scope:
 
-- Puzzles on a Grid, where the Player fills in the Bonds so that every Atom has exactly its valence ([decision 0001](../decisions.md#0001))
-- hydrogens that are bonded to their Atom from the start and drawn beside it ([decision 0023](../decisions.md#0023))
-- exactly one solution for each Puzzle ([decision 0008](../decisions.md#0008))
-- seeing a solution
-- Global Progress kept in the browser ([decision 0005](../decisions.md#0005))
+- The "bond grid" puzzle type, where atoms are laid out on a grid and the user creates bonds between these atoms to form a molecule
+- Storing the player's global progress
 
 Left out:
 
-- building freely without a Grid
-- recognising other Molecules (Isomers)
-- charges and ions
-- Elements other than H, C, N, O, S and the halogens F, Cl, Br and I
-- stereochemistry
-- 3D shapes
-- saving Global Progress anywhere but the browser
+- Other puzzle types, for example where the player picks the atoms or can position atoms freely
+- Atom's charges and molecular ions
 
-The game knows the halogens, but no Puzzle uses them and the key leaves them out. Other puzzle modes are in `prototypes/`, outside this spec.
+## Schemas
 
-## Examples
+The schemas of a Puzzle, its Bonds and the stored Global Progress are in [schemas.md](schemas.md).
 
-The examples are inline or are screenshots. The formats of a Puzzle, its Bonds and the stored Global Progress are in [schemas.md](schemas.md).
+## Puzzle text format
 
-Boards in examples are drawn as text, in the same way as in the unit tests:
+The examples in the spec and the unit tests draw a Board as text.
 
-- Atoms are drawn at the Grid points by their label as in a formula: their Element and then their hydrogens (C, CH₂, OH, NH₂).
-- `·` is an empty Slot.
-- `─ │` are single Bonds, `═ ║` double Bonds and `≡ ⦀` triple Bonds.
-- Places are written "row,column", counted from 1.
-- Every Grid point is as wide as the longest label on the Board. A shorter label is in the first characters of its Grid point. The distance between two columns is that width plus one character.
-- A Slot along a row fills every character between its two labels, both when it is empty and when it has a Bond.
-- A Slot along a column runs under the first characters of its labels.
+Each Atom is written as its label, the way it is written in a formula. The label is the Element followed by its hydrogens, for example C, CH₂, OH or NH₂.
 
-Example: Glycine, with no Bonds and solved.
+The Slots and Bonds use these characters:
+
+| What        | Along a row | Along a column |
+| ----------- | ----------- | -------------- |
+| empty Slot | `·` | `·` |
+| single Bond | `─` | `│` |
+| double Bond | `═` | `║` |
+| triple Bond | `≡` | `⦀` |
+
+A point on the grid is written as "row,column". Rows and columns are counted from 1, so 1,1 is the top left Grid point.
+
+The columns line up:
+
+- All Grid points are as wide as the longest label on the Board. A shorter label starts at the left of its Grid point.
+- A shorter label is padded on the right with the character of the Slot or Bond to its right. If there is no Slot to its right, it is padded with spaces.
+- Each column starts at the same position on every line. The columns are the label width plus one character apart.
+- A Slot along a row fills all the characters between its two labels. This is the same for an empty Slot and for a Bond.
+- A Slot along a column is on its own line between the two rows. It is under the first character of the labels.
+
+Example: Glycine. On the left it has no Bonds. On the right it is solved.
 
 ```
   OH··NH₂            OH··NH₂
