@@ -201,7 +201,7 @@ The [UI spec](spec/ui.md) shows the page and its parts as screenshots. Playwrigh
 <a id="0015"></a>
 ## 0015: Every Puzzle in progress is kept, until it is solved or reset
 
-Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history. Partly superseded by [0031](#0031): whether the solution was shown isn't kept, and nothing is kept while it is shown. Since [0035](#0035), Show solution doesn't change the Puzzle Progress, so there is no shown solution to keep.
+Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history. Partly superseded by [0031](#0031): whether the solution was shown isn't kept, and nothing is kept while it is shown. Since [0035](#0035), Show solution doesn't change the Puzzle Progress. There is no shown solution to keep.
 
 Global Progress keeps, for every Puzzle in progress, its Bonds, whether the solution was shown, and its undo history, after every change. Solving or resetting a Puzzle removes them, and its undo history in the game too: Reset can't be undone. Show solution now writes to Global Progress, but never a solved mark: the Global Progress of [0004](#0004) is the solved marks.
 

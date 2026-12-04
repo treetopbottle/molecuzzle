@@ -66,7 +66,7 @@ Step 1 makes these changes to the spec, in the words below. Rules that are not n
   - the solution view ([Solution.01](#solution))"
 
   The text on the order of the panel stays.
-- Board.01 gets a sentence after the first: "Each point of the Grid is a small dot."
+- Board.01 gets two sentences before "An empty Slot is drawn as a dotted line.": "Each Grid point has a small dot. An Atom's ball covers its dot."
 - Input.02's last sentence becomes: "On the play view, Ctrl+Z and Cmd+Z work as Undo."
 - Input.03's last item becomes: "Show solution, which opens the solution view ([Help.01](puzzle.md#help))"
 - Input.04, the question "Show the solution?", goes. Its id isn't used again. Input.05, the question of Reset, stays.
@@ -79,7 +79,7 @@ Step 1 makes these changes to the spec, in the words below. Rules that are not n
     - a card with "Puzzle <n> · Difficulty <d>", the Molecule's name, its formula with subscripts, its fact, the line "Your board is kept as you left it." and the buttons "← Back to my board" and "Next puzzle →"
 
     The last Puzzle doesn't have "Next puzzle →". If the screen is wider than 820 px, the card is right of the drawing. Otherwise, the card is below the drawing. The page never scrolls sideways ([Layout.01](#layout)).
-  - Drawing (Solution.02): The drawing of the solution has the Atoms and their hydrogens as on the Board ([Board.01](#board)), and the Bonds of the solution. It has no grid points and no empty Slots. Nothing on it can be clicked, hovered or reached with Tab. It doesn't pulse. A screen reader says "Solution, <rows> by <cols>" for the drawing. It says each Atom as on the Board ([Board.04](#board)). It says each Bond as "<symbol> <place> to <symbol> <place>: <single, double or triple> bond".
+  - Drawing (Solution.02): The drawing of the solution has the Atoms and their hydrogens as on the Board ([Board.01](#board)), and the Bonds of the solution. It has no dots on the Grid points and no empty Slots. Nothing on it can be clicked, hovered or reached with Tab. It doesn't pulse. A screen reader says "Solution, <rows> by <cols>" for the drawing. It says each Atom as on the Board ([Board.04](#board)). It says each Bond as "<symbol> <place> to <symbol> <place>: <single, double or triple> bond".
   - Back (Solution.03): "← Back to my board" and Escape show the play view again. The Board, the status line, the counts and the panel are as before Show solution ([Help.01](puzzle.md#help)). The Board doesn't pulse again. Focus goes to Show solution.
   - Next (Solution.04): "Next puzzle →" opens the next Puzzle on the play view, where it was left ([Page.02](#page)). Focus goes to Show solution.
   - Focus (Solution.05): When the solution view opens, the page scrolls to the top and focus goes to "← Back to my board".
