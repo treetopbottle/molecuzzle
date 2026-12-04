@@ -2,7 +2,7 @@
 // status. No DOM, and no text for the Player: the UI words the statuses and
 // reasons.
 import type { Bonds, ChangeResult, Counts, Game, Puzzle, Saved, Status } from "./api.ts";
-import { ELEMENTS, MAX_ORDER } from "./elements.ts";
+import { MAX_ORDER, room as roomOf } from "./elements.ts";
 import { crosses, connected, findSlots } from "./grid.ts";
 
 export const UNDO_LIMIT = 100;
@@ -15,10 +15,10 @@ export const UNDO_LIMIT = 100;
  * starts with nothing to undo, since solving ends the undo history.
  */
 export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Partial<Saved> = {}): Game {
-  // An Atom's hydrogens are bonded from the start (Puzzle.07).
-  const atoms = puzzle.atoms.map(([el, r, c, h]) => ({ el, r, c, h }));
-  /** The Bonds an Atom takes from other Atoms: its valence minus its hydrogens. */
-  const room = (i: number) => ELEMENTS[atoms[i].el].valence - atoms[i].h;
+  // An Atom's hydrogens and halogens are bonded from the start (Puzzle.07).
+  const atoms = puzzle.atoms.map(([el, r, c, h, halogens = []]) => ({ el, r, c, h, halogens }));
+  /** The Bonds an Atom takes from other Atoms: its valence minus its hydrogens and halogens. */
+  const room = (i: number) => roomOf(atoms[i]);
   const slots = findSlots(atoms);
   const empty = () => slots.map(() => 0);
 

@@ -1,5 +1,6 @@
-// The Elements a puzzle can use, with the number of Bonds each needs.
-import type { ElementSymbol } from "./api.ts";
+// The Elements a puzzle can use, with the number of Bonds each needs, and
+// the Bonds an Atom takes from other Atoms.
+import type { ElementSymbol, Halogen } from "./api.ts";
 
 export const ELEMENTS: Record<ElementSymbol, { valence: number }> = {
   H: { valence: 1 },
@@ -14,3 +15,12 @@ export const ELEMENTS: Record<ElementSymbol, { valence: number }> = {
 };
 
 export const MAX_ORDER = 3;
+
+/**
+ * The Bonds an Atom takes from other Atoms: its valence minus its hydrogens
+ * and its halogens, which are bonded to it from the start (Puzzle.07). Left
+ * out, it has none of them. Any Element will do, so the solver's tests can
+ * put H on a Grid.
+ */
+export const room = ({ el, h = 0, halogens = [] }: { el: ElementSymbol; h?: number; halogens?: readonly Halogen[] }): number =>
+  ELEMENTS[el].valence - h - halogens.length;

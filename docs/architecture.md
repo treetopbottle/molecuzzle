@@ -84,7 +84,7 @@ flowchart TD
   gen["<code>generate.ts</code><br/>finds layouts for new Puzzles"]
   diff["<code>difficulty.ts</code><br/>how hard a Puzzle is"]
   grid["<code>grid.ts</code><br/>where Bonds can go"]
-  elements["<code>elements.ts</code><br/>the Elements and their valence"]
+  elements["<code>elements.ts</code><br/>the Elements, their valence<br/>and the room of an Atom"]
 
   api --> puzzles
   api --> game

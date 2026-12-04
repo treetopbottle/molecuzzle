@@ -1,18 +1,18 @@
 // Finds the solutions of a puzzle: Bond orders for the Slots such
-// that every Atom has exactly its valence, with its hydrogens, no Bonds
+// that every Atom has exactly its valence, with its hydrogens and halogens, no Bonds
 // cross, and all Atoms join into one Molecule.
-import { ELEMENTS, MAX_ORDER } from "./elements.ts";
-import type { ElementSymbol } from "./api.ts";
+import { MAX_ORDER, room } from "./elements.ts";
+import type { ElementSymbol, Halogen } from "./api.ts";
 import { findSlots, crossings, connected, type Point } from "./grid.ts";
 
 /**
- * The solutions, each as an order per Slot, up to limit of them.
- * An Atom's h, its hydrogens, is 0 if left out.
+ * The solutions, each as an order per Slot, up to limit of them. An Atom's
+ * h, its hydrogens, is 0 if left out, and its halogens are none.
  */
-export function solve(atoms: (Point & { el: ElementSymbol; h?: number })[], limit = 2): number[][] {
+export function solve(atoms: (Point & { el: ElementSymbol; h?: number; halogens?: readonly Halogen[] })[], limit = 2): number[][] {
   const slots = findSlots(atoms);
   const cross = crossings(atoms, slots);
-  const need = atoms.map(a => ELEMENTS[a.el].valence - (a.h ?? 0));
+  const need = atoms.map(room);
   const order = slots.map(() => 0);
   // Slots not yet decided, per Atom, to prune Atoms that can't be filled.
   const open = atoms.map((_, i) => slots.filter(e => e.a === i || e.b === i).length);

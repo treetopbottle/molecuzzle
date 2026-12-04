@@ -3,8 +3,8 @@
 // are not for the Player.
 import { findSlots, crossings } from "./grid.ts";
 import { solve } from "./solver.ts";
-import { ELEMENTS } from "./elements.ts";
-import type { Atom, ElementSymbol, Puzzle, Slot } from "./api.ts";
+import { ELEMENTS, room } from "./elements.ts";
+import type { Atom, ElementSymbol, GridSymbol, Puzzle, Slot } from "./api.ts";
 
 type Point = [number, number];
 /** An Atom of the Molecule, before it has a place: its Element and its hydrogens. */
@@ -14,6 +14,8 @@ type Layout = { atoms: Atom[]; rows: number; cols: number };
 
 const ORDERS: Record<string, 1 | 2 | 3> = { "-": 1, "=": 2, "#": 3 };
 const isSymbol = (s: string): s is ElementSymbol => Object.hasOwn(ELEMENTS, s);
+/** Whether an Element can be on the Grid: none with a valence of 1 can (Puzzle.07). */
+const onGrid = (s: ElementSymbol): s is GridSymbol => ELEMENTS[s].valence > 1;
 
 /**
  * Bonds are written between labelled Atoms, e.g. "CH3-C C#N": a label is
@@ -37,8 +39,8 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
     const m = label.match(/^([A-Z][a-z]?)(H([2-9])?)?(:[A-Za-z0-9]+)?$/);
     if (!m) return null;
     const [, el, hs, count] = m, h = hs ? Number(count ?? 1) : 0;
-    if (!isSymbol(el) || el === "H" || ELEMENTS[el].valence - h < 1) return null;
-    return { el, h };
+    if (!isSymbol(el) || !onGrid(el) || room({ el, h }) < 1) return null;
+    return { el, h, halogens: [] };
   }
   const labels: string[] = [], bonds: { a: number; b: number; order: 1 | 2 | 3 }[] = [];
   for (const token of text.trim().split(/\s+/)) {

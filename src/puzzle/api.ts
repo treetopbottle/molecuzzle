@@ -4,10 +4,16 @@
 /** The symbols of the Elements in ELEMENTS. */
 export type ElementSymbol = "H" | "C" | "N" | "O" | "S" | "F" | "Cl" | "Br" | "I";
 
+/** The Elements of an Atom on the Grid: none has a valence of 1 (Puzzle.07). */
+export type GridSymbol = "C" | "N" | "O" | "S";
+
+/** The halogens: bonded to an Atom on the Grid from the start, as hydrogens are (Puzzle.07). */
+export type Halogen = "F" | "Cl" | "Br" | "I";
+
 /** The Bonds of a Puzzle as [atom, atom, order], by first Atom, then second. */
 export type Bonds = [number, number, 1 | 2 | 3][];
 
-/** A Puzzle, as puzzle.schema.json says: its Atoms are [symbol, row, column, hydrogens], in reading order. */
+/** A Puzzle, as puzzle.schema.json says: its Atoms are [symbol, row, column, hydrogens], with their halogens after them if they have any, in reading order. */
 export interface Puzzle {
   id: string;
   name: string;
@@ -15,7 +21,7 @@ export interface Puzzle {
   fact: string;
   rows: number;
   cols: number;
-  atoms: [Exclude<ElementSymbol, "H">, number, number, number][];
+  atoms: ([GridSymbol, number, number, number] | [GridSymbol, number, number, number, Halogen[]])[];
   solution: Bonds;
 }
 
@@ -25,12 +31,13 @@ export interface Saved {
   undo: Bonds[];
 }
 
-/** An Atom of a game: its symbol, row, column and hydrogens. */
+/** An Atom of a game: its symbol, row, column, hydrogens and halogens, in alphabetical order. */
 export interface Atom {
-  el: Exclude<ElementSymbol, "H">;
+  el: GridSymbol;
   r: number;
   c: number;
   h: number;
+  halogens: Halogen[];
 }
 
 /** A Slot: from Atom a to the nearest Atom b to its right (horizontal) or below. */
