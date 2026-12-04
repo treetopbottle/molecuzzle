@@ -58,11 +58,25 @@ export const PUZZLES: Puzzle[] = [
     solution: [[0,1,2],[0,3,1],[1,4,1],[2,3,2],[3,6,1],[4,5,2],[4,7,1],[6,7,2]],
   },
   {
+    id: "fluorouracil", name: "Fluorouracil", formula: "C4H3FN2O2",
+    fact: "A cancer drug. Cells take it for uracil, a base of RNA. Its fluorine then blocks the making of thymine for DNA, so the cells can't divide.",
+    rows: 3, cols: 4,
+    atoms: [["C",0,0,1],["N",0,1,1],["C",0,2,0],["O",0,3,0],["C",1,0,0,["F"]],["C",1,1,0],["N",1,2,1],["O",2,1,0]],
+    solution: [[0,1,1],[0,4,2],[1,2,1],[2,3,2],[2,6,1],[4,5,1],[5,6,1],[5,7,2]],
+  },
+  {
     id: "serine", name: "Serine", formula: "C3H7NO3",
     fact: "Serine is the amino acid at the heart of many enzymes that cut up proteins, such as trypsin in your gut.",
     rows: 4, cols: 2,
     atoms: [["N",0,0,2],["O",0,1,1],["C",1,0,1],["C",1,1,2],["C",2,0,0],["O",2,1,1],["O",3,0,0]],
     solution: [[0,2,1],[1,3,1],[2,3,1],[2,4,1],[4,5,1],[4,6,2]],
+  },
+  {
+    id: "trichloroisocyanuric-acid", name: "Trichloroisocyanuric acid", formula: "C3Cl3N3O3",
+    fact: "The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach.",
+    rows: 4, cols: 3,
+    atoms: [["O",0,1,0],["N",1,0,0,["Cl"]],["C",1,1,0],["N",1,2,0,["Cl"]],["C",2,0,0],["N",2,1,0,["Cl"]],["C",2,2,0],["O",3,0,0],["O",3,2,0]],
+    solution: [[0,2,2],[1,2,1],[1,4,1],[2,3,1],[3,6,1],[4,5,1],[4,7,2],[5,6,1],[6,8,2]],
   },
   {
     id: "malic-acid", name: "Malic acid", formula: "C4H6O5",
@@ -86,11 +100,25 @@ export const PUZZLES: Puzzle[] = [
     solution: [[0,2,1],[1,3,1],[2,3,1],[2,5,1],[3,4,2],[5,6,1],[6,8,1],[7,8,1],[8,9,2]],
   },
   {
+    id: "halomon", name: "Halomon", formula: "C10H15Br2Cl3",
+    fact: "A red seaweed makes it. In tests on 60 kinds of human tumour cells, it hit those of the brain, kidney and colon hardest, in a pattern never seen before.",
+    rows: 4, cols: 3,
+    atoms: [["C",0,0,3],["C",0,1,0,["Cl"]],["C",0,2,3],["C",1,0,2],["C",1,1,1,["Br"]],["C",1,2,2],["C",2,0,0,["Cl"]],["C",2,1,0,["Cl"]],["C",2,2,2],["C",3,1,2,["Br"]]],
+    solution: [[0,1,1],[1,2,1],[1,4,1],[3,6,2],[4,5,1],[5,8,1],[6,7,1],[7,8,1],[7,9,1]],
+  },
+  {
     id: "glucose", name: "Glucose", formula: "C6H12O6",
     fact: "Glucose is the sugar your cells run on; in water most of it curls up into this ring of five carbons and an oxygen.",
     rows: 3, cols: 5,
     atoms: [["O",0,0,1],["C",0,1,1],["C",0,2,1],["O",0,3,1],["O",1,0,1],["C",1,1,1],["C",1,2,1],["O",1,3,1],["O",2,1,0],["C",2,2,1],["C",2,3,2],["O",2,4,1]],
     solution: [[0,1,1],[1,2,1],[1,5,1],[2,3,1],[2,6,1],[4,5,1],[5,8,1],[6,7,1],[6,9,1],[8,9,1],[9,10,1],[10,11,1]],
+  },
+  {
+    id: "pipobroman", name: "Pipobroman", formula: "C10H16Br2N2O2",
+    fact: "An old drug for blood diseases in which the bone marrow makes too many blood cells.",
+    rows: 6, cols: 4,
+    atoms: [["O",0,1,0],["C",0,2,0],["C",0,3,2],["C",1,0,2],["N",1,2,0],["C",1,3,2,["Br"]],["C",2,1,2],["C",2,2,2],["C",3,0,2],["N",3,1,0],["C",3,2,2,["Br"]],["C",4,1,0],["C",4,2,2],["O",5,1,0]],
+    solution: [[0,1,2],[1,2,1],[1,4,1],[2,5,1],[3,4,1],[3,8,1],[4,7,1],[6,7,1],[6,9,1],[8,9,1],[9,11,1],[10,12,1],[11,12,1],[11,13,2]],
   },
   {
     id: "citric-acid", name: "Citric acid", formula: "C6H8O7",
@@ -105,6 +133,13 @@ export const PUZZLES: Puzzle[] = [
     rows: 5, cols: 5,
     atoms: [["C",0,0,2],["S",0,1,0],["C",0,2,1],["C",0,4,2],["C",1,0,1],["C",1,2,1],["N",1,3,1],["C",1,4,2],["N",2,0,1],["C",2,3,0],["O",3,2,0],["O",3,3,0],["O",4,1,1],["C",4,2,0],["C",4,3,2],["C",4,4,2]],
     solution: [[0,1,1],[0,4,1],[1,2,1],[2,3,1],[2,5,1],[3,7,1],[4,5,1],[4,8,1],[5,6,1],[6,9,1],[7,15,1],[8,9,1],[9,11,2],[10,13,2],[12,13,1],[13,14,1],[14,15,1]],
+  },
+  {
+    id: "idoxuridine", name: "Idoxuridine", formula: "C9H11IN2O5",
+    fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA.",
+    rows: 6, cols: 4,
+    atoms: [["C",0,0,1],["C",0,2,0,["I"]],["O",1,1,0],["C",1,2,0],["N",1,3,1],["N",2,0,0],["C",2,3,0],["C",3,0,1],["C",3,1,2],["O",3,3,0],["C",4,1,1],["O",4,2,1],["O",5,0,0],["C",5,1,1],["C",5,2,2],["O",5,3,1]],
+    solution: [[0,1,2],[0,5,1],[1,3,1],[2,3,2],[3,4,1],[4,6,1],[5,6,1],[5,7,1],[6,9,2],[7,8,1],[7,12,1],[8,10,1],[10,11,1],[10,13,1],[12,13,1],[13,14,1],[14,15,1]],
   },
   {
     id: "n-acetylglucosamine", name: "N-Acetylglucosamine", formula: "C8H15NO6",
@@ -161,6 +196,13 @@ export const PUZZLES: Puzzle[] = [
     rows: 6, cols: 5,
     atoms: [["C",0,0,1],["C",0,1,0],["C",0,4,1],["C",1,1,3],["C",1,2,3],["O",1,3,1],["C",2,1,3],["C",2,2,0],["C",2,3,0],["C",2,4,1],["C",3,0,0],["O",3,1,0],["C",3,3,0],["C",3,4,3],["O",4,0,1],["C",4,3,1],["C",5,2,2],["C",5,3,0],["O",5,4,0]],
     solution: [[0,1,2],[0,10,1],[1,2,1],[1,3,1],[2,9,2],[4,7,1],[5,8,1],[6,7,1],[7,8,1],[7,16,1],[8,9,1],[8,12,1],[10,11,2],[10,14,1],[12,13,1],[12,15,2],[15,17,1],[16,17,1],[17,18,2]],
+  },
+  {
+    id: "sucralose", name: "Sucralose", formula: "C12H19Cl3O8",
+    fact: "A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged.",
+    rows: 6, cols: 5,
+    atoms: [["O",0,0,1],["C",0,1,1],["C",0,4,1,["Cl"]],["C",1,1,1],["C",1,2,1],["O",1,3,0],["C",1,4,1],["O",2,1,1],["O",2,2,0],["C",2,4,2],["O",3,1,0],["C",3,2,0],["C",3,3,2,["Cl"]],["O",3,4,1],["C",4,2,1],["O",4,3,1],["C",5,0,2,["Cl"]],["C",5,1,1],["C",5,2,1],["O",5,3,1]],
+    solution: [[0,1,1],[1,2,1],[1,3,1],[2,6,1],[3,4,1],[3,7,1],[4,5,1],[4,8,1],[5,6,1],[6,9,1],[8,11,1],[9,13,1],[10,11,1],[10,17,1],[11,12,1],[11,14,1],[14,15,1],[14,18,1],[16,17,1],[17,18,1],[18,19,1]],
   },
   {
     id: "n-acetylneuraminic-acid", name: "N-Acetylneuraminic acid", formula: "C11H19NO9",

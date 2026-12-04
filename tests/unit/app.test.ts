@@ -56,7 +56,7 @@ test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unkn
 test("Panel.01 the view has the open Puzzle's difficulty", () => {
   const { ui } = start();
   expect(ui.view().difficulty).toBe(2); // Acetonitrile
-  ui.handlers.onOpen(29);
+  ui.handlers.onOpen(35);
   expect(ui.view().difficulty).toBe(67); // Prostaglandin E2
 });
 
