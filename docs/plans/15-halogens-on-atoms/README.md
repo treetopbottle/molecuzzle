@@ -74,10 +74,10 @@ Their ids and facts (Panel.03). Step 4 checks each fact against a source before 
 |---|---|---|
 | Fluorouracil | `fluorouracil` | A cancer drug. Cells take it for uracil, a base of RNA. Its fluorine then blocks the making of thymine for DNA, so the cells can't divide. |
 | Trichloroisocyanuric acid | `trichloroisocyanuric-acid` | The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach. |
-| Halomon | `halomon` | A red seaweed makes it. In tests on many kinds of tumour cells, it killed them in a pattern unlike that of any other drug. |
+| Halomon | `halomon` | A red seaweed makes it. In tests on 60 lines of human tumour cells, it hit brain, kidney and colon cells hardest. No known drug had that pattern. |
 | Pipobroman | `pipobroman` | An old drug for blood diseases in which the bone marrow makes too many blood cells. |
-| Idoxuridine | `idoxuridine` | The first antiviral drug, from 1962: eye drops against the herpes virus. The iodine sits where thymine has a methyl group, and it jams the virus's DNA. |
-| Sucralose | `sucralose` | A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and the body hardly takes it up. |
+| Idoxuridine | `idoxuridine` | In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA, which then doesn't work. |
+| Sucralose | `sucralose` | A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged. |
 
 Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and Iodopropynyl butylcarbamate. Each of their halogens already has a Puzzle near their difficulty. Gemcitabine is left out too, as it has no layout with one solution.
 
@@ -101,7 +101,7 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
      - The `Solution` block of `board.test.ts`: the drawing has the halogens. The plan first named `solution.test.ts`, but that file tests only the card. The drawing is made by `board.ts`.
      - `panel.test.ts`: the rule's text.
    - (b) Implementation: `ui/api.ts`, `board.ts`, `panel.ts`, `style.css` and `docs/architecture.md`. Remake the screenshots that show the rules (`page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`) and look at each.
-4. **Six Puzzles with halogens.** Puzzle.01, Puzzle.04, Puzzle.05, Help.01, Board.01 (a screenshot of Halomon), Panel.01, List.02, Solution.01, Solution.04, Solution.06; the narrative.
+4. **Six Puzzles with halogens.** `[DONE]` ([review](review-step-4.md)) Puzzle.01, Puzzle.04, Puzzle.05, Help.01, Board.01 (a screenshot of Halomon), Panel.01, List.02, Solution.01, Solution.04, Solution.06; the narrative.
    - (a) Spec and tests. The spec:
      - Puzzle.01's table with the 36.
      - The new numbers in the examples of Puzzle.04 (Glucose 15, Citric acid 17, N-Acetylglucosamine 20, N-Acetylneuraminic acid 29), Help.01 and Solution.01 (Serine is Puzzle 9), Solution.04 and Solution.06 (Prostaglandin E2 is Puzzle 36), Panel.01 ("Puzzle 36 of 36", "Difficulty 67"), List.02 ("of 36") and the narrative.
@@ -110,7 +110,7 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
      Tests: `puzzles.test.ts` (the 36 with their difficulty and the new indexes), `ui.test.ts`, `solution.test.ts` and these end-to-end tests:
      - `puzzle.spec.ts`, `check.spec.ts`, `narrative.spec.ts`, `global-progress.spec.ts` and `phone.spec.ts`, which read "of 30", open a Puzzle past 7 by number, or use `PUZZLES[7]` or later.
      - `layout.spec.ts`, which opens Puzzle 30 as the largest. It opens 36.
-     - `screenshots.spec.ts`: Glucose is opened as 15 and Serine as 9, and the new screenshot of Halomon. Its test with reduced motion also checks that Halomon's halogens don't pulse (review of step 3).
+     - `screenshots.spec.ts`: Glucose is opened as 15 and Serine as 9, and the new screenshot of Halomon. A test of its own checks that Halomon's halogens don't pulse when it is solved (review of step 3). It runs without reduced motion, where a pulse would show.
 
      Search the tests for the old numbers, as this list may miss some.
    - (b) Implementation: the six in `puzzles.ts`, each after those of the same difficulty, with its fact. Check each fact against a source first. Run `node scripts/generate.ts` for Sucralose, and check its Grid, Slots and difficulty against the table. Make `board-halomon.png`, and check on it that "Cl" and "Br" fit in their balls. Remake the screenshots that show the count, the list or Serine's number (`page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png`, `solution.png`) and look at each.

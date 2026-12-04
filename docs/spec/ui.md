@@ -85,7 +85,7 @@ Example (Board.01, Board.02, Board.05): Puzzle 15, Glucose, with no Bonds.
 
 ![The Board of Glucose, its C and O Atoms with their hydrogens](screenshots/board-glucose.png)
 
-Example (Board.01, Board.02, Board.05): Puzzle 14, Halomon, with no Bonds.
+Example (Board.01, Board.02): Puzzle 14, Halomon, with no Bonds.
 
 ![The Board of Halomon, its C Atoms with their hydrogens and their green Cl and dark red Br halogens](screenshots/board-halomon.png)
 
