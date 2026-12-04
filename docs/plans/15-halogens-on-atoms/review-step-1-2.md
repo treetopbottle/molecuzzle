@@ -34,3 +34,11 @@ What I verified:
 4. **note**: `docs/spec/puzzle.md:11`. The new bullet reads "has the Atoms of its formula with their hydrogens and halogens, and no more". It still differs from the plan's wording ("its Atoms with their hydrogens and halogens are those of its formula"). It can also be read as saying that every atom of the formula is an Atom on the Grid, when the H and halogens are not. The key condition "and no more" still comes after a comma. The plan's wording avoids both.
 
 5. **note**: `tests/unit/puzzle/game.test.ts:98`. The test name still runs together "…1 chlorine; each needs 1, and one single Bond solves it", with a semicolon. The spec example it mirrors is now split into its own "And each needs 1" line (`docs/spec/puzzle.md:117-118`). The name could follow that split. This is cosmetic.
+
+## Outcome
+
+1. Fixed: `review-step-1.md` has its Outcome, in the commit of this Outcome.
+2. Fixed in `883af96`: step 1's heading names Generate.02's first bullet.
+3. Fixed in `883af96`: the comment of `atom` names its halogens and Elements that can't be on the Grid.
+4. Fixed: the bullet is now "matches its formula: its Atoms with their hydrogens and halogens are those of the formula", in the commit of this Outcome.
+5. Fixed in `883af96`: the test name has two sentences.

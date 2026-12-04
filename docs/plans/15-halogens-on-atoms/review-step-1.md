@@ -46,3 +46,13 @@ What I verified:
    - `src/puzzle/api.ts:34`: "its symbol, row, column, hydrogens and halogens, in alphabetical order" reads as if all the fields are in alphabetical order. Only the halogens are.
 
 7. **note**: `tests/unit/draw.test.ts:29`, `tests/unit/puzzle/game.test.ts:84` and `tests/unit/puzzle/puzzles.test.ts:98`. The made-up Halothane Puzzle is written out three times, with the same fields. Steps 2 and 3 will use it again in `board.test.ts` and `generate.test.ts`. It could live in `tests/helpers/` so that the copies can't drift apart.
+
+## Outcome
+
+1. Fixed in `840fcdd`: Generate.02's first bullet and the example `"Cl-CH3"` moved into step 1, with tests. The plan says so in steps 1 and 2.
+2. Fixed in `840fcdd`: the comments of `findLayout` and `Kind`. The comment of `atom` was fixed later, in `883af96`.
+3. Fixed in `840fcdd`, and reworded again in `883af96` and the commit of this Outcome.
+4. Fixed in `840fcdd`: the line is split in two.
+5. Fixed in `840fcdd`: a full stop.
+6. Fixed in `840fcdd`: the four comments are rewritten.
+7. Fixed in `840fcdd`: `HALOTHANE` in `tests/helpers/puzzles.ts`.
