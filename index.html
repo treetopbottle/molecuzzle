@@ -107,12 +107,12 @@ p { margin: 0; }
 "use strict";
 (() => {
   // src/storage/global-progress.ts
-  var STORAGE_KEY = "molecuzzle-v5";
+  var STORAGE_KEY = "molecuzzle-v6";
   var UNDO_MAX = 100;
   var isObject = (x) => typeof x === "object" && x !== null && !Array.isArray(x);
   var isIndex = (x) => typeof x === "number" && Number.isInteger(x) && x >= 0;
   var isBonds = (b) => Array.isArray(b) && b.every((bond) => Array.isArray(bond) && bond.length === 3 && isIndex(bond[0]) && isIndex(bond[1]) && [1, 2, 3].includes(bond[2]));
-  var isEntry = (e) => isObject(e) && isBonds(e.bonds) && typeof e.revealed === "boolean" && Array.isArray(e.undo) && e.undo.length <= UNDO_MAX && e.undo.every(isBonds);
+  var isEntry = (e) => isObject(e) && isBonds(e.bonds) && Array.isArray(e.undo) && e.undo.length <= UNDO_MAX && e.undo.every(isBonds);
   function read(storage2) {
     const empty = { puzzles: {}, current: null };
     try {
@@ -506,7 +506,7 @@ p { margin: 0; }
 
   // src/puzzle/game.ts
   var UNDO_LIMIT = 100;
-  function createGame(puzzle, { bonds: left, revealed: shown = false, undo: past = [] } = {}) {
+  function createGame(puzzle, { bonds: left, undo: past = [] } = {}) {
     const atoms = puzzle.atoms.map(([el2, r, c, h]) => ({ el: el2, r, c, h }));
     const room = (i) => ELEMENTS[atoms[i].el].valence - atoms[i].h;
     const slots = findSlots(atoms);
@@ -531,21 +531,14 @@ p { margin: 0; }
       if (now && valid.length === before.length) {
         order = now;
         history = valid.slice(-UNDO_LIMIT);
-        revealed = shown === true && order.some(Boolean);
       }
     }
     const remaining = (i) => room(i) - bondCount(i, order);
     const bondBudget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
-    const counts = () => ({
-      used: order.reduce((t, n) => t + n, 0),
-      bondBudget,
-      few: atoms.filter((_, i) => remaining(i) > 0).length,
-      many: atoms.filter((_, i) => remaining(i) < 0).length
-    });
+    const counts = () => ({ used: order.reduce((t, n) => t + n, 0), bondBudget });
     function status() {
-      const { few, many } = counts();
       if (!order.some(Boolean)) return { kind: "empty" };
-      if (few || many) return { kind: "open", few, many };
+      if (atoms.some((_, i) => remaining(i) !== 0)) return { kind: "open" };
       if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
       return { kind: revealed ? "revealed" : "solved" };
     }
@@ -561,8 +554,8 @@ p { margin: 0; }
       if (done()) return { changed: false };
       const e = slots[k], cur = order[k];
       let next = cur + dir;
-      if (dir > 0 && next > MAX_ORDER) next = 0;
-      if (next < 0 || next === cur) return { changed: false };
+      if (next > MAX_ORDER) next = 0;
+      if (next < 0) next = MAX_ORDER;
       if (cur === 0 && slots.some((f, j) => order[j] && crosses(atoms, e, f)))
         return { changed: false, reason: "crossing" };
       const copy = [...order];
@@ -600,7 +593,7 @@ p { margin: 0; }
     const bonds = () => toBonds(order);
     function saved() {
       if (!order.some(Boolean) && !history.length) return null;
-      return { bonds: bonds(), revealed, undo: history.map(toBonds) };
+      return { bonds: bonds(), undo: history.map(toBonds) };
     }
     return {
       puzzle,
@@ -611,6 +604,9 @@ p { margin: 0; }
       },
       get canUndo() {
         return history.length > 0;
+      },
+      get revealed() {
+        return revealed;
       },
       remaining,
       bondBudget,
@@ -628,11 +624,10 @@ p { margin: 0; }
 
   // src/puzzle/difficulty.ts
   function countSlots({ atoms }) {
-    const slots = findSlots(atoms.map(([el2, r, c]) => ({ el: el2, r, c }))).length;
-    return { slots, loops: slots - atoms.length + 1 };
+    return findSlots(atoms.map(([el2, r, c]) => ({ el: el2, r, c }))).length;
   }
   function difficulty(puzzle) {
-    const { slots } = countSlots(puzzle);
+    const slots = countSlots(puzzle);
     return slots + 2 * (slots - puzzle.solution.length);
   }
 
@@ -667,7 +662,7 @@ p { margin: 0; }
       return Object.keys(next).length ? { ...rest, puzzleProgress: next } : rest;
     }
     function keep() {
-      progress = store.update(withEntry);
+      if (!game.revealed) progress = store.update(withEntry);
       update();
     }
     function open(i) {
@@ -869,7 +864,7 @@ p { margin: 0; }
   // src/ui/panel.ts
   var RULES = [
     "Bonds run straight along a row or column, between atoms with nothing in between. The slots, drawn as dotted lines, show where they can go.",
-    "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click lowers it.",
+    "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click goes the other way.",
     "Bonds can't cross.",
     "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.",
     "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved.",
