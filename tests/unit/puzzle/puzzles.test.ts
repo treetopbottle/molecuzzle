@@ -3,7 +3,7 @@ import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import { ELEMENTS } from "../../../src/puzzle/elements.ts";
 import { solve } from "../../../src/puzzle/solver.ts";
 import { createGame } from "../../../src/puzzle/game.ts";
-import { difficulty, countSlots } from "../../../src/puzzle/difficulty.ts";
+import { difficulty } from "../../../src/puzzle/difficulty.ts";
 import { schemaErrors } from "../../helpers/schemas.ts";
 import { atomCount, formulaCount } from "../../helpers/formula.ts";
 import { PUZZLE_SYMBOLS } from "../../helpers/puzzles.ts";
@@ -97,10 +97,5 @@ describe("Puzzle.01 the puzzles", () => {
 
   test("Puzzle.07 Acetic acid's Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1", () => {
     expect(PUZZLES[1].atoms.map(([el, , , h]) => `${el} ${h}`)).toEqual(["O 0", "C 3", "C 0", "O 1"]);
-  });
-
-  test("Puzzle.08 every Puzzle after the first three has at least 2 loops", () => {
-    expect(PUZZLES.slice(0, 3).map(p => countSlots(p).loops)).toEqual([0, 0, 1]);
-    expect(PUZZLES.slice(3).filter(p => countSlots(p).loops < 2).map(p => p.name)).toEqual([]);
   });
 });

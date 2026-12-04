@@ -12,7 +12,7 @@ test("Generate.01 the script prints the layout of Acetonitrile, its Atoms with t
   expect(stdout).toContain("rows: 1, cols: 3,");
   expect(stdout).toContain('atoms: [["N",0,0,0],["C",0,1,0],["C",0,2,3]],');
   expect(stdout).toContain("solution: [[0,1,3],[1,2,1]],");
-  expect(stdout).toContain("rows: 1, cols: 3, // difficulty 2: 2 Slots, 0 loops");
+  expect(stdout).toContain("rows: 1, cols: 3, // difficulty 2: 2 Slots, 0 empty");
 });
 
 test("the script draws the layout with the Atoms' labels, every point as wide as the longest", () => {

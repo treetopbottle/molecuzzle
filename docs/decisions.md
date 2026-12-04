@@ -28,6 +28,7 @@ What the Player does and what the rules are.
 - [0027: The panel shows the open Puzzle's difficulty, as a number](#0027)
 - [0031: A shown solution isn't saved](#0031)
 - [0032: Removed Puzzles are deleted](#0032)
+- [0033: Puzzles need no loops](#0033)
 
 ### Technical
 
@@ -264,7 +265,7 @@ A batch of larger Puzzles is made harder by the Slots its solution leaves empty:
 <a id="0021"></a>
 ## 0021: Puzzles are in order of difficulty
 
-Accepted (2026-11-21). [0024](#0024) counted loops in place of empty Slots; that is undone (2026-11-22, below). Since [0027](#0027) the panel shows the difficulty, the last of its Alternatives.
+Accepted (2026-11-21). [0024](#0024) counted loops in place of empty Slots; that is undone (2026-11-22, below). Since [0027](#0027) the panel shows the difficulty, the last of its Alternatives. Since [0033](#0033) Puzzles need no loops, so Puzzle.08 is gone.
 
 Every Puzzle has a difficulty, its Slots plus twice those its solution leaves empty ([Puzzle.05](spec/puzzle.md#puzzle)), and the list is in that order, easiest first. A new Puzzle goes where its difficulty puts it, after those of the same difficulty, and the Puzzles after it move up a number.
 
@@ -298,7 +299,7 @@ Every hydrogen is bonded to its Atom from the start. It isn't an Atom on the Gri
 <a id="0024"></a>
 ## 0024: Puzzles have loops
 
-Accepted (2026-11-21). Its count of loops in the difficulty is undone by [0021](#0021) (2026-11-22): the difficulty counts empty Slots again. Its Cost is out of date on two points: S has Puzzles, such as Biotin, Cystine and Glutathione; and some Puzzles have Slots that cross, Biotin, N-Acetylneuraminic acid and Glutathione, and since plan 09 eight of its ten, so Bonds that cross come up in the game.
+Accepted (2026-11-21). Superseded by [0033](#0033). Its count of loops in the difficulty is undone by [0021](#0021) (2026-11-22): the difficulty counts empty Slots again. Its Cost is out of date on two points: S has Puzzles, such as Biotin, Cystine and Glutathione; and some Puzzles have Slots that cross, Biotin, N-Acetylneuraminic acid and Glutathione, and since plan 09 eight of its ten, so Bonds that cross come up in the game.
 
 A loop of Slots is a choice; without one, every Slot has to get a Bond to join the Atoms up, and only the Bond orders are left to find. So every Puzzle after a tutorial of three has at least 2 loops ([Puzzle.08](spec/puzzle.md#puzzle)), and a Puzzle's difficulty was its Slots plus twice its loops: its Slots minus its Atoms plus 1.
 
@@ -393,3 +394,14 @@ Puzzles that are taken out of the game are deleted, with their test. `src/puzzle
 - **Why:** the removed Puzzles were 26 layouts to keep valid and test, for a game that never shows them. Whether a new Puzzle is good enough is judged when it is made, by its difficulty ([0021](#0021)) and by how unlike the others it is ([0020](#0020)).
 - **Cost:** a Molecule that was taken out, or its isomer, can be added again by mistake. Why each one went is now only in the git history and in the plans that removed them, such as plans 06 and 07. A Player who solved a removed Puzzle still has its mark and Puzzle Progress under an id the game doesn't know, as before.
 - **Alternatives:** keep them, as in [0022](#0022): a record that keeps them out, but code and tests for Puzzles that aren't played. Keep only the table of names and reasons in the spec: no code, but a list that no test checks.
+
+<a id="0033"></a>
+## 0033: Puzzles need no loops
+
+Accepted (2026-12-04)
+
+A Puzzle no longer needs loops of Slots. Puzzle.08, which asked for at least 2 loops after the first three Puzzles, is gone, and the generator no longer prints the loops. A new Puzzle earns its place by its difficulty ([0021](#0021)) and by being unlike the others ([0020](#0020)).
+
+- **Why:** the difficulty already counts the Slots that the solution leaves empty, and those are the choices that loops were meant to give. A rule on loops kept out Molecules whose loops close on one-Bond Atoms, such as the halogens, though the difficulty would place them.
+- **Cost:** a Puzzle with no loop has no empty Slot, so every Slot gets a Bond and only the Bond orders are left to find. Its difficulty is low, so such Puzzles come first in the list, but nothing keeps them out.
+- **Alternatives:** keep Puzzle.08, as in [0024](#0024): fewer Puzzles that teach nothing new, but a second measure next to the difficulty. A smallest difficulty for a new Puzzle: one measure, but a number to choose.

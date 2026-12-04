@@ -21,7 +21,6 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Size (Puzzle.04): Every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)).
 - Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. Each Slot is a connection to look at. Each empty Slot is also a Bond to rule out. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
 - Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
-- Loops (Puzzle.08): Every Puzzle after the first three has at least 2 loops ([decision 0024](../decisions.md#0024)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 
 | # | Molecule | Formula | Difficulty |
@@ -109,13 +108,6 @@ Example (Puzzle.07):
 ```
 Given Puzzle 2, Acetic acid
 Then its Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1
-```
-
-Example (Puzzle.08):
-
-```
-Given Puzzle 6, Glycerol, with 6 Atoms and 7 Slots
-Then it has 7 − 6 + 1 = 2 loops
 ```
 
 Example (Puzzle.09):

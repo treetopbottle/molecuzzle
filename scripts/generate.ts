@@ -27,7 +27,7 @@ try {
 if (!layout) { console.error("no unique layout found"); process.exit(2); }
 
 const { rows, cols, atoms, solution } = layout;
-const { slots, loops } = countSlots(layout);
+const slots = countSlots(layout);
 // Each Atom by its label as in a formula, CH₂, and every point as wide as the
 // longest label, as in the spec's drawings: a shorter one, or · for no Atom,
 // is padded.
@@ -36,6 +36,6 @@ const width = Math.max(...atoms.map(([el, , , h]) => label(el, h).length));
 const grid = Array.from({ length: rows }, (): string[] => Array(cols).fill("·"));
 for (const [el, r, c, h] of atoms) grid[r][c] = label(el, h);
 console.log(grid.map(row => ("  // " + row.map(p => p.padEnd(width)).join(" ")).trimEnd()).join("\n"));
-console.log(`  rows: ${rows}, cols: ${cols}, // difficulty ${difficulty(layout)}: ${slots} Slots, ${loops} loops`);
+console.log(`  rows: ${rows}, cols: ${cols}, // difficulty ${difficulty(layout)}: ${slots} Slots, ${slots - solution.length} empty`);
 console.log(`  atoms: [${atoms.map(a => JSON.stringify(a)).join(",")}],`);
 console.log(`  solution: [${solution.map(x => `[${x}]`).join(",")}],`);
