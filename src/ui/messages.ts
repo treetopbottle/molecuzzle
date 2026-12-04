@@ -9,7 +9,6 @@ export function statusText(status: Status, puzzle: Pick<PuzzleInfo, "name">): st
     case "open": return "Not every atom has the right number of bonds yet.";
     case "pieces": return "Every atom has its bonds, but they form more than one molecule. Everything must join up.";
     case "solved": return `✓ Solved! It's ${puzzle.name}.`;
-    case "revealed": return `Here is ${puzzle.name}. Reset and build it yourself to mark it solved.`;
   }
 }
 

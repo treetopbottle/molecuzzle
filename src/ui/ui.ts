@@ -10,7 +10,7 @@ import { renderSolution } from "./solution.ts";
 import { statusText, reasonText } from "./messages.ts";
 import { applyTheme } from "./theme.ts";
 
-const STATUS_CLASS: Partial<Record<string, string>> = { solved: "good", revealed: "good", pieces: "warn" };
+const STATUS_CLASS: Partial<Record<string, string>> = { solved: "good", pieces: "warn" };
 
 /** The counts line of Board.05: the Bonds used of the Bond Budget; not which Atoms are right. */
 function renderCounts(line: HTMLElement, { used, bondBudget }: Counts): void {

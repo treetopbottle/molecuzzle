@@ -12,8 +12,7 @@ export const UNDO_LIMIT = 100;
  * { bonds, undo } as saved() gave them, of the shape the schema says, as
  * Storage checks it. If those Bonds, or any in its history, can't be on the
  * Grid, it starts with no Bonds and nothing to undo. A solved Puzzle Progress
- * starts with nothing to undo, since solving ends the undo history. It never
- * starts with the solution shown.
+ * starts with nothing to undo, since solving ends the undo history.
  */
 export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Partial<Saved> = {}): Game {
   // An Atom's hydrogens are bonded from the start (Puzzle.07).
@@ -43,7 +42,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
 
   let order = empty();
   let history: number[][] = [];
-  let revealed = false; // the solution was shown, and the Puzzle Progress wasn't emptied since
   if (left !== undefined) {
     const now = orders(left), before = past.map(orders);
     const valid = before.filter(o => o !== null);
@@ -65,16 +63,15 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     if (!order.some(Boolean)) return { kind: "empty" };
     if (atoms.some((_, i) => remaining(i) !== 0)) return { kind: "open" };
     if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
-    return { kind: revealed ? "revealed" : "solved" };
+    return { kind: "solved" };
   }
-  const done = () => ["solved", "revealed"].includes(status().kind);
+  const done = () => status().kind === "solved";
   if (status().kind === "solved") history = []; // Undo goes back only to the last solve (Bond.08, Bond.10)
 
   function commit(next: number[]): void {
     history.push(order);
     if (history.length > UNDO_LIMIT) history.shift();
     order = next;
-    if (!order.some(Boolean)) revealed = false;
   }
 
   /**
@@ -102,7 +99,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     const before = history.pop();
     if (!before) return false;
     order = before;
-    if (!order.some(Boolean)) revealed = false;
     return true;
   }
 
@@ -111,17 +107,7 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     if (!order.some(Boolean) && !history.length) return false;
     order = empty();
     history = [];
-    revealed = false;
     return true;
-  }
-
-  function showSolution() {
-    const next = slots.map(e => {
-      const s = puzzle.solution.find(([a, b]) => (a === e.a && b === e.b) || (a === e.b && b === e.a));
-      return s ? s[2] : 0;
-    });
-    if (!done()) revealed = true;
-    if (next.some((o, k) => o !== order[k])) commit(next);
   }
 
   /**
@@ -137,7 +123,7 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
   /**
    * Where the Puzzle was left, for createGame: { bonds, undo }, the undo
    * history oldest first, also when it is solved. Null with no Bonds and
-   * nothing to undo. Whether the solution counts as shown isn't part of it.
+   * nothing to undo.
    */
   function saved(): Saved | null {
     if (!order.some(Boolean) && !history.length) return null;
@@ -148,7 +134,6 @@ export function createGame(puzzle: Puzzle, { bonds: left, undo: past = [] }: Par
     puzzle, atoms, slots,
     get order() { return [...order]; },
     get canUndo() { return history.length > 0; },
-    get revealed() { return revealed; },
-    remaining, bondBudget, counts, status, done, change, undo, reset, showSolution, bonds, saved,
+    remaining, bondBudget, counts, status, done, change, undo, reset, bonds, saved,
   };
 }

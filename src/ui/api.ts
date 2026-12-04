@@ -7,7 +7,7 @@ export type LookSymbol = keyof typeof ELEMENTS;
 
 /** A Puzzle Progress's status, as the UI words it. */
 export interface Status {
-  kind: "empty" | "open" | "pieces" | "solved" | "revealed";
+  kind: "empty" | "open" | "pieces" | "solved";
 }
 
 /** What the Board draws of a game: its Grid, its Atoms, its Slots and their orders, and whether it is solved. */

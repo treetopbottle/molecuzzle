@@ -45,8 +45,7 @@ export type Status =
   | { kind: "empty" }
   | { kind: "open" }
   | { kind: "pieces" }
-  | { kind: "solved" }
-  | { kind: "revealed" };
+  | { kind: "solved" };
 
 /** What a change did, and why a Bond couldn't be made. */
 export interface ChangeResult {
@@ -68,8 +67,6 @@ export interface Game {
   /** Each Slot's Bond order, 0 for none. */
   readonly order: number[];
   readonly canUndo: boolean;
-  /** Whether the solution counts as shown (Help.01). saved() leaves it out. */
-  readonly revealed: boolean;
   /** What Atom i still needs: below 0 when it has too many Bonds. */
   remaining(i: number): number;
   bondBudget: number;
@@ -79,7 +76,6 @@ export interface Game {
   change(k: number, dir: 1 | -1): ChangeResult;
   undo(): boolean;
   reset(): boolean;
-  showSolution(): void;
   bonds(): Bonds;
   /** Null with no Bonds and nothing to undo. */
   saved(): Saved | null;
