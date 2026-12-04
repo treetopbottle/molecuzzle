@@ -162,7 +162,7 @@ Not changed: Storage's code, its schema and its key, `prototypes/`, `scripts/`.
 
 Each step also changes the tests that its change breaks, so `npm run check` passes after it. A screenshot is remade in the step that changes it.
 
-1. **The spec, the narrative and decision 0015.** No rule ids. Make the changes of [Spec changes](#spec-changes) in `docs/spec/puzzle.md`, `storage.md`, `ui.md` and `narratives.md`. The screenshot `solution.png` follows in step 3. Decision 0015's status line says that since [0035](../../decisions.md#0035) there is no shown solution to keep.
+1. **The spec, the narrative and decision 0015.** `[DONE]` ([review](review-step-1.md)) No rule ids. Make the changes of [Spec changes](#spec-changes) in `docs/spec/puzzle.md`, `storage.md`, `ui.md` and `narratives.md`. The screenshot `solution.png` follows in step 3. Decision 0015's status line says that since [0035](../../decisions.md#0035) there is no shown solution to keep.
 2. **The solution view in the UI.** Solution.01, Solution.02, Solution.03, Solution.05, Board.01, Input.02.
    - (a) Tests:
      - `tests/unit/ui/board.test.ts`: the drawing of Glycine's solution (Solution.02): its name, no grid points, nothing for O 1,1 to N 1,2, no `tabindex`, no `.hit`, the Bonds' names, and no `pulse` although the model is solved. The Player's Board has a grid point for each point of the Grid (Board.01).

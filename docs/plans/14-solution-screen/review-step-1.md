@@ -47,3 +47,11 @@ As asked, I didn't run the test suites. Only docs changed, and no test reads the
    - `Input.04` in tests/unit/ui/ui.test.ts:81 and :91
    - `revealed` in tests/e2e/check.spec.ts:54
    - Help.01 and Help.02 tests that expect `revealed`, in tests/unit/puzzle/game.test.ts:385 and :394
+
+## Outcome
+
+1. Fixed in 0ee19c4: Board.01 says "Each Grid point has a small dot. An Atom's ball covers its dot." before the sentence on empty Slots. The plan's Spec changes say the same.
+2. Kept: step 3 makes `solution.png`, as the plan says.
+3. Fixed in 0ee19c4: Solution.02 says "no dots on the Grid points", in the spec and the plan.
+4. Fixed in 0ee19c4: the sentence is split. The status line keeps its form, like 0004's.
+5. Kept: steps 2 to 4 change these tests, as the plan lists.
