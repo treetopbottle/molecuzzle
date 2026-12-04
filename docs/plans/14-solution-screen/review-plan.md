@@ -76,3 +76,24 @@ The test line references in the plan are right, except for the ones missing belo
 Decision 0035 otherwise has its why, cost and alternatives, matches the planned spec, and its cost is accurate: since 0031, a reload or Reset after Show solution already let the Player copy the solution and have it marked solved. Keeping the key `molecuzzle-v6` holds under 0016 and 0017, because the stored format and the meaning of each entry don't change.
 
 I didn't run `npm run check`: a plan review doesn't need it, and the breakages above come from reading the tests.
+
+## Outcome
+
+1. Fixed in 26be05c: step 2 changes the `.stage` locators to `#play .stage` and names the four tests.
+2. Fixed in 26be05c: step 2 names `app.test.ts` (the fake `Ui` and the renamed handler), and step 4 names `puzzles.test.ts:85`.
+3. Fixed in 26be05c: `style.css` gets `[hidden] { display: none !important; }`.
+4. Fixed in 26be05c: `showSolution` removes `pulse` from the Board, Solution.03 says the Board doesn't pulse again, and step 2 tests it.
+5. Fixed in 26be05c: the Solution.02 example and the board test use Glycine, whose solution leaves O 1,1 to N 1,2 empty.
+6. Fixed in 26be05c: decision 0035 gives the why, the cost and an alternative for leaving the view out of the browser's history.
+7. Fixed in 26be05c: the page has two views, the play view and the solution view. "Screen" stays the word for the device.
+8. Fixed in 26be05c: step 3 names tests for Page.01, Input.03 and the layout of Solution.01 at both widths. Panel.02 and Panel.03 keep their tests, as their rules only lose a case (step 4).
+9. Fixed in 26be05c: step 3 is split into step 3 (the Glue opens the view) and step 4 (`revealed` goes).
+10. Fixed in 26be05c: it is "the drawing of the solution", and Board.01 gets a sentence on grid points.
+11. Kept: Help is the rule of the game on what seeing the solution does to solving, so it stays in `puzzle.md`. The plan's Scope now says why, with GlobalProgress.05 as the precedent for tests in `app.test.ts`.
+12. Fixed in 26be05c: the line and the buttons are inside the card. `renderSolution(title, card, view)` fills the heading and the card.
+13. Fixed in 26be05c: Solution.04 puts focus on Show solution, and Solution.05 scrolls the page to the top.
+14. Fixed in 26be05c: the drawing's Bonds are `.bond` groups with no `.hit` rect, so the `.edge` styles don't apply.
+15. Fixed in 26be05c: step 1 points 0015's status line to 0035.
+16. Fixed in 26be05c: Page.01 no longer says which view opens, and Solution.05 no longer repeats Ctrl+Z, which is in Input.02.
+17. Fixed in 26be05c: Page.01 is a list again, 0035's alternatives are bullets of short sentences, and the narrative tags `[Solution]`.
+18. Kept: the plan says that the user asked for it.
