@@ -27,6 +27,7 @@ What the Player does and what the rules are.
 - [0025: Atoms don't show what they need, and may have too many Bonds](#0025)
 - [0027: The panel shows the open Puzzle's difficulty, as a number](#0027)
 - [0031: A shown solution isn't saved](#0031)
+- [0032: Removed Puzzles are deleted](#0032)
 
 ### Technical
 
@@ -275,7 +276,7 @@ Every Puzzle has a difficulty, its Slots plus twice those its solution leaves em
 <a id="0022"></a>
 ## 0022: Removed Puzzles are kept, and not added again
 
-Accepted (2026-11-21). Partly superseded by [0024](#0024): after the tutorial, a new Puzzle earns its place with at least 2 loops. Its Cost's numbers are from before plan 07. Since then some Puzzles are removed for the layouts tried, such as Threonine and Valine, whose loops close on CH₃ and OH, and the formula check keeps out more isomers, such as 1,4-Dioxane, which has Ethyl acetate's formula. They stay barred all the same: the check stays one simple test, and a Molecule whose loops close on one-Bond Atoms gives little to choose in any layout. To add one again, a plan takes it out of the table of removed Puzzles, with why. Cyclohexanol and Cyclohexane-1,4-dione went too, after play (2026-11-22): rings on a narrow ladder with one empty Slot, too easy for their difficulty; N-Acetylglucosamine and Biotin, harder than Citric acid, took their place.
+Accepted (2026-11-21). Superseded by [0032](#0032). Partly superseded by [0024](#0024): after the tutorial, a new Puzzle earns its place with at least 2 loops. Its Cost's numbers are from before plan 07. Since then some Puzzles are removed for the layouts tried, such as Threonine and Valine, whose loops close on CH₃ and OH, and the formula check keeps out more isomers, such as 1,4-Dioxane, which has Ethyl acetate's formula. They stay barred all the same: the check stays one simple test, and a Molecule whose loops close on one-Bond Atoms gives little to choose in any layout. To add one again, a plan takes it out of the table of removed Puzzles, with why. Cyclohexanol and Cyclohexane-1,4-dione went too, after play (2026-11-22): rings on a narrow ladder with one empty Slot, too easy for their difficulty; N-Acetylglucosamine and Biotin, harder than Citric acid, took their place.
 
 Eight easy Puzzles were taken out of the game: those with no empty Slot, nothing to rule out, beyond the first Puzzles that teach single, double and triple Bonds, and those that are another Puzzle's layout with other symbols ([0020](#0020)). The same holds for a new Puzzle: it earns its place by being unlike the others and having something to rule out, and only the first Puzzles, the tutorial, may have nothing. They are kept in `src/puzzle/removed.ts`, and listed in the [spec](spec/puzzle.md#puzzle) with why; a test checks no Puzzle has the id or the formula of a removed one ([Puzzle.06](spec/puzzle.md#puzzle)).
 
@@ -381,3 +382,14 @@ Global Progress no longer keeps whether a Puzzle's solution was shown. While the
 - **Why:** a shown solution is a peek, not progress. Saving its Bonds without the mark would count it as solved after a reload ([0004](#0004)), and the mark was one more field to store and check.
 - **Cost:** after a reload the Player can't Undo back from the shown solution, and the Bonds made after Undo while it still counted as shown are lost. A Player who reloads can build the solution they saw and have it marked solved, but a Reset allows that too ([Help.02](spec/puzzle.md#help)). The entry changes format, so Global Progress moved to the key `molecuzzle-v6` and testers start again ([0016](#0016)).
 - **Alternatives:** keep the mark, as before: a reload keeps everything, but a field for a state that is only a peek. Remove the Puzzle's saved Puzzle Progress when the solution is shown: simpler to explain, but a peek wipes the Player's work after a reload.
+
+<a id="0032"></a>
+## 0032: Removed Puzzles are deleted
+
+Accepted (2026-12-04)
+
+Puzzles that are taken out of the game are deleted, with their test. `src/puzzle/removed.ts`, its table in the spec and Puzzle.06 are gone. Nothing stops a removed Puzzle from coming back.
+
+- **Why:** the removed Puzzles were 26 layouts to keep valid and test, for a game that never shows them. Whether a new Puzzle is good enough is judged when it is made, by its difficulty ([0021](#0021)) and by how unlike the others it is ([0020](#0020)).
+- **Cost:** a Molecule that was taken out, or its isomer, can be added again by mistake. Why each one went is now only in the git history and in the plans that removed them, such as plans 06 and 07. A Player who solved a removed Puzzle still has its mark and Puzzle Progress under an id the game doesn't know, as before.
+- **Alternatives:** keep them, as in [0022](#0022): a record that keeps them out, but code and tests for Puzzles that aren't played. Keep only the table of names and reasons in the spec: no code, but a list that no test checks.

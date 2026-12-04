@@ -59,12 +59,10 @@ flowchart TD
 
 This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progress. It gives the status, the counts, the Bond Budget and the reasons.
 
-`solver.ts`, `generate.ts` and `removed.ts` are not part of the game itself:
+`solver.ts` and `generate.ts` are not part of the game itself:
 
 - `scripts/generate.ts` uses `generate.ts` to find new layouts and `difficulty.ts` to score them.
 - The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`.
-- `removed.ts` has the Puzzles taken out of the game. The tests use it to keep them out.
-- The tests check the layouts in both `puzzles.ts` and `removed.ts`.
 
 The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows.
 
@@ -74,7 +72,6 @@ The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this f
 flowchart TD
   api["<code>api.ts</code><br/>the Puzzle's interface"]
   puzzles["<code>puzzles.ts</code><br/>the Puzzles"]
-  removed["<code>removed.ts</code><br/>the Puzzles taken out"]
   game["<code>game.ts</code><br/>a Puzzle being played"]
   solver["<code>solver.ts</code><br/>finds the solutions"]
   gen["<code>generate.ts</code><br/>finds layouts for new Puzzles"]

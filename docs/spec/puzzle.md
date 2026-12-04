@@ -20,7 +20,6 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
   An Atom with more Bonds than it needs is fine ([decision 0025](../decisions.md#0025)).
 - Size (Puzzle.04): Every Grid has at most 6 rows and 5 columns, so the Board fits a phone ([decision 0019](../decisions.md#0019)).
 - Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. Each Slot is a connection to look at. Each empty Slot is also a Bond to rule out. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
-- Removed (Puzzle.06): Puzzles that were taken out of the game are kept. They are in the table of removed Puzzles below and in `src/puzzle/removed.ts`. No Puzzle has the id or the formula of a removed Puzzle ([decision 0022](../decisions.md#0022)). Each removed Puzzle is in the format of a [Puzzle](schemas.md#puzzle) and has exactly one solution. It follows Puzzle.01, Puzzle.04 and Puzzle.07, but it has no place in the game's order and can have any number of loops. Ammonia and Water each have one Atom with no room for a Bond, so their solution is empty ([decision 0023](../decisions.md#0023)).
 - Hydrogens (Puzzle.07): An Atom has a number of hydrogens bonded to it from the start. They aren't Atoms on the Grid and no change touches them ([decision 0023](../decisions.md#0023)).
 - Loops (Puzzle.08): Every Puzzle after the first three has at least 2 loops ([decision 0024](../decisions.md#0024)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. This is half of what its Atoms need together. The Bond Budget isn't stored. It isn't a limit either, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
@@ -57,37 +56,6 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 | 28 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
 | 29 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
 | 30 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
-
-This table lists the removed Puzzles and why each was removed. The reason is about the layout that the Puzzle had at that moment. Removed Puzzles aren't added again.
-
-| Molecule | Formula | Why |
-|---|---|---|
-| Ammonia | NH₃ | No empty Slot and nothing to rule out |
-| Carbon disulfide | CS₂ | 3 Atoms in a row and nothing to rule out |
-| Chloroform | CHCl₃ | One C with four neighbours and nothing to rule out |
-| Methanethiol | CH₄S | Methanol's layout, with S for O |
-| Phosgene | CCl₂O | Formaldehyde's layout, with Cl for H |
-| Vinyl chloride | C₂H₃Cl | Ethylene's layout, with Cl for an H |
-| Tetrafluoroethylene | C₂F₄ | Ethylene's layout, with F for H |
-| Iodoethane | C₂H₅I | Halothane's layout, with other symbols |
-| Water | H₂O | Its hydrogens are on its Atom, so it is one Atom with nothing to bond |
-| Hydrogen cyanide | HCN | Two Atoms and one Slot |
-| Formaldehyde | CH₂O | Two Atoms and one Slot |
-| Methanol | CH₄O | Two Atoms and one Slot |
-| Ethylene | C₂H₄ | Two Atoms and one Slot |
-| Acrylonitrile | C₃H₃N | No loop: every Slot gets a Bond |
-| Urea | CH₄N₂O | No loop: every Slot gets a Bond |
-| Acetone | C₃H₆O | No loop: every Slot gets a Bond |
-| Ethanol | C₂H₆O | No loop: every Slot gets a Bond |
-| Halothane | C₂HBrClF₃ | Its loops close on F, Cl and Br, so nothing is left to choose |
-| Lactic acid | C₃H₆O₃ | One loop, closed on its CH₃ and OH |
-| Ethyl acetate | C₄H₈O₂ | One loop, closed on its CH₃ |
-| Alanine | C₃H₇NO₂ | One loop, closed on its CH₃ |
-| Cysteine | C₃H₇NO₂S | Serine's layout, with S for O |
-| Threonine | C₄H₉NO₃ | Its loops close on CH₃ and OH. In the layout tried, the obvious moves leave nothing to choose |
-| Valine | C₅H₁₁NO₂ | Its loops close on its two CH₃. In the layout tried, the obvious moves leave nothing to choose |
-| Cyclohexanol | C₆H₁₂O | A plain ring of single Bonds on a narrow ladder with one empty Slot. The Player traces the ring and has nothing to rule out. It was too easy in play |
-| Cyclohexane-1,4-dione | C₆H₈O₂ | The same ring with two C═O at its ends, each with a single Slot. It was too easy in play |
 
 The Grids, solutions and facts of the Puzzles are in `src/puzzle/puzzles.ts`.
 
@@ -134,14 +102,6 @@ Given Puzzle 3, Glycine, with 5 Slots, of which its solution leaves 1 empty
 Then its difficulty is 5 + 2 × 1 = 7
 Given Puzzle 4, Morpholine, a ring with 7 Slots, of which its solution leaves 1 empty
 Then its difficulty is 7 + 2 × 1 = 9
-```
-
-Example (Puzzle.06):
-
-```
-Given Ammonia, NH₃, is removed
-Then no Puzzle has the id ammonia or the formula NH3
-And Ammonia's Grid is 1 by 1, with one N with 3 hydrogens, and its solution has no Bonds
 ```
 
 Example (Puzzle.07):
