@@ -29,6 +29,8 @@ test("Generate.01 the script prints and draws Halothane's Atoms with their halog
   const { stdout, status } = run("CF3-CHBrCl", "2000", "3", "3", "1");
   expect(status).toBe(0);
   expect(stdout).toContain('atoms: [["C",0,0,1,["Br","Cl"]],["C",0,1,0,["F","F","F"]]],');
+  expect(stdout).toContain("solution: [[0,1,1]],");
+  expect(stdout).toContain("rows: 1, cols: 2, // difficulty 1: 1 Slots, 0 empty");
   expect(stdout.split("\n").slice(0, 1)).toEqual([
     "  // CHBrCl CF₃",
   ]);

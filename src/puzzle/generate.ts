@@ -19,20 +19,24 @@ const isHalogen = (s: string): s is Halogen => ["F", "Cl", "Br", "I"].includes(s
 const onGrid = (s: ElementSymbol): s is GridSymbol => ELEMENTS[s].valence > 1;
 
 /**
- * Bonds are written between labelled Atoms, e.g. "CH3-C C#N": a label is
- * the Atom as in a formula, its Element, then its hydrogens and then its
- * halogens in any order (C, CH3, OH, CF3, CHBrCl), and Atoms with the same
- * label are told apart by `:` and a name after it (CH2:a, CH2:b); `-` `=` `#`
- * are a single, double and triple Bond. A Bond that doesn't read so, names an
- * Element the game doesn't have or one with a valence of 1 such as H, or an
- * Atom whose hydrogens and halogens leave it no room for a Bond, throws
- * "can't read <bond>".
- * Returns the best of `tries` random layouts (2000 if left out) of at most
- * maxRows by maxCols (6 by 5 if left out, as every Puzzle's Grid) whose only
- * solution is this Molecule, with these Bonds, as { rows, cols, atoms, solution }
- * of a Puzzle, the Atoms in reading order with their hydrogens and their
- * halogens in alphabetical order; or null if
- * no try has exactly one solution. The same arguments give the same layout.
+ * Bonds are written between labelled Atoms, e.g. "CH3-C C#N". A label is the
+ * Atom as in a formula: its Element, then its hydrogens and then its halogens
+ * in any order (C, CH3, OH, CF3, CHBrCl). Each symbol is written once, with
+ * its count. Atoms with the same label are told apart by `:` and a name after
+ * it (CH2:a, CH2:b). `-` `=` `#` are a single, double and triple Bond.
+ *
+ * It throws "can't read <bond>" for a Bond that doesn't read so. It does too
+ * for an Element the game doesn't have or one with a valence of 1, such as H.
+ * And it does for an Atom whose hydrogens and halogens leave it no room for a
+ * Bond.
+ *
+ * It returns the best of `tries` random layouts (2000 if left out) whose only
+ * solution is this Molecule, with these Bonds. A layout is at most maxRows by
+ * maxCols (6 by 5 if left out, as every Puzzle's Grid). It comes as { rows,
+ * cols, atoms, solution } of a Puzzle. The Atoms are in reading order, with
+ * their hydrogens and their halogens in alphabetical order. If no try has
+ * exactly one solution, it returns null. The same arguments give the same
+ * layout.
  */
 export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 5, seed = 1 } = {}): Pick<Puzzle, "rows" | "cols" | "atoms" | "solution"> | null {
   let s = seed >>> 0 || 1;
@@ -44,7 +48,10 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
     if (!m) return null;
     const [, el, hs, count, rest] = m, h = hs ? Number(count ?? 1) : 0;
     // Each halogen as often as its count says, in alphabetical order: Br, Cl, F, I.
-    const halogens = [...rest.matchAll(/(Br|Cl|F|I)([2-9])?/g)]
+    // A symbol written twice, as in CF2F, isn't a label.
+    const groups = [...rest.matchAll(/(Br|Cl|F|I)([2-9])?/g)];
+    if (new Set(groups.map(g => g[1])).size < groups.length) return null;
+    const halogens = groups
       .flatMap(([, x, n]) => (isHalogen(x) ? Array<Halogen>(Number(n ?? 1)).fill(x) : []))
       .sort();
     if (!isSymbol(el) || !onGrid(el) || room({ el, h, halogens }) < 1) return null;
@@ -147,7 +154,7 @@ export function findLayout(text: string, { tries = 2000, maxRows = 6, maxCols = 
     const cross = crossings(p.atoms, slots);
     if (order.some((o, k) => o && cross[k].some(j => order[j]))) return null;
     // Exactly one solution, and it is these Bonds: Bonds that don't give each
-    // Atom its valence, with its hydrogens, never are.
+    // Atom its valence, with its hydrogens and halogens, never are.
     const solutions = solve(p.atoms, 2);
     if (solutions.length !== 1 || solutions[0].some((o, k) => o !== order[k])) return null;
     return { slots };

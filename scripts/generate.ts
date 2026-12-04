@@ -3,11 +3,10 @@
 //
 //   node scripts/generate.ts "CH3-C C=O C-OH" [tries] [maxRows] [maxCols] [seed]
 //
-// Bonds are written between labelled Atoms: a label is the Element, then its
-// hydrogens and then its halogens, as in a formula (CH3, CF3, CHBrCl), with
-// `:` and a name to tell Atoms with the
-// same label apart (CH2:a, CH2:b); `-` `=` `#` are the Bond order. The search
-// is findLayout in src/puzzle/generate.ts.
+// Bonds are written between labelled Atoms. A label is the Element, then its
+// hydrogens and then its halogens, as in a formula (CH3, CF3, CHBrCl). A `:`
+// and a name tell Atoms with the same label apart (CH2:a, CH2:b). `-` `=` `#`
+// are the Bond order. The search is findLayout in src/puzzle/generate.ts.
 import { findLayout } from "../src/puzzle/generate.ts";
 import { difficulty, countSlots } from "../src/puzzle/difficulty.ts";
 

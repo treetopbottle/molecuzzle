@@ -24,8 +24,9 @@ test("Generate.01 the halogens of a label may be in any order, and its Atom list
   expect(layout?.atoms.map(a => a[4])).toEqual([["Br", "Cl"], ["F", "F", "F"]]);
 });
 
-// Three of plan 15's Puzzles, with their Bonds, seed, and the same Bonds with
-// each halogen written as a hydrogen, whose labels stay apart.
+// Five of plan 15's Puzzles, with their Bonds, seed, and the same Bonds with
+// each halogen written as a hydrogen, whose labels stay apart. Sucralose takes
+// up to 18 s, so it is run by hand.
 test.each([
   ["Fluorouracil", 1,
     "NH:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-CF:5 CF:5=CH:6 CH:6-NH:1",
@@ -36,6 +37,12 @@ test.each([
   ["Halomon", 1,
     "CH2:1=CCl:2 CCl:2-CCl:3 CCl:3-CH2Br:m CCl:3-CH2:4 CH2:4-CH2:5 CH2:5-CHBr:6 CHBr:6-CCl:7 CCl:7-CH3:8 CCl:7-CH3:m",
     "CH2:1=CH:2 CH:2-CH:3 CH:3-CH3:mb CH:3-CH2:4 CH2:4-CH2:5 CH2:5-CH2:6 CH2:6-CH:7 CH:7-CH3:8 CH:7-CH3:m"],
+  ["Pipobroman", 1,
+    "CH2Br:a-CH2:b CH2:b-C:c C:c=O:c C:c-N:1 N:1-CH2:2 CH2:2-CH2:3 CH2:3-N:4 N:4-CH2:5 CH2:5-CH2:6 CH2:6-N:1 N:4-C:d C:d=O:d C:d-CH2:e CH2:e-CH2Br:f",
+    "CH3:a-CH2:b CH2:b-C:c C:c=O:c C:c-N:1 N:1-CH2:2 CH2:2-CH2:3 CH2:3-N:4 N:4-CH2:5 CH2:5-CH2:6 CH2:6-N:1 N:4-C:d C:d=O:d C:d-CH2:e CH2:e-CH3:f"],
+  ["Idoxuridine", 1,
+    "N:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-CI:5 CI:5=CH:6 CH:6-N:1 N:1-CH:1p CH:1p-O:r CH:1p-CH2:2p CH2:2p-CH:3p CH:3p-OH:3 CH:3p-CH:4p CH:4p-O:r CH:4p-CH2:5 CH2:5-OH:5",
+    "N:1-C:2 C:2=O:2 C:2-NH:3 NH:3-C:4 C:4=O:4 C:4-CH:5i CH:5i=CH:6 CH:6-N:1 N:1-CH:1p CH:1p-O:r CH:1p-CH2:2p CH2:2p-CH:3p CH:3p-OH:3 CH:3p-CH:4p CH:4p-O:r CH:4p-CH2:5 CH2:5-OH:5"],
 ])("Generate.01 %s, at seed %i, has the layout of its Bonds with each halogen written as a hydrogen, and its halogens", (_, seed, bonds, asHydrogens) => {
   const layout = findLayout(bonds, { seed }), plain = findLayout(asHydrogens, { seed });
   if (!layout || !plain) throw new Error("no layout");
@@ -95,6 +102,8 @@ test.each([
   ["CH2Cl2-CH3", "hydrogens and halogens that leave the Atom no room for a Bond"],
   ["OHF-CH3", "a hydrogen and a halogen that leave O no room for a Bond"],
   ["CH3-CClH2", "hydrogens after its halogens"],
+  ["CF2F-CH3", "a halogen written twice"],
+  ["CClBrCl-CH3", "a halogen written twice, apart"],
   ["C-OH2", "hydrogens that leave the Atom no room for a Bond, second"],
 ])("Generate.02 a Bond with %s, %s, stops it", bond => {
   expect(() => findLayout(bond)).toThrow(`can't read ${bond}`);
