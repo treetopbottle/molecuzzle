@@ -1,6 +1,6 @@
 // The Board: draws a game's Atoms and Slots as SVG, and turns
 // clicks and keys on a Slot into onChange(slot, +1 or -1). It also draws the
-// solution of a Puzzle, which has only its Bonds and can't be clicked.
+// solution of a Puzzle, with no Grid points or empty Slots, which can't be clicked.
 import type { BoardModel } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 
@@ -109,7 +109,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
     svg.classList.toggle("solved", solved);
     // Pulses when a render finds it solved and the one before didn't; stays until it isn't solved.
     if (!solved) svg.classList.remove("pulse");
-    else if (!wasSolved && onChange) svg.classList.add("pulse"); // the drawing of a solution never pulses
+    else if (!wasSolved) svg.classList.add("pulse"); // so the drawing of a solution, created solved, never pulses
     wasSolved = solved;
   }
 

@@ -238,6 +238,7 @@ describe("Solution", () => {
     expect(svg.querySelectorAll(".hit, .edge, [role=button]")).toHaveLength(0);
   });
 
+  // It holds because a Board created solved never pulses (Board.03), and the drawing's model is created solved.
   test("Solution.02 the drawing doesn't pulse, although its model is solved, also after another render", () => {
     svg.classList.add("pulse"); // as the Board's svg would be just after solving
     const board = drawing();
