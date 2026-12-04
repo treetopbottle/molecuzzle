@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { beforeEach, expect, test, vi, type Mock } from "vitest";
+import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +11,7 @@ import type { ChangeResult, Game, Puzzle } from "../../../src/puzzle/api.ts";
 import type { GlobalProgress } from "../../../src/storage/api.ts";
 import type { Handlers } from "../../../src/ui/api.ts";
 import { attr, one } from "../../helpers/dom.ts";
+import { build } from "../../helpers/draw.ts";
 
 // The page's body, from index.html, without its script.
 const page = resolve(dirname(fileURLToPath(import.meta.url)), "../../../src/ui/index.html");
@@ -21,7 +22,7 @@ const body = html[1].replace(/<script[\s\S]*?<\/script>/g, "");
 let handlers: Record<keyof Handlers, Mock>;
 beforeEach(() => {
   document.body.innerHTML = body;
-  handlers = { onChange: vi.fn(), onOpen: vi.fn(), onUndo: vi.fn(), onReset: vi.fn(), onSolve: vi.fn() };
+  handlers = { onChange: vi.fn(), onOpen: vi.fn(), onUndo: vi.fn(), onReset: vi.fn(), onShowSolution: vi.fn() };
 });
 
 const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }) => ({
@@ -77,13 +78,13 @@ test("Input.03 Reset is enabled with no Bonds but something to undo", () => {
   expect(button("Reset").disabled).toBe(false);
 });
 
-test("Input.04 Show solution asks first, and only after OK calls onSolve", () => {
+test("Input.04 Show solution asks first, and only after OK calls onShowSolution", () => {
   const answers = [false, true], confirm = vi.fn(() => answers.shift() ?? false);
   show(8, { confirm });
   button("Show solution").click();
-  expect(handlers.onSolve).not.toHaveBeenCalled();
+  expect(handlers.onShowSolution).not.toHaveBeenCalled();
   button("Show solution").click();
-  expect(handlers.onSolve).toHaveBeenCalledTimes(1);
+  expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
   expect(confirm.mock.calls).toEqual([["Show the solution?"], ["Show the solution?"]]);
 });
 
@@ -97,7 +98,7 @@ test("Input.04 with no confirm of its own, createUi asks with the page's window"
     ui.render(view(8, game));
     button("Show solution").click();
     expect(confirm.mock.calls).toEqual([["Show the solution?"]]);
-    expect(handlers.onSolve).toHaveBeenCalledTimes(1);
+    expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
   } finally {
     vi.unstubAllGlobals();
   }
@@ -206,4 +207,95 @@ test("List.01, List.02 a button per Puzzle opens it, and the header shows the sc
   expect(one(document, "header").textContent).toContain("Solved 1 of 30");
   button("Puzzle 13").click();
   expect(handlers.onOpen).toHaveBeenCalledWith(12);
+});
+
+describe("Solution", () => {
+  const shows = (id: string) => !one(document, `#${id}`).hidden;
+  const focused = () => document.activeElement?.id;
+  /** Serine, with a Bond NH₂ 1,1 to CH 2,1, and its solution view open. */
+  function solution() {
+    const { ui, game } = show(7);
+    game.change(1, 1);
+    ui.render(view(7, game));
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    ui.showSolution(createGame(PUZZLES[7], { bonds: PUZZLES[7].solution }));
+    return { ui, game, scrollTo };
+  }
+
+  test("Page.01, Solution.01 the page opens on the play view, and showSolution shows the solution view instead", () => {
+    show(7);
+    expect([shows("play"), shows("solution")]).toEqual([true, false]);
+    solution();
+    expect([shows("play"), shows("solution")]).toEqual([false, true]);
+    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 8");
+    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 8 · Difficulty 12");
+    expect(attr(one(document, "#solutionBoard"), "aria-label")).toBe("Solution, 4 by 2");
+    expect(document.querySelectorAll("#solutionBoard .bond")).toHaveLength(6);
+  });
+
+  test("Solution.05 the page scrolls to the top, and focus goes to Back to my board", () => {
+    const { scrollTo } = solution();
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(focused()).toBe("btnBack");
+    expect(button("← Back to my board").id).toBe("btnBack");
+  });
+
+  test("Input.02 on the solution view, Ctrl+Z and Cmd+Z do nothing", () => {
+    solution();
+    key({ key: "z", ctrlKey: true });
+    key({ key: "z", metaKey: true });
+    expect(handlers.onUndo).not.toHaveBeenCalled();
+  });
+
+  test("Solution.03 Back to my board shows the play view as it was, with focus on Show solution", () => {
+    const { game } = solution();
+    button("← Back to my board").click();
+    expect([shows("play"), shows("solution")]).toEqual([true, false]);
+    expect(focused()).toBe("btnSolve");
+    expect(game.bonds()).toEqual([[0, 2, 1]]);
+    expect(button("Undo").disabled).toBe(false);
+    expect(attr(one(document, '#board .edge[data-order="1"]'), "aria-label")).toBe("N 1,1 to C 2,1: single bond");
+    expect(handlers.onUndo).not.toHaveBeenCalled();
+  });
+
+  test("Solution.03 Escape shows the play view, and only on the solution view", () => {
+    solution();
+    key({ key: "Escape" });
+    expect([shows("play"), shows("solution")]).toEqual([true, false]);
+    expect(focused()).toBe("btnSolve");
+    button("Undo").focus();
+    key({ key: "Escape" });
+    expect(focused()).toBe("btnUndo");
+  });
+
+  test("Solution.03 a Board that was solved doesn't pulse again after Back", () => {
+    const { ui, game } = show(0); // Acetonitrile
+    build(game);
+    ui.render(view(0, game));
+    const board = one(document, "#board");
+    expect(board.classList.contains("pulse")).toBe(true);
+    ui.showSolution(createGame(PUZZLES[0], { bonds: PUZZLES[0].solution }));
+    button("← Back to my board").click();
+    ui.render(view(0, game));
+    expect(board.classList.contains("pulse")).toBe(false);
+    expect(board.classList.contains("solved")).toBe(true);
+  });
+
+  test("Solution.04 Next puzzle → goes to onOpen, and open shows the play view with focus on Show solution", () => {
+    const { ui } = solution();
+    button("Next puzzle →").click();
+    expect(handlers.onOpen).toHaveBeenCalledWith(8);
+    const next = createGame(PUZZLES[8]);
+    ui.open(next);
+    ui.render(view(8, next));
+    expect([shows("play"), shows("solution")]).toEqual([true, false]);
+    expect(focused()).toBe("btnSolve");
+  });
+
+  test("Solution.04 open on the play view leaves focus where it is", () => {
+    const { ui } = show(7);
+    button("Next puzzle").focus();
+    ui.open(createGame(PUZZLES[8]));
+    expect(focused()).toBe("next");
+  });
 });

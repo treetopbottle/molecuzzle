@@ -22,13 +22,13 @@ test.describe("at 1280×800", () => {
     await start(page);
     await openPuzzle(page, 2);
     await clickBond(page, "1,2", "2,2", { times: 2 });
-    await expect(page.locator(".stage")).toHaveScreenshot("board.png");
+    await expect(page.locator("#play .stage")).toHaveScreenshot("board.png");
   });
 
   test("Board.01, Board.02 Glucose with no Bonds", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 12);
-    await expect(page.locator(".stage")).toHaveScreenshot("board-glucose.png");
+    await expect(page.locator("#play .stage")).toHaveScreenshot("board-glucose.png");
   });
 
   test("Input.03 the actions, with Bonds and something to undo", async ({ page }) => {

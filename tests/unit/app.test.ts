@@ -4,7 +4,7 @@ import { createGame } from "../../src/puzzle/game.ts";
 import { PUZZLES } from "../../src/puzzle/puzzles.ts";
 import type { Game, Saved } from "../../src/puzzle/api.ts";
 import type { PuzzleProgressEntry, GlobalProgress, Store } from "../../src/storage/api.ts";
-import type { Handlers, SayResult, Ui, View } from "../../src/ui/api.ts";
+import type { BoardModel, Handlers, SayResult, Ui, View } from "../../src/ui/api.ts";
 
 /** The last of a list, which must have one. */
 function last<T>(list: T[]): T {
@@ -24,7 +24,7 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
     load: () => store.saved,
     update(change) { store.saved = change(store.saved); return store.saved; },
   };
-  const opened: Game[] = [], views: View[] = [], said: SayResult[] = [];
+  const opened: Game[] = [], views: View[] = [], said: SayResult[] = [], solutions: BoardModel[] = [];
   const created: [string, Partial<Saved> | undefined][] = [];
   let handlers: Handlers | undefined;
   startApp({
@@ -36,12 +36,13 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
         open(game: Game) { opened.push(game); },
         render(view) { views.push(view); },
         say(result) { said.push(result); },
+        showSolution(model) { solutions.push(model); },
       };
       return ui;
     },
   });
   if (!handlers) throw new Error("startApp made no UI");
-  const ui = { handlers, opened, views, said, created, view: () => last(views), game: () => last(opened) };
+  const ui = { handlers, opened, views, said, solutions, created, view: () => last(views), game: () => last(opened) };
   return { store, ui };
 }
 
@@ -95,7 +96,7 @@ test("Input.01, Input.03 changes, Undo, Reset and Show solution go to the game, 
   expect(ui.view().counts).toEqual({ used: 1, bondBudget: 4 }); // Board.05
   ui.handlers.onUndo();
   expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
-  ui.handlers.onSolve();
+  ui.handlers.onShowSolution();
   expect(ui.view()).toMatchObject({ status: { kind: "revealed" }, done: true });
   expect(store.saved.puzzles).toEqual({});
   ui.handlers.onReset();
@@ -119,7 +120,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
     ui.handlers.onChange(1, 1);
-    ui.handlers.onSolve();
+    ui.handlers.onShowSolution();
     expect(ui.view()).toMatchObject({ status: { kind: "revealed" } });
     expect(aceticAcid(store)).toEqual(before);
     ui.handlers.onUndo(); // back to one Bond: the solution still counts as shown
@@ -135,13 +136,13 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
   test("GlobalProgress.05, GlobalProgress.07 Reset and Undo back to no Bonds end a shown solution, and are kept", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
-    ui.handlers.onSolve();
+    ui.handlers.onShowSolution();
     ui.handlers.onUndo();
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
     ui.handlers.onUndo();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
-    ui.handlers.onSolve();
+    ui.handlers.onShowSolution();
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });

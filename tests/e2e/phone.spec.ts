@@ -33,7 +33,7 @@ for (const [number, name, board] of [[12, "Glucose's, the widest", "Board, 3 by 
     await expect(page.getByRole("group", { name: board })).toBeVisible();
     const { width, height } = viewport(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const stage = await box(page.locator(".stage"));
+    const stage = await box(page.locator("#play .stage"));
     const status = await box(page.getByRole("status")), counts = await box(page.locator("#counts"));
     expect(counts.y).toBeGreaterThanOrEqual(status.y + status.height);
     expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);

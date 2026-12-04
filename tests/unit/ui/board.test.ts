@@ -69,6 +69,11 @@ describe("Board", () => {
     expect(svg.querySelectorAll(".edge .maybe")).toHaveLength(3);
   });
 
+  test("Board.01 each Grid point has a small dot", () => {
+    createBoard(svg, createGame(aceticAcid), { onChange() {} });
+    expect(svg.querySelectorAll(".cell")).toHaveLength(3 * 2);
+  });
+
   /** Where each of the Board's hydrogens is: its Atom's place, and its centre in the svg. */
   const hydrogens = () => [...svg.querySelectorAll(".hydrogen")].map(h => {
     const at = (g: Element) => {
@@ -196,5 +201,48 @@ describe("Board", () => {
     build(solved);
     again.render();
     expect(classes()).toEqual(["solved", "pulse"]);
+  });
+});
+
+describe("Solution", () => {
+  const glycine = puzzle("glycine");
+  const drawing = () => createBoard(svg, createGame(glycine, { bonds: glycine.solution }), { solution: true });
+
+  test("Solution.02 the drawing of Glycine's solution: its name, its Atoms as on the Board and its Bonds, and nothing for an empty Slot", () => {
+    drawing();
+    expect(svg.getAttribute("aria-label")).toBe("Solution, 3 by 2");
+    expect(labels(".atom")).toEqual([
+      "Oxygen 1,1, with 1 hydrogen",
+      "Nitrogen 1,2, with 2 hydrogens",
+      "Carbon 2,1",
+      "Carbon 2,2, with 2 hydrogens",
+      "Oxygen 3,1",
+    ]);
+    expect(labels(".bond")).toEqual([
+      "O 1,1 to C 2,1: single bond",
+      "N 1,2 to C 2,2: single bond",
+      "C 2,1 to C 2,2: single bond",
+      "C 2,1 to O 3,1: double bond",
+    ]);
+    expect([...svg.querySelectorAll(".bond")].every(b => b.getAttribute("role") === "img")).toBe(true);
+    expect(svg.querySelectorAll(".bond .vis")).toHaveLength(5);
+    expect(svg.querySelectorAll(".hydrogen")).toHaveLength(5); // drawn as on the Board
+    expect(svg.innerHTML).not.toContain("O 1,1 to N 1,2");
+    expect(svg.querySelectorAll(".maybe")).toHaveLength(0);
+  });
+
+  test("Solution.02 the drawing has no grid points, and nothing on it can be clicked, hovered or reached with Tab", () => {
+    drawing();
+    expect(svg.querySelectorAll(".cell")).toHaveLength(0);
+    expect(svg.querySelectorAll("[tabindex]")).toHaveLength(0);
+    expect(svg.querySelectorAll(".hit, .edge, [role=button]")).toHaveLength(0);
+  });
+
+  test("Solution.02 the drawing doesn't pulse, although its model is solved, also after another render", () => {
+    svg.classList.add("pulse"); // as the Board's svg would be just after solving
+    const board = drawing();
+    expect(svg.classList.contains("pulse")).toBe(false);
+    board.render();
+    expect(svg.classList.contains("pulse")).toBe(false);
   });
 });
