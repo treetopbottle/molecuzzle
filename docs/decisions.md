@@ -30,6 +30,7 @@ What the Player does and what the rules are.
 - [0032: Removed Puzzles are deleted](#0032)
 - [0033: Puzzles need no loops](#0033)
 - [0034: Making an empty Slot weaker gives a triple Bond](#0034)
+- [0035: Show solution opens a screen of its own, and the Player can still solve the Puzzle](#0035)
 
 ### Technical
 
@@ -90,7 +91,7 @@ No Puzzle is locked; the order, easiest first, only suggests a path.
 <a id="0004"></a>
 ## 0004: Show solution doesn't solve a Puzzle
 
-Accepted (2026-11-15). Partly superseded by [0015](#0015): Show solution writes the Puzzle Progress to Global Progress, but never a solved mark. Since [0031](#0031) it writes nothing again.
+Accepted (2026-11-15). Partly superseded by [0015](#0015): Show solution writes the Puzzle Progress to Global Progress, but never a solved mark. Since [0031](#0031) it writes nothing again. Superseded by [0035](#0035).
 
 Show solution shows the answer on the Board and changes nothing in Global Progress: an unsolved Puzzle stays unsolved, until the Player clicks Reset and builds it.
 
@@ -377,7 +378,7 @@ Every colour of the page, its font and its corners are in one theme object in `s
 <a id="0031"></a>
 ## 0031: A shown solution isn't saved
 
-Accepted (2026-12-04)
+Accepted (2026-12-04). Superseded by [0035](#0035).
 
 Global Progress no longer keeps whether a Puzzle's solution was shown. While the solution counts as shown ([Help.01](spec/puzzle.md#help)), the game saves nothing for that Puzzle, so what it saved before Show solution stays ([GlobalProgress.05](spec/storage.md#global-progress)). After a reload, or after the Player comes back from another Puzzle, the Puzzle is as it was before Show solution.
 
@@ -417,3 +418,14 @@ Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unl
 - **Why:** stronger and weaker are then the same cycle, none, single, double, triple, in the two directions, and neither one ever does nothing. A triple Bond takes one change instead of three.
 - **Cost:** a stray right-click or key on an empty Slot makes a triple Bond, 3 more Bonds used, where it did nothing before; Undo takes it back. The panel's rule has to say that right-click goes the other way ([Panel.04](spec/ui.md#panel)).
 - **Alternatives:** do nothing, as before: safe, but weaker is then not the reverse of stronger. A single Bond: the same as a click, so two inputs for one thing and no way round the cycle backwards.
+
+<a id="0035"></a>
+## 0035: Show solution opens a screen of its own, and the Player can still solve the Puzzle
+
+Accepted (2026-12-04)
+
+Show solution no longer puts the solution on the Player's Board. It opens a separate screen with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). This replaces [0004](#0004) and [0031](#0031).
+
+- **Why:** a stuck Player can look at the answer without losing their own work, and fix their Board from it. The status `revealed`, the rule on when a shown solution ends and the rules on what is saved while it shows were the hardest part of the spec to explain and test. They all go.
+- **Cost:** ✓ no longer means "solved without looking". A Player can look and then copy the solution onto their Board. Before, a Reset or a reload after Show solution allowed that too ([0031](#0031)), so little is lost. The page gets a second screen to build and test.
+- **Alternatives:** keep the mark of [0004](#0004) until the Player resets: a copied solution stays `revealed`, but a peek at an empty Board needs its own rule, and Reset must then work on an empty Board. Keep the solution on the Board, as before: it replaces the Player's work until they Undo. Show the solution in a dialog over the Board: less room for the drawing and the fact on a phone.
