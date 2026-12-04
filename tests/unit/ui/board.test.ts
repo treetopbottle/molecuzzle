@@ -74,8 +74,8 @@ describe("Board", () => {
     expect(svg.querySelectorAll(".cell")).toHaveLength(3 * 2);
   });
 
-  /** Where each of the Board's hydrogens is, or each of its halogens too: its Atom's place, and its centre in the svg. */
-  const hydrogens = (selector = ".hydrogen") => [...svg.querySelectorAll(selector)].map(h => {
+  /** Where each of the Board's small balls is, its hydrogens by default: its Atom's place, and its centre in the svg. */
+  const smallBalls = (selector = ".hydrogen") => [...svg.querySelectorAll(selector)].map(h => {
     const at = (g: Element) => {
       const m = attr(g, "transform").match(/translate\(([-\d.]+),([-\d.]+)\)/);
       if (!m) throw new Error("no translate");
@@ -89,7 +89,7 @@ describe("Board", () => {
 
   test("Board.01 an Atom's hydrogens are small white balls with an H, on thin lines on the diagonals below it and then above it on the left", () => {
     createBoard(svg, createGame(aceticAcid), { onChange() {} });
-    const all = hydrogens();
+    const all = smallBalls();
     expect(all.map(({ atom }) => attr(atom, "aria-label").split(":")[0])).toEqual([
       "Carbon 2,1, with 3 hydrogens", "Carbon 2,1, with 3 hydrogens", "Carbon 2,1, with 3 hydrogens",
       "Oxygen 3,2, with 1 hydrogen",
@@ -110,7 +110,7 @@ describe("Board", () => {
 
   test("Board.01 Halothane: an Atom's halogens come after its hydrogens, as small balls of their Element's colour with its symbol, a little larger than a hydrogen", () => {
     createBoard(svg, createGame(HALOTHANE), { onChange() {} });
-    const all = hydrogens(".hydrogen, .halogen");
+    const all = smallBalls(".hydrogen, .halogen");
     expect(all.map(({ h, atom, dx, dy }) => [
       attr(atom, "aria-label"), h.classList.contains("halogen") ? "halogen" : "hydrogen", one(h, "text").textContent, Math.sign(dx), Math.sign(dy),
     ])).toEqual([
@@ -135,7 +135,7 @@ describe("Board", () => {
     for (const p of [...PUZZLES, HALOTHANE]) {
       createBoard(svg, createGame(p), { onChange() {} });
       const hits = [...svg.querySelectorAll(".hit")].map(r => ["x", "y", "width", "height"].map(k => Number(r.getAttribute(k))));
-      for (const { h, x, y } of hydrogens(".hydrogen, .halogen")) {
+      for (const { h, x, y } of smallBalls(".hydrogen, .halogen")) {
         checked++;
         expect(h.closest("[tabindex], [role=button], .edge")).toBeNull();
         const r = Number(one(h, "circle").getAttribute("r"));

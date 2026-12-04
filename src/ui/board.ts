@@ -2,7 +2,7 @@
 // clicks and keys on a Slot into onChange(slot, +1 or -1). It also draws the
 // solution of a Puzzle. That drawing has no Grid points or empty Slots, and it
 // can't be clicked.
-import type { BoardModel } from "./api.ts";
+import type { BoardModel, LookSymbol } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 
 const SVGNS = "http://www.w3.org/2000/svg";
@@ -13,13 +13,15 @@ const OFFSETS = [[], [0], [-4.5, 4.5], [-8, 0, 8]];
 // below-left, below-right and above-left, where no Slot runs. A halogen's
 // ball is larger, so that "Cl" and "Br" fit.
 const HYDROGENS = [[-1, 1], [1, 1], [-1, -1]], H_R = 8.5, HALOGEN_R = 10.5, H_AT = 28;
-const COUNT_NAMES: Record<string, string> = { H: "hydrogen", F: "fluorine", Cl: "chlorine", Br: "bromine", I: "iodine" };
 
-/** What is bonded to an Atom from the start, for its name: "1 hydrogen, 1 bromine and 1 chlorine". */
-function countsOf(symbols: string[]): string {
+/** What is bonded to an Atom from the start, in the order it is drawn: its hydrogens, then its halogens. */
+const smallOf = (a: BoardModel["atoms"][number]): LookSymbol[] => [...Array<LookSymbol>(a.h).fill("H"), ...a.halogens];
+
+/** The small Atoms of an Atom, for its name: "1 hydrogen, 1 bromine and 1 chlorine". */
+function countsOf(symbols: LookSymbol[]): string {
   const counts = [...new Set(symbols)].map(s => {
     const n = symbols.filter(x => x === s).length;
-    return `${n} ${COUNT_NAMES[s]}${n > 1 ? "s" : ""}`;
+    return `${n} ${ELEMENTS[s].name.toLowerCase()}${n > 1 ? "s" : ""}`;
   });
   return counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts[counts.length - 1]}` : counts.join("");
 }
@@ -85,8 +87,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
     // Its hydrogens and then its halogens, already bonded: inside the Atom's
     // group, so not clickable, and drawn first, under it. They aren't .body, so
     // they don't glow or pulse.
-    const small = [...Array<"H">(a.h).fill("H"), ...a.halogens];
-    small.forEach((symbol, i) => {
+    smallOf(a).forEach((symbol, i) => {
       const [dx, dy] = HYDROGENS[i], look = ELEMENTS[symbol], hydrogen = symbol === "H";
       el("line", { class: "fixed", x1: dx * E.r * .7, y1: dy * E.r * .7, x2: dx * (H_AT - 3), y2: dy * (H_AT - 3) }, g);
       const h = el("g", { class: hydrogen ? "hydrogen" : "halogen", transform: `translate(${dx * H_AT},${dy * H_AT})` }, g);
@@ -117,7 +118,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
     });
     atoms.forEach((a, i) => {
       const { g } = atomEls[i];
-      const small = [...Array<string>(a.h).fill("H"), ...a.halogens];
+      const small = smallOf(a);
       g.setAttribute("aria-label", `${ELEMENTS[a.el].name} ${place(a)}${small.length ? `, with ${countsOf(small)}` : ""}`);
     });
     const solved = game.status().kind === "solved";

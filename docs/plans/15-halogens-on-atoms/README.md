@@ -95,10 +95,10 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
      - `generate.test.ts`: these examples, and `CHClBr`, whose halogens the layout lists as `["Br","Cl"]`. Fluorouracil, Trichloroisocyanuric acid and Halomon each give the layout of the same Bonds with each halogen written as a hydrogen, plus the halogens, at their seed in the table. They take about 0.3 s each. The other three took up to 12 s here. The fix of step 2's review moved Pipobroman and Idoxuridine into this test, as they take 0.6 s and 2 s. Sucralose takes up to 18 s, so step 4 runs it by hand.
      - `generate-script.test.ts`: the script draws `CF₃` and `CHBrCl` with their halogens, and the points are as wide as `CHBrCl`.
    - (b) Implementation: `generate.ts` and `scripts/generate.ts`.
-3. **The Board draws halogens.** Board.01, Board.02, Board.04, Panel.04, Panel.05, Solution.02.
+3. **The Board draws halogens.** `[DONE]` ([review](review-step-3.md)) Board.01, Board.02, Board.04, Panel.04, Panel.05, Solution.02.
    - (a) Spec and tests. Board.01: the Atoms are C, N, O and S. An Atom's hydrogens and then its halogens are small balls on the diagonals. A halogen has its Element's colour and symbol, and it is a little larger than a hydrogen. Like hydrogens, halogens can't be clicked and don't pulse with their Atom. Board.02: the Player counts its Bonds, hydrogens and halogens against the key. Board.04: the Atom names are Oxygen, Nitrogen, Carbon and Sulfur, and the end of the name is as in Design. Panel.04: the rule's new text. Panel.05: "a key of the Elements on the Grid: C, N, O and S". Solution.02: "the Atoms with their hydrogens and halogens". Tests:
      - `board.test.ts`: Halothane's Grid has three light green F balls on CF₃, and Br and Cl balls after the H of CHBrCl. They are `.halogen`, not `.hydrogen`, and none can be clicked. Their names are "Carbon 1,1, with 3 fluorines" and "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine". The test on every Puzzle that the small balls are outside every Slot's hit area also covers the halogens, at their radius.
-     - `solution.test.ts`: the drawing has the halogens.
+     - The `Solution` block of `board.test.ts`: the drawing has the halogens. The plan first named `solution.test.ts`, but that file tests only the card. The drawing is made by `board.ts`.
      - `panel.test.ts`: the rule's text.
    - (b) Implementation: `ui/api.ts`, `board.ts`, `panel.ts`, `style.css` and `docs/architecture.md`. Remake the screenshots that show the rules (`page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`) and look at each.
 4. **Six Puzzles with halogens.** Puzzle.01, Puzzle.04, Puzzle.05, Help.01, Board.01 (a screenshot of Halomon), Panel.01, List.02, Solution.01, Solution.04, Solution.06; the narrative.
@@ -110,7 +110,7 @@ Left out after trying: Perfluorooctanoic acid, Carbromal, Bromacil, Captan and I
      Tests: `puzzles.test.ts` (the 36 with their difficulty and the new indexes), `ui.test.ts`, `solution.test.ts` and these end-to-end tests:
      - `puzzle.spec.ts`, `check.spec.ts`, `narrative.spec.ts`, `global-progress.spec.ts` and `phone.spec.ts`, which read "of 30", open a Puzzle past 7 by number, or use `PUZZLES[7]` or later.
      - `layout.spec.ts`, which opens Puzzle 30 as the largest. It opens 36.
-     - `screenshots.spec.ts`: Glucose is opened as 15 and Serine as 9, and the new screenshot of Halomon.
+     - `screenshots.spec.ts`: Glucose is opened as 15 and Serine as 9, and the new screenshot of Halomon. Its test with reduced motion also checks that Halomon's halogens don't pulse (review of step 3).
 
      Search the tests for the old numbers, as this list may miss some.
    - (b) Implementation: the six in `puzzles.ts`, each after those of the same difficulty, with its fact. Check each fact against a source first. Run `node scripts/generate.ts` for Sucralose, and check its Grid, Slots and difficulty against the table. Make `board-halomon.png`, and check on it that "Cl" and "Br" fit in their balls. Remake the screenshots that show the count, the list or Serine's number (`page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png`, `solution.png`) and look at each.

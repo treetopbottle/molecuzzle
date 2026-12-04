@@ -13,7 +13,7 @@ export interface Status {
 /** What the Board draws of a game: its Grid, its Atoms, its Slots and their orders, and whether it is solved. */
 export interface BoardModel {
   puzzle: { rows: number; cols: number };
-  /** Each Atom with its hydrogens and its halogens, in alphabetical order. */
+  /** Each Atom with its hydrogens and its halogens. Its halogens are in alphabetical order. */
   atoms: { el: LookSymbol; r: number; c: number; h: number; halogens: LookSymbol[] }[];
   slots: { a: number; b: number; horizontal: boolean }[];
   /** Each Slot's Bond order, 0 for none. */
