@@ -1,5 +1,6 @@
 // How each Element looks: its name, and from the theme the colours of its
-// ball and its size. H is also how the small hydrogens beside an Atom look.
+// ball and its size. H is also how the small hydrogens beside an Atom look,
+// and F, Cl, Br and I its small halogens.
 import { THEME } from "./theme.ts";
 
 const { elements: look } = THEME;

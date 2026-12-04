@@ -46,7 +46,7 @@ export const DARK = {
     "radius-pill": "99px",
   },
   // Each Element's ball: its fill, its outline, the colour of its symbol and its radius.
-  // H is also how the small hydrogens beside an Atom look.
+  // H is also how the small hydrogens beside an Atom look, and F, Cl, Br and I its small halogens.
   elements: {
     H:  { color: "#eef2f7", stroke: "#9aa6b8", text: "#2a2f38", r: 17 },
     C:  { color: "#454b55", stroke: "#1e2228", text: "#ffffff", r: 22 },

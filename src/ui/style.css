@@ -64,8 +64,8 @@ p { margin: 0; }
 .atom .shine { fill: var(--shine); opacity: var(--shine-opacity); }
 .atom .sym { font-weight: 700; font-size: 16px; }
 .atom .fixed { stroke: var(--hydrogen-line); stroke-width: 1.6; }
-.atom .hydrogen circle { stroke-width: 1.2; }
-.atom .hydrogen text { font-size: 9px; font-weight: 700; }
+.atom .hydrogen circle, .atom .halogen circle { stroke-width: 1.2; }
+.atom .hydrogen text, .atom .halogen text { font-size: 9px; font-weight: 700; }
 .pulse .atom .body { animation: pulse .55s ease-in-out 3; transform-box: fill-box; transform-origin: center; }
 @keyframes pulse { 50% { transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .pulse .atom .body { animation: none; } }

@@ -9,9 +9,20 @@ const SVGNS = "http://www.w3.org/2000/svg";
 export const CELL = 84, PAD = 46, SCALE = 1.25, HIT = 22;
 const ORDER_NAMES = ["no bond", "single bond", "double bond", "triple bond"];
 const OFFSETS = [[], [0], [-4.5, 4.5], [-8, 0, 8]];
-// Where an Atom's hydrogens go: on the diagonals below-left, below-right and
-// above-left, where no Slot runs.
-const HYDROGENS = [[-1, 1], [1, 1], [-1, -1]], H_R = 8.5, H_AT = 28;
+// Where an Atom's hydrogens and then its halogens go: on the diagonals
+// below-left, below-right and above-left, where no Slot runs. A halogen's
+// ball is larger, so that "Cl" and "Br" fit.
+const HYDROGENS = [[-1, 1], [1, 1], [-1, -1]], H_R = 8.5, HALOGEN_R = 10.5, H_AT = 28;
+const COUNT_NAMES: Record<string, string> = { H: "hydrogen", F: "fluorine", Cl: "chlorine", Br: "bromine", I: "iodine" };
+
+/** What is bonded to an Atom from the start, for its name: "1 hydrogen, 1 bromine and 1 chlorine". */
+function countsOf(symbols: string[]): string {
+  const counts = [...new Set(symbols)].map(s => {
+    const n = symbols.filter(x => x === s).length;
+    return `${n} ${COUNT_NAMES[s]}${n > 1 ? "s" : ""}`;
+  });
+  return counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts[counts.length - 1]}` : counts.join("");
+}
 
 /** A point on the Grid: its row and column. */
 type Point = { r: number; c: number };
@@ -71,14 +82,17 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
   const atomEls = atoms.map(a => {
     const E = ELEMENTS[a.el], [x, y] = xy(a);
     const g = el("g", { class: "atom", role: "img", transform: `translate(${x},${y})` }, atomsLayer);
-    // Its hydrogens, already bonded: inside the Atom's group, so not clickable,
-    // and drawn first, under it. They aren't .body, so they don't glow or pulse.
-    for (const [dx, dy] of HYDROGENS.slice(0, a.h)) {
+    // Its hydrogens and then its halogens, already bonded: inside the Atom's
+    // group, so not clickable, and drawn first, under it. They aren't .body, so
+    // they don't glow or pulse.
+    const small = [...Array<"H">(a.h).fill("H"), ...a.halogens];
+    small.forEach((symbol, i) => {
+      const [dx, dy] = HYDROGENS[i], look = ELEMENTS[symbol], hydrogen = symbol === "H";
       el("line", { class: "fixed", x1: dx * E.r * .7, y1: dy * E.r * .7, x2: dx * (H_AT - 3), y2: dy * (H_AT - 3) }, g);
-      const h = el("g", { class: "hydrogen", transform: `translate(${dx * H_AT},${dy * H_AT})` }, g);
-      el("circle", { r: H_R, fill: ELEMENTS.H.color, stroke: ELEMENTS.H.stroke }, h);
-      el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: ELEMENTS.H.text, y: .5 }, h).textContent = "H";
-    }
+      const h = el("g", { class: hydrogen ? "hydrogen" : "halogen", transform: `translate(${dx * H_AT},${dy * H_AT})` }, g);
+      el("circle", { r: hydrogen ? H_R : HALOGEN_R, fill: look.color, stroke: look.stroke }, h);
+      el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: look.text, y: .5 }, h).textContent = symbol;
+    });
     el("circle", { class: "body", r: E.r, fill: E.color, stroke: E.stroke }, g);
     el("circle", { class: "shine", r: E.r * .42, cx: -E.r * .32, cy: -E.r * .36 }, g);
     const t = el("text", { class: "sym", "text-anchor": "middle", "dominant-baseline": "central", fill: E.text, y: 1 }, g);
@@ -103,8 +117,8 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
     });
     atoms.forEach((a, i) => {
       const { g } = atomEls[i];
-      const hydrogens = a.h ? `, with ${a.h} hydrogen${a.h > 1 ? "s" : ""}` : "";
-      g.setAttribute("aria-label", `${ELEMENTS[a.el].name} ${place(a)}${hydrogens}`);
+      const small = [...Array<string>(a.h).fill("H"), ...a.halogens];
+      g.setAttribute("aria-label", `${ELEMENTS[a.el].name} ${place(a)}${small.length ? `, with ${countsOf(small)}` : ""}`);
     });
     const solved = game.status().kind === "solved";
     svg.classList.toggle("solved", solved);

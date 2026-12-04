@@ -32,7 +32,7 @@ For Show solution, `app.ts` makes a second game from the Bonds of the Puzzle's s
 
 `ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`. The page shows one of two views. The play view has the Board, the box with the status line and the counts, and the panel. The solution view has the drawing of the solution and a card. `solution.ts` fills the card and the view's heading.
 
-`board.ts` draws in two modes. The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers. The drawing of a solution has only the Atoms with their hydrogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
+`board.ts` draws in two modes. The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers. The drawing of a solution has only the Atoms with their hydrogens and halogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
 
 `api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
