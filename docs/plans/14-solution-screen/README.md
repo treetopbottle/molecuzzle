@@ -1,6 +1,6 @@
 # 14: Show solution opens a view of its own
 
-Status: Active
+Status: Done (2026-12-04)
 
 Asked by the user, not from the backlog. Show solution now puts the solution on the Player's Board, and from then on a built Molecule only counts as `revealed` until the Board is empty again. Instead, Show solution opens a separate solution view, as in "Solution: shown" of `prototypes/ui-redesign.html`. It opens at once, without asking first. It shows the solution and the Molecule's name, formula and fact. The Player's Board stays as it was. "← Back to my board" goes back to it, and the Player can go on from there. If the Player then builds the Molecule, the Puzzle is solved as usual ([decision 0035](../../decisions.md#0035)). The status `revealed` and its rules go away.
 
@@ -189,4 +189,4 @@ Each step also changes the tests that its change breaks, so `npm run check` pass
      - `check.spec.ts:54`: the status line is green when solved (Messages.01). Step 3 already did this, as the test would fail after it.
      - The other tests of Panel.02 and Panel.03 stay, as their rules only lose a case.
    - (b) Implementation: `puzzle/api.ts`, `game.ts`, `ui/messages.ts`, `ui/ui.ts`, `ui/api.ts` and `app.ts`'s `keep()` as in the Design.
-5. **Finish.** No rule ids. `docs/architecture.md` as in the Design. `Status: Done` in the plan and the table.
+5. **Finish.** `[DONE]` ([review](review-decisions.md)) No rule ids. `docs/architecture.md` as in the Design. `Status: Done` in the plan and the table.

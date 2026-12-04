@@ -18,7 +18,7 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 | [11: Review of the backlog items of 2026-12-04](11-review-backlog-items/README.md) | Done (2026-12-04) |
 | [12: Review of the storage and UI specs' overlap](12-review-storage-ui-spec/README.md) | Done (2026-12-04) |
 | [13: Review of Reset's own storage rule](13-review-reset-rule/README.md) | Done (2026-12-04) |
-| [14: Show solution opens a view of its own](14-solution-screen/README.md) | Active |
+| [14: Show solution opens a view of its own](14-solution-screen/README.md) | Done (2026-12-04) |
 
 ## Backlog
 

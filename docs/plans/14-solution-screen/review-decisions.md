@@ -100,3 +100,18 @@
 12. **note**: `docs/plans/14-solution-screen/README.md:192`. Step 5 has no `[DONE]` and no link to its review, and the plan is still "Active".
     - Keeping it Active is right by finish-a-plan, which sets Done only after this review and the checkpoint.
     - But the text of step 5 ("`Status: Done` in the plan and the table") reads as if step 5 sets Done itself. When the plan is closed, mark step 5 done and link this review.
+
+## Outcome
+
+1. Fixed in 36b3c29: Solution.06 says that the solution view has no entry in the browser's history, so Back leaves the page. An end-to-end test checks that `history.length` stays the same. 0035 points to Solution.06.
+2. Fixed in 36b3c29: 0035's Why, Cost and Alternative give the real trade-off: an entry must be kept in step by every way back, and one left after a reload makes Back seem to do nothing. The Cost names the browser's Back on any screen.
+3. Fixed in 36b3c29: 0031 is partly superseded. Its status line says what goes and what stays.
+4. Fixed in 36b3c29: the first alternative names the status `revealed`, and a lasting mark is an alternative of its own.
+5. Fixed in 36b3c29: the Cost says that the Player can't see the solution and their Board at once.
+6. Fixed in 36b3c29: 0035 says that Global Progress and its key stay, and why.
+7. Fixed in 36b3c29: 0035 says why Help stays in the Puzzle's spec while the Glue carries it out and `app.test.ts` tests it.
+8. Fixed in 36b3c29: the Why says that the Board stays as it is, with nothing to undo.
+9. Fixed in 36b3c29: both sentences are split.
+10. Fixed in 36b3c29: the play view names the box with the status line and the counts, and the label of `solution.ts` names the heading.
+11. Fixed in 36b3c29: the backlog item points to 0035.
+12. Fixed: step 5 is marked done with a link to this review, and the plan is Done.
