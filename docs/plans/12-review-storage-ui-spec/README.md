@@ -66,3 +66,23 @@ Commit reviewed: 64baf93 ("docs: move what the Player sees of Global Progress to
     Decisions should say why, not what. These are older, so I only note them.
 
 13. **note**, `tests/unit/app.test.ts:71` and `:118`: two test names still put UI behaviour under storage ids only. They are "GlobalProgress.01 … and the UI shows it", and "GlobalProgress.05 … so the Puzzle opens again as before Show solution", which is now Page.02's ground. Consider adding Page.02 (or List.01 / Panel.01) to them, or trimming the clause.
+
+## Outcome
+
+1. Fixed in 1822da5: "7 isn't a string".
+2. Fixed in 1822da5: "The saved Bonds and undo history stay after …".
+3. Fixed in 1822da5: Page.02 says that the button still has ✓ and the panel still shows "✓ Solved".
+4. Fixed in 1822da5: the test is now named "… when the open one is left out".
+5. Fixed in 1822da5: Page.02 links decision 0017.
+6. Fixed in 1822da5: in Panel.01 the condition is first.
+7. Fixed in 1822da5: in List.01 the condition is first.
+8. Fixed in 1822da5: "Each Puzzle that opens".
+9. Fixed in 1822da5: the example names the button "Puzzle 1: Acetonitrile, solved". "It is solved" is kept, because it is the status.
+10. Fixed in 1822da5: Page.02 says "opens as solved".
+11. Fixed in 1822da5: the e2e test checks the button after the reset, and the unit test checks the mark in the view.
+12. Partly fixed in 1822da5: the storage sentence at the end of Help.01 is removed, because GlobalProgress.05 says it and links Help.01. Kept:
+    - The definition of the open Puzzle in GlobalProgress.01 tells what the field means.
+    - The GlobalProgress.05 examples keep the round trip through the page on purpose. It shows that the stored data is read back.
+    - Page.02 restates Puzzle.03 only through its link.
+    - Decisions 0017 and 0031 are records of their time and still match the spec.
+13. Fixed in 1822da5: the two tests also carry List.01 and Page.02.
