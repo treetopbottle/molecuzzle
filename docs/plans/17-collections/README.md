@@ -1,6 +1,6 @@
 # 17: Collections in the Puzzles list
 
-Status: Active
+Status: Done (2026-12-05)
 
 The list should grow to about 100 Puzzles. One long row of numbers is then hard to take in. So the Puzzles are put in Collections, each with a theme, such as Kitchen and fruit or Sugars. The Puzzles list shows a heading per Collection with its range of difficulty, and the Puzzles of that Collection under it.
 
@@ -291,6 +291,6 @@ The scripts:
      - a line with an unknown Collection, and a line with three tabs, each stop the script with status 1 and name the line
      - a line with no Collection has an empty After
    - (b) Implementation: `scripts/candidates.ts`.
-5. **Finish.** No rule ids. The spec is written in steps 2 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done (<date>)` in the plan and the table.
+5. **Finish.** `[DONE]` ([review](review-decisions.md), [round 2](review-decisions-2.md), [round 3](review-decisions-3.md)) No rule ids. The spec is written in steps 2 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done (<date>)` in the plan and the table.
 
 Each step that has rule ids writes its spec changes first, in its (a) commit. It also changes the end-to-end tests that its change breaks, so `npm run check` passes after it.
