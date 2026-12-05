@@ -16,3 +16,16 @@ Checked and right: 0039 keeps its why, cost and alternatives, says why and not w
 8. **note**, docs/plans/17-collections/README.md:80: the user's choice of Ascorbic acid's seed-2 layout is recorded, but its cost isn't: the Board is 6 rows tall for 12 Atoms, and two Bonds cross both empty rows.
 9. **note**, docs/plans/17-collections/README.md:56-60: the cap of 25 for Everyday molecules lives only in the plan.
 10. **note**, docs/plans/17-collections/README.md:294: step 5 says "Set `Status: Done`", but `docs/workflow/finish-a-plan.md:5` asks for `Done (<date>)`.
+
+## Outcome
+
+1. Fixed in 22ad09a: 0039's cost says the order of the Collections is chosen by hand, with the tutorial first and In the lab second, and that no rule gives the rest. Its alternatives name an order by the hardest or the easiest Puzzle.
+2. Fixed in 22ad09a: 0027 has a note on 0039.
+3. Fixed in 22ad09a: 0039's cost names one number through all the Collections, and its alternatives name numbers within each Collection.
+4. Fixed in 8795543, after the commit this review read: step 4 is `[DONE]` and links its reviews.
+5. Fixed in 22ad09a: 0033 has a note on 0039.
+6. Fixed in 22ad09a: the note on 0003 says "Partly superseded by 0039 too".
+7. Fixed in 22ad09a: the number of Puzzles in a Collection is dropped.
+8. Fixed in 22ad09a: the plan names the cost of the 6 rows and the Bonds that cross both empty rows.
+9. Fixed in 22ad09a: Puzzle.01 says each Puzzle of Everyday molecules has a difficulty of at most 25, and `puzzles.test.ts` checks it.
+10. Fixed in 22ad09a: step 5 says `Done (<date>)`.
