@@ -44,5 +44,5 @@ test("Solution.01 a second render replaces the card", () => {
   renderSolution(title, card, view(100));
   renderSolution(title, card, view(43));
   expect(card.querySelectorAll("#btnBack")).toHaveLength(1);
-  expect(card.textContent).not.toContain("Prostaglandin E2");
+  expect(card.textContent).not.toContain("Anandamide");
 });

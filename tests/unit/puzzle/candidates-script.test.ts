@@ -75,7 +75,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     ].join("\n"));
   });
 
-  test("Generate.08 a candidate in Medicine cabinet whose difficulty is of 16 goes after Puzzle 58, Ethosuximide", () => {
+  test("Generate.08 a candidate in Medicine cabinet with a difficulty of 16 goes after Puzzle 58, Ethosuximide", () => {
     // Kojic acid's SMILES from PubChem: 10 Atoms, difficulty 16.
     const { stdout } = run(["Kojic acid\tC1=C(OC=C(C1=O)O)CO\tMedicine cabinet"]);
     expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[6], cells[9]].join(" | "); })).toEqual(["| Kojic acid | 16 | 58 Ethosuximide |"]);

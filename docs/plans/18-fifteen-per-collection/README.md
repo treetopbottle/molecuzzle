@@ -248,7 +248,7 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 | Molecule | Fact | Source |
 |---|---|---|
 | Allyl isothiocyanate | Allyl isothiocyanate gives mustard and wasabi their sharp bite. These plants make it when they are crushed or chewed, as a defence. | Allyl isothiocyanate, lead and Biosynthesis |
-| Oxalic acid | Oxalic acid is in many foods, such as rhubarb. People also use it to remove rust. | Oxalic acid, lead and Occurrence |
+| Oxalic acid | Oxalic acid is found in many foods. People also use it to remove rust. | Oxalic acid, lead |
 | 2-Acetyl-1-pyrroline | 2-Acetyl-1-pyrroline gives basmati rice and freshly baked bread their smell. Some people say it smells like buttered popcorn. | 2-Acetyl-1-pyrroline |
 | Furaneol | Furaneol is also called strawberry furanone. It smells like strawberry when diluted and like caramel when strong. | Furaneol, Odor and occurrence |
 | Sorbic acid | Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. Its name comes from Sorbus, the Latin name of that tree. | Sorbic acid |
@@ -260,7 +260,7 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 | Beta-Ionone | Beta-ionone is a large part of the smell of roses, though roses hold little of it. It comes from the breakdown of carotenes. | Ionone |
 | Nootkatone | Nootkatone is the most prized smell of grapefruit. It also keeps away ticks and mosquitoes. | Nootkatone, lead and Uses |
 | Oxalyl chloride | Chemists use oxalyl chloride to turn alcohols into aldehydes and ketones. This is called the Swern oxidation. | Oxalyl chloride, Oxidation of alcohols |
-| N,N-Dimethylformamide | N,N-Dimethylformamide is a common solvent in labs, known as DMF. Factories use it to make acrylic fibres. | Dimethylformamide, lead and Applications |
+| N,N-Dimethylformamide | N,N-Dimethylformamide is a common solvent in labs. It is called DMF for short. Factories use it to make acrylic fibres. | Dimethylformamide, lead and Applications |
 | Maleic anhydride | About half of all maleic anhydride goes into polyester resins. | Maleic anhydride, Plastics & resins |
 | Ethyl acetate | Ethyl acetate smells like pear drops. It is used in nail polish remover and to take the caffeine out of coffee. | Ethyl acetate, lead and Uses |
 | Triethylamine | Triethylamine is a base that chemists often use. It smells fishy, and it is part of the heavy smell of hawthorn flowers. | Triethylamine, lead and Natural occurrence |
@@ -268,7 +268,7 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 | Tromethamine | Tromethamine keeps the acidity of a solution steady. In labs it is called Tris. Some COVID-19 vaccines contain it. | Tris, lead and Uses |
 | Dithiothreitol | Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs use it to unfold proteins or to keep such bonds from forming. | Dithiothreitol, Applications |
 | Meldrum's acid | Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong. The right structure was reported only in 1948. | Meldrum's acid |
-| Diazabicycloundecene | Diazabicycloundecene is a strong base that chemists use as a catalyst. They call it DBU. | 1,8-Diazabicyclo(5.4.0)undec-7-ene |
+| Diazabicycloundecene | Diazabicycloundecene is a base that chemists use as a catalyst. They call it DBU. | 1,8-Diazabicyclo(5.4.0)undec-7-ene |
 | Dicyclohexylcarbodiimide | Dicyclohexylcarbodiimide joins amino acids together when chemists build peptides. They call it DCC. | N,N'-Dicyclohexylcarbodiimide |
 | EDTA | EDTA grips metal ions tightly. It keeps food from losing its colour, and a form of it treats lead poisoning. | Ethylenediaminetetraacetic acid, Food and Medicine |
 | Alanine | Alanine is one of the amino acids of proteins. Only leucine is more common in them. | Alanine |
@@ -284,7 +284,7 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 | Captopril | Captopril lowers blood pressure. It was modelled on part of the venom of a Brazilian pit viper. | Captopril, History |
 | Ribavirin | Ribavirin is a medicine against viruses, such as those of hepatitis C and Lassa fever. | Ribavirin |
 | Miglustat | Miglustat treats Gaucher disease. In this genetic disorder a fatty substance builds up in the body. | Miglustat; Gaucher's disease, lead |
-| Disulfiram | Disulfiram makes drinking alcohol feel awful at once. Workers in rubber factories who touched it on the job found that they couldn't stand alcohol. | Disulfiram, lead and Chemistry |
+| Disulfiram | Disulfiram makes drinking alcohol feel awful at once. Rubber factory workers who were exposed to it couldn't stand alcohol. | Disulfiram, lead and Chemistry |
 | Oseltamivir | Oseltamivir treats the flu and is sold as Tamiflu. It was first made from shikimic acid. At that time only star anise gave this acid. | Oseltamivir, lead and History |
 | Erythritol | Erythritol is a sweetener with almost no calories. Small amounts of it are in watermelons, pears and grapes. | Erythritol, lead and Occurrence |
 | Deoxyribose | Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less. Here it is shown as a chain, but in DNA it forms a ring. | Deoxyribose |
@@ -297,7 +297,7 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 | Frontalin | Frontalin is a pheromone of some bark beetles. Male Asian elephants release it too, when they are ready to mate. | Frontalin |
 | Gamma-Aminobutyric acid | Gamma-aminobutyric acid is the main signal that calms down nerve cells in your brain. It is called GABA for short. | GABA |
 | Geosmin | Geosmin is part of the smell of rain on dry earth. People can smell it in tiny amounts. | Geosmin |
-| 9-Oxodecenoic acid | A queen honey bee makes 9-oxodecenoic acid. It is part of a mix of scents from the queen. This mix stops the workers from raising new queens. | Queen mandibular pheromone, Chemical composition and Workers |
+| 9-Oxodecenoic acid | A queen honey bee makes 9-oxodecenoic acid. It is part of a pheromone blend that the workers pass on to each other. The blend stops them from raising new queens. | Queen mandibular pheromone, Chemical composition and Workers |
 | Jasmonic acid | Jasmonic acid is a plant hormone. When insects attack a plant, it sets off the plant's defences. | Jasmonic acid, Function |
 | Kainic acid | Kainic acid comes from some seaweeds. It strongly excites nerve cells. | Kainic acid |
 | Civetone | Civetone is the main smell of civet oil, from the African civet. Its musky smell becomes pleasant when it is much diluted. | Civetone |
@@ -320,8 +320,6 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
      - `phone.spec.ts` (Layout.01): on a phone, solve Dicyclohexylcarbodiimide and open its solution. The page doesn't scroll sideways.
      - Every unit and end-to-end test that uses a Puzzle by its number, its index, the count or a Collection's size or range changes. Search the tests for `PUZZLES[`, `openPuzzle(page, `, `toHaveLength(45)`, `toBe(39)`, "Puzzle " with a number, "of 45", "the 45" and "Fluorouracil". Check the comments in `phone.spec.ts` that call a Puzzle the widest or the one with the most Atoms.
    - (b) Implementation: the entries from `chosen-report.md` go into `puzzles.ts`, each with its fact, and Kitchen and fruit moves before In the lab. Run `candidates-script.test.ts`. Where a new layout changes a result there, fix the test or its Molecule. Check that the tests that run over every Puzzle stay within their timeouts. Remake the screenshots that change and look at each.
-
-   Paused on 2026-12-05 after (a) `bd658ed` and (b) `aa91777`. `npm test`, the end-to-end tests and the screenshot tests passed. Left: the open findings on the facts (in this plan and in `puzzles.ts`), the review of this step, and step 3.
 
    This step stays whole. Adding one Collection at a time would renumber the same examples again and again.
 3. **Finish.** No rule ids. Follow [Finish a plan](../../workflow/finish-a-plan.md): move leftovers to the backlog, check the decisions and have them reviewed. [Decision 0039](../../decisions.md#0039) says that In the lab holds three small Puzzles, so look at that cost. Then set `Status: Done (<date>)` in the plan and the table.

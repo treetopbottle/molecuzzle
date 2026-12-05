@@ -307,7 +307,7 @@ describe("Solution", () => {
     expect(card.textContent).toBe("Next puzzle →");
     card.click();
     expect(handlers.onOpen).toHaveBeenCalledWith(44);
-    const next = createGame(PUZZLES[46]);
+    const next = createGame(PUZZLES[44]);
     ui.open(next);
     ui.render(view(44, next));
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
@@ -317,7 +317,7 @@ describe("Solution", () => {
   test("Solution.04 open on the play view leaves focus where it is", () => {
     const { ui } = show(43);
     button("Next puzzle").focus();
-    ui.open(createGame(PUZZLES[46]));
+    ui.open(createGame(PUZZLES[44]));
     expect(focused()).toBe("next");
   });
 });

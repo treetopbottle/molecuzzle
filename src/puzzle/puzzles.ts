@@ -118,7 +118,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "oxalic-acid", name: "Oxalic acid", formula: "C2H2O4",
-        fact: "Oxalic acid is in many foods, such as rhubarb. People also use it to remove rust.",
+        fact: "Oxalic acid is found in many foods. People also use it to remove rust.",
         rows: 4, cols: 2,
         atoms: [["O",0,0,0],["C",1,0,0],["O",1,1,1],["C",2,0,0],["O",2,1,1],["O",3,0,0]],
         solution: [[0,1,2],[1,2,1],[1,3,1],[3,4,1],[3,5,2]],
@@ -235,7 +235,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "n-n-dimethylformamide", name: "N,N-Dimethylformamide", formula: "C3H7NO",
-        fact: "N,N-Dimethylformamide is a common solvent in labs, known as DMF. Factories use it to make acrylic fibres.",
+        fact: "N,N-Dimethylformamide is a common solvent in labs. It is called DMF for short. Factories use it to make acrylic fibres.",
         rows: 4, cols: 2,
         atoms: [["O",0,1,0],["C",1,1,1],["C",2,0,3],["N",2,1,0],["C",3,1,3]],
         solution: [[0,1,2],[1,3,1],[2,3,1],[3,4,1]],
@@ -305,7 +305,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "diazabicycloundecene", name: "Diazabicycloundecene", formula: "C9H16N2",
-        fact: "Diazabicycloundecene is a strong base that chemists use as a catalyst. They call it DBU.",
+        fact: "Diazabicycloundecene is a base that chemists use as a catalyst. They call it DBU.",
         rows: 3, cols: 5,
         atoms: [["C",0,1,2],["N",0,2,0],["C",0,3,2],["C",0,4,2],["C",1,0,2],["C",1,1,2],["C",1,4,2],["N",2,0,0],["C",2,2,0],["C",2,3,2],["C",2,4,2]],
         solution: [[0,1,1],[0,5,1],[1,2,1],[1,8,1],[2,3,1],[3,6,1],[4,5,1],[4,7,1],[6,10,1],[7,8,2],[8,9,1],[9,10,1]],
@@ -525,7 +525,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "disulfiram", name: "Disulfiram", formula: "C10H20N2S4",
-        fact: "Disulfiram makes drinking alcohol feel awful at once. Workers in rubber factories who touched it on the job found that they couldn't stand alcohol.",
+        fact: "Disulfiram makes drinking alcohol feel awful at once. Rubber factory workers who were exposed to it couldn't stand alcohol.",
         rows: 4, cols: 5,
         atoms: [["C",0,0,2],["N",0,1,0],["C",0,2,2],["C",0,3,3],["S",0,4,0],["C",1,0,3],["C",1,1,0],["S",1,2,0],["S",1,3,0],["C",1,4,0],["S",2,1,0],["C",2,2,3],["C",2,3,2],["N",2,4,0],["C",3,2,3],["C",3,4,2]],
         solution: [[0,1,1],[0,5,1],[1,2,1],[1,6,1],[2,3,1],[4,9,2],[6,7,1],[6,10,2],[7,8,1],[8,9,1],[9,13,1],[11,12,1],[12,13,1],[13,15,1],[14,15,1]],
@@ -689,7 +689,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "9-oxodecenoic-acid", name: "9-Oxodecenoic acid", formula: "C10H16O3",
-        fact: "A queen honey bee makes 9-oxodecenoic acid. It is part of a mix of scents from the queen. This mix stops the workers from raising new queens.",
+        fact: "A queen honey bee makes 9-oxodecenoic acid. It is part of a pheromone blend that the workers pass on to each other. The blend stops them from raising new queens.",
         rows: 3, cols: 5,
         atoms: [["C",0,0,2],["C",0,1,2],["C",0,2,2],["O",0,4,0],["C",1,0,2],["C",1,1,2],["C",1,2,1],["C",1,3,1],["C",1,4,0],["C",2,0,3],["C",2,1,0],["O",2,2,0],["O",2,4,1]],
         solution: [[0,1,1],[0,4,1],[1,2,1],[2,6,1],[3,8,2],[4,5,1],[5,10,1],[6,7,2],[7,8,1],[8,12,1],[9,10,1],[10,11,2]],
