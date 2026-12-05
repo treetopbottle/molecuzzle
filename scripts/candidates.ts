@@ -5,15 +5,18 @@
 //   node scripts/candidates.ts <file> [seeds]
 //
 // Each line of the file is a name, a tab and a SMILES from PubChem (decision
-// 0040). Blank lines and lines that start with # are skipped. Each candidate
+// 0040). It may end with another tab and the name of a Collection. Blank
+// lines and lines that start with # are skipped. Each candidate
 // gets a layout from findLayout for each seed from 1 to `seeds`, 3 if it is
 // left out. It keeps the hardest layout that isn't a look-alike of a Puzzle or
 // of an earlier candidate.
 //
 // The report is a table with a row per candidate: its formula, its result, and
 // for a candidate that is ok its Grid, difficulty, the Puzzle or earlier
-// candidate it shares the most points with and where it would go in the list. After it comes a drawing and an entry
-// for src/puzzle/puzzles.ts per candidate that is ok, with a fact to fill in.
+// candidate it shares the most points with and where it would go in its
+// Collection. After it comes a drawing and an entry for src/puzzle/puzzles.ts
+// per candidate that is ok, with a fact to fill in, indented to fit in a
+// Collection.
 //
 // The searches run in parallel, one worker thread per processor. This file is
 // also the worker.
@@ -24,7 +27,7 @@ import { findLayout } from "../src/puzzle/generate.ts";
 import { readSmiles, SmilesError } from "../src/puzzle/smiles.ts";
 import { alikeBy, sharedPoints } from "../src/puzzle/alike.ts";
 import { countSlots, difficulty } from "../src/puzzle/difficulty.ts";
-import { PUZZLES } from "../src/puzzle/puzzles.ts";
+import { COLLECTIONS, PUZZLES } from "../src/puzzle/puzzles.ts";
 import { drawing, fields } from "./layout-text.ts";
 
 type Layout = NonNullable<ReturnType<typeof findLayout>>;
@@ -42,6 +45,8 @@ const idOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").re
 
 type Candidate = {
   line: number; name: string; smiles: string;
+  /** The index of its Collection in COLLECTIONS, if the line names one. */
+  collection?: number;
   read?: ReturnType<typeof readSmiles>;
   result?: string;
   layouts: { seed: number; layout: Layout }[];
@@ -66,9 +71,13 @@ async function main() {
     const line = i + 1, content = raw.replace(/\r$/, "");
     if (content.trim() === "" || content.startsWith("#")) return;
     const parts = content.split("\t");
-    if (parts.length !== 2) usage(`line ${line} doesn't have exactly one tab`);
-    const [name, smiles] = parts.map(p => p.trim());
+    if (parts.length !== 2 && parts.length !== 3) usage(`line ${line} has ${parts.length - 1} tabs, not 1 or 2`);
+    const [name, smiles, collectionName] = parts.map(p => p.trim());
     const c: Candidate = { line, name, smiles, layouts: [] };
+    if (collectionName !== undefined) {
+      c.collection = COLLECTIONS.findIndex(col => col.name === collectionName);
+      if (c.collection < 0) usage(`line ${line}: "${collectionName}" isn't a Collection`);
+    }
     try {
       c.read = readSmiles(smiles);
     } catch (e) {
@@ -125,18 +134,16 @@ async function main() {
     const row = [c.name, c.read?.formula ?? "", String(c.read?.atoms ?? ""), result];
     if (kept) {
       const { seed, layout } = kept, d = difficulty(layout);
-      // n is the number of Puzzles that aren't harder, and After names Puzzle n (Generate.08).
-      const after = PUZZLES.filter(p => difficulty(p) <= d).length;
-      row.push(`${layout.rows}×${layout.cols}`, String(countSlots(layout)), String(d), most, String(seed), after ? `${after} ${PUZZLES[after - 1].name}` : "first");
+      row.push(`${layout.rows}×${layout.cols}`, String(countSlots(layout)), String(d), most, String(seed), afterIn(c.collection, d));
       entries.push([
         `### ${c.name}`, "",
         "```text", ...drawing(layout), "```", "",
         "```ts",
-        "  {",
-        `    id: ${JSON.stringify(idOf(c.name))}, name: ${JSON.stringify(c.name)}, formula: ${JSON.stringify(c.read?.formula)},`,
-        `    fact: "",`,
-        ...fields(layout).map(f => `    ${f}`),
-        "  },",
+        "      {",
+        `        id: ${JSON.stringify(idOf(c.name))}, name: ${JSON.stringify(c.name)}, formula: ${JSON.stringify(c.read?.formula)},`,
+        `        fact: "",`,
+        ...fields(layout).map(f => `        ${f}`),
+        "      },",
         "```",
       ].join("\n"));
     } else row.push("", "", "", "", "", "");
@@ -146,6 +153,21 @@ async function main() {
   const header = ["Molecule", "Formula", "Atoms", "Result", "Grid", "Slots", "Difficulty", "Most points shared", "Seed", "After"];
   console.log([`| ${header.join(" | ")} |`, `|${header.map(() => "---|").join("")}`, ...rows.map(r => `| ${r.map(cell => cell.replaceAll("|", "\\|")).join(" | ")} |`)].join("\n"));
   for (const entry of entries) console.log(`\n${entry}`);
+}
+
+/**
+ * Where a candidate of difficulty d would go in its Collection (Generate.08):
+ * after the last Puzzle of the Collection that isn't harder, as those are in
+ * order of difficulty (Puzzle.01). Everyday molecules is in the order of what
+ * each Puzzle teaches, so that is chosen by hand.
+ */
+function afterIn(collection: number | undefined, d: number): string {
+  if (collection === undefined) return "";
+  const { name, puzzles } = COLLECTIONS[collection];
+  if (collection === 0) return "by what it teaches";
+  const before = COLLECTIONS.slice(0, collection).reduce((n, c) => n + c.puzzles.length, 0);
+  const k = puzzles.filter(p => difficulty(p) <= d).length;
+  return k ? `${before + k} ${puzzles[k - 1].name}` : `first in ${name}`;
 }
 
 /** Runs the searches in worker threads, one per processor but no more than there are searches, and gives each candidate its layouts in the order of the seeds. */
