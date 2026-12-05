@@ -16,7 +16,7 @@ This slice isn't from the backlog. It was asked for directly. It starts after pl
 
 Covers:
 
-- The README: the domain term Collection.
+- The README: the domain term Collection, and the example of Puzzle, which names Glycine's number.
 - Puzzle: Puzzle.01 (the order and the number of the Puzzles), Puzzle.11 (new: the Collections and their tables), and every example that names a Puzzle by its number
 - Puzzle: Generate.07 (a candidate may name its Collection), Generate.08 (After names a place in the Collection, and the entries are indented to fit in one). Plan 16 writes both rules.
 - UI: List.01 (the buttons are under the headings of their Collections), List.02 (the count of Puzzles), List.03 (new: the headings), Panel.01 (the last Puzzle's number), and every example that names a Puzzle by its number
@@ -53,13 +53,15 @@ Each Puzzle of Everyday molecules teaches one thing. Acetic acid (vinegar) and T
 | halogens on the Atoms | Trichloroisocyanuric acid, Puzzle now |
 | sulfur | Diallyl disulfide (garlic) `C=CCSSCC=C`, Ethanethiol `CCS` |
 
-The SMILES above show which Molecule is meant. Step 1 takes each SMILES from PubChem ([decision 0040](../../decisions.md#0040)). It runs `node scripts/candidates.ts` on all the candidates. For each place it keeps the first candidate that:
+The SMILES above show which Molecule is meant. Step 1 takes each SMILES from PubChem ([decision 0040](../../decisions.md#0040)). It runs `node scripts/candidates.ts` with 3 seeds on one file. The first choices come first in the file, in the order of the places, and then the other candidates. The report checks each candidate against the earlier ones that are ok. So no first choice is rejected as a look-alike of a fallback. For each place step 1 keeps the first candidate that:
 
 - is ok in the report
-- has a difficulty of at most 25, so that it stays a tutorial
+- has a difficulty of at most 25, so that it stays a tutorial. The report keeps the hardest layout of the seeds. So if an ok candidate is over 25, step 1 runs it alone with `seeds` 1 and then 2, which can give an easier layout.
 - for "a Slot that stays empty", has a layout that leaves a Slot empty. That is, its difficulty is more than its Slots.
 
-If no candidate of a place passes, the place is left out. Then the numbers below move down. Step 1 writes the Puzzles it keeps into this plan, with their layouts and their facts.
+If no candidate of a place passes, the place is left out. Then step 1 runs the script once more on a file with only the Puzzles it keeps, in the order of the places. Each must be ok, with the same layout as before. Step 1 writes them into this plan, with their layouts and their facts.
+
+Ethanol, Ethylene and Lactic acid were Puzzles before, and so were the fallbacks Formaldehyde, Acetone and Urea. Plans 06 and 07 took them out ([decision 0022](../../decisions.md#0022)). Ethanol, Ethylene, Formaldehyde, Acetone and Urea leave no Slot empty, or only one, and the Puzzles after the tutorial need more. A tutorial may have none. Lactic acid went because it had too few loops, which no Puzzle needs since [decision 0033](../../decisions.md#0033). So they come back on purpose, not by mistake ([decision 0032](../../decisions.md#0032)). Global Progress isn't affected, as its key changed after they were taken out.
 
 Draft facts. Step 1 checks each against a source before it goes in:
 
@@ -73,13 +75,13 @@ Draft facts. Step 1 checks each against a source before it goes in:
 | Menthol | It gives mint its cool feel. It sets off the same nerves that sense cold. |
 | Limonene | The smell of orange and lemon peel. |
 | Ascorbic acid | Vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it. |
-| Diallyl disulfide | Part of the smell of garlic. It forms when garlic is cut or crushed. |
+| Diallyl disulfide | Part of the smell of garlic. Cutting garlic makes allicin, which turns into it. |
 
 The five small Puzzles that leave Everyday molecules:
 
 - Glycine goes to Building blocks of life. It is the simplest amino acid.
-- 1,4-Benzoquinone goes to Nature's signals. Bombardier beetles spray it to warn off their attackers.
-- Acetonitrile, Morpholine and Cyclohexene fit no theme. They go into a new Collection, In the lab. Acetonitrile is a common solvent in labs. Morpholine keeps the steam pipes of power stations from rusting. Cyclohexene is the classic lab test for a double Bond. No Puzzle is deleted, so no Player loses a ✓ ([decision 0032](../../decisions.md#0032)).
+- 1,4-Benzoquinone goes to Nature's signals. Bombardier beetles spray it to drive off their attackers.
+- Acetonitrile, Morpholine and Cyclohexene fit no theme. They go into a new Collection, In the lab. Acetonitrile is a common solvent in labs. Cyclohexene is the Molecule on which the classic lab test for a double Bond is shown, with bromine water. Morpholine keeps the steam pipes of power stations from rusting, so it fits the lab less well. It is there as a small Molecule from industry. No Puzzle is deleted, so no Player loses a ✓ ([decision 0032](../../decisions.md#0032)).
 
 ### The Collections
 
@@ -170,14 +172,14 @@ Global Progress keeps its key. It stores Puzzles by id ([schemas](../../spec/sch
 - List.03, new: "Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 17–27)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading."
 - Generate.07 and Generate.08 as in "The candidates report" below.
 
-The examples that name a Puzzle by its number change in step 2. Each keeps its Molecule, under its new number. For example, Input.01's "Puzzle 1, Acetonitrile" becomes "Puzzle 12, Acetonitrile". These examples are about the first or the last Puzzle as such, so they take the new one:
+The examples that name a Puzzle by its number change in step 2. Each keeps its Molecule, under its new number. For example, Input.01's "Puzzle 1, Acetonitrile" becomes "Puzzle 12, Acetonitrile". An example that goes on to the next Puzzle names the new next one. So in Solution.04, "Next puzzle →" from Puzzle 12, Acetonitrile, shows Puzzle 13. These examples are about the first or the last Puzzle as such, so they take the new one:
 
 - Page.01: Puzzle 1 at the start, in `page-start.png`, is Ethanol.
 - Page.02: an unknown open Puzzle opens Puzzle 1, Ethanol.
 - Panel.01: ‹ is disabled on Puzzle 1, with Ethanol's difficulty. The last is "Puzzle 45 of 45".
-- List.02 and the header: "Solved <k> of 45".
+- List.01 and List.02: the list starts with "Puzzle 1: Ethanol, solved", "Puzzle 2" and "Puzzle 3", and the header is "Solved 1 of 45".
 - Solution.04: Prostaglandin E2, Puzzle 45, has no "Next puzzle →".
-- The narrative: Noor's first Puzzle is Ethanol and the next is Ethylene. Noor skips ahead to Serine, Puzzle 19.
+- The narrative: its first paragraph is written again from Ethanol's layout of step 1. Noor makes Ethanol's single Bonds, and the line under the board counts up to its Bond Budget [Board]. Next puzzle brings Ethylene, where the Slot takes two clicks for a double Bond [Bond]. Then Noor skips ahead to Serine, Puzzle 19. `narrative.spec.ts` follows the narrative.
 
 ### The candidates report
 
@@ -198,7 +200,14 @@ export const COLLECTIONS: Collection[] = [
       },
 ```
 
-The spec's example of Generate.08 is a file of four lines. After step 2, Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". If step 1 didn't keep Ethanol, the step uses the Puzzles' new numbers as they are. Halothane gets the Collection Medicine cabinet. Its difficulty of 1 is lower than Fluorouracil's 11, so its After is "first in Medicine cabinet". A fifth line is added: Acetaldehyde `CC=O` with Everyday molecules. Its After is "by what it teaches".
+The new Puzzles of step 2 change what plan 16's report gives for some of its examples and tests. Step 2 fixes them, so that `npm run check` passes after it:
+
+- The spec's example of Generate.08 is a file of four lines. Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". If step 1 didn't keep Ethanol, the step uses the new numbers as they are. Halothane's After is "first" now. After step 2 the list isn't in order of difficulty, so step 2 writes the After that the script then gives. Step 4 gives After its new meaning.
+- The test of the same id uses "Acetaldehyde" and "acetaldehyde" in place of Ethanol.
+- The test of a look-alike uses a Molecule that isn't a Puzzle in place of Ascorbic acid. It has 10 to 12 Atoms, and with `seeds` 1 its second line is a look-alike of its first. Step 2 chooses it when writing the test.
+- The examples of plan 16 that name a Puzzle by number or count the Puzzles, such as the format row's After "27 Abscisic acid" or "measured on the 36 Puzzles", take the new numbers if they are in the spec.
+
+Step 4 then changes the example once more. Halothane gets the Collection Medicine cabinet. Its difficulty of 1 is lower than Fluorouracil's 11, so its After is "first in Medicine cabinet". A fifth line is added: Acetaldehyde `CC=O` with Everyday molecules. Its After is "by what it teaches". Step 4 checks that Acetaldehyde is ok, and if it isn't, it takes another small Molecule that isn't a Puzzle.
 
 ### The code
 
@@ -224,6 +233,7 @@ The Glue:
 The scripts:
 
 - `scripts/candidates.ts` reads the Collection of a line and works out After from `COLLECTIONS`, as in "The candidates report". It indents the entries as shown there.
+- `scripts/generate.ts` keeps its indent of 2 spaces. It prints only `rows`, `atoms` and `solution`, not a whole entry, and Generate.01's examples and tests show that indent. New Puzzles now come from `scripts/candidates.ts`. The top comment of `puzzles.ts` says that layouts come from either script.
 
 `docs/architecture.md`:
 
@@ -236,17 +246,21 @@ The scripts:
 
 ## Steps
 
-1. **Everyday molecules found.** No rule ids. Write the candidates of "Everyday molecules" in `docs/plans/17-collections/everyday.tsv`, each with its SMILES from PubChem. Run `node scripts/candidates.ts docs/plans/17-collections/everyday.tsv` and keep its report as `everyday-report.md` in the same folder. Choose a Puzzle for each place, as in Design. Check each fact against a source, and name the source in the plan. Write the Puzzles you keep into this plan: a table with the Grid, Slots, difficulty and seed, and the final facts. Fix the numbers in the table of the Collections, and the count of 45, if a place is left out. Note it in the plan if a place has no Puzzle.
-2. **The Puzzles in Collections.** Puzzle.01, Puzzle.11, List.02, Panel.01; every example that names a Puzzle by its number; the README, the schemas' example and the narrative.
+1. **Everyday molecules found.** No rule ids. Write the candidates of "Everyday molecules" in `docs/plans/17-collections/everyday.tsv`, each with its SMILES from PubChem. Run `node scripts/candidates.ts docs/plans/17-collections/everyday.tsv` and keep its report as `everyday-report.md` in the same folder. Choose a Puzzle for each place, as in Design. Check each fact against a source, and name the source in the plan. Write the Puzzles you keep into this plan: a table with the Grid, Slots, difficulty and seed, and the final facts. If a place is left out, fix every number and name in Design and Steps that moves with it: the table of the Collections, the count of 45, the numbers of the examples and tests, and "15 Malic acid" and "28 Fluorouracil". If Ethanol isn't kept, fix the examples that name the first Puzzle too. Note in the plan which place has no Puzzle.
+2. **The Puzzles in Collections.** Puzzle.01, Puzzle.11, List.02, Panel.01; every example that names a Puzzle by its number; the README (its term and its example "Puzzle 3, Glycine", which becomes 18), the schemas' example and the narrative; the examples of plan 16 in Generate.06 to Generate.08.
    - (a) Spec and tests. The README, Puzzle.01, Puzzle.11 and its tables. The examples, as in "The spec" in Design. Tests:
      - `puzzles.test.ts`: the Puzzles in the order of the table of the Collections, with their difficulty. The names of the Collections in their order, with the numbers of their Puzzles. Every Puzzle is in exactly one Collection, every Collection has a Puzzle, and `PUZZLES` is the Puzzles of `COLLECTIONS` in order. In every Collection after the first, the difficulty never goes down. The test of Puzzle.04 uses the new indexes. The new Puzzles get their tests of format, formula and one solution from the tests that run over every Puzzle. The test of Puzzle.10 (plan 16) checks that none of them is a look-alike.
      - `app.test.ts`: the open Puzzle `1-4-benzoquinone` gives its new index.
-     - Every unit and end-to-end test that uses a Puzzle by its number, its index or its id: `ui.test.ts`, `solution.test.ts`, `panel.test.ts`, `check.spec.ts`, `narrative.spec.ts`, `global-progress.spec.ts`, `screenshots.spec.ts`, `puzzle.spec.ts`, `phone.spec.ts`, `layout.spec.ts` and any other. Search the tests for `PUZZLES[`, for "Puzzle " with a number, for "of 36" and for the ids of the Puzzles that move, as this list may miss some.
-   - (b) Implementation: `api.ts` and `puzzles.ts` as in Design, with the new Puzzles of step 1 and their facts. The Puzzle part of `docs/architecture.md`. Remake the screenshots that show a Puzzle's number or Puzzle 1: `page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png` and `solution.png`. Look at each.
+     - Every unit and end-to-end test that uses a Puzzle by its number, its index or its id: `ui.test.ts`, `solution.test.ts`, `panel.test.ts`, `check.spec.ts`, `narrative.spec.ts`, `global-progress.spec.ts`, `screenshots.spec.ts`, `puzzle.spec.ts`, `phone.spec.ts`, `layout.spec.ts`, `bonding.spec.ts`, `reset.spec.ts` and any other.
+     - The tests that use Puzzle 1 right after the page opens, as Acetonitrile. `phone.spec.ts` and `global-progress.spec.ts` click its Slot "C 1,1 to C 2,1". The test of reduced motion in `screenshots.spec.ts` expects the 3 hydrogens of its CH₃.
+     - The tests of plan 16 that the new Puzzles change, as in "The candidates report".
 
-   This step stays whole. If the new Puzzles came in a step of their own, it would renumber the same examples and tests again. Most of the diff moves text. The review of (b) uses `git diff --color-moved` to check that no Puzzle that was there changed its data.
+     Search the tests for `PUZZLES[`, `openPuzzle(page, `, `start(page)`, "Puzzle " with a number, "of 36" and the ids of the Puzzles that move, as this list may miss some.
+   - (b) Implementation: `api.ts` and `puzzles.ts` as in Design, with the new Puzzles of step 1 and their facts, and the top comment of `puzzles.ts`. The Puzzle part of `docs/architecture.md`. Remake the screenshots that show a Puzzle's number or Puzzle 1: `page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png` and `solution.png`. Look at each.
+
+   This step stays whole. If the new Puzzles came in a step of their own, it would renumber the same examples and tests again. Most of the diff moves text. The review of (b) uses `git diff --color-moved --color-moved-ws=allow-indentation-change` to check that no Puzzle that was there changed its data. Every entry moves 4 spaces deeper, so a plain `--color-moved` shows it as changed.
 3. **Headings in the Puzzles list.** List.01, List.03.
-   - (a) Spec and tests. List.01 and List.03 as in Design. List.03's example: when the game opens, the group "Puzzles" has the seven headings of Design, in order. Under "In the lab (difficulty 2–9)" are the buttons of Puzzles 12 to 14. The List.01 screenshot is made again. Tests:
+   - (a) Spec and tests. List.01 and List.03 as in Design. List.03's example: when the game opens, the group "Puzzles" has the seven headings of Design, in order. Under "In the lab (difficulty 2–9)" are the buttons of Puzzles 12 to 14. The text of List.01's example of the screenshot changes. The screenshot itself is made again in (b). Tests:
      - `puzzle-list.test.ts`: two made-up Collections give two `h3` headings, each with its range and its list of buttons, numbered on across them. A Collection whose Puzzles have one difficulty shows one number. Each list is named by its heading. The test of List.01 changes to pass a `div` and one Collection, and its buttons stay the same.
      - `app.test.ts`: the Glue passes the Collections with their sizes and ranges, and the Puzzles in order.
      - `ui.test.ts`: the page shows the headings of the real Collections in a group named "Puzzles". Its test of List.01 finds the list by `[aria-label="Puzzles"]`, which changes.

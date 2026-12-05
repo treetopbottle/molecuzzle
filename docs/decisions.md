@@ -531,10 +531,10 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - The Puzzles get new numbers now. A new Puzzle still renumbers all the Puzzles after its place.
   - The list as a whole is no longer from easy to hard ([0003](#0003)). A Player who goes through it with › meets a hard Puzzle at the end of one Collection and then an easy one.
   - A returning Player's ✓ marks end up spread over the Collections. [0018](#0018) weighed the same problem for new Puzzles.
-  - In the lab holds three small Puzzles that fit no other theme. Its theme is weaker than the others'.
+  - In the lab holds three small Puzzles that fit no other theme. Its theme is weaker than the others'. Morpholine's fact is about power stations, so it doesn't fit the lab well either.
   - Which Collection a Molecule goes in is a judgement. The order of Everyday molecules is a judgement too, and no test can check it.
 - **Alternatives:**
-  - Everyday molecules also in order of difficulty. A test could check it, and today the two orders are the same. But a Puzzle that teaches something new, such as halogens, may score lower than one that only repeats what came before. A tutorial should still put it later.
+  - Everyday molecules also in order of difficulty. A test could check it. But Ethylene and Nitrogen have one Slot each, so their difficulty of 1 would put them before Ethanol's single Bonds, at 2. A Puzzle that teaches something new, such as halogens, may also score lower than one that only repeats what came before. A tutorial should still put it later.
   - Collections by difficulty, such as Easy, Medium and Hard. This is simpler, but it only cuts the list into pieces. It gives no theme, and no Collection has a range of difficulty.
   - Collections by what they add, such as C, H and O first, then N, then rings and then halogens. This teaches well, but each Collection is harder than the one before it. [0018](#0018) named groups or chapters as an alternative for the same reason.
   - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
