@@ -24,3 +24,24 @@ Checked and correct: the rule ids Puzzle.11, List.03 and decision 0039 are free,
 16. **note**: `docs/plans/17-collections/README.md:129` and `:137`. The Collection ranges never change while the game runs, yet they come in every `View`. The key comes once through `UiOptions`. The plan could say why it chose `View`.
 17. **note**: `docs/plans/17-collections/README.md:153–157`. Step 1 is large, though mostly mechanical. The review of step 1(b) should use `git diff --color-moved` to check that no Puzzle's data changed.
 18. **note**: `docs/plans/17-collections/README.md:29`. "Global Progress keeps its key" is under "Left out", but it is an effect of the plan. It fits better in Design.
+
+## Outcome
+
+1. Fixed in 3ba9db4: decision 0039 is in `docs/decisions.md`, and the plan points to it.
+2. Fixed in 3ba9db4: decisions 0003 and 0021 each get a note on 0039.
+3. Fixed in 3ba9db4: a new Puzzle in Everyday molecules goes after the Puzzles that teach what it needs. "Each Puzzle:" and its four bullets stay.
+4. Fixed in 3ba9db4: step 1 names `app.test.ts`, and the search also covers the ids of the Puzzles that move.
+5. Fixed in 3ba9db4: "Puzzles" is an `h2` styled as the eyebrow, the list is a group named by it, and the Collections are `h3`.
+6. Fixed in 3ba9db4: step 1 updates the Puzzle part of `docs/architecture.md`, and step 2 the Glue and UI parts.
+7. Fixed in 3ba9db4: Glycerol is a sugar alcohol, glyceraldehyde with two more hydrogens.
+8. Fixed in 3ba9db4: the choices add Retinol, Glutamic acid, Sucralose and Domoic acid, with the reasons.
+9. Fixed in 3ba9db4: Puzzle 28 is named.
+10. Fixed in 3ba9db4: the List.01 test changes, and the search names `ui.test.ts` and `openPuzzle`.
+11. Fixed in 3ba9db4: each `ol` has `aria-labelledby` with its heading.
+12. Fixed in 3ba9db4: Puzzle.11 and its test say that every Collection has a Puzzle.
+13. Fixed in 3ba9db4: the README term no longer says how the list shows Collections.
+14. Fixed in 3ba9db4: decision 0039 has the alternative of Everyday molecules by difficulty, links 0018 and names the spread ✓ marks as a cost.
+15. Fixed in 3ba9db4: the note on plan 16 also names the indent.
+16. Fixed in 3ba9db4: the Design says why the Collections come in the `View`.
+17. Fixed in 3ba9db4: step 1 says its review uses `git diff --color-moved`.
+18. Fixed in 3ba9db4: the paragraph on Global Progress is in Design.
