@@ -30,12 +30,14 @@ svg { max-width: 100%; height: auto; display: block; touch-action: manipulation;
 h1 { margin: 0; font-size: 24px; }
 p { margin: 0; }
 .info { display: contents; }
-.panel > *, .info > * { order: 4; } /* the Puzzle nav, its difficulty and the mystery molecule's title, then the actions, then the rest, so the actions stay in view on a phone */
-.info > .puzzle-nav, .info > #difficulty { order: 1; }
+.panel > *, .info > * { order: 4; } /* the Puzzle nav, its Collection and difficulty, what it teaches and the mystery molecule's title, then the actions, then the rest, so the actions stay in view on a phone */
+.info > .puzzle-nav, .info > #difficulty, .info > #new { order: 1; }
 .info > .mystery { order: 2; }
 .panel > .actions { order: 3; }
 .eyebrow { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-.legend { color: var(--muted); font-size: 14px; }
+.legend, .collection { color: var(--muted); font-size: 14px; }
+h2.eyebrow { margin: 0; font-weight: normal; }
+.collection { font-weight: normal; margin: 14px 0 0; }
 .rules { margin: 0; padding-left: 20px; font-size: 14px; }
 .rules li { margin: 4px 0; }
 .key { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 6px 0 2px -20px; }
@@ -102,8 +104,8 @@ p { margin: 0; }
       <button id="btnSolve">Show solution</button>
     </div>
     <div>
-      <div class="eyebrow">Puzzles</div>
-      <ol id="puzzles" class="puzzle-list" aria-label="Puzzles"></ol>
+      <h2 id="puzzlesHeading" class="eyebrow">Puzzles</h2>
+      <div id="puzzles" role="group" aria-labelledby="puzzlesHeading"></div>
     </div>
   </aside>
 </main>
@@ -161,368 +163,1065 @@ p { margin: 0; }
   }
 
   // src/puzzle/puzzles.ts
-  var PUZZLES = [
+  var COLLECTIONS = [
     {
-      id: "acetonitrile",
-      name: "Acetonitrile",
-      formula: "C2H3N",
-      fact: "Acetonitrile has been found around young stars and in comets; on Earth it is a common solvent in labs.",
-      rows: 3,
-      cols: 1,
-      atoms: [["C", 0, 0, 3], ["C", 1, 0, 0], ["N", 2, 0, 0]],
-      solution: [[0, 1, 1], [1, 2, 3]]
+      name: "Everyday molecules",
+      puzzles: [
+        {
+          id: "ethanol",
+          name: "Ethanol",
+          formula: "C2H6O",
+          fact: "Ethanol is the alcohol in drinks such as beer and wine. Yeast makes it from sugar.",
+          teaches: "single bonds",
+          rows: 3,
+          cols: 1,
+          atoms: [["C", 0, 0, 3], ["C", 1, 0, 2], ["O", 2, 0, 1]],
+          solution: [[0, 1, 1], [1, 2, 1]]
+        },
+        {
+          id: "ethylene",
+          name: "Ethylene",
+          formula: "C2H4",
+          fact: "Ripe fruit gives off ethylene. This gas makes other fruit nearby ripen faster.",
+          teaches: "a double bond",
+          rows: 2,
+          cols: 1,
+          atoms: [["C", 0, 0, 2], ["C", 1, 0, 2]],
+          solution: [[0, 1, 2]]
+        },
+        {
+          id: "nitrogen",
+          name: "Nitrogen",
+          formula: "N2",
+          fact: "About 78% of the air is nitrogen. Its triple bond is so strong that most living things can't use it.",
+          teaches: "a triple bond",
+          rows: 2,
+          cols: 1,
+          atoms: [["N", 0, 0, 0], ["N", 1, 0, 0]],
+          solution: [[0, 1, 3]]
+        },
+        {
+          id: "carbon-dioxide",
+          name: "Carbon dioxide",
+          formula: "CO2",
+          fact: "Carbon dioxide makes the bubbles in fizzy drinks. You breathe out about 1 kg of it a day.",
+          teaches: "two double bonds on one atom",
+          rows: 1,
+          cols: 3,
+          atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["O", 0, 2, 0]],
+          solution: [[0, 1, 2], [1, 2, 2]]
+        },
+        {
+          id: "acetic-acid",
+          name: "Acetic acid",
+          formula: "C2H4O2",
+          fact: "Vinegar is acetic acid in water, about 4 to 8% of it.",
+          teaches: "where the double bond goes",
+          rows: 3,
+          cols: 2,
+          atoms: [["O", 0, 1, 0], ["C", 1, 0, 3], ["C", 1, 1, 0], ["O", 2, 1, 1]],
+          solution: [[0, 2, 2], [1, 2, 1], [2, 3, 1]]
+        },
+        {
+          id: "lactic-acid",
+          name: "Lactic acid",
+          formula: "C3H6O3",
+          fact: "Bacteria make lactic acid from the sugar in milk. It makes yoghurt sour.",
+          teaches: "a slot that stays empty",
+          rows: 2,
+          cols: 4,
+          atoms: [["C", 0, 0, 3], ["C", 0, 1, 1], ["O", 0, 2, 1], ["O", 1, 0, 1], ["C", 1, 1, 0], ["O", 1, 3, 0]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [3, 4, 1], [4, 5, 2]]
+        },
+        {
+          id: "menthol",
+          name: "Menthol",
+          formula: "C10H20O",
+          fact: "Menthol gives mint its cool feel. It sets off the same nerves that sense cold.",
+          teaches: "a ring",
+          rows: 5,
+          cols: 3,
+          atoms: [["O", 0, 0, 1], ["C", 0, 2, 3], ["C", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 2, 0, 2], ["C", 2, 1, 2], ["C", 3, 0, 1], ["C", 3, 1, 2], ["C", 3, 2, 3], ["C", 4, 0, 3]],
+          solution: [[0, 2, 1], [1, 4, 1], [2, 3, 1], [2, 5, 1], [3, 4, 1], [3, 6, 1], [4, 9, 1], [5, 7, 1], [6, 8, 1], [7, 8, 1], [7, 10, 1]]
+        },
+        {
+          id: "limonene",
+          name: "Limonene",
+          formula: "C10H16",
+          fact: "Limonene is part of the smell of orange and lemon peel.",
+          teaches: "a ring with a double bond",
+          rows: 3,
+          cols: 5,
+          atoms: [["C", 0, 0, 3], ["C", 0, 3, 0], ["C", 0, 4, 2], ["C", 1, 1, 1], ["C", 1, 2, 2], ["C", 1, 3, 1], ["C", 2, 0, 3], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 2, 3, 2]],
+          solution: [[0, 1, 1], [1, 2, 2], [1, 5, 1], [3, 4, 1], [3, 7, 2], [4, 5, 1], [5, 9, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1]]
+        },
+        {
+          id: "ascorbic-acid",
+          name: "Ascorbic acid",
+          formula: "C6H8O6",
+          fact: "Ascorbic acid is vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it.",
+          teaches: "double bonds in a ring and on it",
+          rows: 6,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["O", 1, 1, 0], ["C", 1, 2, 1], ["C", 2, 2, 0], ["O", 2, 3, 1], ["O", 5, 0, 0], ["C", 5, 1, 0], ["C", 5, 2, 0], ["O", 5, 3, 1]],
+          solution: [[0, 1, 1], [0, 3, 1], [1, 2, 1], [1, 5, 1], [4, 5, 1], [4, 9, 1], [5, 6, 1], [6, 7, 1], [6, 10, 2], [8, 9, 2], [9, 10, 1], [10, 11, 1]]
+        },
+        {
+          id: "trichloroisocyanuric-acid",
+          name: "Trichloroisocyanuric acid",
+          formula: "C3Cl3N3O3",
+          fact: "The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach.",
+          teaches: "halogens on the atoms",
+          rows: 4,
+          cols: 3,
+          atoms: [["O", 0, 1, 0], ["N", 1, 0, 0, ["Cl"]], ["C", 1, 1, 0], ["N", 1, 2, 0, ["Cl"]], ["C", 2, 0, 0], ["N", 2, 1, 0, ["Cl"]], ["C", 2, 2, 0], ["O", 3, 0, 0], ["O", 3, 2, 0]],
+          solution: [[0, 2, 2], [1, 2, 1], [1, 4, 1], [2, 3, 1], [3, 6, 1], [4, 5, 1], [4, 7, 2], [5, 6, 1], [6, 8, 2]]
+        },
+        {
+          id: "diallyl-disulfide",
+          name: "Diallyl disulfide",
+          formula: "C6H10S2",
+          fact: "Diallyl disulfide is part of the smell of garlic. Crushing garlic makes allicin, which breaks down into it.",
+          teaches: "sulfur",
+          rows: 3,
+          cols: 3,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 1], ["C", 1, 0, 2], ["C", 1, 1, 2], ["S", 1, 2, 0], ["C", 2, 0, 1], ["C", 2, 1, 2], ["S", 2, 2, 0]],
+          solution: [[0, 1, 2], [1, 3, 1], [2, 5, 2], [3, 4, 1], [4, 7, 1], [5, 6, 1], [6, 7, 1]]
+        }
+      ]
     },
     {
-      id: "acetic-acid",
-      name: "Acetic acid",
-      formula: "C2H4O2",
-      fact: "Vinegar is acetic acid in water, about 4 to 8% of it.",
-      rows: 3,
-      cols: 2,
-      atoms: [["O", 0, 1, 0], ["C", 1, 0, 3], ["C", 1, 1, 0], ["O", 2, 1, 1]],
-      solution: [[0, 2, 2], [1, 2, 1], [2, 3, 1]]
+      name: "Kitchen and fruit",
+      puzzles: [
+        {
+          id: "allyl-isothiocyanate",
+          name: "Allyl isothiocyanate",
+          formula: "C4H5NS",
+          fact: "Allyl isothiocyanate gives mustard and wasabi their sharp bite. These plants make it when they are crushed or chewed, as a defence.",
+          rows: 4,
+          cols: 2,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 1], ["C", 1, 1, 2], ["C", 2, 0, 0], ["N", 2, 1, 0], ["S", 3, 0, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [2, 4, 1], [3, 4, 2], [3, 5, 2]]
+        },
+        {
+          id: "oxalic-acid",
+          name: "Oxalic acid",
+          formula: "C2H2O4",
+          fact: "Oxalic acid is found in many foods. People also use it to remove rust.",
+          rows: 4,
+          cols: 2,
+          atoms: [["O", 0, 0, 0], ["C", 1, 0, 0], ["O", 1, 1, 1], ["C", 2, 0, 0], ["O", 2, 1, 1], ["O", 3, 0, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 3, 1], [3, 4, 1], [3, 5, 2]]
+        },
+        {
+          id: "2-acetyl-1-pyrroline",
+          name: "2-Acetyl-1-pyrroline",
+          formula: "C6H9NO",
+          fact: "2-Acetyl-1-pyrroline gives basmati rice and freshly baked bread their smell. Some people say it smells like buttered popcorn.",
+          rows: 4,
+          cols: 3,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 2], ["C", 1, 0, 0], ["N", 1, 2, 0], ["C", 2, 0, 0], ["C", 2, 1, 3], ["O", 3, 0, 0]],
+          solution: [[0, 1, 1], [0, 3, 1], [1, 2, 1], [2, 4, 1], [3, 4, 2], [3, 5, 1], [5, 6, 1], [5, 7, 2]]
+        },
+        {
+          id: "furaneol",
+          name: "Furaneol",
+          formula: "C6H8O3",
+          fact: "Furaneol is also called strawberry furanone. It smells like strawberry when diluted and like caramel when strong.",
+          rows: 5,
+          cols: 3,
+          atoms: [["C", 0, 2, 3], ["O", 1, 1, 0], ["C", 1, 2, 1], ["C", 2, 0, 3], ["C", 2, 1, 0], ["O", 3, 0, 1], ["C", 3, 1, 0], ["C", 3, 2, 0], ["O", 4, 2, 0]],
+          solution: [[0, 2, 1], [1, 2, 1], [1, 4, 1], [2, 7, 1], [3, 4, 1], [4, 6, 2], [5, 6, 1], [6, 7, 1], [7, 8, 2]]
+        },
+        {
+          id: "sorbic-acid",
+          name: "Sorbic acid",
+          formula: "C6H8O2",
+          fact: "Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. Its name comes from Sorbus, the Latin name of that tree.",
+          rows: 2,
+          cols: 5,
+          atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 3, 1], ["C", 0, 4, 1], ["O", 1, 1, 1], ["C", 1, 3, 3], ["C", 1, 4, 1]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 5, 1], [2, 3, 2], [3, 4, 1], [4, 7, 2], [6, 7, 1]]
+        },
+        {
+          id: "malic-acid",
+          name: "Malic acid",
+          formula: "C4H6O5",
+          fact: "Malic acid makes green apples sour; its name comes from malum, Latin for apple.",
+          rows: 3,
+          cols: 4,
+          atoms: [["O", 0, 1, 0], ["C", 0, 2, 0], ["O", 0, 3, 1], ["O", 1, 1, 1], ["C", 1, 2, 2], ["O", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 1], ["O", 2, 3, 1]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [3, 6, 1], [4, 7, 1], [5, 6, 2], [6, 7, 1], [7, 8, 1]]
+        },
+        {
+          id: "isoamyl-acetate",
+          name: "Isoamyl acetate",
+          formula: "C7H14O2",
+          fact: "Isoamyl acetate smells like banana and pear. A honey bee's sting also releases it. The smell calls other bees to sting.",
+          rows: 3,
+          cols: 4,
+          atoms: [["C", 0, 1, 3], ["O", 0, 3, 0], ["C", 1, 0, 3], ["C", 1, 1, 1], ["O", 1, 2, 0], ["C", 1, 3, 0], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 2, 3, 3]],
+          solution: [[0, 3, 1], [1, 5, 2], [2, 3, 1], [3, 6, 1], [4, 5, 1], [4, 7, 1], [5, 8, 1], [6, 7, 1]]
+        },
+        {
+          id: "theobromine",
+          name: "Theobromine",
+          formula: "C7H8N4O2",
+          fact: "Theobromine is the main alkaloid of cacao and tastes bitter. It is why chocolate can poison dogs, which break it down slowly.",
+          rows: 6,
+          cols: 4,
+          atoms: [["O", 0, 0, 0], ["C", 1, 0, 0], ["N", 1, 2, 1], ["N", 2, 0, 0], ["C", 2, 1, 3], ["C", 2, 2, 0], ["O", 2, 3, 0], ["C", 3, 0, 0], ["C", 3, 2, 0], ["C", 4, 1, 3], ["N", 4, 2, 0], ["N", 5, 0, 0], ["C", 5, 2, 1]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 3, 1], [2, 5, 1], [3, 4, 1], [3, 7, 1], [5, 6, 2], [5, 8, 1], [7, 8, 2], [7, 11, 1], [8, 10, 1], [9, 10, 1], [10, 12, 1], [11, 12, 2]]
+        },
+        {
+          id: "tartaric-acid",
+          name: "Tartaric acid",
+          formula: "C4H6O6",
+          fact: "Tartaric acid comes from grapes. In 1848 Louis Pasteur sorted crystals of one of its salts by hand, and found that molecules can be left- or right-handed.",
+          rows: 3,
+          cols: 4,
+          atoms: [["O", 0, 1, 1], ["O", 0, 2, 1], ["O", 0, 3, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 0], ["O", 2, 0, 0], ["C", 2, 1, 0], ["O", 2, 2, 1], ["O", 2, 3, 0]],
+          solution: [[0, 3, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [5, 9, 2], [6, 7, 2], [7, 8, 1]]
+        },
+        {
+          id: "linalool",
+          name: "Linalool",
+          formula: "C10H18O",
+          fact: "Linalool smells sweet and flowery. It is found in lavender, coriander and basil. Soaps and perfumes use it.",
+          rows: 4,
+          cols: 4,
+          atoms: [["C", 0, 1, 2], ["C", 0, 3, 3], ["C", 1, 1, 1], ["C", 1, 2, 3], ["C", 1, 3, 0], ["C", 2, 0, 3], ["C", 2, 1, 0], ["C", 2, 2, 2], ["O", 3, 1, 1], ["C", 3, 2, 2], ["C", 3, 3, 1]],
+          solution: [[0, 2, 2], [1, 4, 1], [2, 6, 1], [3, 4, 1], [4, 10, 2], [5, 6, 1], [6, 7, 1], [6, 8, 1], [7, 9, 1], [9, 10, 1]]
+        },
+        {
+          id: "caffeine",
+          name: "Caffeine",
+          formula: "C8H10N4O2",
+          fact: "Caffeine wakes you up. In plants such as coffee and tea it works as a pesticide against insects.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 2, 0], ["C", 1, 0, 3], ["C", 1, 4, 3], ["N", 2, 0, 0], ["C", 2, 2, 0], ["C", 2, 3, 0], ["N", 2, 4, 0], ["C", 3, 2, 3], ["C", 3, 4, 1], ["C", 4, 0, 0], ["N", 4, 2, 0], ["C", 4, 3, 0], ["N", 4, 4, 0], ["O", 5, 0, 0]],
+          solution: [[0, 4, 2], [1, 3, 1], [2, 6, 1], [3, 4, 1], [3, 9, 1], [4, 5, 1], [5, 6, 1], [5, 11, 2], [6, 8, 1], [7, 10, 1], [8, 12, 2], [9, 10, 1], [9, 13, 2], [10, 11, 1], [11, 12, 1]]
+        },
+        {
+          id: "quinic-acid",
+          name: "Quinic acid",
+          formula: "C7H12O6",
+          fact: "Quinic acid is found in coffee beans. It is also found in the bark of the cinchona tree.",
+          rows: 4,
+          cols: 5,
+          atoms: [["O", 0, 3, 1], ["O", 0, 4, 1], ["C", 1, 2, 2], ["C", 1, 3, 1], ["C", 1, 4, 1], ["O", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 0], ["C", 2, 3, 2], ["C", 2, 4, 1], ["O", 3, 1, 1], ["O", 3, 2, 1], ["O", 3, 4, 1]],
+          solution: [[0, 3, 1], [1, 4, 1], [2, 3, 1], [2, 7, 1], [3, 4, 1], [4, 9, 1], [5, 6, 2], [6, 7, 1], [6, 10, 1], [7, 8, 1], [7, 11, 1], [8, 9, 1], [9, 12, 1]]
+        },
+        {
+          id: "citric-acid",
+          name: "Citric acid",
+          formula: "C6H8O7",
+          fact: "Citric acid makes lemons sour, and is at the heart of the cycle in which your cells burn food for energy.",
+          rows: 6,
+          cols: 3,
+          atoms: [["O", 0, 0, 0], ["O", 0, 1, 1], ["C", 1, 1, 0], ["O", 1, 2, 0], ["C", 2, 1, 2], ["C", 3, 0, 0], ["C", 3, 1, 0], ["O", 3, 2, 1], ["O", 4, 0, 1], ["C", 4, 1, 2], ["O", 5, 0, 0], ["C", 5, 1, 0], ["O", 5, 2, 1]],
+          solution: [[0, 5, 2], [1, 2, 1], [2, 3, 2], [2, 4, 1], [4, 6, 1], [5, 6, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [9, 11, 1], [10, 11, 2], [11, 12, 1]]
+        },
+        {
+          id: "beta-ionone",
+          name: "Beta-Ionone",
+          formula: "C13H20O",
+          fact: "Beta-ionone is a large part of the smell of roses, though roses hold little of it. It comes from the breakdown of carotenes.",
+          rows: 5,
+          cols: 5,
+          atoms: [["C", 0, 1, 2], ["C", 0, 4, 2], ["C", 1, 0, 3], ["C", 1, 1, 0], ["C", 1, 2, 3], ["C", 1, 4, 2], ["C", 2, 0, 1], ["C", 2, 1, 0], ["C", 2, 4, 0], ["C", 3, 0, 1], ["C", 3, 1, 0], ["O", 3, 2, 0], ["C", 3, 4, 3], ["C", 4, 1, 3]],
+          solution: [[0, 1, 1], [0, 3, 1], [1, 5, 1], [2, 3, 1], [3, 4, 1], [3, 7, 1], [5, 8, 1], [6, 7, 1], [6, 9, 2], [7, 8, 2], [8, 12, 1], [9, 10, 1], [10, 11, 2], [10, 13, 1]]
+        },
+        {
+          id: "nootkatone",
+          name: "Nootkatone",
+          formula: "C15H22O",
+          fact: "Nootkatone is the most prized smell of grapefruit. It also keeps away ticks and mosquitoes.",
+          rows: 6,
+          cols: 4,
+          atoms: [["C", 0, 1, 2], ["C", 0, 2, 0], ["C", 0, 3, 3], ["C", 1, 0, 2], ["C", 1, 2, 1], ["C", 2, 0, 2], ["C", 2, 2, 2], ["C", 3, 0, 0], ["C", 3, 2, 0], ["C", 3, 3, 3], ["C", 4, 1, 2], ["C", 4, 2, 1], ["C", 4, 3, 3], ["C", 5, 0, 1], ["C", 5, 1, 0], ["O", 5, 3, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [3, 4, 1], [3, 5, 1], [4, 6, 1], [5, 7, 1], [6, 8, 1], [7, 8, 1], [7, 13, 2], [8, 9, 1], [8, 11, 1], [10, 11, 1], [10, 14, 1], [11, 12, 1], [13, 14, 1], [14, 15, 2]]
+        }
+      ]
     },
     {
-      id: "glycine",
-      name: "Glycine",
-      formula: "C2H5NO2",
-      fact: "Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.",
-      rows: 3,
-      cols: 2,
-      atoms: [["O", 0, 0, 1], ["N", 0, 1, 2], ["C", 1, 0, 0], ["C", 1, 1, 2], ["O", 2, 0, 0]],
-      solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 2]]
+      name: "In the lab",
+      puzzles: [
+        {
+          id: "acetonitrile",
+          name: "Acetonitrile",
+          formula: "C2H3N",
+          fact: "Acetonitrile has been found around young stars and in comets; on Earth it is a common solvent in labs.",
+          rows: 3,
+          cols: 1,
+          atoms: [["C", 0, 0, 3], ["C", 1, 0, 0], ["N", 2, 0, 0]],
+          solution: [[0, 1, 1], [1, 2, 3]]
+        },
+        {
+          id: "oxalyl-chloride",
+          name: "Oxalyl chloride",
+          formula: "C2Cl2O2",
+          fact: "Chemists use oxalyl chloride to turn alcohols into aldehydes and ketones. This is called the Swern oxidation.",
+          rows: 4,
+          cols: 1,
+          atoms: [["O", 0, 0, 0], ["C", 1, 0, 0, ["Cl"]], ["C", 2, 0, 0, ["Cl"]], ["O", 3, 0, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [2, 3, 2]]
+        },
+        {
+          id: "n-n-dimethylformamide",
+          name: "N,N-Dimethylformamide",
+          formula: "C3H7NO",
+          fact: "N,N-Dimethylformamide is a common solvent in labs. It is called DMF for short. Factories use it to make acrylic fibres.",
+          rows: 4,
+          cols: 2,
+          atoms: [["O", 0, 1, 0], ["C", 1, 1, 1], ["C", 2, 0, 3], ["N", 2, 1, 0], ["C", 3, 1, 3]],
+          solution: [[0, 1, 2], [1, 3, 1], [2, 3, 1], [3, 4, 1]]
+        },
+        {
+          id: "maleic-anhydride",
+          name: "Maleic anhydride",
+          formula: "C4H2O3",
+          fact: "About half of all maleic anhydride goes into polyester resins.",
+          rows: 2,
+          cols: 5,
+          atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 3, 1], ["O", 1, 1, 0], ["C", 1, 3, 0], ["O", 1, 4, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [2, 3, 2], [3, 5, 1], [4, 5, 1], [5, 6, 2]]
+        },
+        {
+          id: "ethyl-acetate",
+          name: "Ethyl acetate",
+          formula: "C4H8O2",
+          fact: "Ethyl acetate smells like pear drops. It is used in nail polish remover and to take the caffeine out of coffee.",
+          rows: 2,
+          cols: 4,
+          atoms: [["C", 0, 1, 3], ["C", 0, 2, 2], ["C", 0, 3, 3], ["O", 1, 0, 0], ["C", 1, 1, 0], ["O", 1, 2, 0]],
+          solution: [[0, 4, 1], [1, 2, 1], [1, 5, 1], [3, 4, 2], [4, 5, 1]]
+        },
+        {
+          id: "morpholine",
+          name: "Morpholine",
+          formula: "C4H9NO",
+          fact: "A little morpholine in the water of power-station boilers keeps their steam pipes from rusting.",
+          rows: 3,
+          cols: 2,
+          atoms: [["N", 0, 0, 1], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 2, 0, 2], ["O", 2, 1, 0]],
+          solution: [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 4, 1], [3, 5, 1], [4, 5, 1]]
+        },
+        {
+          id: "cyclohexene",
+          name: "Cyclohexene",
+          formula: "C6H10",
+          fact: "Shaken with orange bromine water, cyclohexene turns it colourless: the classic test for a carbon\u2013carbon double bond.",
+          rows: 3,
+          cols: 2,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 2, 0, 1], ["C", 2, 1, 1]],
+          solution: [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 4, 1], [3, 5, 1], [4, 5, 2]]
+        },
+        {
+          id: "triethylamine",
+          name: "Triethylamine",
+          formula: "C6H15N",
+          fact: "Triethylamine is a base that chemists often use. It smells fishy, and it is part of the heavy smell of hawthorn flowers.",
+          rows: 4,
+          cols: 2,
+          atoms: [["C", 0, 0, 3], ["C", 1, 0, 2], ["C", 1, 1, 3], ["N", 2, 0, 0], ["C", 2, 1, 2], ["C", 3, 0, 2], ["C", 3, 1, 3]],
+          solution: [[0, 1, 1], [1, 3, 1], [2, 4, 1], [3, 4, 1], [3, 5, 1], [5, 6, 1]]
+        },
+        {
+          id: "acetic-anhydride",
+          name: "Acetic anhydride",
+          formula: "C4H6O3",
+          fact: "Acetic anhydride smells strongly of vinegar. It is used to make aspirin.",
+          rows: 3,
+          cols: 3,
+          atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["C", 0, 2, 3], ["O", 1, 1, 0], ["C", 2, 0, 3], ["C", 2, 1, 0], ["O", 2, 2, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 3, 1], [3, 5, 1], [4, 5, 1], [5, 6, 2]]
+        },
+        {
+          id: "tromethamine",
+          name: "Tromethamine",
+          formula: "C4H11NO3",
+          fact: "Tromethamine keeps the acidity of a solution steady. In labs it is called Tris. Some COVID-19 vaccines contain it.",
+          rows: 3,
+          cols: 3,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 0], ["N", 1, 2, 2], ["O", 2, 0, 1], ["C", 2, 1, 2], ["O", 2, 2, 1]],
+          solution: [[0, 1, 1], [1, 3, 1], [2, 3, 1], [2, 5, 1], [3, 4, 1], [3, 6, 1], [6, 7, 1]]
+        },
+        {
+          id: "dithiothreitol",
+          name: "Dithiothreitol",
+          formula: "C4H10O2S2",
+          fact: "Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs use it to unfold proteins or to keep such bonds from forming.",
+          rows: 2,
+          cols: 4,
+          atoms: [["S", 0, 0, 1], ["O", 0, 1, 1], ["C", 0, 2, 2], ["S", 0, 3, 1], ["C", 1, 0, 2], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 1]],
+          solution: [[0, 4, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1]]
+        },
+        {
+          id: "meldrum-s-acid",
+          name: "Meldrum's acid",
+          formula: "C6H8O4",
+          fact: "Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong. The right structure was reported only in 1948.",
+          rows: 3,
+          cols: 5,
+          atoms: [["O", 0, 1, 0], ["C", 0, 3, 0], ["O", 0, 4, 0], ["C", 1, 0, 3], ["C", 1, 1, 0], ["C", 1, 2, 3], ["C", 1, 3, 2], ["O", 2, 1, 0], ["C", 2, 3, 0], ["O", 2, 4, 0]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 2], [1, 6, 1], [3, 4, 1], [4, 5, 1], [4, 7, 1], [6, 8, 1], [7, 8, 1], [8, 9, 2]]
+        },
+        {
+          id: "diazabicycloundecene",
+          name: "Diazabicycloundecene",
+          formula: "C9H16N2",
+          fact: "Diazabicycloundecene is a base that chemists use as a catalyst. They call it DBU.",
+          rows: 3,
+          cols: 5,
+          atoms: [["C", 0, 1, 2], ["N", 0, 2, 0], ["C", 0, 3, 2], ["C", 0, 4, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 4, 2], ["N", 2, 0, 0], ["C", 2, 2, 0], ["C", 2, 3, 2], ["C", 2, 4, 2]],
+          solution: [[0, 1, 1], [0, 5, 1], [1, 2, 1], [1, 8, 1], [2, 3, 1], [3, 6, 1], [4, 5, 1], [4, 7, 1], [6, 10, 1], [7, 8, 2], [8, 9, 1], [9, 10, 1]]
+        },
+        {
+          id: "dicyclohexylcarbodiimide",
+          name: "Dicyclohexylcarbodiimide",
+          formula: "C13H22N2",
+          fact: "Dicyclohexylcarbodiimide joins amino acids together when chemists build peptides. They call it DCC.",
+          rows: 5,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 1], ["N", 0, 3, 0], ["C", 1, 3, 0], ["C", 2, 0, 2], ["C", 2, 1, 2], ["C", 2, 2, 2], ["N", 2, 3, 0], ["C", 3, 0, 2], ["C", 3, 3, 1], ["C", 4, 0, 2], ["C", 4, 1, 2], ["C", 4, 2, 2], ["C", 4, 3, 2]],
+          solution: [[0, 1, 1], [0, 5, 1], [1, 2, 1], [2, 3, 1], [2, 7, 1], [3, 4, 2], [4, 8, 2], [5, 6, 1], [6, 7, 1], [8, 10, 1], [9, 10, 1], [9, 11, 1], [10, 14, 1], [11, 12, 1], [12, 13, 1], [13, 14, 1]]
+        },
+        {
+          id: "edta",
+          name: "EDTA",
+          formula: "C10H16N2O8",
+          fact: "EDTA grips metal ions tightly. It keeps food from losing its colour, and a form of it treats lead poisoning.",
+          rows: 5,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["O", 0, 1, 0], ["C", 0, 2, 0], ["O", 0, 3, 1], ["C", 1, 0, 0], ["O", 1, 1, 0], ["C", 1, 2, 2], ["O", 1, 4, 1], ["C", 2, 0, 2], ["N", 2, 2, 0], ["C", 2, 3, 2], ["C", 2, 4, 0], ["N", 3, 0, 0], ["C", 3, 1, 2], ["C", 3, 2, 2], ["O", 3, 3, 0], ["O", 3, 4, 0], ["C", 4, 0, 2], ["C", 4, 3, 0], ["O", 4, 4, 1]],
+          solution: [[0, 4, 1], [1, 2, 2], [2, 3, 1], [2, 6, 1], [4, 5, 2], [4, 8, 1], [6, 9, 1], [7, 11, 1], [8, 12, 1], [9, 10, 1], [9, 14, 1], [10, 11, 1], [11, 16, 2], [12, 13, 1], [12, 17, 1], [13, 14, 1], [15, 18, 2], [17, 18, 1], [18, 19, 1]]
+        }
+      ]
     },
     {
-      id: "morpholine",
-      name: "Morpholine",
-      formula: "C4H9NO",
-      fact: "A little morpholine in the water of power-station boilers keeps their steam pipes from rusting.",
-      rows: 3,
-      cols: 2,
-      atoms: [["N", 0, 0, 1], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 2, 0, 2], ["O", 2, 1, 0]],
-      solution: [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 4, 1], [3, 5, 1], [4, 5, 1]]
+      name: "Building blocks of life",
+      puzzles: [
+        {
+          id: "glycine",
+          name: "Glycine",
+          formula: "C2H5NO2",
+          fact: "Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.",
+          rows: 3,
+          cols: 2,
+          atoms: [["O", 0, 0, 1], ["N", 0, 1, 2], ["C", 1, 0, 0], ["C", 1, 1, 2], ["O", 2, 0, 0]],
+          solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 2]]
+        },
+        {
+          id: "alanine",
+          name: "Alanine",
+          formula: "C3H7NO2",
+          fact: "Alanine is one of the amino acids of proteins. Only leucine is more common in them.",
+          rows: 2,
+          cols: 4,
+          atoms: [["O", 0, 1, 1], ["N", 0, 2, 2], ["O", 1, 0, 0], ["C", 1, 1, 0], ["C", 1, 2, 1], ["C", 1, 3, 3]],
+          solution: [[0, 3, 1], [1, 4, 1], [2, 3, 2], [3, 4, 1], [4, 5, 1]]
+        },
+        {
+          id: "serine",
+          name: "Serine",
+          formula: "C3H7NO3",
+          fact: "Serine is the amino acid at the heart of many enzymes that cut up proteins, such as trypsin in your gut.",
+          rows: 4,
+          cols: 2,
+          atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 2], ["C", 2, 0, 0], ["O", 2, 1, 1], ["O", 3, 0, 0]],
+          solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [4, 5, 1], [4, 6, 2]]
+        },
+        {
+          id: "cysteine",
+          name: "Cysteine",
+          formula: "C3H7NO2S",
+          fact: "Cysteine is an amino acid with sulfur. Much of the cysteine that is sold comes from feathers or hog hair.",
+          rows: 4,
+          cols: 2,
+          atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 0], ["C", 2, 0, 2], ["S", 3, 0, 1], ["O", 3, 1, 0]],
+          solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [3, 6, 2], [4, 5, 1]]
+        },
+        {
+          id: "thymine",
+          name: "Thymine",
+          formula: "C5H6N2O2",
+          fact: "Thymine is one of the four bases of DNA, the T. In RNA, uracil takes its place.",
+          rows: 5,
+          cols: 3,
+          atoms: [["C", 0, 1, 3], ["C", 1, 0, 1], ["C", 1, 1, 0], ["N", 2, 0, 1], ["C", 2, 1, 0], ["O", 2, 2, 0], ["C", 3, 0, 0], ["N", 3, 1, 1], ["O", 4, 0, 0]],
+          solution: [[0, 2, 1], [1, 2, 2], [1, 3, 1], [2, 4, 1], [3, 6, 1], [4, 5, 2], [4, 7, 1], [6, 7, 1], [6, 8, 2]]
+        },
+        {
+          id: "glutamic-acid",
+          name: "Glutamic acid",
+          formula: "C5H9NO4",
+          fact: "Glutamic acid gives food its savoury umami taste; its sodium salt is MSG.",
+          rows: 4,
+          cols: 3,
+          atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 0], ["O", 1, 2, 0], ["C", 2, 0, 2], ["C", 2, 1, 2], ["O", 3, 0, 1], ["C", 3, 1, 0], ["O", 3, 2, 0]],
+          solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 5, 1], [3, 4, 2], [5, 6, 1], [6, 8, 1], [7, 8, 1], [8, 9, 2]]
+        },
+        {
+          id: "lysine",
+          name: "Lysine",
+          formula: "C6H14N2O2",
+          fact: "Lysine is an amino acid that your body can't make. You have to get it from food.",
+          rows: 4,
+          cols: 3,
+          atoms: [["N", 0, 0, 2], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["O", 1, 2, 0], ["C", 2, 0, 2], ["C", 2, 1, 1], ["C", 2, 2, 0], ["N", 3, 1, 2], ["O", 3, 2, 1]],
+          solution: [[0, 1, 1], [1, 3, 1], [2, 3, 1], [2, 5, 1], [4, 7, 2], [5, 6, 1], [6, 7, 1], [6, 8, 1], [7, 9, 1]]
+        },
+        {
+          id: "biotin",
+          name: "Biotin",
+          formula: "C10H16N2O3S",
+          fact: "Biotin is vitamin B7, which your cells need to build and break down fats; the avidin in raw egg white binds it so tightly that a diet of raw eggs can cause a shortage.",
+          rows: 5,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["S", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 4, 2], ["C", 1, 0, 1], ["C", 1, 2, 1], ["N", 1, 3, 1], ["C", 1, 4, 2], ["N", 2, 0, 1], ["C", 2, 3, 0], ["O", 3, 2, 0], ["O", 3, 3, 0], ["O", 4, 1, 1], ["C", 4, 2, 0], ["C", 4, 3, 2], ["C", 4, 4, 2]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 3, 1], [2, 5, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [7, 15, 1], [8, 9, 1], [9, 11, 2], [10, 13, 2], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
+        },
+        {
+          id: "thymidine",
+          name: "Thymidine",
+          formula: "C10H14N2O5",
+          fact: "Thymidine is thymine joined to the sugar of DNA. Much of it once came from the sperm of herring.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 0, 1], ["C", 0, 3, 0], ["C", 0, 4, 3], ["N", 1, 0, 0], ["C", 1, 1, 0], ["O", 1, 2, 0], ["N", 2, 1, 1], ["C", 2, 3, 0], ["C", 3, 0, 1], ["O", 3, 2, 0], ["O", 3, 3, 0], ["C", 4, 0, 2], ["C", 4, 1, 1], ["C", 4, 2, 1], ["C", 4, 3, 2], ["O", 4, 4, 1], ["O", 5, 1, 1]],
+          solution: [[0, 1, 2], [0, 3, 1], [1, 2, 1], [1, 7, 1], [3, 4, 1], [3, 8, 1], [4, 5, 2], [4, 6, 1], [6, 7, 1], [7, 10, 2], [8, 9, 1], [8, 11, 1], [9, 13, 1], [11, 12, 1], [12, 13, 1], [12, 16, 1], [13, 14, 1], [14, 15, 1]]
+        },
+        {
+          id: "cystine",
+          name: "Cystine",
+          formula: "C6H12N2O4S2",
+          fact: "Two cysteines joined by a sulfur\u2013sulfur bond. Such bridges hold hair together, and a perm breaks them and makes them again in a new shape.",
+          rows: 4,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["S", 1, 0, 0], ["N", 1, 1, 2], ["O", 1, 2, 1], ["O", 1, 3, 0], ["N", 2, 1, 2], ["C", 2, 2, 1], ["C", 2, 3, 0], ["S", 3, 0, 0], ["C", 3, 2, 2], ["O", 3, 3, 1]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [1, 5, 1], [2, 3, 2], [2, 6, 1], [4, 11, 1], [7, 10, 2], [8, 9, 1], [9, 10, 1], [9, 12, 1], [10, 13, 1], [11, 12, 1]]
+        },
+        {
+          id: "pantothenic-acid",
+          name: "Pantothenic acid",
+          formula: "C9H17NO5",
+          fact: "Pantothenic acid is vitamin B5; its name comes from the Greek for 'from everywhere', as nearly every food has some, and your cells build coenzyme A from it.",
+          rows: 5,
+          cols: 4,
+          atoms: [["O", 0, 2, 0], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 0], ["N", 1, 3, 1], ["C", 2, 0, 2], ["C", 2, 1, 0], ["C", 2, 2, 3], ["C", 2, 3, 2], ["C", 3, 1, 3], ["O", 3, 2, 0], ["O", 4, 0, 1], ["O", 4, 1, 1], ["C", 4, 2, 0], ["C", 4, 3, 2]],
+          solution: [[0, 3, 2], [1, 2, 1], [2, 3, 1], [2, 6, 1], [3, 4, 1], [4, 8, 1], [5, 6, 1], [5, 11, 1], [6, 7, 1], [6, 9, 1], [8, 14, 1], [10, 13, 2], [12, 13, 1], [13, 14, 1]]
+        },
+        {
+          id: "uridine",
+          name: "Uridine",
+          formula: "C9H12N2O6",
+          fact: "The base uracil on the sugar ribose; with a phosphate added, it is one of the four building blocks of RNA. In DNA, thymine takes uracil's place.",
+          rows: 5,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["O", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 0], ["N", 0, 4, 1], ["C", 1, 0, 1], ["O", 1, 2, 0], ["C", 1, 3, 1], ["C", 2, 3, 1], ["C", 3, 0, 1], ["C", 3, 1, 1], ["C", 3, 2, 1], ["N", 3, 3, 0], ["C", 3, 4, 0], ["O", 4, 0, 1], ["O", 4, 1, 1], ["O", 4, 4, 0]],
+          solution: [[0, 1, 1], [0, 5, 1], [2, 3, 2], [3, 4, 1], [3, 7, 1], [4, 13, 1], [5, 6, 1], [5, 9, 1], [6, 11, 1], [7, 8, 2], [8, 12, 1], [9, 10, 1], [9, 14, 1], [10, 11, 1], [10, 15, 1], [11, 12, 1], [12, 13, 1], [13, 16, 2]]
+        },
+        {
+          id: "carnosine",
+          name: "Carnosine",
+          formula: "C9H14N4O3",
+          fact: "\u03B2-Alanine and histidine joined together. Muscles are full of it, and during a sprint it soaks up the acid that builds up in them.",
+          rows: 4,
+          cols: 5,
+          atoms: [["C", 0, 0, 1], ["N", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 0], ["C", 0, 4, 2], ["C", 1, 1, 1], ["N", 1, 3, 1], ["C", 1, 4, 2], ["N", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 2, 3, 1], ["N", 2, 4, 2], ["O", 3, 2, 1], ["C", 3, 3, 0], ["O", 3, 4, 0]],
+          solution: [[0, 1, 1], [0, 8, 2], [1, 5, 1], [2, 3, 2], [3, 4, 1], [3, 6, 1], [4, 7, 1], [5, 9, 2], [6, 11, 1], [7, 12, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [11, 14, 1], [13, 14, 1], [14, 15, 2]]
+        },
+        {
+          id: "tetraglycine",
+          name: "Tetraglycine",
+          formula: "C8H14N4O5",
+          fact: "Four glycines in a chain, linked by the same C\u2550O\u2013NH bond that ties the amino acids of every protein together.",
+          rows: 5,
+          cols: 4,
+          atoms: [["N", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 1, 2], ["N", 1, 2, 1], ["O", 1, 3, 0], ["O", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 2, 3, 0], ["N", 3, 1, 1], ["N", 3, 2, 1], ["O", 3, 3, 1], ["C", 4, 1, 2], ["C", 4, 2, 0], ["O", 4, 3, 0]],
+          solution: [[0, 1, 1], [1, 2, 1], [2, 3, 2], [2, 5, 1], [4, 5, 1], [4, 8, 1], [6, 10, 2], [7, 8, 2], [8, 11, 1], [9, 10, 1], [9, 12, 1], [10, 13, 1], [11, 14, 1], [12, 15, 1], [14, 15, 1], [15, 16, 2]]
+        },
+        {
+          id: "glutathione",
+          name: "Glutathione",
+          formula: "C10H17N3O6S",
+          fact: "Glutathione is made of glutamic acid, cysteine and glycine, and it is the main antioxidant inside your cells: its SH gives up its hydrogen to neutralise reactive oxygen.",
+          rows: 5,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 1], ["C", 0, 3, 0], ["O", 0, 4, 0], ["N", 1, 2, 2], ["O", 1, 3, 1], ["C", 2, 0, 0], ["N", 2, 1, 1], ["C", 2, 3, 1], ["C", 2, 4, 2], ["O", 3, 0, 0], ["C", 3, 1, 2], ["N", 3, 2, 1], ["C", 3, 3, 0], ["S", 3, 4, 1], ["O", 4, 0, 0], ["C", 4, 1, 0], ["O", 4, 2, 1], ["O", 4, 3, 0]],
+          solution: [[0, 1, 1], [0, 7, 1], [1, 2, 1], [2, 3, 1], [2, 5, 1], [3, 4, 2], [3, 6, 1], [7, 8, 1], [7, 11, 2], [8, 9, 1], [9, 10, 1], [9, 14, 1], [10, 15, 1], [12, 13, 1], [12, 17, 1], [13, 14, 1], [14, 19, 2], [16, 17, 2], [17, 18, 1]]
+        }
+      ]
     },
     {
-      id: "cyclohexene",
-      name: "Cyclohexene",
-      formula: "C6H10",
-      fact: "Shaken with orange bromine water, cyclohexene turns it colourless: the classic test for a carbon\u2013carbon double bond.",
-      rows: 3,
-      cols: 2,
-      atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 2, 0, 1], ["C", 2, 1, 1]],
-      solution: [[0, 1, 1], [0, 2, 1], [1, 3, 1], [2, 4, 1], [3, 5, 1], [4, 5, 2]]
+      name: "Medicine cabinet",
+      puzzles: [
+        {
+          id: "fluorouracil",
+          name: "Fluorouracil",
+          formula: "C4H3FN2O2",
+          fact: "A cancer drug. Cells take it for uracil, a base of RNA. Its fluorine then blocks the making of thymine for DNA, so the cells can't divide.",
+          rows: 3,
+          cols: 4,
+          atoms: [["C", 0, 0, 1], ["N", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 0, 0, ["F"]], ["C", 1, 1, 0], ["N", 1, 2, 1], ["O", 2, 1, 0]],
+          solution: [[0, 1, 1], [0, 4, 2], [1, 2, 1], [2, 3, 2], [2, 6, 1], [4, 5, 1], [5, 6, 1], [5, 7, 2]]
+        },
+        {
+          id: "ethosuximide",
+          name: "Ethosuximide",
+          formula: "C7H11NO2",
+          fact: "Ethosuximide is a medicine against absence seizures. In such a seizure a person is briefly not aware of anything.",
+          rows: 4,
+          cols: 4,
+          atoms: [["C", 0, 1, 3], ["C", 1, 0, 2], ["C", 1, 1, 0], ["C", 1, 2, 2], ["C", 2, 0, 3], ["C", 2, 2, 0], ["O", 2, 3, 0], ["O", 3, 0, 0], ["C", 3, 1, 0], ["N", 3, 2, 1]],
+          solution: [[0, 2, 1], [1, 2, 1], [1, 4, 1], [2, 3, 1], [2, 8, 1], [3, 5, 1], [5, 6, 2], [5, 9, 1], [7, 8, 2], [8, 9, 1]]
+        },
+        {
+          id: "metformin",
+          name: "Metformin",
+          formula: "C4H11N5",
+          fact: "Metformin is the main first medicine for type 2 diabetes. It came out of research on a plant called French lilac.",
+          rows: 4,
+          cols: 3,
+          atoms: [["C", 0, 0, 3], ["N", 1, 0, 0], ["C", 1, 1, 0], ["N", 1, 2, 1], ["C", 2, 0, 3], ["N", 2, 1, 0], ["N", 3, 0, 2], ["C", 3, 1, 0], ["N", 3, 2, 2]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [2, 3, 2], [2, 5, 1], [5, 7, 2], [6, 7, 1], [7, 8, 1]]
+        },
+        {
+          id: "penicillamine",
+          name: "Penicillamine",
+          formula: "C5H11NO2S",
+          fact: "Penicillamine treats Wilson's disease. It grips the copper that builds up in the body. The copper then leaves in the urine.",
+          rows: 3,
+          cols: 4,
+          atoms: [["C", 0, 1, 3], ["N", 0, 2, 2], ["O", 0, 3, 1], ["C", 1, 0, 3], ["C", 1, 1, 0], ["C", 1, 2, 1], ["C", 1, 3, 0], ["S", 2, 1, 1], ["O", 2, 3, 0]],
+          solution: [[0, 4, 1], [1, 5, 1], [2, 6, 1], [3, 4, 1], [4, 5, 1], [4, 7, 1], [5, 6, 1], [6, 8, 2]]
+        },
+        {
+          id: "halomon",
+          name: "Halomon",
+          formula: "C10H15Br2Cl3",
+          fact: "A red seaweed makes it. In tests on 60 lines of human tumour cells, it hit brain, kidney and colon cells hardest. No known drug had that pattern.",
+          rows: 4,
+          cols: 3,
+          atoms: [["C", 0, 0, 3], ["C", 0, 1, 0, ["Cl"]], ["C", 0, 2, 3], ["C", 1, 0, 2], ["C", 1, 1, 1, ["Br"]], ["C", 1, 2, 2], ["C", 2, 0, 0, ["Cl"]], ["C", 2, 1, 0, ["Cl"]], ["C", 2, 2, 2], ["C", 3, 1, 2, ["Br"]]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [3, 6, 2], [4, 5, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 9, 1]]
+        },
+        {
+          id: "acetylcysteine",
+          name: "Acetylcysteine",
+          formula: "C5H9NO3S",
+          fact: "Acetylcysteine thins thick mucus. It is also the remedy for an overdose of paracetamol.",
+          rows: 3,
+          cols: 4,
+          atoms: [["C", 0, 0, 3], ["O", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 0, 0], ["N", 1, 1, 1], ["C", 1, 2, 1], ["O", 2, 0, 0], ["S", 2, 1, 1], ["C", 2, 2, 2]],
+          solution: [[0, 4, 1], [1, 2, 1], [2, 3, 2], [2, 6, 1], [4, 5, 1], [4, 7, 2], [5, 6, 1], [6, 9, 1], [8, 9, 1]]
+        },
+        {
+          id: "gabapentin",
+          name: "Gabapentin",
+          formula: "C9H17NO2",
+          fact: "Gabapentin treats nerve pain and epilepsy. It was designed to look like GABA, a signal between nerve cells. Yet it doesn't act on the receptors of GABA.",
+          rows: 5,
+          cols: 3,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 0], ["O", 0, 2, 0], ["C", 1, 1, 2], ["N", 1, 2, 2], ["C", 2, 0, 2], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 3, 0, 2], ["C", 3, 1, 2], ["C", 4, 0, 2], ["C", 4, 1, 2]],
+          solution: [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 6, 1], [4, 7, 1], [5, 6, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [8, 10, 1], [9, 11, 1], [10, 11, 1]]
+        },
+        {
+          id: "pipobroman",
+          name: "Pipobroman",
+          formula: "C10H16Br2N2O2",
+          fact: "An old drug for blood diseases in which the bone marrow makes too many blood cells.",
+          rows: 6,
+          cols: 4,
+          atoms: [["O", 0, 1, 0], ["C", 0, 2, 0], ["C", 0, 3, 2], ["C", 1, 0, 2], ["N", 1, 2, 0], ["C", 1, 3, 2, ["Br"]], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 3, 0, 2], ["N", 3, 1, 0], ["C", 3, 2, 2, ["Br"]], ["C", 4, 1, 0], ["C", 4, 2, 2], ["O", 5, 1, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [3, 8, 1], [4, 7, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 11, 1], [10, 12, 1], [11, 12, 1], [11, 13, 2]]
+        },
+        {
+          id: "captopril",
+          name: "Captopril",
+          formula: "C9H15NO3S",
+          fact: "Captopril lowers blood pressure. It was modelled on part of the venom of a Brazilian pit viper.",
+          rows: 4,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 1], ["C", 1, 0, 2], ["O", 1, 2, 0], ["C", 1, 3, 2], ["S", 1, 4, 1], ["C", 2, 0, 2], ["N", 2, 1, 0], ["C", 2, 2, 0], ["C", 2, 3, 1], ["C", 2, 4, 3], ["O", 3, 2, 0]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [1, 9, 1], [2, 3, 1], [2, 5, 2], [4, 8, 1], [6, 7, 1], [6, 11, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [10, 13, 2], [11, 12, 1]]
+        },
+        {
+          id: "idoxuridine",
+          name: "Idoxuridine",
+          formula: "C9H11IN2O5",
+          fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA. That DNA then doesn't work.",
+          rows: 6,
+          cols: 4,
+          atoms: [["C", 0, 0, 1], ["C", 0, 2, 0, ["I"]], ["O", 1, 1, 0], ["C", 1, 2, 0], ["N", 1, 3, 1], ["N", 2, 0, 0], ["C", 2, 3, 0], ["C", 3, 0, 1], ["C", 3, 1, 2], ["O", 3, 3, 0], ["C", 4, 1, 1], ["O", 4, 2, 1], ["O", 5, 0, 0], ["C", 5, 1, 1], ["C", 5, 2, 2], ["O", 5, 3, 1]],
+          solution: [[0, 1, 2], [0, 5, 1], [1, 3, 1], [2, 3, 2], [3, 4, 1], [4, 6, 1], [5, 6, 1], [5, 7, 1], [6, 9, 2], [7, 8, 1], [7, 12, 1], [8, 10, 1], [10, 11, 1], [10, 13, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
+        },
+        {
+          id: "ribavirin",
+          name: "Ribavirin",
+          formula: "C8H12N4O5",
+          fact: "Ribavirin is a medicine against viruses, such as those of hepatitis C and Lassa fever.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 3, 1], ["C", 0, 4, 2], ["O", 1, 2, 0], ["C", 1, 4, 1], ["C", 2, 0, 1], ["N", 2, 1, 0], ["C", 2, 2, 1], ["C", 2, 3, 1], ["C", 2, 4, 1], ["N", 3, 1, 0], ["O", 3, 3, 1], ["N", 4, 0, 0], ["C", 4, 1, 0], ["C", 4, 2, 0], ["O", 4, 3, 0], ["N", 5, 2, 2], ["O", 5, 4, 1]],
+          solution: [[0, 1, 1], [1, 3, 1], [2, 3, 1], [2, 6, 1], [3, 8, 1], [4, 5, 1], [4, 11, 2], [5, 6, 1], [5, 9, 1], [6, 7, 1], [7, 8, 1], [7, 10, 1], [8, 16, 1], [9, 12, 2], [11, 12, 1], [12, 13, 1], [13, 14, 2], [13, 15, 1]]
+        },
+        {
+          id: "miglustat",
+          name: "Miglustat",
+          formula: "C10H21NO4",
+          fact: "Miglustat treats Gaucher disease. In this genetic disorder a fatty substance builds up in the body.",
+          rows: 3,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 2], ["C", 0, 3, 3], ["C", 0, 4, 2], ["O", 1, 0, 1], ["C", 1, 1, 1], ["N", 1, 2, 0], ["C", 1, 3, 2], ["C", 1, 4, 2], ["O", 2, 0, 1], ["C", 2, 1, 1], ["C", 2, 2, 1], ["C", 2, 3, 2], ["O", 2, 4, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 6, 1], [2, 7, 1], [3, 4, 1], [4, 9, 1], [5, 6, 1], [6, 11, 1], [7, 8, 1], [7, 12, 1], [8, 9, 1], [10, 11, 1], [11, 12, 1], [12, 13, 1], [13, 14, 1]]
+        },
+        {
+          id: "disulfiram",
+          name: "Disulfiram",
+          formula: "C10H20N2S4",
+          fact: "Disulfiram makes drinking alcohol feel awful at once. Rubber factory workers who were exposed to it couldn't stand alcohol.",
+          rows: 4,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["N", 0, 1, 0], ["C", 0, 2, 2], ["C", 0, 3, 3], ["S", 0, 4, 0], ["C", 1, 0, 3], ["C", 1, 1, 0], ["S", 1, 2, 0], ["S", 1, 3, 0], ["C", 1, 4, 0], ["S", 2, 1, 0], ["C", 2, 2, 3], ["C", 2, 3, 2], ["N", 2, 4, 0], ["C", 3, 2, 3], ["C", 3, 4, 2]],
+          solution: [[0, 1, 1], [0, 5, 1], [1, 2, 1], [1, 6, 1], [2, 3, 1], [4, 9, 2], [6, 7, 1], [6, 10, 2], [7, 8, 1], [8, 9, 1], [9, 13, 1], [11, 12, 1], [12, 13, 1], [13, 15, 1], [14, 15, 1]]
+        },
+        {
+          id: "streptozotocin",
+          name: "Streptozotocin",
+          formula: "C8H15N3O7",
+          fact: "A soil bacterium makes this sugar. The insulin-making cells of the pancreas take it in as if it were glucose, and it destroys them, so it is used against tumours of those cells.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 1], ["C", 0, 4, 2], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 1], ["O", 2, 2, 1], ["O", 2, 3, 1], ["O", 2, 4, 1], ["N", 4, 1, 1], ["C", 4, 2, 3], ["O", 5, 0, 0], ["C", 5, 1, 0], ["N", 5, 2, 0], ["N", 5, 3, 0], ["O", 5, 4, 0]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [3, 4, 1], [3, 7, 1], [4, 10, 1], [5, 6, 1], [5, 11, 1], [6, 7, 1], [6, 8, 1], [7, 9, 1], [11, 14, 1], [12, 15, 1], [13, 14, 2], [14, 15, 1], [15, 16, 1], [16, 17, 2]]
+        },
+        {
+          id: "oseltamivir",
+          name: "Oseltamivir",
+          formula: "C16H28N2O4",
+          fact: "Oseltamivir treats the flu and is sold as Tamiflu. It was first made from shikimic acid. At that time only star anise gave this acid.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 1, 0], ["O", 1, 0, 0], ["C", 1, 1, 0], ["C", 1, 3, 0], ["C", 1, 4, 1], ["C", 2, 0, 2], ["N", 2, 1, 2], ["C", 2, 2, 1], ["C", 2, 3, 2], ["C", 3, 0, 3], ["N", 3, 1, 1], ["C", 3, 2, 1], ["C", 3, 4, 1], ["O", 4, 0, 0], ["C", 4, 1, 0], ["C", 4, 2, 2], ["C", 4, 3, 1], ["O", 4, 4, 0], ["C", 5, 1, 3], ["C", 5, 2, 3], ["C", 5, 3, 2], ["C", 5, 4, 3]],
+          solution: [[0, 2, 2], [1, 2, 1], [1, 5, 1], [2, 3, 1], [3, 4, 2], [3, 8, 1], [4, 12, 1], [5, 9, 1], [6, 7, 1], [7, 8, 1], [7, 11, 1], [10, 11, 1], [10, 14, 1], [11, 12, 1], [12, 17, 1], [13, 14, 2], [14, 18, 1], [15, 16, 1], [15, 19, 1], [16, 17, 1], [16, 20, 1], [20, 21, 1]]
+        }
+      ]
     },
     {
-      id: "glycerol",
-      name: "Glycerol",
-      formula: "C3H8O3",
-      fact: "Glycerol is the backbone of fats and oils; it keeps soaps, creams and toothpaste moist.",
-      rows: 3,
-      cols: 2,
-      atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 1], ["O", 2, 0, 1], ["O", 2, 1, 1]],
-      solution: [[0, 1, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [3, 5, 1]]
+      name: "Sugars",
+      puzzles: [
+        {
+          id: "glycerol",
+          name: "Glycerol",
+          formula: "C3H8O3",
+          fact: "Glycerol is the backbone of fats and oils; it keeps soaps, creams and toothpaste moist.",
+          rows: 3,
+          cols: 2,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 1, 0, 2], ["C", 1, 1, 1], ["O", 2, 0, 1], ["O", 2, 1, 1]],
+          solution: [[0, 1, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [3, 5, 1]]
+        },
+        {
+          id: "erythritol",
+          name: "Erythritol",
+          formula: "C4H10O4",
+          fact: "Erythritol is a sweetener with almost no calories. Small amounts of it are in watermelons, pears and grapes.",
+          rows: 2,
+          cols: 4,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["C", 1, 1, 2], ["C", 1, 2, 1], ["O", 1, 3, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 6, 1], [6, 7, 1]]
+        },
+        {
+          id: "deoxyribose",
+          name: "Deoxyribose",
+          formula: "C5H10O4",
+          fact: "Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less. Here it is shown as a chain, but in DNA it forms a ring.",
+          rows: 2,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 0, 4, 0], ["O", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 2], ["C", 1, 4, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [2, 6, 1], [4, 8, 2], [5, 6, 1], [6, 7, 1], [7, 8, 1]]
+        },
+        {
+          id: "ribose",
+          name: "Ribose",
+          formula: "C5H10O5",
+          fact: "Ribose is the sugar in RNA, where its ring has five atoms. Here it has six. Emil Fischer and Oscar Piloty made its mirror image in 1891, years before ribose was found in nature.",
+          rows: 4,
+          cols: 3,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["O", 0, 2, 0], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 2], ["C", 2, 1, 1], ["C", 2, 2, 1], ["O", 3, 1, 1], ["O", 3, 2, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [4, 6, 1], [5, 7, 1], [6, 7, 1], [6, 8, 1], [7, 9, 1]]
+        },
+        {
+          id: "xylitol",
+          name: "Xylitol",
+          formula: "C5H12O5",
+          fact: "Xylitol is a sweetener, also called birch sugar. It is dangerous for dogs.",
+          rows: 2,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["O", 0, 2, 1], ["C", 0, 3, 2], ["O", 0, 4, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 1], ["O", 1, 4, 1]],
+          solution: [[0, 1, 1], [1, 6, 1], [2, 7, 1], [3, 4, 1], [3, 8, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [8, 9, 1]]
+        },
+        {
+          id: "glucose",
+          name: "Glucose",
+          formula: "C6H12O6",
+          fact: "Glucose is the sugar your cells run on; in water most of it curls up into this ring of five carbons and an oxygen.",
+          rows: 3,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 1], ["O", 2, 1, 0], ["C", 2, 2, 1], ["C", 2, 3, 2], ["O", 2, 4, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1]]
+        },
+        {
+          id: "fructose",
+          name: "Fructose",
+          formula: "C6H12O6",
+          fact: "Fructose is the sugar of fruit and honey. It is about twice as sweet as glucose.",
+          rows: 5,
+          cols: 3,
+          atoms: [["O", 0, 0, 1], ["O", 0, 1, 1], ["O", 0, 2, 1], ["C", 1, 0, 2], ["C", 1, 1, 0], ["C", 1, 2, 1], ["O", 2, 1, 0], ["C", 3, 0, 2], ["C", 3, 1, 1], ["C", 3, 2, 1], ["O", 4, 0, 1], ["O", 4, 2, 1]],
+          solution: [[0, 3, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [4, 5, 1], [4, 6, 1], [5, 9, 1], [6, 8, 1], [7, 8, 1], [7, 10, 1], [8, 9, 1], [9, 11, 1]]
+        },
+        {
+          id: "glucuronic-acid",
+          name: "Glucuronic acid",
+          formula: "C6H10O7",
+          fact: "The body joins glucuronic acid to drugs and other substances, mostly in the liver. They then leave the body more easily.",
+          rows: 5,
+          cols: 4,
+          atoms: [["O", 0, 1, 1], ["C", 1, 1, 0], ["O", 1, 2, 0], ["O", 1, 3, 1], ["O", 2, 0, 0], ["C", 2, 1, 1], ["C", 2, 3, 1], ["C", 3, 0, 1], ["C", 3, 1, 1], ["C", 3, 3, 1], ["O", 4, 0, 1], ["O", 4, 1, 1], ["O", 4, 3, 1]],
+          solution: [[0, 1, 1], [1, 2, 2], [1, 5, 1], [3, 6, 1], [4, 5, 1], [4, 7, 1], [5, 6, 1], [6, 9, 1], [7, 8, 1], [7, 10, 1], [8, 9, 1], [8, 11, 1], [9, 12, 1]]
+        },
+        {
+          id: "sorbitol",
+          name: "Sorbitol",
+          formula: "C6H14O6",
+          fact: "Sorbitol is a sweetener found in apples and berries. Most of it is made from potato starch.",
+          rows: 3,
+          cols: 4,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["C", 1, 1, 2], ["C", 1, 2, 1], ["O", 1, 3, 1], ["O", 2, 0, 1], ["C", 2, 1, 1], ["C", 2, 2, 1], ["O", 2, 3, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 9, 1], [6, 7, 1], [6, 10, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1]]
+        },
+        {
+          id: "n-acetylglucosamine",
+          name: "N-Acetylglucosamine",
+          formula: "C8H15NO6",
+          fact: "N-Acetylglucosamine is a glucose with an acetyl-amine in place of one OH; strung together, it makes chitin, the armour of insects and crabs and the walls of fungi.",
+          rows: 5,
+          cols: 5,
+          atoms: [["O", 0, 4, 0], ["O", 1, 0, 1], ["O", 1, 1, 1], ["C", 1, 3, 3], ["C", 1, 4, 0], ["C", 2, 0, 1], ["C", 2, 1, 1], ["C", 2, 3, 1], ["N", 2, 4, 1], ["C", 3, 0, 1], ["O", 3, 1, 0], ["C", 3, 3, 1], ["O", 3, 4, 1], ["C", 4, 0, 2], ["O", 4, 3, 1]],
+          solution: [[0, 4, 2], [1, 5, 1], [2, 6, 1], [3, 4, 1], [4, 8, 1], [5, 6, 1], [5, 9, 1], [6, 7, 1], [7, 8, 1], [7, 11, 1], [9, 10, 1], [9, 13, 1], [10, 11, 1], [11, 12, 1], [13, 14, 1]]
+        },
+        {
+          id: "sucralose",
+          name: "Sucralose",
+          formula: "C12H19Cl3O8",
+          fact: "A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 4, 1, ["Cl"]], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 0], ["C", 1, 4, 1], ["O", 2, 1, 1], ["O", 2, 2, 0], ["C", 2, 4, 2], ["O", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2, ["Cl"]], ["O", 3, 4, 1], ["C", 4, 2, 1], ["O", 4, 3, 1], ["C", 5, 0, 2, ["Cl"]], ["C", 5, 1, 1], ["C", 5, 2, 1], ["O", 5, 3, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [2, 6, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [8, 11, 1], [9, 13, 1], [10, 11, 1], [10, 17, 1], [11, 12, 1], [11, 14, 1], [14, 15, 1], [14, 18, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1]]
+        },
+        {
+          id: "n-acetylneuraminic-acid",
+          name: "N-Acetylneuraminic acid",
+          formula: "C11H19NO9",
+          fact: "The sugar at the tips of the sugar chains on your cells; flu viruses cut it with an enzyme to get free, and oseltamivir (Tamiflu) blocks that enzyme.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 3, 1], ["O", 0, 4, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 2], ["C", 1, 3, 0], ["C", 1, 4, 0], ["O", 2, 3, 0], ["N", 3, 0, 1], ["C", 3, 1, 1], ["C", 3, 3, 1], ["O", 3, 4, 0], ["C", 4, 0, 0], ["C", 4, 1, 3], ["O", 4, 2, 1], ["C", 4, 3, 1], ["O", 4, 4, 1], ["O", 5, 0, 0], ["C", 5, 2, 2], ["C", 5, 3, 1], ["O", 5, 4, 1]],
+          solution: [[0, 5, 1], [1, 6, 1], [2, 3, 1], [3, 4, 1], [3, 9, 1], [4, 5, 1], [5, 6, 1], [5, 7, 1], [6, 11, 2], [7, 10, 1], [8, 9, 1], [8, 12, 1], [9, 10, 1], [10, 15, 1], [12, 13, 1], [12, 17, 2], [14, 18, 1], [15, 16, 1], [15, 19, 1], [18, 19, 1], [19, 20, 1]]
+        },
+        {
+          id: "sucrose",
+          name: "Sucrose",
+          formula: "C12H22O11",
+          fact: "Table sugar: a glucose and a fructose joined by an oxygen. It comes from sugar cane and sugar beet.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["O", 0, 1, 1], ["C", 0, 2, 2], ["O", 0, 3, 1], ["C", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 0], ["O", 1, 3, 0], ["C", 2, 0, 1], ["O", 2, 2, 0], ["O", 2, 4, 1], ["C", 3, 0, 2], ["O", 3, 1, 1], ["O", 3, 2, 0], ["C", 3, 3, 1], ["C", 3, 4, 1], ["C", 4, 1, 2], ["C", 4, 2, 1], ["C", 4, 3, 1], ["C", 4, 4, 1], ["O", 5, 1, 1], ["O", 5, 3, 1], ["O", 5, 4, 1]],
+          solution: [[0, 4, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 7, 1], [6, 9, 1], [7, 14, 1], [8, 9, 1], [8, 11, 1], [10, 15, 1], [11, 12, 1], [13, 14, 1], [13, 17, 1], [14, 15, 1], [15, 19, 1], [16, 17, 1], [16, 20, 1], [17, 18, 1], [18, 19, 1], [18, 21, 1], [19, 22, 1]]
+        },
+        {
+          id: "picrocrocin",
+          name: "Picrocrocin",
+          formula: "C16H26O7",
+          fact: "It gives saffron its bitter taste; as saffron dries, it breaks down into safranal, which gives saffron its smell.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 0, 3], ["O", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 3, 3], ["C", 1, 0, 0], ["C", 1, 2, 0], ["C", 1, 3, 0], ["C", 1, 4, 3], ["C", 2, 0, 2], ["C", 2, 1, 1], ["C", 2, 3, 2], ["O", 3, 1, 0], ["C", 3, 2, 1], ["C", 3, 3, 1], ["O", 3, 4, 1], ["O", 4, 2, 0], ["C", 4, 3, 1], ["O", 4, 4, 1], ["O", 5, 0, 1], ["C", 5, 1, 2], ["C", 5, 2, 1], ["C", 5, 3, 1], ["O", 5, 4, 1]],
+          solution: [[0, 4, 1], [1, 2, 2], [2, 5, 1], [3, 6, 1], [4, 5, 2], [4, 8, 1], [5, 6, 1], [6, 7, 1], [6, 10, 1], [8, 9, 1], [9, 10, 1], [9, 11, 1], [11, 12, 1], [12, 13, 1], [12, 15, 1], [13, 14, 1], [13, 16, 1], [15, 20, 1], [16, 17, 1], [16, 21, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1], [21, 22, 1]]
+        },
+        {
+          id: "lactose",
+          name: "Lactose",
+          formula: "C12H22O11",
+          fact: "Lactose is the sugar of milk. Many adults can't digest it well, as they make less of the enzyme lactase than babies do.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 1], ["C", 0, 4, 2], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 1], ["O", 2, 0, 1], ["C", 2, 1, 2], ["O", 2, 2, 1], ["O", 2, 3, 0], ["O", 2, 4, 1], ["C", 3, 1, 1], ["O", 3, 2, 0], ["C", 3, 3, 1], ["C", 4, 1, 1], ["C", 4, 2, 1], ["C", 4, 3, 1], ["O", 4, 4, 1], ["O", 5, 1, 1], ["O", 5, 2, 1]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 6, 1], [2, 3, 1], [3, 4, 1], [3, 8, 1], [4, 13, 1], [5, 6, 1], [6, 7, 1], [7, 8, 1], [7, 11, 1], [8, 12, 1], [9, 10, 1], [10, 14, 1], [12, 16, 1], [14, 15, 1], [14, 17, 1], [15, 16, 1], [16, 19, 1], [17, 18, 1], [17, 21, 1], [18, 19, 1], [18, 22, 1], [19, 20, 1]]
+        }
+      ]
     },
     {
-      id: "1-4-benzoquinone",
-      name: "1,4-Benzoquinone",
-      formula: "C6H4O2",
-      fact: "Bombardier beetles spray a boiling mix of benzoquinones at their attackers.",
-      rows: 3,
-      cols: 4,
-      atoms: [["C", 0, 1, 1], ["C", 0, 2, 1], ["O", 1, 0, 0], ["C", 1, 1, 0], ["C", 1, 2, 0], ["O", 1, 3, 0], ["C", 2, 1, 1], ["C", 2, 2, 1]],
-      solution: [[0, 1, 2], [0, 3, 1], [1, 4, 1], [2, 3, 2], [3, 6, 1], [4, 5, 2], [4, 7, 1], [6, 7, 2]]
-    },
-    {
-      id: "fluorouracil",
-      name: "Fluorouracil",
-      formula: "C4H3FN2O2",
-      fact: "A cancer drug. Cells take it for uracil, a base of RNA. Its fluorine then blocks the making of thymine for DNA, so the cells can't divide.",
-      rows: 3,
-      cols: 4,
-      atoms: [["C", 0, 0, 1], ["N", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 0, 0, ["F"]], ["C", 1, 1, 0], ["N", 1, 2, 1], ["O", 2, 1, 0]],
-      solution: [[0, 1, 1], [0, 4, 2], [1, 2, 1], [2, 3, 2], [2, 6, 1], [4, 5, 1], [5, 6, 1], [5, 7, 2]]
-    },
-    {
-      id: "serine",
-      name: "Serine",
-      formula: "C3H7NO3",
-      fact: "Serine is the amino acid at the heart of many enzymes that cut up proteins, such as trypsin in your gut.",
-      rows: 4,
-      cols: 2,
-      atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 2], ["C", 2, 0, 0], ["O", 2, 1, 1], ["O", 3, 0, 0]],
-      solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [4, 5, 1], [4, 6, 2]]
-    },
-    {
-      id: "trichloroisocyanuric-acid",
-      name: "Trichloroisocyanuric acid",
-      formula: "C3Cl3N3O3",
-      fact: "The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach.",
-      rows: 4,
-      cols: 3,
-      atoms: [["O", 0, 1, 0], ["N", 1, 0, 0, ["Cl"]], ["C", 1, 1, 0], ["N", 1, 2, 0, ["Cl"]], ["C", 2, 0, 0], ["N", 2, 1, 0, ["Cl"]], ["C", 2, 2, 0], ["O", 3, 0, 0], ["O", 3, 2, 0]],
-      solution: [[0, 2, 2], [1, 2, 1], [1, 4, 1], [2, 3, 1], [3, 6, 1], [4, 5, 1], [4, 7, 2], [5, 6, 1], [6, 8, 2]]
-    },
-    {
-      id: "malic-acid",
-      name: "Malic acid",
-      formula: "C4H6O5",
-      fact: "Malic acid makes green apples sour; its name comes from malum, Latin for apple.",
-      rows: 3,
-      cols: 4,
-      atoms: [["O", 0, 1, 0], ["C", 0, 2, 0], ["O", 0, 3, 1], ["O", 1, 1, 1], ["C", 1, 2, 2], ["O", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 1], ["O", 2, 3, 1]],
-      solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [3, 6, 1], [4, 7, 1], [5, 6, 2], [6, 7, 1], [7, 8, 1]]
-    },
-    {
-      id: "tartaric-acid",
-      name: "Tartaric acid",
-      formula: "C4H6O6",
-      fact: "Tartaric acid comes from grapes. In 1848 Louis Pasteur sorted crystals of one of its salts by hand, and found that molecules can be left- or right-handed.",
-      rows: 3,
-      cols: 4,
-      atoms: [["O", 0, 1, 1], ["O", 0, 2, 1], ["O", 0, 3, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 0], ["O", 2, 0, 0], ["C", 2, 1, 0], ["O", 2, 2, 1], ["O", 2, 3, 0]],
-      solution: [[0, 3, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [5, 9, 2], [6, 7, 2], [7, 8, 1]]
-    },
-    {
-      id: "glutamic-acid",
-      name: "Glutamic acid",
-      formula: "C5H9NO4",
-      fact: "Glutamic acid gives food its savoury umami taste; its sodium salt is MSG.",
-      rows: 4,
-      cols: 3,
-      atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 0], ["O", 1, 2, 0], ["C", 2, 0, 2], ["C", 2, 1, 2], ["O", 3, 0, 1], ["C", 3, 1, 0], ["O", 3, 2, 0]],
-      solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 5, 1], [3, 4, 2], [5, 6, 1], [6, 8, 1], [7, 8, 1], [8, 9, 2]]
-    },
-    {
-      id: "halomon",
-      name: "Halomon",
-      formula: "C10H15Br2Cl3",
-      fact: "A red seaweed makes it. In tests on 60 lines of human tumour cells, it hit brain, kidney and colon cells hardest. No known drug had that pattern.",
-      rows: 4,
-      cols: 3,
-      atoms: [["C", 0, 0, 3], ["C", 0, 1, 0, ["Cl"]], ["C", 0, 2, 3], ["C", 1, 0, 2], ["C", 1, 1, 1, ["Br"]], ["C", 1, 2, 2], ["C", 2, 0, 0, ["Cl"]], ["C", 2, 1, 0, ["Cl"]], ["C", 2, 2, 2], ["C", 3, 1, 2, ["Br"]]],
-      solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [3, 6, 2], [4, 5, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 9, 1]]
-    },
-    {
-      id: "glucose",
-      name: "Glucose",
-      formula: "C6H12O6",
-      fact: "Glucose is the sugar your cells run on; in water most of it curls up into this ring of five carbons and an oxygen.",
-      rows: 3,
-      cols: 5,
-      atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 1], ["O", 2, 1, 0], ["C", 2, 2, 1], ["C", 2, 3, 2], ["O", 2, 4, 1]],
-      solution: [[0, 1, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1]]
-    },
-    {
-      id: "pipobroman",
-      name: "Pipobroman",
-      formula: "C10H16Br2N2O2",
-      fact: "An old drug for blood diseases in which the bone marrow makes too many blood cells.",
-      rows: 6,
-      cols: 4,
-      atoms: [["O", 0, 1, 0], ["C", 0, 2, 0], ["C", 0, 3, 2], ["C", 1, 0, 2], ["N", 1, 2, 0], ["C", 1, 3, 2, ["Br"]], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 3, 0, 2], ["N", 3, 1, 0], ["C", 3, 2, 2, ["Br"]], ["C", 4, 1, 0], ["C", 4, 2, 2], ["O", 5, 1, 0]],
-      solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [3, 8, 1], [4, 7, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 11, 1], [10, 12, 1], [11, 12, 1], [11, 13, 2]]
-    },
-    {
-      id: "citric-acid",
-      name: "Citric acid",
-      formula: "C6H8O7",
-      fact: "Citric acid makes lemons sour, and is at the heart of the cycle in which your cells burn food for energy.",
-      rows: 6,
-      cols: 3,
-      atoms: [["O", 0, 0, 0], ["O", 0, 1, 1], ["C", 1, 1, 0], ["O", 1, 2, 0], ["C", 2, 1, 2], ["C", 3, 0, 0], ["C", 3, 1, 0], ["O", 3, 2, 1], ["O", 4, 0, 1], ["C", 4, 1, 2], ["O", 5, 0, 0], ["C", 5, 1, 0], ["O", 5, 2, 1]],
-      solution: [[0, 5, 2], [1, 2, 1], [2, 3, 2], [2, 4, 1], [4, 6, 1], [5, 6, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [9, 11, 1], [10, 11, 2], [11, 12, 1]]
-    },
-    {
-      id: "biotin",
-      name: "Biotin",
-      formula: "C10H16N2O3S",
-      fact: "Biotin is vitamin B7, which your cells need to build and break down fats; the avidin in raw egg white binds it so tightly that a diet of raw eggs can cause a shortage.",
-      rows: 5,
-      cols: 5,
-      atoms: [["C", 0, 0, 2], ["S", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 4, 2], ["C", 1, 0, 1], ["C", 1, 2, 1], ["N", 1, 3, 1], ["C", 1, 4, 2], ["N", 2, 0, 1], ["C", 2, 3, 0], ["O", 3, 2, 0], ["O", 3, 3, 0], ["O", 4, 1, 1], ["C", 4, 2, 0], ["C", 4, 3, 2], ["C", 4, 4, 2]],
-      solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 3, 1], [2, 5, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [7, 15, 1], [8, 9, 1], [9, 11, 2], [10, 13, 2], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
-    },
-    {
-      id: "idoxuridine",
-      name: "Idoxuridine",
-      formula: "C9H11IN2O5",
-      fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA. That DNA then doesn't work.",
-      rows: 6,
-      cols: 4,
-      atoms: [["C", 0, 0, 1], ["C", 0, 2, 0, ["I"]], ["O", 1, 1, 0], ["C", 1, 2, 0], ["N", 1, 3, 1], ["N", 2, 0, 0], ["C", 2, 3, 0], ["C", 3, 0, 1], ["C", 3, 1, 2], ["O", 3, 3, 0], ["C", 4, 1, 1], ["O", 4, 2, 1], ["O", 5, 0, 0], ["C", 5, 1, 1], ["C", 5, 2, 2], ["O", 5, 3, 1]],
-      solution: [[0, 1, 2], [0, 5, 1], [1, 3, 1], [2, 3, 2], [3, 4, 1], [4, 6, 1], [5, 6, 1], [5, 7, 1], [6, 9, 2], [7, 8, 1], [7, 12, 1], [8, 10, 1], [10, 11, 1], [10, 13, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
-    },
-    {
-      id: "n-acetylglucosamine",
-      name: "N-Acetylglucosamine",
-      formula: "C8H15NO6",
-      fact: "N-Acetylglucosamine is a glucose with an acetyl-amine in place of one OH; strung together, it makes chitin, the armour of insects and crabs and the walls of fungi.",
-      rows: 5,
-      cols: 5,
-      atoms: [["O", 0, 4, 0], ["O", 1, 0, 1], ["O", 1, 1, 1], ["C", 1, 3, 3], ["C", 1, 4, 0], ["C", 2, 0, 1], ["C", 2, 1, 1], ["C", 2, 3, 1], ["N", 2, 4, 1], ["C", 3, 0, 1], ["O", 3, 1, 0], ["C", 3, 3, 1], ["O", 3, 4, 1], ["C", 4, 0, 2], ["O", 4, 3, 1]],
-      solution: [[0, 4, 2], [1, 5, 1], [2, 6, 1], [3, 4, 1], [4, 8, 1], [5, 6, 1], [5, 9, 1], [6, 7, 1], [7, 8, 1], [7, 11, 1], [9, 10, 1], [9, 13, 1], [10, 11, 1], [11, 12, 1], [13, 14, 1]]
-    },
-    {
-      id: "cystine",
-      name: "Cystine",
-      formula: "C6H12N2O4S2",
-      fact: "Two cysteines joined by a sulfur\u2013sulfur bond. Such bridges hold hair together, and a perm breaks them and makes them again in a new shape.",
-      rows: 4,
-      cols: 4,
-      atoms: [["C", 0, 0, 2], ["C", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["S", 1, 0, 0], ["N", 1, 1, 2], ["O", 1, 2, 1], ["O", 1, 3, 0], ["N", 2, 1, 2], ["C", 2, 2, 1], ["C", 2, 3, 0], ["S", 3, 0, 0], ["C", 3, 2, 2], ["O", 3, 3, 1]],
-      solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [1, 5, 1], [2, 3, 2], [2, 6, 1], [4, 11, 1], [7, 10, 2], [8, 9, 1], [9, 10, 1], [9, 12, 1], [10, 13, 1], [11, 12, 1]]
-    },
-    {
-      id: "pantothenic-acid",
-      name: "Pantothenic acid",
-      formula: "C9H17NO5",
-      fact: "Pantothenic acid is vitamin B5; its name comes from the Greek for 'from everywhere', as nearly every food has some, and your cells build coenzyme A from it.",
-      rows: 5,
-      cols: 4,
-      atoms: [["O", 0, 2, 0], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 0], ["N", 1, 3, 1], ["C", 2, 0, 2], ["C", 2, 1, 0], ["C", 2, 2, 3], ["C", 2, 3, 2], ["C", 3, 1, 3], ["O", 3, 2, 0], ["O", 4, 0, 1], ["O", 4, 1, 1], ["C", 4, 2, 0], ["C", 4, 3, 2]],
-      solution: [[0, 3, 2], [1, 2, 1], [2, 3, 1], [2, 6, 1], [3, 4, 1], [4, 8, 1], [5, 6, 1], [5, 11, 1], [6, 7, 1], [6, 9, 1], [8, 14, 1], [10, 13, 2], [12, 13, 1], [13, 14, 1]]
-    },
-    {
-      id: "uridine",
-      name: "Uridine",
-      formula: "C9H12N2O6",
-      fact: "The base uracil on the sugar ribose; with a phosphate added, it is one of the four building blocks of RNA. In DNA, thymine takes uracil's place.",
-      rows: 5,
-      cols: 5,
-      atoms: [["C", 0, 0, 2], ["O", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 0], ["N", 0, 4, 1], ["C", 1, 0, 1], ["O", 1, 2, 0], ["C", 1, 3, 1], ["C", 2, 3, 1], ["C", 3, 0, 1], ["C", 3, 1, 1], ["C", 3, 2, 1], ["N", 3, 3, 0], ["C", 3, 4, 0], ["O", 4, 0, 1], ["O", 4, 1, 1], ["O", 4, 4, 0]],
-      solution: [[0, 1, 1], [0, 5, 1], [2, 3, 2], [3, 4, 1], [3, 7, 1], [4, 13, 1], [5, 6, 1], [5, 9, 1], [6, 11, 1], [7, 8, 2], [8, 12, 1], [9, 10, 1], [9, 14, 1], [10, 11, 1], [10, 15, 1], [11, 12, 1], [12, 13, 1], [13, 16, 2]]
-    },
-    {
-      id: "carnosine",
-      name: "Carnosine",
-      formula: "C9H14N4O3",
-      fact: "\u03B2-Alanine and histidine joined together. Muscles are full of it, and during a sprint it soaks up the acid that builds up in them.",
-      rows: 4,
-      cols: 5,
-      atoms: [["C", 0, 0, 1], ["N", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 0], ["C", 0, 4, 2], ["C", 1, 1, 1], ["N", 1, 3, 1], ["C", 1, 4, 2], ["N", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 2, 3, 1], ["N", 2, 4, 2], ["O", 3, 2, 1], ["C", 3, 3, 0], ["O", 3, 4, 0]],
-      solution: [[0, 1, 1], [0, 8, 2], [1, 5, 1], [2, 3, 2], [3, 4, 1], [3, 6, 1], [4, 7, 1], [5, 9, 2], [6, 11, 1], [7, 12, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1], [11, 14, 1], [13, 14, 1], [14, 15, 2]]
-    },
-    {
-      id: "streptozotocin",
-      name: "Streptozotocin",
-      formula: "C8H15N3O7",
-      fact: "A soil bacterium makes this sugar. The insulin-making cells of the pancreas take it in as if it were glucose, and it destroys them, so it is used against tumours of those cells.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["O", 0, 2, 0], ["C", 0, 3, 1], ["C", 0, 4, 2], ["C", 1, 1, 1], ["C", 1, 2, 1], ["C", 1, 3, 1], ["O", 2, 2, 1], ["O", 2, 3, 1], ["O", 2, 4, 1], ["N", 4, 1, 1], ["C", 4, 2, 3], ["O", 5, 0, 0], ["C", 5, 1, 0], ["N", 5, 2, 0], ["N", 5, 3, 0], ["O", 5, 4, 0]],
-      solution: [[0, 1, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [3, 4, 1], [3, 7, 1], [4, 10, 1], [5, 6, 1], [5, 11, 1], [6, 7, 1], [6, 8, 1], [7, 9, 1], [11, 14, 1], [12, 15, 1], [13, 14, 2], [14, 15, 1], [15, 16, 1], [16, 17, 2]]
-    },
-    {
-      id: "tetraglycine",
-      name: "Tetraglycine",
-      formula: "C8H14N4O5",
-      fact: "Four glycines in a chain, linked by the same C\u2550O\u2013NH bond that ties the amino acids of every protein together.",
-      rows: 5,
-      cols: 4,
-      atoms: [["N", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 1, 2], ["N", 1, 2, 1], ["O", 1, 3, 0], ["O", 2, 0, 0], ["C", 2, 1, 0], ["C", 2, 2, 2], ["C", 2, 3, 0], ["N", 3, 1, 1], ["N", 3, 2, 1], ["O", 3, 3, 1], ["C", 4, 1, 2], ["C", 4, 2, 0], ["O", 4, 3, 0]],
-      solution: [[0, 1, 1], [1, 2, 1], [2, 3, 2], [2, 5, 1], [4, 5, 1], [4, 8, 1], [6, 10, 2], [7, 8, 2], [8, 11, 1], [9, 10, 1], [9, 12, 1], [10, 13, 1], [11, 14, 1], [12, 15, 1], [14, 15, 1], [15, 16, 2]]
-    },
-    {
-      id: "abscisic-acid",
-      name: "Abscisic acid",
-      formula: "C15H20O4",
-      fact: "A plant hormone: in a drought it closes the pores of the leaves to save water, and it keeps seeds from sprouting too early.",
-      rows: 6,
-      cols: 5,
-      atoms: [["C", 0, 0, 1], ["C", 0, 1, 0], ["C", 0, 4, 1], ["C", 1, 1, 3], ["C", 1, 2, 3], ["O", 1, 3, 1], ["C", 2, 1, 3], ["C", 2, 2, 0], ["C", 2, 3, 0], ["C", 2, 4, 1], ["C", 3, 0, 0], ["O", 3, 1, 0], ["C", 3, 3, 0], ["C", 3, 4, 3], ["O", 4, 0, 1], ["C", 4, 3, 1], ["C", 5, 2, 2], ["C", 5, 3, 0], ["O", 5, 4, 0]],
-      solution: [[0, 1, 2], [0, 10, 1], [1, 2, 1], [1, 3, 1], [2, 9, 2], [4, 7, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 16, 1], [8, 9, 1], [8, 12, 1], [10, 11, 2], [10, 14, 1], [12, 13, 1], [12, 15, 2], [15, 17, 1], [16, 17, 1], [17, 18, 2]]
-    },
-    {
-      id: "sucralose",
-      name: "Sucralose",
-      formula: "C12H19Cl3O8",
-      fact: "A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 4, 1, ["Cl"]], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 0], ["C", 1, 4, 1], ["O", 2, 1, 1], ["O", 2, 2, 0], ["C", 2, 4, 2], ["O", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2, ["Cl"]], ["O", 3, 4, 1], ["C", 4, 2, 1], ["O", 4, 3, 1], ["C", 5, 0, 2, ["Cl"]], ["C", 5, 1, 1], ["C", 5, 2, 1], ["O", 5, 3, 1]],
-      solution: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [2, 6, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [8, 11, 1], [9, 13, 1], [10, 11, 1], [10, 17, 1], [11, 12, 1], [11, 14, 1], [14, 15, 1], [14, 18, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1]]
-    },
-    {
-      id: "n-acetylneuraminic-acid",
-      name: "N-Acetylneuraminic acid",
-      formula: "C11H19NO9",
-      fact: "The sugar at the tips of the sugar chains on your cells; flu viruses cut it with an enzyme to get free, and oseltamivir (Tamiflu) blocks that enzyme.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 3, 1], ["O", 0, 4, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 2], ["C", 1, 3, 0], ["C", 1, 4, 0], ["O", 2, 3, 0], ["N", 3, 0, 1], ["C", 3, 1, 1], ["C", 3, 3, 1], ["O", 3, 4, 0], ["C", 4, 0, 0], ["C", 4, 1, 3], ["O", 4, 2, 1], ["C", 4, 3, 1], ["O", 4, 4, 1], ["O", 5, 0, 0], ["C", 5, 2, 2], ["C", 5, 3, 1], ["O", 5, 4, 1]],
-      solution: [[0, 5, 1], [1, 6, 1], [2, 3, 1], [3, 4, 1], [3, 9, 1], [4, 5, 1], [5, 6, 1], [5, 7, 1], [6, 11, 2], [7, 10, 1], [8, 9, 1], [8, 12, 1], [9, 10, 1], [10, 15, 1], [12, 13, 1], [12, 17, 2], [14, 18, 1], [15, 16, 1], [15, 19, 1], [18, 19, 1], [19, 20, 1]]
-    },
-    {
-      id: "retinol",
-      name: "Retinol",
-      formula: "C20H30O",
-      fact: "Retinol is vitamin A. Your eyes turn it into retinal, which changes shape when light hits it: the first step of seeing.",
-      rows: 6,
-      cols: 5,
-      atoms: [["C", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 1], ["C", 0, 3, 0], ["C", 0, 4, 1], ["C", 1, 0, 0], ["C", 1, 1, 1], ["C", 1, 3, 3], ["C", 1, 4, 2], ["C", 2, 1, 1], ["C", 2, 2, 3], ["C", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2], ["O", 3, 4, 1], ["C", 4, 0, 3], ["C", 4, 2, 3], ["C", 5, 0, 3], ["C", 5, 1, 0], ["C", 5, 2, 2], ["C", 5, 3, 2]],
-      solution: [[0, 1, 1], [0, 5, 2], [1, 2, 2], [2, 3, 1], [3, 4, 2], [3, 7, 1], [4, 8, 1], [5, 6, 1], [5, 15, 1], [6, 9, 2], [8, 14, 1], [9, 11, 1], [10, 12, 1], [11, 12, 1], [11, 18, 2], [12, 13, 1], [12, 16, 1], [13, 20, 1], [17, 18, 1], [18, 19, 1], [19, 20, 1]]
-    },
-    {
-      id: "glutathione",
-      name: "Glutathione",
-      formula: "C10H17N3O6S",
-      fact: "Glutathione is made of glutamic acid, cysteine and glycine, and it is the main antioxidant inside your cells: its SH gives up its hydrogen to neutralise reactive oxygen.",
-      rows: 5,
-      cols: 5,
-      atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 1], ["C", 0, 3, 0], ["O", 0, 4, 0], ["N", 1, 2, 2], ["O", 1, 3, 1], ["C", 2, 0, 0], ["N", 2, 1, 1], ["C", 2, 3, 1], ["C", 2, 4, 2], ["O", 3, 0, 0], ["C", 3, 1, 2], ["N", 3, 2, 1], ["C", 3, 3, 0], ["S", 3, 4, 1], ["O", 4, 0, 0], ["C", 4, 1, 0], ["O", 4, 2, 1], ["O", 4, 3, 0]],
-      solution: [[0, 1, 1], [0, 7, 1], [1, 2, 1], [2, 3, 1], [2, 5, 1], [3, 4, 2], [3, 6, 1], [7, 8, 1], [7, 11, 2], [8, 9, 1], [9, 10, 1], [9, 14, 1], [10, 15, 1], [12, 13, 1], [12, 17, 1], [13, 14, 1], [14, 19, 2], [16, 17, 2], [17, 18, 1]]
-    },
-    {
-      id: "domoic-acid",
-      name: "Domoic acid",
-      formula: "C15H21NO6",
-      fact: "Made by algae, it builds up in shellfish. In 1987 mussels with it poisoned over a hundred people in Canada, and some never got their memory back.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 2, 0], ["C", 0, 3, 0], ["O", 0, 4, 1], ["C", 1, 0, 2], ["N", 1, 1, 1], ["C", 1, 3, 1], ["C", 2, 0, 1], ["C", 2, 3, 1], ["C", 2, 4, 2], ["C", 3, 0, 0], ["C", 3, 1, 3], ["O", 3, 2, 0], ["C", 4, 0, 1], ["O", 4, 1, 1], ["C", 4, 2, 0], ["O", 4, 3, 1], ["C", 4, 4, 0], ["C", 5, 0, 1], ["C", 5, 1, 1], ["C", 5, 2, 1], ["C", 5, 3, 3], ["O", 5, 4, 0]],
-      solution: [[0, 1, 2], [1, 2, 1], [1, 5, 1], [3, 4, 1], [3, 6, 1], [4, 5, 1], [5, 7, 1], [6, 7, 1], [6, 9, 1], [7, 8, 1], [8, 16, 1], [9, 10, 1], [9, 12, 2], [11, 14, 2], [12, 17, 1], [13, 14, 1], [14, 19, 1], [15, 16, 1], [16, 21, 2], [17, 18, 2], [18, 19, 1], [19, 20, 1]]
-    },
-    {
-      id: "sucrose",
-      name: "Sucrose",
-      formula: "C12H22O11",
-      fact: "Table sugar: a glucose and a fructose joined by an oxygen. It comes from sugar cane and sugar beet.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 0, 1], ["O", 0, 1, 1], ["C", 0, 2, 2], ["O", 0, 3, 1], ["C", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 0], ["O", 1, 3, 0], ["C", 2, 0, 1], ["O", 2, 2, 0], ["O", 2, 4, 1], ["C", 3, 0, 2], ["O", 3, 1, 1], ["O", 3, 2, 0], ["C", 3, 3, 1], ["C", 3, 4, 1], ["C", 4, 1, 2], ["C", 4, 2, 1], ["C", 4, 3, 1], ["C", 4, 4, 1], ["O", 5, 1, 1], ["O", 5, 3, 1], ["O", 5, 4, 1]],
-      solution: [[0, 4, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 7, 1], [6, 9, 1], [7, 14, 1], [8, 9, 1], [8, 11, 1], [10, 15, 1], [11, 12, 1], [13, 14, 1], [13, 17, 1], [14, 15, 1], [15, 19, 1], [16, 17, 1], [16, 20, 1], [17, 18, 1], [18, 19, 1], [18, 21, 1], [19, 22, 1]]
-    },
-    {
-      id: "picrocrocin",
-      name: "Picrocrocin",
-      formula: "C16H26O7",
-      fact: "It gives saffron its bitter taste; as saffron dries, it breaks down into safranal, which gives saffron its smell.",
-      rows: 6,
-      cols: 5,
-      atoms: [["C", 0, 0, 3], ["O", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 3, 3], ["C", 1, 0, 0], ["C", 1, 2, 0], ["C", 1, 3, 0], ["C", 1, 4, 3], ["C", 2, 0, 2], ["C", 2, 1, 1], ["C", 2, 3, 2], ["O", 3, 1, 0], ["C", 3, 2, 1], ["C", 3, 3, 1], ["O", 3, 4, 1], ["O", 4, 2, 0], ["C", 4, 3, 1], ["O", 4, 4, 1], ["O", 5, 0, 1], ["C", 5, 1, 2], ["C", 5, 2, 1], ["C", 5, 3, 1], ["O", 5, 4, 1]],
-      solution: [[0, 4, 1], [1, 2, 2], [2, 5, 1], [3, 6, 1], [4, 5, 2], [4, 8, 1], [5, 6, 1], [6, 7, 1], [6, 10, 1], [8, 9, 1], [9, 10, 1], [9, 11, 1], [11, 12, 1], [12, 13, 1], [12, 15, 1], [13, 14, 1], [13, 16, 1], [15, 20, 1], [16, 17, 1], [16, 21, 1], [18, 19, 1], [19, 20, 1], [20, 21, 1], [21, 22, 1]]
-    },
-    {
-      id: "mugineic-acid",
-      name: "Mugineic acid",
-      formula: "C12H20N2O8",
-      fact: "Barley sends it out from its roots to grab iron in the soil, and takes it back in with the iron held inside.",
-      rows: 6,
-      cols: 5,
-      atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["C", 0, 3, 1], ["C", 0, 4, 2], ["O", 1, 0, 1], ["O", 1, 1, 1], ["O", 1, 3, 1], ["C", 1, 4, 2], ["C", 2, 0, 0], ["O", 2, 1, 0], ["O", 2, 3, 1], ["N", 2, 4, 1], ["C", 3, 1, 2], ["C", 3, 3, 1], ["C", 3, 4, 1], ["C", 4, 0, 1], ["N", 4, 1, 0], ["O", 4, 3, 1], ["C", 4, 4, 0], ["C", 5, 0, 2], ["C", 5, 1, 2], ["O", 5, 4, 0]],
-      solution: [[0, 1, 2], [1, 2, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [3, 7, 1], [4, 8, 1], [7, 11, 1], [8, 9, 2], [8, 15, 1], [10, 13, 1], [11, 14, 1], [12, 13, 1], [12, 16, 1], [13, 14, 1], [14, 18, 1], [15, 16, 1], [15, 19, 1], [16, 20, 1], [17, 18, 1], [18, 21, 2], [19, 20, 1]]
-    },
-    {
-      id: "prostaglandin-e2",
-      name: "Prostaglandin E2",
-      formula: "C20H32O5",
-      fact: "A signal your body makes at an injury, where it brings pain and swelling, and in an infection, where it raises a fever; aspirin and ibuprofen block the enzyme that starts making it.",
-      rows: 6,
-      cols: 5,
-      atoms: [["C", 0, 2, 1], ["C", 0, 3, 1], ["O", 0, 4, 1], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 2, 1], ["C", 1, 3, 1], ["C", 1, 4, 1], ["C", 2, 0, 2], ["C", 2, 1, 2], ["O", 2, 2, 1], ["C", 2, 4, 2], ["O", 3, 0, 0], ["C", 3, 1, 3], ["C", 3, 2, 2], ["C", 3, 3, 1], ["C", 3, 4, 0], ["C", 4, 0, 0], ["O", 4, 1, 1], ["C", 4, 2, 2], ["C", 4, 3, 1], ["O", 4, 4, 0], ["C", 5, 0, 2], ["C", 5, 2, 2], ["C", 5, 3, 1]],
-      solution: [[0, 1, 2], [0, 5, 1], [1, 6, 1], [2, 7, 1], [3, 4, 1], [3, 8, 1], [4, 5, 1], [5, 10, 1], [6, 7, 1], [6, 15, 1], [7, 11, 1], [8, 9, 1], [9, 13, 1], [11, 16, 1], [12, 17, 2], [14, 15, 1], [14, 19, 1], [15, 16, 1], [16, 21, 2], [17, 18, 1], [17, 22, 1], [19, 20, 1], [20, 24, 2], [22, 23, 1], [23, 24, 1]]
+      name: "Nature's signals",
+      puzzles: [
+        {
+          id: "1-4-benzoquinone",
+          name: "1,4-Benzoquinone",
+          formula: "C6H4O2",
+          fact: "Bombardier beetles spray a boiling mix of benzoquinones at their attackers.",
+          rows: 3,
+          cols: 4,
+          atoms: [["C", 0, 1, 1], ["C", 0, 2, 1], ["O", 1, 0, 0], ["C", 1, 1, 0], ["C", 1, 2, 0], ["O", 1, 3, 0], ["C", 2, 1, 1], ["C", 2, 2, 1]],
+          solution: [[0, 1, 2], [0, 3, 1], [1, 4, 1], [2, 3, 2], [3, 6, 1], [4, 5, 2], [4, 7, 1], [6, 7, 2]]
+        },
+        {
+          id: "frontalin",
+          name: "Frontalin",
+          formula: "C8H14O2",
+          fact: "Frontalin is a pheromone of some bark beetles. Male Asian elephants release it too, when they are ready to mate.",
+          rows: 6,
+          cols: 3,
+          atoms: [["C", 0, 1, 3], ["C", 1, 0, 2], ["C", 1, 1, 0], ["O", 1, 2, 0], ["C", 2, 0, 2], ["O", 3, 1, 0], ["C", 4, 0, 2], ["C", 4, 1, 0], ["C", 4, 2, 2], ["C", 5, 1, 3]],
+          solution: [[0, 2, 1], [1, 2, 1], [1, 4, 1], [2, 3, 1], [2, 5, 1], [3, 8, 1], [4, 6, 1], [5, 7, 1], [6, 7, 1], [7, 8, 1], [7, 9, 1]]
+        },
+        {
+          id: "gamma-aminobutyric-acid",
+          name: "Gamma-Aminobutyric acid",
+          formula: "C4H9NO2",
+          fact: "Gamma-aminobutyric acid is the main signal that calms down nerve cells in your brain. It is called GABA for short.",
+          rows: 2,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 0, 2], ["N", 1, 1, 2], ["O", 1, 2, 1]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 3, 2], [2, 6, 1], [4, 5, 1]]
+        },
+        {
+          id: "geosmin",
+          name: "Geosmin",
+          formula: "C12H22O",
+          fact: "Geosmin is part of the smell of rain on dry earth. People can smell it in tiny amounts.",
+          rows: 5,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 3, 2], ["C", 1, 1, 2], ["C", 1, 2, 2], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 3, 0, 1], ["C", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2], ["C", 4, 0, 3], ["O", 4, 1, 1], ["C", 4, 2, 3]],
+          solution: [[0, 1, 1], [0, 6, 1], [1, 9, 1], [2, 3, 1], [2, 4, 1], [3, 5, 1], [4, 7, 1], [5, 8, 1], [6, 7, 1], [6, 10, 1], [7, 8, 1], [7, 11, 1], [8, 9, 1], [8, 12, 1]]
+        },
+        {
+          id: "9-oxodecenoic-acid",
+          name: "9-Oxodecenoic acid",
+          formula: "C10H16O3",
+          fact: "A queen honey bee makes 9-oxodecenoic acid. It is part of a pheromone blend that the workers pass on to each other. The blend stops them from raising new queens.",
+          rows: 3,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 2], ["O", 0, 4, 0], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 2, 1], ["C", 1, 3, 1], ["C", 1, 4, 0], ["C", 2, 0, 3], ["C", 2, 1, 0], ["O", 2, 2, 0], ["O", 2, 4, 1]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 6, 1], [3, 8, 2], [4, 5, 1], [5, 10, 1], [6, 7, 2], [7, 8, 1], [8, 12, 1], [9, 10, 1], [10, 11, 2]]
+        },
+        {
+          id: "jasmonic-acid",
+          name: "Jasmonic acid",
+          formula: "C12H18O3",
+          fact: "Jasmonic acid is a plant hormone. When insects attack a plant, it sets off the plant's defences.",
+          rows: 4,
+          cols: 5,
+          atoms: [["O", 0, 0, 0], ["C", 0, 3, 1], ["C", 0, 4, 1], ["C", 1, 0, 0], ["C", 1, 2, 1], ["C", 1, 3, 2], ["C", 1, 4, 2], ["C", 2, 0, 2], ["C", 2, 1, 2], ["C", 2, 2, 1], ["O", 2, 3, 1], ["C", 2, 4, 3], ["C", 3, 2, 2], ["C", 3, 3, 0], ["O", 3, 4, 0]],
+          solution: [[0, 3, 2], [1, 2, 2], [1, 5, 1], [2, 6, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [4, 9, 1], [6, 11, 1], [7, 8, 1], [8, 9, 1], [9, 12, 1], [10, 13, 1], [12, 13, 1], [13, 14, 2]]
+        },
+        {
+          id: "kainic-acid",
+          name: "Kainic acid",
+          formula: "C10H15NO4",
+          fact: "Kainic acid comes from some seaweeds. It strongly excites nerve cells.",
+          rows: 5,
+          cols: 4,
+          atoms: [["C", 0, 0, 3], ["C", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 3, 2], ["O", 1, 0, 1], ["C", 1, 1, 2], ["N", 1, 3, 1], ["C", 2, 0, 0], ["C", 2, 1, 2], ["C", 2, 2, 1], ["C", 2, 3, 1], ["O", 3, 0, 0], ["O", 3, 1, 1], ["C", 3, 3, 0], ["O", 4, 3, 0]],
+          solution: [[0, 1, 1], [1, 2, 1], [1, 5, 2], [2, 3, 1], [2, 9, 1], [3, 6, 1], [4, 7, 1], [6, 10, 1], [7, 8, 1], [7, 11, 2], [8, 9, 1], [9, 10, 1], [10, 13, 1], [12, 13, 1], [13, 14, 2]]
+        },
+        {
+          id: "civetone",
+          name: "Civetone",
+          formula: "C17H30O",
+          fact: "Civetone is the main smell of civet oil, from the African civet. Its musky smell becomes pleasant when it is much diluted.",
+          rows: 6,
+          cols: 4,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 0], ["O", 0, 2, 0], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 3, 2], ["C", 2, 0, 2], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 3, 0, 2], ["C", 3, 2, 2], ["C", 3, 3, 2], ["C", 4, 0, 2], ["C", 4, 1, 2], ["C", 4, 2, 1], ["C", 5, 0, 2], ["C", 5, 1, 2], ["C", 5, 2, 1]],
+          solution: [[0, 1, 1], [0, 3, 1], [1, 2, 2], [1, 4, 1], [3, 6, 1], [4, 5, 1], [5, 11, 1], [6, 9, 1], [7, 8, 1], [7, 13, 1], [8, 10, 1], [9, 12, 1], [10, 11, 1], [12, 15, 1], [13, 14, 1], [14, 17, 2], [15, 16, 1], [16, 17, 1]]
+        },
+        {
+          id: "abscisic-acid",
+          name: "Abscisic acid",
+          formula: "C15H20O4",
+          fact: "A plant hormone: in a drought it closes the pores of the leaves to save water, and it keeps seeds from sprouting too early.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 0, 1], ["C", 0, 1, 0], ["C", 0, 4, 1], ["C", 1, 1, 3], ["C", 1, 2, 3], ["O", 1, 3, 1], ["C", 2, 1, 3], ["C", 2, 2, 0], ["C", 2, 3, 0], ["C", 2, 4, 1], ["C", 3, 0, 0], ["O", 3, 1, 0], ["C", 3, 3, 0], ["C", 3, 4, 3], ["O", 4, 0, 1], ["C", 4, 3, 1], ["C", 5, 2, 2], ["C", 5, 3, 0], ["O", 5, 4, 0]],
+          solution: [[0, 1, 2], [0, 10, 1], [1, 2, 1], [1, 3, 1], [2, 9, 2], [4, 7, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 16, 1], [8, 9, 1], [8, 12, 1], [10, 11, 2], [10, 14, 1], [12, 13, 1], [12, 15, 2], [15, 17, 1], [16, 17, 1], [17, 18, 2]]
+        },
+        {
+          id: "bombykol",
+          name: "Bombykol",
+          formula: "C16H30O",
+          fact: "A female silkworm moth releases bombykol to attract males. In 1959 it became the first pheromone whose structure was found.",
+          rows: 4,
+          cols: 5,
+          atoms: [["O", 0, 0, 1], ["C", 0, 1, 2], ["C", 0, 2, 2], ["C", 0, 3, 2], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 3, 2], ["C", 1, 4, 2], ["C", 2, 0, 3], ["C", 2, 1, 1], ["C", 2, 2, 1], ["C", 2, 4, 2], ["C", 3, 0, 2], ["C", 3, 1, 2], ["C", 3, 2, 1], ["C", 3, 3, 1], ["C", 3, 4, 2]],
+          solution: [[0, 4, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [3, 6, 1], [4, 5, 1], [6, 7, 1], [7, 11, 1], [8, 12, 1], [9, 10, 2], [9, 13, 1], [10, 14, 1], [11, 16, 1], [12, 13, 1], [14, 15, 2], [15, 16, 1]]
+        },
+        {
+          id: "retinol",
+          name: "Retinol",
+          formula: "C20H30O",
+          fact: "Retinol is vitamin A. Your eyes turn it into retinal, which changes shape when light hits it: the first step of seeing.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 1], ["C", 0, 3, 0], ["C", 0, 4, 1], ["C", 1, 0, 0], ["C", 1, 1, 1], ["C", 1, 3, 3], ["C", 1, 4, 2], ["C", 2, 1, 1], ["C", 2, 2, 3], ["C", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2], ["O", 3, 4, 1], ["C", 4, 0, 3], ["C", 4, 2, 3], ["C", 5, 0, 3], ["C", 5, 1, 0], ["C", 5, 2, 2], ["C", 5, 3, 2]],
+          solution: [[0, 1, 1], [0, 5, 2], [1, 2, 2], [2, 3, 1], [3, 4, 2], [3, 7, 1], [4, 8, 1], [5, 6, 1], [5, 15, 1], [6, 9, 2], [8, 14, 1], [9, 11, 1], [10, 12, 1], [11, 12, 1], [11, 18, 2], [12, 13, 1], [12, 16, 1], [13, 20, 1], [17, 18, 1], [18, 19, 1], [19, 20, 1]]
+        },
+        {
+          id: "domoic-acid",
+          name: "Domoic acid",
+          formula: "C15H21NO6",
+          fact: "Made by algae, it builds up in shellfish. In 1987 mussels with it poisoned over a hundred people in Canada, and some never got their memory back.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 2, 0], ["C", 0, 3, 0], ["O", 0, 4, 1], ["C", 1, 0, 2], ["N", 1, 1, 1], ["C", 1, 3, 1], ["C", 2, 0, 1], ["C", 2, 3, 1], ["C", 2, 4, 2], ["C", 3, 0, 0], ["C", 3, 1, 3], ["O", 3, 2, 0], ["C", 4, 0, 1], ["O", 4, 1, 1], ["C", 4, 2, 0], ["O", 4, 3, 1], ["C", 4, 4, 0], ["C", 5, 0, 1], ["C", 5, 1, 1], ["C", 5, 2, 1], ["C", 5, 3, 3], ["O", 5, 4, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 5, 1], [3, 4, 1], [3, 6, 1], [4, 5, 1], [5, 7, 1], [6, 7, 1], [6, 9, 1], [7, 8, 1], [8, 16, 1], [9, 10, 1], [9, 12, 2], [11, 14, 2], [12, 17, 1], [13, 14, 1], [14, 19, 1], [15, 16, 1], [16, 21, 2], [17, 18, 2], [18, 19, 1], [19, 20, 1]]
+        },
+        {
+          id: "mugineic-acid",
+          name: "Mugineic acid",
+          formula: "C12H20N2O8",
+          fact: "Barley sends it out from its roots to grab iron in the soil, and takes it back in with the iron held inside.",
+          rows: 6,
+          cols: 5,
+          atoms: [["O", 0, 0, 0], ["C", 0, 1, 0], ["C", 0, 3, 1], ["C", 0, 4, 2], ["O", 1, 0, 1], ["O", 1, 1, 1], ["O", 1, 3, 1], ["C", 1, 4, 2], ["C", 2, 0, 0], ["O", 2, 1, 0], ["O", 2, 3, 1], ["N", 2, 4, 1], ["C", 3, 1, 2], ["C", 3, 3, 1], ["C", 3, 4, 1], ["C", 4, 0, 1], ["N", 4, 1, 0], ["O", 4, 3, 1], ["C", 4, 4, 0], ["C", 5, 0, 2], ["C", 5, 1, 2], ["O", 5, 4, 0]],
+          solution: [[0, 1, 2], [1, 2, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [3, 7, 1], [4, 8, 1], [7, 11, 1], [8, 9, 2], [8, 15, 1], [10, 13, 1], [11, 14, 1], [12, 13, 1], [12, 16, 1], [13, 14, 1], [14, 18, 1], [15, 16, 1], [15, 19, 1], [16, 20, 1], [17, 18, 1], [18, 21, 2], [19, 20, 1]]
+        },
+        {
+          id: "prostaglandin-e2",
+          name: "Prostaglandin E2",
+          formula: "C20H32O5",
+          fact: "A signal your body makes at an injury, where it brings pain and swelling, and in an infection, where it raises a fever; aspirin and ibuprofen block the enzyme that starts making it.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 2, 1], ["C", 0, 3, 1], ["O", 0, 4, 1], ["C", 1, 0, 2], ["C", 1, 1, 2], ["C", 1, 2, 1], ["C", 1, 3, 1], ["C", 1, 4, 1], ["C", 2, 0, 2], ["C", 2, 1, 2], ["O", 2, 2, 1], ["C", 2, 4, 2], ["O", 3, 0, 0], ["C", 3, 1, 3], ["C", 3, 2, 2], ["C", 3, 3, 1], ["C", 3, 4, 0], ["C", 4, 0, 0], ["O", 4, 1, 1], ["C", 4, 2, 2], ["C", 4, 3, 1], ["O", 4, 4, 0], ["C", 5, 0, 2], ["C", 5, 2, 2], ["C", 5, 3, 1]],
+          solution: [[0, 1, 2], [0, 5, 1], [1, 6, 1], [2, 7, 1], [3, 4, 1], [3, 8, 1], [4, 5, 1], [5, 10, 1], [6, 7, 1], [6, 15, 1], [7, 11, 1], [8, 9, 1], [9, 13, 1], [11, 16, 1], [12, 17, 2], [14, 15, 1], [14, 19, 1], [15, 16, 1], [16, 21, 2], [17, 18, 1], [17, 22, 1], [19, 20, 1], [20, 24, 2], [22, 23, 1], [23, 24, 1]]
+        },
+        {
+          id: "anandamide",
+          name: "Anandamide",
+          formula: "C22H37NO2",
+          fact: "Anandamide is named after the Sanskrit word for joy. It acts on the same receptors in the body as cannabis does.",
+          rows: 6,
+          cols: 5,
+          atoms: [["C", 0, 0, 2], ["C", 0, 1, 2], ["C", 0, 2, 2], ["C", 0, 3, 2], ["C", 1, 0, 2], ["C", 1, 2, 2], ["C", 1, 3, 2], ["C", 1, 4, 1], ["C", 2, 0, 1], ["C", 2, 2, 3], ["O", 2, 3, 1], ["C", 3, 0, 1], ["C", 3, 1, 0], ["O", 3, 2, 0], ["C", 3, 3, 2], ["C", 3, 4, 1], ["C", 4, 0, 2], ["N", 4, 1, 1], ["C", 4, 3, 2], ["C", 4, 4, 2], ["C", 5, 0, 1], ["C", 5, 1, 1], ["C", 5, 2, 2], ["C", 5, 3, 1], ["C", 5, 4, 1]],
+          solution: [[0, 1, 1], [0, 4, 1], [1, 12, 1], [2, 3, 1], [2, 5, 1], [3, 6, 1], [4, 8, 1], [5, 9, 1], [6, 7, 1], [7, 15, 2], [8, 11, 2], [10, 14, 1], [11, 16, 1], [12, 13, 2], [12, 17, 1], [14, 18, 1], [15, 19, 1], [16, 20, 1], [17, 18, 1], [19, 24, 1], [20, 21, 2], [21, 22, 1], [22, 23, 1], [23, 24, 2]]
+        }
+      ]
     }
   ];
+  var PUZZLES = COLLECTIONS.flatMap((c) => c.puzzles);
 
   // src/puzzle/elements.ts
   var ELEMENTS = {
@@ -685,7 +1384,12 @@ p { margin: 0; }
   }
 
   // src/app.ts
-  function startApp({ puzzles, createGame: createGame2, store, createUi: createUi2 }) {
+  function startApp({ collections, createGame: createGame2, store, createUi: createUi2 }) {
+    const puzzles = collections.flatMap((c) => c.puzzles);
+    const infos = collections.map((c) => {
+      const scores = c.puzzles.map(difficulty);
+      return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
+    });
     let progress = store.load();
     let index = Math.max(0, puzzles.findIndex((p) => p.id === progress.current));
     let game;
@@ -732,6 +1436,7 @@ p { margin: 0; }
         progress = store.update((p) => markSolved(p, puzzle.id));
       ui.render({
         puzzles,
+        collections: infos,
         index,
         progress,
         status,
@@ -989,6 +1694,7 @@ p { margin: 0; }
       <span id="badge" class="badge"></span>
     </nav>
     <p id="difficulty" class="legend"></p>
+    <p id="new" class="legend" hidden></p>
     <div class="mystery">
       <div class="eyebrow">Mystery molecule</div>
       <h1 id="title"></h1>
@@ -1007,7 +1713,7 @@ p { margin: 0; }
     key.append(...elements.map((e) => keyFigure(doc, e)));
     panel.querySelectorAll(".rules li")[RULES.findIndex((r) => r.startsWith("Each atom needs"))].append(key);
   }
-  function renderPanel(panel, { puzzles, index, progress, status, difficulty: difficulty2, elements = [] }) {
+  function renderPanel(panel, { puzzles, collections, index, progress, status, difficulty: difficulty2, elements = [] }) {
     if (!panel.querySelector("nav")) build(panel, elements);
     const $ = (id) => find(panel, `#${id}`);
     const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
@@ -1017,7 +1723,9 @@ p { margin: 0; }
       button.dataset.open = String(i);
     };
     $("counter").textContent = `Puzzle ${index + 1} of ${puzzles.length}`;
-    $("difficulty").textContent = `Difficulty ${difficulty2}`;
+    $("difficulty").textContent = `${collectionOf(collections, index)} \xB7 Difficulty ${difficulty2}`;
+    $("new").textContent = puzzle.teaches ? `New: ${puzzle.teaches}` : "";
+    $("new").hidden = !puzzle.teaches;
     opens("prev", index - 1, index > 0);
     opens("next", index + 1, !last);
     const state = progress.puzzles[puzzle.id];
@@ -1031,6 +1739,14 @@ p { margin: 0; }
     opens("nextPuzzle", index + 1, !last);
     $("nextPuzzle").hidden = !solved || last;
   }
+  function collectionOf(collections, index) {
+    let first = 0;
+    for (const c of collections) {
+      if (index < first + c.size) return c.name;
+      first += c.size;
+    }
+    throw new Error(`no Collection holds Puzzle ${index + 1}`);
+  }
   function formulaNodes(doc, formula) {
     return formula.split(/(\d+)/).filter(Boolean).map((part) => {
       if (!/^\d+$/.test(part)) return doc.createTextNode(part);
@@ -1041,20 +1757,33 @@ p { margin: 0; }
   }
 
   // src/ui/puzzle-list.ts
-  function renderPuzzleList(list, puzzles, progress, current, onPick) {
-    const doc = list.ownerDocument;
-    list.replaceChildren(...puzzles.map((p, i) => {
-      const solved = progress.puzzles[p.id] === "solved";
-      const li = doc.createElement("li");
-      const button = doc.createElement("button");
-      button.type = "button";
-      button.textContent = `${i + 1}${solved ? " \u2713" : ""}`;
-      button.setAttribute("aria-label", `Puzzle ${i + 1}${solved ? `: ${p.name}, solved` : ""}`);
-      if (solved) button.title = p.name;
-      if (i === current) button.setAttribute("aria-current", "true");
-      button.addEventListener("click", () => onPick(i));
-      li.append(button);
-      return li;
+  var heading = (c) => `${c.name} (difficulty ${c.easiest === c.hardest ? c.easiest : `${c.easiest}\u2013${c.hardest}`})`;
+  function renderPuzzleList(group, puzzles, collections, progress, current, onPick) {
+    const doc = group.ownerDocument;
+    let first = 0;
+    group.replaceChildren(...collections.flatMap((c, k) => {
+      const h3 = doc.createElement("h3");
+      h3.className = "collection";
+      h3.id = `collection-${k + 1}`;
+      h3.textContent = heading(c);
+      const list = doc.createElement("ol");
+      list.className = "puzzle-list";
+      list.setAttribute("aria-labelledby", h3.id);
+      list.append(...puzzles.slice(first, first + c.size).map((p, j) => {
+        const i = first + j, solved = progress.puzzles[p.id] === "solved";
+        const li = doc.createElement("li");
+        const button = doc.createElement("button");
+        button.type = "button";
+        button.textContent = `${i + 1}${solved ? " \u2713" : ""}`;
+        button.setAttribute("aria-label", `Puzzle ${i + 1}${solved ? `: ${p.name}, solved` : ""}`);
+        if (solved) button.title = p.name;
+        if (i === current) button.setAttribute("aria-current", "true");
+        button.addEventListener("click", () => onPick(i));
+        li.append(button);
+        return li;
+      }));
+      first += c.size;
+      return [h3, list];
     }));
   }
 
@@ -1192,7 +1921,7 @@ p { margin: 0; }
       $("btnReset").disabled = !view.hasBonds && !view.canUndo;
       const solved = puzzles.filter((p) => progress.puzzles[p.id] === "solved").length;
       $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
-      renderPuzzleList($("puzzles"), puzzles, progress, index, handlers.onOpen);
+      renderPuzzleList($("puzzles"), puzzles, view.collections, progress, index, handlers.onOpen);
     }
     function say(result) {
       const text = reasonText(result);
@@ -1213,7 +1942,7 @@ p { margin: 0; }
     storage = window.localStorage;
   } catch {
   }
-  startApp({ puzzles: PUZZLES, createGame, store: createGlobalProgressStore(storage), createUi: (handlers) => createUi(document, handlers, { elements: KEY2 }) });
+  startApp({ collections: COLLECTIONS, createGame, store: createGlobalProgressStore(storage), createUi: (handlers) => createUi(document, handlers, { elements: KEY2 }) });
 })();
 </script>
 </body>
