@@ -602,8 +602,8 @@ Kitchen and fruit is the second Collection and In the lab the third ([Puzzle.11]
 
 - **Why:**
   - The user asked for it.
-  - With 15 Puzzles each, the hardest Puzzle of Kitchen and fruit has a difficulty of 32 and that of In the lab 52. So the step up after the tutorial is smaller.
+  - With 15 Puzzles each, the hardest Puzzle of Kitchen and fruit has a difficulty of 32 and that of In the lab 52. So the second Collection doesn't climb as high so soon after the tutorial.
 - **Cost:**
-  - The Puzzles of both Collections get new numbers.
+  - The Puzzles of both Collections get new numbers. Acetonitrile would otherwise keep Puzzle 12, which many examples and tests use. It becomes Puzzle 27.
   - [0039](#0039) put In the lab second as its Puzzles were as small as the tutorial's. Its easiest ones now come after all of Kitchen and fruit.
 - **Alternatives:** keep the order of [0039](#0039). Fewer numbers would move, but nearly all of them move anyway with the new Puzzles.

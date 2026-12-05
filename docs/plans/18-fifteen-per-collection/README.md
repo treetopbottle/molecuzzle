@@ -21,7 +21,7 @@ Left out:
 
 - Everyday molecules. It has 11 Puzzles, each for one thing it teaches. More of them would need new things to teach ([decision 0039](../../decisions.md#0039)).
 - Changes to the rules, the tools or the page. No other Collection moves.
-- A decision on the choice of Puzzles. They are chosen as [decisions 0021](../../decisions.md#0021), [0038](../../decisions.md#0038), [0039](../../decisions.md#0039) and [0040](../../decisions.md#0040) say.
+- A decision on the choice of Puzzles. They are chosen as these decisions say: [0021](../../decisions.md#0021), [0033](../../decisions.md#0033), [0038](../../decisions.md#0038), [0039](../../decisions.md#0039) and [0040](../../decisions.md#0040).
 
 ## Design
 
@@ -38,12 +38,25 @@ Left out:
 Some names are shorter than PubChem's, so that they fit a phone:
 
 - Tromethamine is the buffer Tris.
-- Diazabicycloundecene is DBU.
-- Dicyclohexylcarbodiimide is DCC.
+- Diazabicycloundecene is 1,8-Diazabicyclo[5.4.0]undec-7-ene, known as DBU.
+- Dicyclohexylcarbodiimide is N,N'-Dicyclohexylcarbodiimide, known as DCC.
 - Ribose, Deoxyribose, Fructose and Glucuronic acid leave out the letters that name their form. The SMILES says which form it is.
 - 9-Oxodecenoic acid is the (2E)-9-oxodec-2-enoic acid of the queen bee.
 
-Molecules such as Artemisinin, Testosterone and Cytidine have no layout, so they can't be Puzzles.
+For Molecules such as Artemisinin, Testosterone and Cytidine, none of the seeds 1 to 3 found a layout.
+
+Three of the new Puzzles were Puzzles before and were taken out. They come back on purpose ([decision 0032](../../decisions.md#0032)):
+
+- Ethyl acetate and Alanine each had one loop, closed on a CH₃. Puzzles no longer need loops ([decision 0033](../../decisions.md#0033)). Their new layouts each leave a Slot empty.
+- Cysteine had Serine's layout with S for O. Its new layout is not a look-alike of Serine or of another Puzzle.
+
+Some Molecules could go in two Collections. These are the choices:
+
+- Gamma-Aminobutyric acid is an amino acid. It is in Nature's signals, as nerve cells use it as a signal.
+- Quinic acid is in coffee, so it is in Kitchen and fruit.
+- Lactose is the sugar of milk. It is in Sugars.
+- EDTA is also a food additive and a medicine. It is in In the lab.
+- Thymine and Thymidine are parts of DNA, so they are in Building blocks of life.
 
 ### The new Puzzles
 
@@ -226,18 +239,42 @@ The new order, with Kitchen and fruit before In the lab. A new Puzzle goes where
 
 Anandamide becomes the last Puzzle. Global Progress stores Puzzles by id, so every Player keeps their solved Puzzles and their Bonds.
 
-Lactose has the formula of Sucrose. It is chosen anyway, as it is the sugar of milk and its layout isn't a look-alike.
+Lactose has the formula of Sucrose, and Fructose has the formula of Glucose. Both are chosen anyway. They are well-known sugars and their layouts aren't look-alikes.
 
 ### Code
 
-Only `src/puzzle/puzzles.ts` changes in the game. It gets the new entries, and Kitchen and fruit moves before In the lab. No interface changes.
+`src/puzzle/puzzles.ts` gets the new entries, and Kitchen and fruit moves before In the lab. No interface changes.
+
+If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways on a phone, `src/ui/style.css` lets the name wrap inside the word. The names and ids stay as in the table above.
 
 ## Steps
 
 1. **Facts.** No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
-2. **The Puzzles added.** Puzzle.01, Puzzle.11, List.02, List.03, Panel.01, Panel.06, Solution.04.
-   - (a) Spec and tests. The tables of Puzzle.11, Kitchen and fruit first of the two, and the count in Puzzle.01. List.03's example has the headings in the new order. Every example named in Scope takes the new numbers. For example, Acetonitrile becomes Puzzle 27, Serine becomes 44 and the last Puzzle becomes 101, Anandamide. Tests: `puzzles.test.ts` has the new order with the difficulties. Every unit and end-to-end test that uses a Puzzle by its number, its index or the count changes. Search the tests for `PUZZLES[`, `openPuzzle(page, `, "Puzzle " with a number and "of 45".
-   - (b) Implementation: the entries from `chosen-report.md` go into `puzzles.ts`, each with its fact, and Kitchen and fruit moves before In the lab. Run `candidates-script.test.ts`. Where a new Puzzle changes what the script says, fix the test or its Molecule. Check that the tests that run over every Puzzle stay within their timeouts. Remake the screenshots that change and look at each. On the phone, check that the long names fit and the page doesn't scroll sideways.
+2. **The Puzzles added.** Puzzle.01, Puzzle.11, Generate.06, Generate.07, Generate.08, List.02, List.03, Panel.01, Panel.06, Solution.04, Layout.01.
+   - (a) Spec and tests. The tables of Puzzle.11, Kitchen and fruit first of the two, and the count in Puzzle.01. List.03's example has the headings in the new order. Every example named in Scope takes the new numbers. For example, Acetonitrile becomes Puzzle 27, Serine becomes 44 and the last Puzzle becomes 101, Anandamide. Tests:
+     - `puzzles.test.ts` has the new order with the difficulties.
+     - `candidates-script.test.ts` and the Generate.08 example take the new numbers. Kojic acid, with a difficulty of 16, then goes after Puzzle 58, Ethosuximide, in Medicine cabinet. The After of Malic acid is 17. 1,4-Benzoquinone is "already Puzzle 87" and Glycine "already Puzzle 42".
+     - `phone.spec.ts` (Layout.01): on a phone, solve Dicyclohexylcarbodiimide and open its solution. The page doesn't scroll sideways.
+     - Every unit and end-to-end test that uses a Puzzle by its number, its index, the count or a Collection's size or range changes. Search the tests for `PUZZLES[`, `openPuzzle(page, `, `toHaveLength(45)`, `toBe(39)`, "Puzzle " with a number, "of 45", "the 45" and "Fluorouracil". Check the comments in `phone.spec.ts` that call a Puzzle the widest or the one with the most Atoms.
+   - (b) Implementation: the entries from `chosen-report.md` go into `puzzles.ts`, each with its fact, and Kitchen and fruit moves before In the lab. Run `candidates-script.test.ts`. Where a new layout changes a result there, fix the test or its Molecule. Check that the tests that run over every Puzzle stay within their timeouts. Remake the screenshots that change and look at each.
 
    This step stays whole. Adding one Collection at a time would renumber the same examples again and again.
-3. **Finish.** No rule ids. Set `Status: Done (<date>)` in the plan and the table.
+3. **Finish.** No rule ids. Follow [Finish a plan](../../workflow/finish-a-plan.md): move leftovers to the backlog, check the decisions and have them reviewed. [Decision 0039](../../decisions.md#0039) says that In the lab holds three small Puzzles, so look at that cost. Then set `Status: Done (<date>)` in the plan and the table.
+
+## Outcome of the review of the plan
+
+[Review](review-plan.md).
+
+1. Fixed. The Design says which three come back, and why.
+2. Fixed. Step 2 names Generate.06 to Generate.08.
+3. Fixed. Step 2 (a) names these changes.
+4. Fixed. Step 2 (a) has a phone test, and Code says what happens if a name doesn't fit.
+5. Fixed. Decision 0042 says what 32 against 52 shows.
+6. Fixed. Decision 0042 names this cost.
+7. Fixed.
+8. Fixed.
+9. Fixed.
+10. Fixed.
+11. Fixed. Step 2 (a) has the search terms.
+12. Fixed. Step 3 follows Finish a plan.
+13. Fixed.
