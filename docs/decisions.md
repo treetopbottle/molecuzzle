@@ -36,6 +36,7 @@ What the Player does and what the rules are.
 - [0039: Puzzles are in Collections, and the first one is a tutorial](#0039)
 - [0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches](#0041)
 - [0042: Kitchen and fruit comes before In the lab](#0042)
+- [0043: Each Collection after the first has 15 Puzzles](#0043)
 
 ### Technical
 
@@ -252,7 +253,7 @@ New Puzzles are added after the last one, easiest first among themselves, instea
 <a id="0019"></a>
 ## 0019: Grids of at most 6 rows by 5 columns
 
-Accepted (2026-11-21). Its reasons are partly from before [0023](#0023) and [0024](#0024): with the hydrogens on their Atoms, Grids are smaller, and Puzzles grow harder by their loops, not by empty Slots. Valine, its example, is removed; Citric acid's 6 by 3 and Glucose's 3 by 5 now come nearest the limit, and the hex grid of its cost is in the backlog. The limit and the sizes on the screen still hold. Since [0026](#0026) Molecules of up to 25 Atoms have layouts on 6 by 5, and nine Puzzles use all of it, such as N-Acetylneuraminic acid and Prostaglandin E2; what still waits for the hex grid is the Molecules with no layout there.
+Accepted (2026-11-21). Its reasons are partly from before [0023](#0023) and [0024](#0024): with the hydrogens on their Atoms, Grids are smaller, and Puzzles grow harder by their loops, not by empty Slots. Valine, its example, is removed; Citric acid's 6 by 3 and Glucose's 3 by 5 now come nearest the limit, and the hex grid of its cost is in the backlog. The limit and the sizes on the screen still hold. Since [0026](#0026) Molecules of up to 25 Atoms have layouts on 6 by 5, and at plan 09 nine Puzzles used all of it, such as N-Acetylneuraminic acid and Prostaglandin E2; what still waits for the hex grid is the Molecules with no layout there.
 
 No Puzzle's Grid is wider than 5 columns or taller than 6 rows, and the generator looks for no larger ones unless it is told to.
 
@@ -521,7 +522,7 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
 <a id="0039"></a>
 ## 0039: Puzzles are in Collections, and the first one is a tutorial
 
-Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third. Since [plan 18](plans/18-fifteen-per-collection/README.md) there are 101 Puzzles, and every Collection after the first has 15. So In the lab no longer holds only three small Puzzles, but Morpholine's fact still fits it poorly.
+Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third. Since [plan 18](plans/18-fifteen-per-collection/README.md) there are 101 Puzzles, and every Collection after the first has 15. So In the lab no longer holds only three small Puzzles, but Morpholine's fact still fits it poorly. Two things it says about the order of the Collections are no longer true. Medicine cabinet's hardest Puzzle is now harder than that of Building blocks of life. And the order now happens to follow each Collection's hardest Puzzle ([0042](#0042)).
 
 The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
 
@@ -606,4 +607,26 @@ Kitchen and fruit is the second Collection and In the lab the third ([Puzzle.11]
 - **Cost:**
   - The Puzzles of both Collections get new numbers. Acetonitrile would otherwise keep Puzzle 12, which many examples and tests use. It becomes Puzzle 27.
   - [0039](#0039) put In the lab second as its Puzzles were as small as the tutorial's. Its easiest ones now come after all of Kitchen and fruit.
-- **Alternatives:** keep the order of [0039](#0039). Fewer numbers would move, but nearly all of them move anyway with the new Puzzles.
+- **Alternatives:**
+  - Keep the order of [0039](#0039). Fewer numbers would move, but nearly all of them move anyway with the new Puzzles.
+  - Order the Collections by their hardest Puzzle. Today that gives the same order, as In the lab and Building blocks of life tie at 52. But one new Puzzle could swap two Collections, and then the numbers of both would change. So the order stays chosen by hand.
+
+<a id="0043"></a>
+## 0043: Each Collection after the first has 15 Puzzles
+
+Accepted (2026-12-05)
+
+[Plan 18](plans/18-fifteen-per-collection/README.md) gave each Collection after the first 15 Puzzles. Everyday molecules kept its 11.
+
+- **Why:**
+  - The user asked for at least 10 Puzzles in each Collection. They said that 15 is fine and that 20 is the most.
+  - Equal sizes make no Collection look unfinished.
+  - 15 in six Collections and the tutorial make 101, close to the about 100 of [0039](#0039).
+  - Everyday molecules is a tutorial, where each Puzzle teaches one thing. More Puzzles there would need new things to teach.
+- **Cost:**
+  - Some Collections had more good candidates than places, so some Molecules were left out.
+  - No test checks the size of a Collection. A later batch has to look here.
+- **Alternatives:**
+  - 10 in each Collection. Less work and fewer facts to check, but only 76 Puzzles.
+  - 20 in each Collection. More to play, but 131 Puzzles, and not every theme has that many good Molecules at hand.
+  - Sizes that follow the candidates. The best Molecules would all get in, but some Collections would be twice as long as others.
