@@ -45,9 +45,9 @@ const button = (name: string) => {
 const key = (init: KeyboardEventInit) => document.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init }));
 
 test("Input.01, Input.02 the Board, the buttons and Ctrl+Z call their handlers", () => {
-  const { ui, game } = show(1); // Acetic acid
+  const { ui, game } = show(4); // Acetic acid
   game.change(0, 1);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   one(document, ".edge").dispatchEvent(new MouseEvent("click", { bubbles: true }));
   expect(handlers.onChange).toHaveBeenCalledWith(0, 1);
   button("Undo").click();
@@ -60,27 +60,27 @@ test("Input.01, Input.02 the Board, the buttons and Ctrl+Z call their handlers",
 });
 
 test("Input.03 Undo is disabled with nothing to undo, Reset with no Bonds and nothing to undo", () => {
-  const { ui, game } = show(1);
+  const { ui, game } = show(4);
   expect(button("Undo").disabled).toBe(true);
   expect(button("Reset").disabled).toBe(true);
   expect(button("Show solution").disabled).toBe(false);
   game.change(0, 1);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   expect(button("Undo").disabled).toBe(false);
   expect(button("Reset").disabled).toBe(false);
 });
 
 test("Input.03 Reset is enabled with no Bonds but something to undo", () => {
-  const { ui, game } = show(1);
+  const { ui, game } = show(4);
   game.change(0, 1);
   game.change(0, -1);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   expect(button("Reset").disabled).toBe(false);
 });
 
 test("Input.03 Show solution calls onShowSolution at once, and asks nothing", () => {
   const confirm = vi.fn(() => false);
-  show(8, { confirm });
+  show(18, { confirm });
   button("Show solution").click();
   expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
   expect(confirm).not.toHaveBeenCalled();
@@ -91,10 +91,10 @@ test("Input.05 with no confirm of its own, createUi asks with the page's window"
   vi.stubGlobal("confirm", confirm); // happy-dom's window has none
   try {
     const ui = createUi(document, handlers);
-    const game = createGame(PUZZLES[1]);
+    const game = createGame(PUZZLES[4]);
     ui.open(game);
     game.change(0, 1);
-    ui.render(view(1, game));
+    ui.render(view(4, game));
     button("Reset").click();
     expect(confirm.mock.calls).toEqual([["Reset this puzzle? Its bonds and undo history are removed."]]);
     expect(handlers.onReset).toHaveBeenCalledTimes(1);
@@ -105,9 +105,9 @@ test("Input.05 with no confirm of its own, createUi asks with the page's window"
 
 test("Input.05 Reset asks first, and only after OK calls onReset", () => {
   const answers = [false, true], confirm = vi.fn(() => answers.shift() ?? false);
-  const { ui, game } = show(1, { confirm });
+  const { ui, game } = show(4, { confirm });
   game.change(0, 1);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   button("Reset").click();
   expect(handlers.onReset).not.toHaveBeenCalled();
   button("Reset").click();
@@ -139,16 +139,16 @@ test("Messages.02 say words why a Bond isn't made, and says nothing without a re
 
 test("Panel.05 createUi gives the Elements it was made with to the key", () => {
   const ui = createUi(document, handlers, { confirm: () => true, elements: [{ symbol: "C", valence: 4 }, { symbol: "O", valence: 2 }] });
-  const game = createGame(PUZZLES[1]);
+  const game = createGame(PUZZLES[4]);
   ui.open(game);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   expect([...document.querySelectorAll("#info figure")].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
 });
 
 test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing on which Atoms are right", () => {
-  const { ui, game } = show(1, {}); // Acetic acid, Bond Budget 4
+  const { ui, game } = show(4, {}); // Acetic acid, Bond Budget 4
   const line = () => one(document, "#counts");
-  const render = () => ui.render(view(1, game));
+  const render = () => ui.render(view(4, game));
   const make = (k: number, times: number) => { for (let n = 0; n < times; n++) game.change(k, 1); render(); };
   const bond = (a: number, b: number) => game.slots.findIndex(e => e.a === a && e.b === b); // O 0, CH₃ 1, C 2, OH 3
   expect(line().textContent).toBe("Bonds 0 of 4");
@@ -168,34 +168,34 @@ test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing o
 });
 
 test("Board.05 the line is the same when the Puzzle is solved", () => {
-  const game = createGame(PUZZLES[1]);
+  const game = createGame(PUZZLES[4]);
   const ui = createUi(document, handlers, { confirm: () => true });
   ui.open(game);
   build(game);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   expect(game.status().kind).toBe("solved");
   expect(one(document, "#counts").textContent).toBe("Bonds 4 of 4");
   expect(document.querySelector("#counts .warn")).toBeNull();
 });
 
 test("Panel.01, Panel.03 ‹, › and Next puzzle → open their Puzzle", () => {
-  const { ui, game } = show(1);
+  const { ui, game } = show(4);
   button("Previous puzzle").click();
   button("Next puzzle").click();
   build(game);
-  ui.render(view(1, game));
+  ui.render(view(4, game));
   button("Next puzzle →").click();
-  expect(handlers.onOpen.mock.calls).toEqual([[0], [2], [2]]);
+  expect(handlers.onOpen.mock.calls).toEqual([[3], [5], [5]]);
 });
 
 test("List.01, List.02 a button per Puzzle opens it, and the header shows the score", () => {
-  show(2, { progress: { puzzles: { acetonitrile: "solved" }, current: "glycine" } });
+  show(2, { progress: { puzzles: { ethanol: "solved" }, current: "nitrogen" } });
   const list = one(document, '[aria-label="Puzzles"]');
   expect([...list.querySelectorAll("button")].slice(0, 3).map(b => b.getAttribute("aria-label")))
-    .toEqual(["Puzzle 1: Acetonitrile, solved", "Puzzle 2", "Puzzle 3"]);
-  expect(list.querySelectorAll("button")).toHaveLength(36);
+    .toEqual(["Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3"]);
+  expect(list.querySelectorAll("button")).toHaveLength(45);
   expect(attr(one(list, '[aria-current="true"]'), "aria-label")).toBe("Puzzle 3");
-  expect(one(document, "header").textContent).toContain("Solved 1 of 36");
+  expect(one(document, "header").textContent).toContain("Solved 1 of 45");
   button("Puzzle 13").click();
   expect(handlers.onOpen).toHaveBeenCalledWith(12);
 });
@@ -205,21 +205,21 @@ describe("Solution", () => {
   const focused = () => document.activeElement?.id;
   /** Serine, with a Bond NH₂ 1,1 to CH 2,1, and its solution view open. */
   function solution() {
-    const { ui, game } = show(8);
+    const { ui, game } = show(18);
     game.change(1, 1);
-    ui.render(view(8, game));
+    ui.render(view(18, game));
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    ui.showSolution(createGame(PUZZLES[8], { bonds: PUZZLES[8].solution }));
+    ui.showSolution(createGame(PUZZLES[18], { bonds: PUZZLES[18].solution }));
     return { ui, game, scrollTo };
   }
 
   test("Page.01, Solution.01 the page opens on the play view, and showSolution shows the solution view instead", () => {
-    show(8);
+    show(18);
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     solution();
     expect([shows("play"), shows("solution")]).toEqual([false, true]);
-    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 9");
-    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 9 · Difficulty 12");
+    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 19");
+    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 19 · Difficulty 12");
     expect(attr(one(document, "#solutionBoard"), "aria-label")).toBe("Solution, 4 by 2");
     expect(document.querySelectorAll("#solutionBoard .bond")).toHaveLength(6);
   });
@@ -260,14 +260,14 @@ describe("Solution", () => {
   });
 
   test("Solution.03 a Board that was solved doesn't pulse again after Back", () => {
-    const { ui, game } = show(0); // Acetonitrile
+    const { ui, game } = show(11); // Acetonitrile
     build(game);
-    ui.render(view(0, game));
+    ui.render(view(11, game));
     const board = one(document, "#board");
     expect(board.classList.contains("pulse")).toBe(true);
-    ui.showSolution(createGame(PUZZLES[0], { bonds: PUZZLES[0].solution }));
+    ui.showSolution(createGame(PUZZLES[11], { bonds: PUZZLES[11].solution }));
     button("← Back to my board").click();
-    ui.render(view(0, game));
+    ui.render(view(11, game));
     expect(board.classList.contains("pulse")).toBe(false);
     expect(board.classList.contains("solved")).toBe(true);
   });
@@ -278,18 +278,18 @@ describe("Solution", () => {
     const card = one(document, "#solutionCard button[data-open]");
     expect(card.textContent).toBe("Next puzzle →");
     card.click();
-    expect(handlers.onOpen).toHaveBeenCalledWith(9);
-    const next = createGame(PUZZLES[9]);
+    expect(handlers.onOpen).toHaveBeenCalledWith(19);
+    const next = createGame(PUZZLES[19]);
     ui.open(next);
-    ui.render(view(9, next));
+    ui.render(view(19, next));
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     expect(focused()).toBe("btnSolve");
   });
 
   test("Solution.04 open on the play view leaves focus where it is", () => {
-    const { ui } = show(8);
+    const { ui } = show(18);
     button("Next puzzle").focus();
-    ui.open(createGame(PUZZLES[9]));
+    ui.open(createGame(PUZZLES[19]));
     expect(focused()).toBe("next");
   });
 });

@@ -13,7 +13,7 @@ The formats are language-independent [JSON Schema](https://json-schema.org/)s (d
 - an Atom's hydrogens and halogens leave it room for at least one Bond
 - the Atoms with their hydrogens and halogens are those of the formula
 
-Example: Puzzle 1.
+Example: Puzzle 12, Acetonitrile.
 
 ```json
 {
@@ -44,7 +44,7 @@ Example: Acetonitrile with both Bonds, which is the solution above.
 
 [global-progress.schema.json](schemas/global-progress.schema.json) describes what is stored in the browser ([GlobalProgress.03](storage.md#global-progress)). Every field of Global Progress is optional. An entry in `puzzleProgress` always has both of its fields. `puzzleProgress` has an entry only for a Puzzle that is in progress ([GlobalProgress.05](storage.md#global-progress)) or solved ([GlobalProgress.06](storage.md#global-progress)). If there are no entries, `puzzleProgress` is left out. The Bonds in an entry are of that Puzzle. A Puzzle's id is its `id` in `src/puzzle/puzzles.ts`, e.g. `acetic-acid`.
 
-Example: Puzzles 1 and 2 are solved. Puzzle 3 is open, with C═O made in two clicks.
+Example: Puzzle 12, Acetonitrile, and Puzzle 5, Acetic acid, are solved. Puzzle 18, Glycine, is open, with C═O made in two clicks.
 
 ```json
 {

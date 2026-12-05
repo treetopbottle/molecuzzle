@@ -22,27 +22,27 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
   - the Puzzles list
 - Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#list), [Panel.01](#panel)).
 
-Example (Page.01): Puzzle 1 at the start and Puzzle 3 solved.
+Example (Page.01): Puzzle 1 at the start and Puzzle 18 solved.
 
-![The page with Puzzle 1, Acetonitrile, and no Bonds](screenshots/page-start.png)
+![The page with Puzzle 1, Ethanol, and no Bonds](screenshots/page-start.png)
 
-![The page with Puzzle 3, Glycine, solved](screenshots/page-solved.png)
+![The page with Puzzle 18, Glycine, solved](screenshots/page-solved.png)
 
 Example (Page.02): the open Puzzle and the solved Puzzles are shown again after a reload.
 
 ```
 Given a new browser
-When the Player solves Puzzle 1, opens Puzzle 2 and reloads the page
-Then Puzzle 2 is open, with no Bonds, and the button "Puzzle 1: Acetonitrile, solved" shows
-When the Player opens Puzzle 1
+When the Player solves Puzzle 12, opens Puzzle 13 and reloads the page
+Then Puzzle 13 is open, with no Bonds, and the button "Puzzle 12: Acetonitrile, solved" shows
+When the Player opens Puzzle 12
 Then it is solved, as it was built, and Undo is disabled
   CH₃
   │
   C
   ⦀
   N
-When the Player resets it, opens Puzzle 2 and opens Puzzle 1
-Then it has no Bonds, and "✓ Solved" and "Puzzle 1: Acetonitrile, solved" still show
+When the Player resets it, opens Puzzle 13 and opens Puzzle 12
+Then it has no Bonds, and "✓ Solved" and "Puzzle 12: Acetonitrile, solved" still show
 ```
 
 Example (Page.02): the open Puzzle is unknown.
@@ -50,7 +50,7 @@ Example (Page.02): the open Puzzle is unknown.
 ```
 Given the browser stores {"puzzles":{},"current":"no-such-puzzle"}
 When the Player opens the game
-Then Puzzle 1 is open
+Then Puzzle 1, Ethanol, is open
 ```
 
 ### Layout
@@ -77,22 +77,22 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
   - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
 
-Example (Board.01, Board.02, Board.05): Puzzle 2, Acetic acid, with C═O.
+Example (Board.01, Board.02, Board.05): Puzzle 5, Acetic acid, with C═O.
 
 ![The Board of Acetic acid with a double Bond from C to O](screenshots/board.png)
 
-Example (Board.01, Board.02, Board.05): Puzzle 15, Glucose, with no Bonds.
+Example (Board.01, Board.02, Board.05): Puzzle 34, Glucose, with no Bonds.
 
 ![The Board of Glucose, its C and O Atoms with their hydrogens](screenshots/board-glucose.png)
 
-Example (Board.01, Board.02): Puzzle 14, Halomon, with no Bonds.
+Example (Board.01, Board.02): Puzzle 29, Halomon, with no Bonds.
 
 ![The Board of Halomon, its C Atoms with their hydrogens and their green Cl and dark red Br halogens](screenshots/board-halomon.png)
 
 Example (Board.02, Board.04):
 
 ```
-Given Puzzle 2, Acetic acid, with C═O
+Given Puzzle 5, Acetic acid, with C═O
 Then the Atoms are "Oxygen 1,2", "Carbon 2,1, with 3 hydrogens", "Carbon 2,2" and "Oxygen 3,2, with 1 hydrogen"
 And no Atom has a badge or glows
 And the Slots are "O 1,2 to C 2,2: double bond", "C 2,1 to C 2,2: no bond"
@@ -108,7 +108,7 @@ And the C at 1,2 has an H below it on the left, a dark red Br below it on the ri
 And the Atoms are "Carbon 1,1, with 3 fluorines" and "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine"
 ```
 
-Example (Board.05): Puzzle 2, Acetic acid, with a Bond Budget of 4.
+Example (Board.05): Puzzle 5, Acetic acid, with a Bond Budget of 4.
 
 ```
 Given no Bonds
@@ -132,7 +132,7 @@ Then it is "Bonds 6 of 4", in orange
 Example (Input.01, Input.02):
 
 ```
-Given Puzzle 1, Acetonitrile, with no Bonds
+Given Puzzle 12, Acetonitrile, with no Bonds
 When the Player clicks C 2,1 to N 3,1 three times, then right-clicks it
 Then it is a double Bond
 When the Player tabs to it and presses Delete
@@ -144,7 +144,7 @@ Then it is a double Bond
 Example (Input.05):
 
 ```
-Given Puzzle 2, Acetic acid, with CH₃ 2,1 to C 2,2
+Given Puzzle 5, Acetic acid, with CH₃ 2,1 to C 2,2
 When the Player clicks Reset and cancels
 Then CH₃ 2,1 to C 2,2 is still there, and Undo is enabled
 When the Player clicks Reset and confirms
@@ -170,7 +170,7 @@ Example (Input.03): a Puzzle with Bonds and something to undo.
 Example (Messages.01):
 
 ```
-Given Puzzle 2, Acetic acid, with no Bonds
+Given Puzzle 5, Acetic acid, with no Bonds
 Then the status line is "Click a slot between two atoms to bond them."
 When the Player bonds CH₃ 2,1 to C 2,2
 Then it is "Not every atom has the right number of bonds yet."
@@ -196,21 +196,21 @@ Then the message is "Bonds can't cross."
   - The rule after it is on the counts: "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved."
 - Key (Panel.05): After the rule on valence is a key of the Elements on the Grid: C, N, O and S. Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
 
-Example (Panel.01, Panel.02, Panel.04, Panel.05): Puzzle 2, unsolved.
+Example (Panel.01, Panel.02, Panel.04, Panel.05): Puzzle 5, unsolved.
 
-![The panel of Puzzle 2, a mystery molecule](screenshots/panel-mystery.png)
+![The panel of Puzzle 5, a mystery molecule](screenshots/panel-mystery.png)
 
-Example (Panel.01, Panel.03): Puzzle 3, solved.
+Example (Panel.01, Panel.03): Puzzle 18, solved.
 
-![The panel of Puzzle 3, Glycine, with its formula and fact](screenshots/panel-solved.png)
+![The panel of Puzzle 18, Glycine, with its formula and fact](screenshots/panel-solved.png)
 
 Example (Panel.01):
 
 ```
 Given Puzzle 1 is open
 Then ‹ is disabled, and "Difficulty 2" shows
-When the Player clicks › and then opens Puzzle 36
-Then "Puzzle 36 of 36", "Difficulty 67" and "Unsolved" show, and › is disabled
+When the Player clicks › and then opens Puzzle 45
+Then "Puzzle 45 of 45", "Difficulty 67" and "Unsolved" show, and › is disabled
 ```
 
 ### List
@@ -227,7 +227,7 @@ Example (List.01, List.02):
 ```
 Given Puzzle 1 is solved
 When the Player opens the game
-Then the list has "Puzzle 1: Acetonitrile, solved", "Puzzle 2", "Puzzle 3", and the header "Solved 1 of 36"
+Then the list has "Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3", and the header "Solved 1 of 45"
 When the Player clicks "Puzzle 13"
 Then Puzzle 13 opens
 ```
@@ -248,16 +248,16 @@ Then Puzzle 13 opens
 - Focus (Solution.05): When the solution view opens, the page scrolls to the top and focus goes to "← Back to my board".
 - Reload (Solution.06): The solution view isn't saved. After a reload the page shows the play view ([Page.02](#page)). The solution view has no entry in the browser's history. So the browser's Back leaves the page, as it does on the play view.
 
-Example (Solution.01, Solution.02): the solution view of Puzzle 9, Serine.
+Example (Solution.01, Solution.02): the solution view of Puzzle 19, Serine.
 
 ![The solution view of Serine, the drawing left of the card](screenshots/solution.png)
 
 Example (Solution.01, Solution.03, Solution.05, Input.02):
 
 ```
-Given Puzzle 9, Serine, with a Bond NH₂ 1,1 to CH 2,1
+Given Puzzle 19, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the Player clicks Show solution
-Then the heading is "The solution of Puzzle 9", the card shows "Puzzle 9 · Difficulty 12", "Serine" and C₃H₇NO₃
+Then the heading is "The solution of Puzzle 19", the card shows "Puzzle 19 · Difficulty 12", "Serine" and C₃H₇NO₃
 And focus is on "← Back to my board"
 When the Player presses Ctrl+Z
 Then nothing changes
@@ -268,7 +268,7 @@ Then the Board has only the Bond NH₂ 1,1 to CH 2,1, Undo is enabled, and focus
 Example (Solution.02): Glycine's solution leaves the Slot OH 1,1 to NH₂ 1,2 empty.
 
 ```
-Given Puzzle 3, Glycine
+Given Puzzle 18, Glycine
 When the Player shows the solution
 Then the drawing is "Solution, 3 by 2", with the Bonds "O 1,1 to C 2,1: single bond",
   "N 1,2 to C 2,2: single bond", "C 2,1 to C 2,2: single bond" and "C 2,1 to O 3,1: double bond"
@@ -278,12 +278,12 @@ And it has nothing for O 1,1 to N 1,2, and nothing on it can be reached with Tab
 Example (Solution.04, Solution.06):
 
 ```
-Given Puzzle 1, Acetonitrile, with the solution view open
+Given Puzzle 12, Acetonitrile, with the solution view open
 When the Player reloads the page
-Then Puzzle 1 shows on the play view
+Then Puzzle 12 shows on the play view
 When the Player shows the solution again and clicks "Next puzzle →"
-Then Puzzle 2 shows on the play view
-Given Puzzle 36, Prostaglandin E2
+Then Puzzle 13 shows on the play view
+Given Puzzle 45, Prostaglandin E2
 When the Player shows the solution
 Then there is no "Next puzzle →"
 ```

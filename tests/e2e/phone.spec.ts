@@ -26,7 +26,7 @@ test("Page.01 on a phone, the actions end within the screen", async ({ page }) =
   expect(actions.y + actions.height).toBeLessThanOrEqual(viewport(page).height);
 });
 
-for (const [number, name, board] of [[15, "Glucose's, the widest", "Board, 3 by 5"], [17, "Citric acid's, the tallest", "Board, 6 by 3"], [20, "N-Acetylglucosamine's", "Board, 5 by 5"], [29, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [36, "Prostaglandin E2's, with the most Atoms", "Board, 6 by 5"]] as const)
+for (const [number, name, board] of [[34, "Glucose's, the widest", "Board, 3 by 5"], [17, "Citric acid's, the tallest", "Board, 6 by 3"], [35, "N-Acetylglucosamine's", "Board, 5 by 5"], [37, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [45, "Prostaglandin E2's, with the most Atoms", "Board, 6 by 5"]] as const)
   test(`Layout.01, Puzzle.04 on a phone, the largest Grids fit: ${name}, with no sideways scroll, and the Board, its status line and its counts fit the screen`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);

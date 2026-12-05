@@ -6,14 +6,14 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Messages.01 the status line says what is left to do: Acetic acid", async ({ page }) => {
-  await openPuzzle(page, 2);
+  await openPuzzle(page, 5);
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await clickBond(page, "2,1", "2,2");
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
 });
 
 test("Messages.01 every Atom complete, but in two pieces, in orange: Glycerol with OH─OH apart", async ({ page }) => {
-  await openPuzzle(page, 6);
+  await openPuzzle(page, 33);
   await clickBond(page, "1,1", "1,2");
   await clickBond(page, "1,2", "2,2");
   await clickBond(page, "2,1", "2,2", { times: 2 });
@@ -23,15 +23,15 @@ test("Messages.01 every Atom complete, but in two pieces, in orange: Glycerol wi
 });
 
 test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 building the molecule solves the puzzle and names it", async ({ page }) => {
-  await openPuzzle(page, 3);
-  await build(page, PUZZLES[2]);
+  await openPuzzle(page, 18);
+  await build(page, PUZZLES[17]);
   await expect(status(page)).toHaveText("✓ Solved! It's Glycine.");
   await expect(page.locator("#board")).toHaveClass(/\bsolved\b/);
   await expect(page.getByRole("complementary")).toMatchAriaSnapshot(`
     - complementary:
       - navigation "Puzzle":
         - button "Previous puzzle"
-        - text: Puzzle 3 of 36
+        - text: Puzzle 18 of 45
         - button "Next puzzle"
         - text: ✓ Solved
       - paragraph: Difficulty 7
@@ -46,22 +46,22 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
       - paragraph: Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.
       - button "Next puzzle →"
   `);
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 36");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 45");
   await page.getByRole("button", { name: "Next puzzle →" }).click();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 4 of 36");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 19 of 45");
 });
 
 test("Messages.01 the status line is green when solved", async ({ page }) => {
-  await openPuzzle(page, 1);
+  await openPuzzle(page, 12);
   expect((await colors(status(page))).some(c => isGreen(c) || isOrange(c))).toBe(false);
-  await build(page, PUZZLES[0]);
+  await build(page, PUZZLES[11]);
   await expect(status(page)).toHaveText("✓ Solved! It's Acetonitrile.");
   expect((await colors(status(page))).every(isGreen)).toBe(true);
 });
 
 test("Panel.03 the last puzzle has no Next puzzle button", async ({ page }) => {
-  await openPuzzle(page, 36);
-  await build(page, PUZZLES[35]);
+  await openPuzzle(page, 45);
+  await build(page, PUZZLES[44]);
   await expect(status(page)).toHaveText("✓ Solved! It's Prostaglandin E2.");
   await expect(page.getByRole("button", { name: "Next puzzle →" })).toBeHidden();
 });
@@ -72,23 +72,23 @@ const back = (page: Page) => page.getByRole("button", { name: "← Back to my bo
 test("Input.03, Page.01, List.02 Show solution opens the solution view at once, with no dialog, and never with the play view", async ({ page }) => {
   const dialogs: string[] = [];
   page.on("dialog", dialog => { dialogs.push(dialog.message()); void dialog.dismiss(); });
-  await openPuzzle(page, 7);
+  await openPuzzle(page, 40);
   await expect(page.locator("#play")).toBeVisible();
   await expect(page.locator("#solution")).toBeHidden();
   await showSolution(page);
   await expect(page.locator("#solution")).toBeVisible();
   await expect(page.locator("#play")).toBeHidden();
-  await expect(page.locator("#score")).toHaveText("Solved 0 of 36");
+  await expect(page.locator("#score")).toHaveText("Solved 0 of 45");
   expect(dialogs).toEqual([]);
 });
 
 test("Solution.01, Solution.03, Solution.05, Input.02 Serine: the solution view, Ctrl+Z does nothing there, and Escape goes back", async ({ page }) => {
-  await openPuzzle(page, 9);
+  await openPuzzle(page, 19);
   await clickBond(page, "1,1", "2,1");
   await showSolution(page);
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 9");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 19");
   await expect(page.locator("#solutionCard")).toMatchAriaSnapshot(`
-    - paragraph: Puzzle 9 · Difficulty 12
+    - paragraph: Puzzle 19 · Difficulty 12
     - heading "Serine" [level=3]
     - paragraph:
       - text: C
@@ -97,7 +97,7 @@ test("Solution.01, Solution.03, Solution.05, Input.02 Serine: the solution view,
       - subscript: "7"
       - text: "NO"
       - subscript: "3"
-    - paragraph: ${PUZZLES[8].fact}
+    - paragraph: ${PUZZLES[18].fact}
     - paragraph: Your board is kept as you left it.
     - button "← Back to my board"
     - button "Next puzzle →"
@@ -114,7 +114,7 @@ test("Solution.01, Solution.03, Solution.05, Input.02 Serine: the solution view,
 });
 
 test("Solution.02 Glycine's drawing: its Atoms and Bonds, nothing for the empty Slot OH 1,1 to NH₂ 1,2, and nothing to reach with Tab", async ({ page }) => {
-  await openPuzzle(page, 3);
+  await openPuzzle(page, 18);
   await showSolution(page);
   const drawing = page.getByRole("group", { name: "Solution, 3 by 2" });
   await expect(drawing).toMatchAriaSnapshot(`
@@ -137,48 +137,48 @@ test("Solution.02 Glycine's drawing: its Atoms and Bonds, nothing for the empty 
 });
 
 test("Solution.04, Solution.06 a reload shows the play view, Next puzzle → opens the next Puzzle where it was left, and the last Puzzle has none", async ({ page }) => {
-  await openPuzzle(page, 2);
+  await openPuzzle(page, 13);
   await clickBond(page, "2,1", "2,2");
-  await openPuzzle(page, 1);
+  await openPuzzle(page, 12);
   const entries = await page.evaluate(() => history.length);
   await showSolution(page);
   expect(await page.evaluate(() => history.length)).toBe(entries); // no entry in the browser's history
   await page.reload();
   await expect(page.locator("#play")).toBeVisible();
   await expect(page.locator("#solution")).toBeHidden();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 36");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 12 of 45");
   await showSolution(page);
   await page.getByRole("button", { name: "Next puzzle →" }).click();
   await expect(page.locator("#play")).toBeVisible();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 36");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 13 of 45");
   await expect(bond(page, "2,1", "2,2")).toHaveAccessibleName("C 2,1 to C 2,2: single bond");
   await expect(page.getByRole("button", { name: "Show solution" })).toBeFocused();
-  await openPuzzle(page, 36);
+  await openPuzzle(page, 45);
   await showSolution(page);
   await expect(back(page)).toBeVisible();
   await expect(page.getByRole("button", { name: "Next puzzle →" })).toHaveCount(0);
 });
 
 test("Help.01, Help.02, Solution.03 Serine: after the solution, back on the Board, building it marks it solved", async ({ page }) => {
-  await openPuzzle(page, 9);
+  await openPuzzle(page, 19);
   await clickBond(page, "1,1", "2,1");
   await showSolution(page);
   await back(page).click();
   await expect(status(page)).toHaveText("Not every atom has the right number of bonds yet.");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  await build(page, { ...PUZZLES[8], solution: PUZZLES[8].solution.filter(([a, b]) => !(a === 0 && b === 2)) }); // NH₂─CH is there already
+  await build(page, { ...PUZZLES[18], solution: PUZZLES[18].solution.filter(([a, b]) => !(a === 0 && b === 2)) }); // NH₂─CH is there already
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 36");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 45");
 });
 
 test("Board.03 a solved Puzzle that opens again doesn't pulse, also right after solving another", async ({ page }) => {
-  await openPuzzle(page, 2);
-  await build(page, PUZZLES[1]);
-  await openPuzzle(page, 1);
-  await build(page, PUZZLES[0]);
+  await openPuzzle(page, 5);
+  await build(page, PUZZLES[4]);
+  await openPuzzle(page, 12);
+  await build(page, PUZZLES[11]);
   await expect(page.locator("#board")).toHaveClass(/\bpulse\b/);
-  await openPuzzle(page, 2);
+  await openPuzzle(page, 5);
   await expect(status(page)).toHaveText("✓ Solved! It's Acetic acid.");
   await expect(page.locator("#board")).toHaveClass(/\bsolved\b/);
   await expect(page.locator("#board")).not.toHaveClass(/\bpulse\b/);

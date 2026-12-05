@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 // only in the unit tests, on a made-up Grid (Bond.05, Messages.02).
 
 test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ page }) => {
-  await openPuzzle(page, 1); // Acetonitrile: CH₃ / C / N
+  await openPuzzle(page, 12); // Acetonitrile: CH₃ / C / N
   for (const name of ["single bond", "double bond", "triple bond", "no bond"]) {
     await clickBond(page, "2,1", "3,1");
     await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName(`C 2,1 to N 3,1: ${name}`);
@@ -17,7 +17,7 @@ test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ 
 });
 
 test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Glycine's OH 1,1, bonded to C 2,1 and to N 1,2", async ({ page }) => {
-  await openPuzzle(page, 3);
+  await openPuzzle(page, 18);
   await clickBond(page, "1,1", "2,1");
   await clickBond(page, "1,1", "1,2");
   await expect(page.getByRole("alert")).toHaveText("");
@@ -25,7 +25,7 @@ test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Gly
 });
 
 test("Input.01 right-click makes a Bond one weaker, and an empty Slot a triple Bond", async ({ page }) => {
-  await openPuzzle(page, 1);
+  await openPuzzle(page, 12);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
   await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: double bond");
@@ -34,7 +34,7 @@ test("Input.01 right-click makes a Bond one weaker, and an empty Slot a triple B
 });
 
 test("Input.01, Input.02 Acetonitrile: three clicks, a right-click, Delete and Ctrl+Z", async ({ page }) => {
-  await openPuzzle(page, 1);
+  await openPuzzle(page, 12);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
   await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: double bond");
@@ -48,7 +48,7 @@ test("Input.01, Input.02 Acetonitrile: three clicks, a right-click, Delete and C
 });
 
 test("Input.02 Enter and Space act as a click, Backspace and - as a right-click", async ({ page }) => {
-  await openPuzzle(page, 1);
+  await openPuzzle(page, 12);
   await bond(page, "2,1", "3,1").focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");
@@ -60,7 +60,7 @@ test("Input.02 Enter and Space act as a click, Backspace and - as a right-click"
 
 test("Input.02, Input.03 Undo and Ctrl+Z go back one change", async ({ page }) => {
   const undo = page.getByRole("button", { name: "Undo" });
-  await openPuzzle(page, 2); // Acetic acid
+  await openPuzzle(page, 5); // Acetic acid
   await expect(undo).toBeDisabled();
   await clickBond(page, "2,1", "2,2");
   await clickBond(page, "2,2", "3,2");
@@ -74,7 +74,7 @@ test("Input.02, Input.03 Undo and Ctrl+Z go back one change", async ({ page }) =
 
 test("Input.02, Input.03 Reset removes every Bond and the undo history", async ({ page }) => {
   const reset = page.getByRole("button", { name: "Reset" }), undo = page.getByRole("button", { name: "Undo" });
-  await openPuzzle(page, 2);
+  await openPuzzle(page, 5);
   await expect(reset).toBeDisabled();
   await clickBond(page, "2,1", "2,2");
   await clickBond(page, "2,2", "3,2");
@@ -89,7 +89,7 @@ test("Input.02, Input.03 Reset removes every Bond and the undo history", async (
 });
 
 test("Board.05 the line under the Board counts the Bonds used of the Bond Budget, and nothing on which Atoms are right: Acetic acid", async ({ page }) => {
-  await openPuzzle(page, 2);
+  await openPuzzle(page, 5);
   const counts = page.locator("#counts");
   await expect(counts).toHaveText("Bonds 0 of 4");
   await expect(counts).toHaveCSS("text-align", "start");
@@ -107,7 +107,7 @@ test("Board.05 the line under the Board counts the Bonds used of the Bond Budget
 });
 
 test("Board.02, Board.04 Atoms are named with their hydrogens, and show nothing of what they need, also when complete", async ({ page }) => {
-  await openPuzzle(page, 2); // Acetic acid
+  await openPuzzle(page, 5); // Acetic acid
   await clickBond(page, "1,2", "2,2", { times: 2 });
   await expect(page.getByRole("img", { name: "Carbon 2,2", exact: true })).toBeVisible();
   await expect(page.getByRole("img", { name: "Carbon 2,1, with 3 hydrogens", exact: true })).toBeVisible();

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
+import { COLLECTIONS, PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import { ELEMENTS } from "../../../src/puzzle/elements.ts";
 import { solve } from "../../../src/puzzle/solver.ts";
 import { createGame } from "../../../src/puzzle/game.ts";
@@ -16,52 +16,87 @@ describe("Puzzle.01 the puzzles", () => {
       expect(game.bondBudget * 2).toBe(needs);
       return game.bondBudget;
     });
-    expect(bondBudgets[1]).toBe(4); // Acetic acid
-    expect(bondBudgets).toHaveLength(36);
+    expect(bondBudgets[4]).toBe(4); // Acetic acid
+    expect(bondBudgets).toHaveLength(45);
   });
 
-  test("Puzzle.05 are the 36 of the spec's table, with their difficulty, in order of difficulty", () => {
+  test("Puzzle.05, Puzzle.11 are the 45 of the spec's tables, with their difficulty, in the order of their Collections", () => {
     expect(PUZZLES.map(p => `${p.name} ${p.formula} ${difficulty(p)}`)).toEqual([
-      "Acetonitrile C2H3N 2",
+      "Ethanol C2H6O 2",
+      "Ethylene C2H4 1",
+      "Nitrogen N2 1",
+      "Carbon dioxide CO2 2",
       "Acetic acid C2H4O2 3",
-      "Glycine C2H5NO2 7",
+      "Lactic acid C3H6O3 8",
+      "Menthol C10H20O 20",
+      "Limonene C10H16 16",
+      "Ascorbic acid C6H8O6 24",
+      "Trichloroisocyanuric acid C3Cl3N3O3 15",
+      "Diallyl disulfide C6H10S2 16",
+      "Acetonitrile C2H3N 2",
       "Morpholine C4H9NO 9",
       "Cyclohexene C6H10 9",
-      "Glycerol C3H8O3 11",
-      "1,4-Benzoquinone C6H4O2 11",
-      "Fluorouracil C4H3FN2O2 11",
-      "Serine C3H7NO3 12",
-      "Trichloroisocyanuric acid C3Cl3N3O3 15",
       "Malic acid C4H6O5 17",
       "Tartaric acid C4H6O6 21",
-      "Glutamic acid C5H9NO4 21",
-      "Halomon C10H15Br2Cl3 21",
-      "Glucose C6H12O6 24",
-      "Pipobroman C10H16Br2N2O2 26",
       "Citric acid C6H8O7 27",
+      "Glycine C2H5NO2 7",
+      "Serine C3H7NO3 12",
+      "Glutamic acid C5H9NO4 21",
       "Biotin C10H16N2O3S 32",
-      "Idoxuridine C9H11IN2O5 32",
-      "N-Acetylglucosamine C8H15NO6 33",
       "Cystine C6H12N2O4S2 34",
       "Pantothenic acid C9H17NO5 35",
       "Uridine C9H12N2O6 36",
       "Carnosine C9H14N4O3 37",
-      "Streptozotocin C8H15N3O7 42",
       "Tetraglycine C8H14N4O5 43",
-      "Abscisic acid C15H20O4 43",
+      "Glutathione C10H17N3O6S 52",
+      "Fluorouracil C4H3FN2O2 11",
+      "Halomon C10H15Br2Cl3 21",
+      "Pipobroman C10H16Br2N2O2 26",
+      "Idoxuridine C9H11IN2O5 32",
+      "Streptozotocin C8H15N3O7 42",
+      "Glycerol C3H8O3 11",
+      "Glucose C6H12O6 24",
+      "N-Acetylglucosamine C8H15NO6 33",
       "Sucralose C12H19Cl3O8 45",
       "N-Acetylneuraminic acid C11H19NO9 51",
-      "Retinol C20H30O 51",
-      "Glutathione C10H17N3O6S 52",
-      "Domoic acid C15H21NO6 55",
       "Sucrose C12H22O11 57",
       "Picrocrocin C16H26O7 57",
+      "1,4-Benzoquinone C6H4O2 11",
+      "Abscisic acid C15H20O4 43",
+      "Retinol C20H30O 51",
+      "Domoic acid C15H21NO6 55",
       "Mugineic acid C12H20N2O8 58",
       "Prostaglandin E2 C20H32O5 67",
     ]);
-    const scores = PUZZLES.map(difficulty);
-    expect(scores).toEqual([...scores].sort((a, b) => a - b));
     expect(new Set(PUZZLES.map(p => p.id)).size).toBe(PUZZLES.length);
+  });
+
+  test("Puzzle.11 the Collections, in order, with the numbers of their Puzzles", () => {
+    let n = 0;
+    expect(COLLECTIONS.map(c => `${c.name} ${n + 1}-${(n += c.puzzles.length)}`)).toEqual([
+      "Everyday molecules 1-11",
+      "In the lab 12-14",
+      "Kitchen and fruit 15-17",
+      "Building blocks of life 18-27",
+      "Medicine cabinet 28-32",
+      "Sugars 33-39",
+      "Nature's signals 40-45",
+    ]);
+  });
+
+  test("Puzzle.11 every Puzzle is in exactly one Collection, every Collection has a Puzzle, and PUZZLES is the Puzzles of the Collections in order", () => {
+    expect(COLLECTIONS.every(c => c.puzzles.length > 0)).toBe(true);
+    const all = COLLECTIONS.flatMap(c => c.puzzles);
+    expect(new Set(all).size).toBe(all.length);
+    expect(PUZZLES).toEqual(all);
+    PUZZLES.forEach((p, i) => expect(p).toBe(all[i]));
+  });
+
+  test("Puzzle.01 in every Collection after the first, the difficulty never goes down", () => {
+    for (const c of COLLECTIONS.slice(1)) {
+      const scores = c.puzzles.map(difficulty);
+      expect(scores, c.name).toEqual([...scores].sort((a, b) => a - b));
+    }
   });
 
   describe.each(PUZZLES)("$name", p => {
@@ -93,7 +128,7 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   test("Puzzle.04 Glucose, Citric acid, N-Acetylglucosamine and N-Acetylneuraminic acid have Grids of 3 rows and 5 columns, 6 rows and 3 columns, 5 rows and 5 columns, and 6 rows and 5 columns", () => {
-    const [glucose, citric, glcnac, neuraminic] = [PUZZLES[14], PUZZLES[16], PUZZLES[19], PUZZLES[28]];
+    const [glucose, citric, glcnac, neuraminic] = [PUZZLES[33], PUZZLES[16], PUZZLES[34], PUZZLES[36]];
     expect([glucose.name, glucose.rows, glucose.cols]).toEqual(["Glucose", 3, 5]);
     expect([citric.name, citric.rows, citric.cols]).toEqual(["Citric acid", 6, 3]);
     expect([glcnac.name, glcnac.rows, glcnac.cols]).toEqual(["N-Acetylglucosamine", 5, 5]);
@@ -110,6 +145,6 @@ describe("Puzzle.01 the puzzles", () => {
   });
 
   test("Puzzle.07 Acetic acid's Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1", () => {
-    expect(PUZZLES[1].atoms.map(([el, , , h]) => `${el} ${h}`)).toEqual(["O 0", "C 3", "C 0", "O 1"]);
+    expect(PUZZLES[4].atoms.map(([el, , , h]) => `${el} ${h}`)).toEqual(["O 0", "C 3", "C 0", "O 1"]);
   });
 });

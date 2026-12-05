@@ -13,7 +13,7 @@ test("Layout.01 wide screens have the Board left of the panel, narrow ones above
 
 test("Solution.01 wide screens have the card of the solution view right of the drawing, narrow ones below it", async ({ page }) => {
   await start(page);
-  await openPuzzle(page, 36);
+  await openPuzzle(page, 45);
   await page.getByRole("button", { name: "Show solution" }).click();
   const drawing = await box(page.locator("#solution .stage"));
   const card = await box(page.locator("#solutionCard"));

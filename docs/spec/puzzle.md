@@ -6,7 +6,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 ### Puzzle
 
-- Puzzles (Puzzle.01): There are 36 Puzzles, in the order of the table below. They are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle goes after those of the same difficulty ([decision 0021](../decisions.md#0021)). Each Puzzle:
+- Puzzles (Puzzle.01): There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
   - matches its formula: its Atoms with their hydrogens and halogens are those of the formula
   - gives each Atom its own point on the Grid
@@ -23,52 +23,94 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 - Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)).
+- Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039)).
+
+#### Everyday molecules
+
+| # | Molecule | Formula | Difficulty | Teaches |
+|---|---|---|---|---|
+| 1 | Ethanol | C₂H₆O | 2 | single Bonds |
+| 2 | Ethylene | C₂H₄ | 1 | a double Bond |
+| 3 | Nitrogen | N₂ | 1 | a triple Bond |
+| 4 | Carbon dioxide | CO₂ | 2 | two double Bonds on one Atom |
+| 5 | Acetic acid | C₂H₄O₂ | 3 | where the double Bond goes |
+| 6 | Lactic acid | C₃H₆O₃ | 8 | a Slot that stays empty |
+| 7 | Menthol | C₁₀H₂₀O | 20 | a ring |
+| 8 | Limonene | C₁₀H₁₆ | 16 | a ring with a double Bond |
+| 9 | Ascorbic acid | C₆H₈O₆ | 24 | double Bonds in a ring and on it |
+| 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 | halogens on the Atoms |
+| 11 | Diallyl disulfide | C₆H₁₀S₂ | 16 | sulfur |
+
+#### In the lab
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 1 | Acetonitrile | C₂H₃N | 2 |
-| 2 | Acetic acid | C₂H₄O₂ | 3 |
-| 3 | Glycine | C₂H₅NO₂ | 7 |
-| 4 | Morpholine | C₄H₉NO | 9 |
-| 5 | Cyclohexene | C₆H₁₀ | 9 |
-| 6 | Glycerol | C₃H₈O₃ | 11 |
-| 7 | 1,4-Benzoquinone | C₆H₄O₂ | 11 |
-| 8 | Fluorouracil | C₄H₃FN₂O₂ | 11 |
-| 9 | Serine | C₃H₇NO₃ | 12 |
-| 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 |
-| 11 | Malic acid | C₄H₆O₅ | 17 |
-| 12 | Tartaric acid | C₄H₆O₆ | 21 |
-| 13 | Glutamic acid | C₅H₉NO₄ | 21 |
-| 14 | Halomon | C₁₀H₁₅Br₂Cl₃ | 21 |
-| 15 | Glucose | C₆H₁₂O₆ | 24 |
-| 16 | Pipobroman | C₁₀H₁₆Br₂N₂O₂ | 26 |
+| 12 | Acetonitrile | C₂H₃N | 2 |
+| 13 | Morpholine | C₄H₉NO | 9 |
+| 14 | Cyclohexene | C₆H₁₀ | 9 |
+
+#### Kitchen and fruit
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 15 | Malic acid | C₄H₆O₅ | 17 |
+| 16 | Tartaric acid | C₄H₆O₆ | 21 |
 | 17 | Citric acid | C₆H₈O₇ | 27 |
-| 18 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
-| 19 | Idoxuridine | C₉H₁₁IN₂O₅ | 32 |
-| 20 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
-| 21 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
-| 22 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
-| 23 | Uridine | C₉H₁₂N₂O₆ | 36 |
-| 24 | Carnosine | C₉H₁₄N₄O₃ | 37 |
-| 25 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
+
+#### Building blocks of life
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 18 | Glycine | C₂H₅NO₂ | 7 |
+| 19 | Serine | C₃H₇NO₃ | 12 |
+| 20 | Glutamic acid | C₅H₉NO₄ | 21 |
+| 21 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
+| 22 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
+| 23 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
+| 24 | Uridine | C₉H₁₂N₂O₆ | 36 |
+| 25 | Carnosine | C₉H₁₄N₄O₃ | 37 |
 | 26 | Tetraglycine | C₈H₁₄N₄O₅ | 43 |
-| 27 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
-| 28 | Sucralose | C₁₂H₁₉Cl₃O₈ | 45 |
-| 29 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
-| 30 | Retinol | C₂₀H₃₀O | 51 |
-| 31 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
-| 32 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
-| 33 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
-| 34 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
-| 35 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
-| 36 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
+| 27 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
+
+#### Medicine cabinet
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 28 | Fluorouracil | C₄H₃FN₂O₂ | 11 |
+| 29 | Halomon | C₁₀H₁₅Br₂Cl₃ | 21 |
+| 30 | Pipobroman | C₁₀H₁₆Br₂N₂O₂ | 26 |
+| 31 | Idoxuridine | C₉H₁₁IN₂O₅ | 32 |
+| 32 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
+
+#### Sugars
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 33 | Glycerol | C₃H₈O₃ | 11 |
+| 34 | Glucose | C₆H₁₂O₆ | 24 |
+| 35 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
+| 36 | Sucralose | C₁₂H₁₉Cl₃O₈ | 45 |
+| 37 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
+| 38 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
+| 39 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
+
+#### Nature's signals
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 40 | 1,4-Benzoquinone | C₆H₄O₂ | 11 |
+| 41 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
+| 42 | Retinol | C₂₀H₃₀O | 51 |
+| 43 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
+| 44 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
+| 45 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
 
 The Grids, solutions and facts of the Puzzles are in `src/puzzle/puzzles.ts`.
 
 Example (Puzzle.01, Puzzle.02):
 
 ```
-Given Puzzle 2, Acetic acid
+Given Puzzle 5, Acetic acid
 Then it starts with the Board
       O
       ·
@@ -86,7 +128,7 @@ And its one solution is
 Example (Puzzle.03):
 
 ```
-Given Puzzle 1, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
+Given Puzzle 12, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
 Then it starts with a single Bond CH₃ 1,1 to C 2,1, and no other
 When the last change is undone
 Then there are no Bonds
@@ -97,23 +139,23 @@ Then it starts with no Bonds, and nothing to undo
 Example (Puzzle.04):
 
 ```
-Given Puzzle 15, Glucose, Puzzle 17, Citric acid, Puzzle 20, N-Acetylglucosamine, and Puzzle 29, N-Acetylneuraminic acid
+Given Puzzle 34, Glucose, Puzzle 17, Citric acid, Puzzle 35, N-Acetylglucosamine, and Puzzle 37, N-Acetylneuraminic acid
 Then their Grids have 3 rows and 5 columns, 6 rows and 3 columns, 5 rows and 5 columns, and 6 rows and 5 columns
 ```
 
 Example (Puzzle.05):
 
 ```
-Given Puzzle 3, Glycine, with 5 Slots, of which its solution leaves 1 empty
+Given Puzzle 18, Glycine, with 5 Slots, of which its solution leaves 1 empty
 Then its difficulty is 5 + 2 × 1 = 7
-Given Puzzle 4, Morpholine, a ring with 7 Slots, of which its solution leaves 1 empty
+Given Puzzle 13, Morpholine, a ring with 7 Slots, of which its solution leaves 1 empty
 Then its difficulty is 7 + 2 × 1 = 9
 ```
 
 Example (Puzzle.07):
 
 ```
-Given Puzzle 2, Acetic acid
+Given Puzzle 5, Acetic acid
 Then its Atoms are an O with no hydrogens, a C with 3, a C with none and an O with 1
 ```
 
@@ -132,7 +174,7 @@ And the status is solved
 Example (Puzzle.09):
 
 ```
-Given Puzzle 2, Acetic acid, whose solution is C═O, CH₃─C and C─OH
+Given Puzzle 5, Acetic acid, whose solution is C═O, CH₃─C and C─OH
 Then its Bond Budget is 2 + 1 + 1 = 4, half of 2 + 1 + 4 + 1 = 8, what its Atoms need
 When O≡C and C─OH are made
 Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
@@ -141,7 +183,7 @@ Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 Example (Puzzle.10):
 
 ```
-Given Puzzle 21, Cystine, with 14 Atoms, and Puzzle 31, Glutathione, with 20 Atoms
+Given Puzzle 22, Cystine, with 14 Atoms, and Puzzle 27, Glutathione, with 20 Atoms
 Then they share 10 points
 And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes
 ```
@@ -177,7 +219,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
   - Most points shared: the most points that this layout shares with a Puzzle or with an earlier candidate that is ok. The name of that Puzzle or candidate follows the count, as in "9, Cystine".
   - Seed: the seed of this layout.
-  - After: the Puzzle that the candidate would go after by its difficulty, such as "27 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
+  - After: the Puzzle that the candidate would go after by its difficulty, such as "41 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
 
   A `|` in a cell is written as `\|`, so that it doesn't end the cell. The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. The lines of the entry have 4 spaces before them, not 2. On stderr the script prints a line for each candidate when its searches are done.
 
@@ -285,18 +327,18 @@ Then readSmiles throws "can't read C: one Atom on the Grid"
 Example (Generate.06):
 
 ```
-Given Puzzle 15, Glucose, and Puzzle 33, Sucrose
+Given Puzzle 34, Glucose, and Puzzle 38, Sucrose
 Then they share 9 points, so they aren't look-alikes
-Given Puzzle 1, Acetonitrile, and Puzzle 2, Acetic acid
+Given Puzzle 12, Acetonitrile, and Puzzle 5, Acetic acid
 Then they share 2 points
-Given Puzzle 4, Morpholine, and Morpholine turned a quarter and flipped
+Given Puzzle 13, Morpholine, and Morpholine turned a quarter and flipped
 Then they share all 6 points, so they are look-alikes
 ```
 
 Example (Generate.06): a 1,4-Dioxane on the points of Morpholine. 1,4-Dioxane isn't a Puzzle.
 
 ```
-Given Puzzle 4, Morpholine, with NH at 1,1 and O at 3,2
+Given Puzzle 13, Morpholine, with NH at 1,1 and O at 3,2
 And a 1,4-Dioxane with O at 1,1 and 3,2, and CH₂ on the other points of Morpholine
 Then they share all 6 points, as CH₂, NH and O all need 2
 And so they are look-alikes
@@ -312,19 +354,19 @@ Given a file with these lines, each a name, a tab and a SMILES
   Ethanol       CCO
 When node scripts/candidates.ts runs on it
 Then it prints the table below
-And Acetic acid is already Puzzle 2
+And Acetic acid is already Puzzle 5, and Ethanol is already Puzzle 1
 And Benzene has no layout, as it has two solutions (decision 0008)
-And Halothane, with a difficulty of 1, would go before Puzzle 1, Acetonitrile
+And Halothane has a difficulty of 1, and 2 Puzzles have a difficulty of at most 1, so its After is Puzzle 2, Ethylene
 ```
 
 | Molecule | Formula | Atoms | Result | Grid | Slots | Difficulty | Most points shared | Seed | After |
 |---|---|---|---|---|---|---|---|---|---|
-| Acetic acid | C2H4O2 | 4 | already Puzzle 2 |  |  |  |  |  |  |
+| Acetic acid | C2H4O2 | 4 | already Puzzle 5 |  |  |  |  |  |  |
 | Benzene | C6H6 | 6 | no layout |  |  |  |  |  |  |
-| Halothane | C2HBrClF3 | 2 | ok | 2×1 | 1 | 1 | 2, Glycine | 1 | first |
-| Ethanol | C2H6O | 3 | ok | 3×1 | 2 | 2 | 3, Glycerol | 1 | 1 Acetonitrile |
+| Halothane | C2HBrClF3 | 2 | ok | 2×1 | 1 | 1 | 2, Lactic acid | 1 | 2 Ethylene |
+| Ethanol | C2H6O | 3 | already Puzzle 1 |  |  |  |  |  |  |
 
-After the table it prints Halothane's heading, drawing and entry, and then Ethanol's:
+After the table it prints Halothane's heading, drawing and entry:
 
 ````
 ### Halothane
@@ -422,7 +464,7 @@ H, F, Cl, Br and I are only ever bonded to an Atom from the start ([Puzzle.07](#
 Example (Grid.01):
 
 ```
-Given Puzzle 3, Glycine
+Given Puzzle 18, Glycine
 Then the Board is
   OH··NH₂
   ·   ·
@@ -441,7 +483,7 @@ Then the Slot O 1,2 to O 3,2 crosses CH₂ 2,1 to CH₂ 2,3, at 2,2
 Example (Grid.02):
 
 ```
-Given Puzzle 3, Glycine
+Given Puzzle 18, Glycine
 Then the Slots OH 1,1 to NH₂ 1,2 and OH 1,1 to C 2,1 meet at OH 1,1, and don't cross
 ```
 
@@ -463,7 +505,7 @@ _A change makes an empty Slot or a Bond one stronger or one weaker._
 Example (Bond.01, Bond.02, Bond.03):
 
 ```
-Given Puzzle 1, Acetonitrile, with no Bonds
+Given Puzzle 12, Acetonitrile, with no Bonds
 When C 2,1 to N 3,1 is made stronger once, twice, three times, four times
 Then it is a single, a double and a triple Bond, and then no Bond
 ```
@@ -471,7 +513,7 @@ Then it is a single, a double and a triple Bond, and then no Bond
 Example (Bond.04):
 
 ```
-Given Puzzle 3, Glycine, with a Bond OH 1,1 to C 2,1
+Given Puzzle 18, Glycine, with a Bond OH 1,1 to C 2,1
 When the Slot OH 1,1 to NH₂ 1,2 is made stronger
 Then there is a single Bond OH 1,1 to NH₂ 1,2, and OH needs −1
 When it is made stronger three more times
@@ -489,7 +531,7 @@ Then no Bond is made, and the reason is crossing
 Example (Bond.06):
 
 ```
-Given Puzzle 1, with a triple Bond C 2,1 to N 3,1
+Given Puzzle 12, with a triple Bond C 2,1 to N 3,1
 When it is made weaker once, twice, three times, four times
 Then it is a double, a single and no Bond, and then a triple Bond again
 ```
@@ -497,7 +539,7 @@ Then it is a double, a single and no Bond, and then a triple Bond again
 Example (Bond.08):
 
 ```
-Given Puzzle 1, with no Bonds
+Given Puzzle 12, with no Bonds
 When C 2,1 to N 3,1 is made stronger 101 times
 Then Undo goes back 100 times, to the Puzzle Progress after the first change, a single Bond C 2,1 to N 3,1, and then does nothing
 ```
@@ -505,7 +547,7 @@ Then Undo goes back 100 times, to the Puzzle Progress after the first change, a 
 Example (Bond.08, Bond.09):
 
 ```
-Given Puzzle 2, Acetic acid, with Bonds CH₃ 2,1 to C 2,2 and then C 2,2 to OH 3,2
+Given Puzzle 5, Acetic acid, with Bonds CH₃ 2,1 to C 2,2 and then C 2,2 to OH 3,2
 When the last change is undone
 Then only CH₃ 2,1 to C 2,2 is left
 When it is reset
@@ -515,7 +557,7 @@ Then there are no Bonds, and nothing to undo
 Example (Bond.10):
 
 ```
-Given Puzzle 1, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
+Given Puzzle 12, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
 When C 2,1 to N 3,1 is made stronger three times
 Then it is solved, and there is nothing to undo
 ```
@@ -523,7 +565,7 @@ Then it is solved, and there is nothing to undo
 Example (Bond.11):
 
 ```
-Given Puzzle 1, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
+Given Puzzle 12, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
 Then the Bonds are [[0, 1, 1]]
 ```
 
@@ -535,7 +577,7 @@ Then the Bonds are [[0, 1, 1]]
 Example:
 
 ```
-Given Puzzle 2, Acetic acid, with no Bonds
+Given Puzzle 5, Acetic acid, with no Bonds
 Then O, CH₃, C and OH need 2, 1, 4 and 1
 When C═O is made
 Then C needs 2, and O is complete
@@ -555,7 +597,7 @@ After every change to the Bonds, the status is the first of these that applies:
 Example (Check.01, Check.02):
 
 ```
-Given Puzzle 2, Acetic acid, with no Bonds
+Given Puzzle 5, Acetic acid, with no Bonds
 Then the status is empty
 When CH₃ 2,1 to C 2,2 is bonded
 Then the status is open
@@ -564,7 +606,7 @@ Then the status is open
 Example (Check.03):
 
 ```
-Given Puzzle 6, Glycerol
+Given Puzzle 33, Glycerol
 When OH─OH is built apart from the rest
   OH──CH₂
   ·   │
@@ -577,7 +619,7 @@ Then the status is pieces
 Example (Check.04):
 
 ```
-Given Puzzle 3
+Given Puzzle 18
 When Glycine is built
 Then the status is solved
 ```
@@ -590,7 +632,7 @@ Then the status is solved
 Example (Help.01, Help.02):
 
 ```
-Given Puzzle 9, Serine, with a Bond NH₂ 1,1 to CH 2,1
+Given Puzzle 19, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the solution is shown
 Then the Puzzle Progress still has only that Bond, the same undo history, and the status open
 When the Player builds Serine

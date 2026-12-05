@@ -4,7 +4,7 @@ import { start, openPuzzle, clickBond, bond } from "./helpers.ts";
 test("Input.05 Reset asks first, and only after OK resets", async ({ page }) => {
   const reset = page.getByRole("button", { name: "Reset" }), undo = page.getByRole("button", { name: "Undo" });
   await start(page);
-  await openPuzzle(page, 2); // Acetic acid
+  await openPuzzle(page, 5); // Acetic acid
   await clickBond(page, "2,1", "2,2");
 
   const questions: string[] = [];

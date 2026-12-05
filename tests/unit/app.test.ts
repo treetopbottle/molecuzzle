@@ -47,7 +47,7 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
 }
 
 test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unknown", () => {
-  expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.view().index).toBe(6);
+  expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.view().index).toBe(39);
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.game().puzzle.id).toBe("1-4-benzoquinone");
   expect(start({ puzzles: {}, current: null }).ui.view().index).toBe(0);
   expect(start({ puzzles: {}, current: "no-such-puzzle" }).ui.view().index).toBe(0);
@@ -55,22 +55,22 @@ test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unkn
 
 test("Panel.01 the view has the open Puzzle's difficulty", () => {
   const { ui } = start();
-  expect(ui.view().difficulty).toBe(2); // Acetonitrile
-  ui.handlers.onOpen(35);
+  expect(ui.view().difficulty).toBe(2); // Ethanol
+  ui.handlers.onOpen(44);
   expect(ui.view().difficulty).toBe(67); // Prostaglandin E2
 });
 
 test("GlobalProgress.01 the open Puzzle is saved", () => {
   const { store, ui } = start();
-  expect(store.saved.current).toBe("acetonitrile");
-  ui.handlers.onOpen(1);
+  expect(store.saved.current).toBe("ethanol");
+  ui.handlers.onOpen(4);
   expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   expect(ui.game().puzzle.id).toBe("acetic-acid");
-  expect(ui.view()).toMatchObject({ index: 1, progress: store.saved });
+  expect(ui.view()).toMatchObject({ index: 4, progress: store.saved });
 });
 
 test("GlobalProgress.01, List.01 a solved Puzzle is marked solved, and the UI is given the mark", () => {
-  const { store, ui } = start();
+  const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
   const k = (a: number, b: number) => ui.game().slots.findIndex(e => e.a === a && e.b === b);
   ui.handlers.onChange(k(0, 1), 1);
   for (let n = 0; n < 3; n++) ui.handlers.onChange(k(1, 2), 1);
@@ -82,7 +82,7 @@ test("GlobalProgress.01, List.01 a solved Puzzle is marked solved, and the UI is
 });
 
 test("GlobalProgress.01 a Puzzle not yet solved isn't marked", () => {
-  const { store, ui } = start();
+  const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
   ui.handlers.onChange(0, 1);
   ui.handlers.onChange(1, 1);
   expect(store.saved.puzzles).toEqual({});
@@ -155,8 +155,8 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid", puzzleProgress: { "acetic-acid": before } });
-    ui.handlers.onOpen(0);
-    ui.handlers.onOpen(1);
+    ui.handlers.onOpen(11);
+    ui.handlers.onOpen(4);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", before]);
     expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true });
     expect(aceticAcid(store)).toEqual(before);
@@ -189,8 +189,8 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onChange(0, 1);
     for (let n = 0; n < 3; n++) ui.handlers.onChange(1, 1);
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile", puzzleProgress: { acetonitrile: solved } });
-    ui.handlers.onOpen(1);
-    ui.handlers.onOpen(0);
+    ui.handlers.onOpen(12);
+    ui.handlers.onOpen(11);
     expect(ui.created.at(-1)).toEqual(["acetonitrile", solved]);
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });
     ui.handlers.onReset();
@@ -207,11 +207,11 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], undo: [[]] };
     const { store, ui } = start({ puzzles: {}, current: "glycine", puzzleProgress: { "acetic-acid": kept } });
     expect(ui.created).toEqual([["glycine", undefined]]);
-    ui.handlers.onOpen(1);
+    ui.handlers.onOpen(4);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", kept]);
     expect(ui.game().bonds()).toEqual([[1, 2, 1]]);
     expect(ui.view().canUndo).toBe(true);
-    ui.handlers.onOpen(0);
+    ui.handlers.onOpen(11);
     ui.handlers.onChange(0, 1);
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": kept, acetonitrile: { bonds: [[0, 1, 1]], undo: [[]] } });
   });
