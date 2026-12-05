@@ -72,7 +72,7 @@ It reads the text from left to right and stops at the first problem. These are t
 - a ring that isn't closed: `C1CC` gives "ring 1 not closed"
 - a ring with a different Bond sign at each end: `C=1CC-1` gives "ring 1 has two kinds of Bond"
 
-Then it checks the Molecule, Atom by Atom in the order of the SMILES. It gives the first problem:
+Then it checks the Molecule. It makes each check below for every Atom, in the order of the SMILES, before the next check. It gives the first problem:
 
 - a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". So do `C=Cl` and `CCl(C)C`, for their Cl 2, and `F` and `[H][H]`, for their F 1 and H 1. This check comes before the two below, so a halogen never gets their reasons.
 - an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
@@ -128,7 +128,7 @@ The report is in Markdown, so that a plan can take it as it is. First comes a ta
 | Pantetheine | C11H22N2O4S | 18 | ok | 6×4 | 26 | 44 | 9, Cystine | 1 | 27 Abscisic acid |
 
 - Molecule is the name. Formula and Atoms are empty if the SMILES can't be read. Atoms counts the Atoms on the Grid.
-- Result is the result. If a Puzzle has the same formula, a note follows it, such as "ok, the formula of Sucrose" or "no layout, the formula of Sucrose". It isn't added to "already Puzzle <n>".
+- Result is the result. If a Puzzle has the same formula, a note follows it, such as "ok, the formula of Sucrose" or "no layout, the formula of Sucrose". It isn't added to "no id", "already Puzzle <n>" or "the id of line <n>". A `|` in a cell is written as `\|`.
 - The columns from Grid to After are filled only for a result that is ok.
 - Most points shared is the count and the one it shares them with, named as above.
 - After names the Puzzle that the candidate would go after by its difficulty ([Puzzle.01](../../spec/puzzle.md#puzzle)). The other candidates aren't counted there. If it would go before Puzzle 1, After is "first".
@@ -151,7 +151,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
 
 ## Steps
 
-1. **Reading SMILES.** `[DONE]` ([review](review-step-1.md)) Generate.04, Generate.05.
+1. **Reading SMILES.** `[DONE]` ([review](review-step-1.md), [round 2](review-step-1-2.md)) Generate.04, Generate.05.
    - (a) Spec and tests. Generate.04: `readSmiles` turns a SMILES into Bonds as in Design, with the four examples. Generate.05: the SMILES it can't read, with the examples `c1ccccc1`, `[NH4+]`, `CS(=O)(=O)C`, `ClCl` and `C`. Tests in `tests/unit/puzzle/smiles.test.ts`:
      - the four examples, with their formula and their count of Atoms
      - each reason in the lists of Design, with its example
@@ -162,13 +162,13 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
 
      The spec also says what the Design left open. An aromatic atom in brackets is named as it is written, as in "aromatic atom [nH]". A character where it can't be gives "character <c> at <n>", such as a Bond sign with no atom after it in `C=`. So does a ring number that closes on its own atom or on an atom it is already bonded to, as in `C11` and `C1C1`. An Element with a valence of 1 has nothing after its symbol in brackets, so `[ClH]` gives "atom [ClH]". An empty text gives "no Atom on the Grid".
    - (b) Implementation: `src/puzzle/smiles.ts`.
-2. **How alike two layouts are.** `[DONE]` ([review](review-step-2.md)) Generate.06, Puzzle.10.
+2. **How alike two layouts are.** `[DONE]` ([review](review-step-2.md), [round 2](review-step-2-2.md)) Generate.06, Puzzle.10.
    - (a) Spec and tests. Generate.06: what `sharedPoints` counts and when two layouts are look-alikes, with the examples of Design. Puzzle.10: "Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038))." Its example: Cystine and Glutathione share 10 points, which isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes. Tests:
      - `tests/unit/puzzle/alike.test.ts`: the examples of Design, that the count is the same either way round, and that a Halomon with its CH₂Br written as CH₃ shares all its points with Halomon.
      - `tests/unit/puzzle/look-alikes.test.ts`: Puzzle.10, for every pair of Puzzles. It is a file of its own, as a missing import fails a whole file. So at (a) only this file and `alike.test.ts` fail, and the other tests of the Puzzles still run.
    - (b) Implementation: `src/puzzle/alike.ts`.
 3. **The text of a layout moves.** `[DONE]` ([review](review-step-3.md)) No rule ids. `scripts/generate.ts`'s drawing and lines move into `scripts/layout-text.ts`, as in Design. `generate-script.test.ts` doesn't change and still passes.
-4. **The candidates script.** `[DONE]` ([review](review-step-4.md)) Generate.07, Generate.08.
+4. **The candidates script.** `[DONE]` ([review](review-step-4.md), [round 2](review-step-4-2.md)) Generate.07, Generate.08.
    - (a) Spec and tests. Generate.07: the file, the seeds and the results, as in Design. Generate.08: the report and the entries. The spec's example is a file of four lines: Acetic acid as `CC(=O)O`, Benzene as `C1=CC=CC=C1`, Halothane as `FC(F)(F)C(Cl)Br` and Ethanol as `CCO`. Its report has "already Puzzle 2", "no layout" (Benzene has two solutions), "ok" and "ok". Halothane's After is "first", with its difficulty of 1. Tests in `tests/unit/puzzle/candidates-script.test.ts` run the script on a file in a temporary folder:
      - the example, with its table and the two entries
      - a line that can't be read gives the reason in its row, with Formula and Atoms empty
