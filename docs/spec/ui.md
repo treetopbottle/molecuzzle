@@ -123,6 +123,7 @@ Then it is "Bonds 6 of 4", in orange
 ### Input
 
 - Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
+- Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot.
 - Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
 - Actions (Input.03): The actions are:
   - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo

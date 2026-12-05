@@ -16,6 +16,20 @@ test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ 
   }
 });
 
+test("Input.06 clicking or right-clicking an Atom, in its middle or over the end of a Slot, makes no Bond", async ({ page }) => {
+  await openPuzzle(page, 27); // Acetonitrile: CH₃ / C / N
+  const body = page.getByRole("img", { name: /^Carbon 2,1/ }).locator("circle.body");
+  await body.scrollIntoViewIfNeeded(); // the mouse only reaches what is on the screen
+  const ball = await box(body);
+  const x = ball.x + ball.width / 2;
+  // its middle, and near its top and bottom, where the Slots to 1,1 and 3,1 end
+  for (const button of ["left", "right"] as const) {
+    for (const part of [0.5, 0.15, 0.85]) await page.mouse.click(x, ball.y + ball.height * part, { button });
+    await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: no bond");
+    await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
+  }
+});
+
 test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Glycine's OH 1,1, bonded to C 2,1 and to N 1,2", async ({ page }) => {
   await openPuzzle(page, 42);
   await clickBond(page, "1,1", "2,1");
