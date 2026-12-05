@@ -1,10 +1,10 @@
 // The Puzzles, in their Collections (Puzzle.11). The Collections are in order,
 // and the Puzzles are numbered from 1 through them. In Everyday molecules the
 // Puzzles are in the order of what each one teaches, and a new one goes after
-// those that teach what it needs. Each has a difficulty of at most 25. In every
-// other Collection they are in order of difficulty, easiest first, and a new
-// one goes after those of its Collection with the same difficulty (Puzzle.01,
-// decisions 0021 and 0039).
+// those that teach what it needs. Each has a difficulty of at most 25, and
+// `teaches` says what it teaches (Panel.06). In every other Collection they
+// are in order of difficulty, easiest first, and a new one goes after those of
+// its Collection with the same difficulty (Puzzle.01, decisions 0021 and 0039).
 // Atoms are [Element, row, column, hydrogens] or [Element, row, column,
 // hydrogens, halogens], in reading order, each with the hydrogens and halogens
 // bonded to it from the start; the solution lists [atom, atom, Bond order].

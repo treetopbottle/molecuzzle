@@ -341,7 +341,7 @@ The search for layouts, `findLayout`, places each Atom in line with its partners
 <a id="0027"></a>
 ## 0027: The panel shows the open Puzzle's difficulty, as a number
 
-Accepted (2026-11-24). Since [0039](#0039) the list is in Collections, so the difficulty falls between two Collections and inside Everyday molecules. The Puzzles list shows the range of each Collection.
+Accepted (2026-11-24). Since [0039](#0039) the list is in Collections, so the difficulty falls between two Collections and inside Everyday molecules. The Puzzles list shows the range of each Collection. Partly superseded by [0041](#0041): the line also names the Collection, as "<Collection> · Difficulty <d>".
 
 Under "Puzzle <n> of <N>" the panel shows "Difficulty <d>", the open Puzzle's difficulty ([Puzzle.05](spec/puzzle.md#puzzle), [Panel.01](spec/ui.md#panel)).
 

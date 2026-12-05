@@ -44,7 +44,7 @@ test.describe("at 1280×800", () => {
     await expect(page.locator(".actions")).toHaveScreenshot("actions.png");
   });
 
-  test("Panel.01, Panel.02, Panel.04 the panel of Puzzle 5, unsolved", async ({ page }) => {
+  test("Panel.01, Panel.02, Panel.04, Panel.05, Panel.06 the panel of Puzzle 5, unsolved", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 5);
     await page.mouse.move(0, 0); // no button hovered when the panel scrolls into view

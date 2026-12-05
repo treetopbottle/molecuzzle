@@ -1,7 +1,8 @@
 // The panel: the open Puzzle between ‹ and ›, whether it is solved, its
 // Collection and difficulty, what it teaches, the mystery molecule or its name,
-// formula and fact, and the rules. ‹, › and "Next puzzle →" carry data-open, the index of the Puzzle
-// they open: whoever owns the page listens for clicks on them.
+// formula and fact, and the rules. ‹, › and "Next puzzle →" carry data-open,
+// the index of the Puzzle they open: whoever owns the page listens for clicks
+// on them.
 import type { KeyElement, View } from "./api.ts";
 import { ELEMENTS as LOOKS } from "./elements.ts";
 

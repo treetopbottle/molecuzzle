@@ -36,7 +36,7 @@ export interface PuzzleInfo {
   teaches?: string;
 }
 
-/** A Collection in the Puzzles list: its name, the number of its Puzzles, and their lowest and highest difficulty (List.03). */
+/** A Collection: its name, the number of its Puzzles, and their lowest and highest difficulty, for the Puzzles list (List.03) and the panel (Panel.01). */
 export interface CollectionInfo {
   name: string;
   size: number;
