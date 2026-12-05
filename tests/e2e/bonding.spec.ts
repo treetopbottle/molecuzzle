@@ -30,6 +30,13 @@ test("Input.06 clicking or right-clicking an Atom, in its middle or over the end
   }
 });
 
+test("Input.06 right-clicking an Atom doesn't open the browser's menu", async ({ page }) => {
+  // runs after the page's own listeners, which are on the elements
+  await page.evaluate(() => window.addEventListener("contextmenu", e => { document.body.dataset.menu = e.defaultPrevented ? "stopped" : "opened"; }));
+  await page.getByRole("img", { name: /^Carbon 1,1/ }).locator("text.sym").click({ button: "right" });
+  await expect(page.locator("body")).toHaveAttribute("data-menu", "stopped");
+});
+
 test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Glycine's OH 1,1, bonded to C 2,1 and to N 1,2", async ({ page }) => {
   await openPuzzle(page, 42);
   await clickBond(page, "1,1", "2,1");
