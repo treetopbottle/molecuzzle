@@ -22,3 +22,16 @@ Commits reviewed: 598a65d (test and spec) and 4f607e5 (fix). They have no plan. 
 6. **note**, src/ui/board.ts:76: Only a Slot stops the browser's context menu. Before the fix, a right-click on the middle of an Atom made a Bond weaker and showed no menu. Now it opens the browser's menu. A long press on a phone may do the same, which was not verified. If the menu is unwanted, the spec should say so.
 7. **note**, docs/decisions.md:262: Decision 0019 rejects smaller cells because "the Atoms get too small to tap". A tap on an Atom now does nothing. With smaller cells, the Slots between the balls would get too short to tap.
 8. **note**, tests/e2e/bonding.spec.ts:26: The test only expects "no bond", which is also the state at the start. It would still pass if the clicks missed the page. A last click on the visible part of a Slot, expecting a Bond, would prevent that. The test also tries only a Carbon ball and Slots along a column.
+
+## Outcome
+
+1. Kept: the user asked to fix only findings 6 and 7.
+2. Kept: the user asked to fix only findings 6 and 7.
+3. Kept: the user asked to fix only findings 6 and 7.
+4. Kept: the user asked to fix only findings 6 and 7.
+5. Kept: the user asked to fix only findings 6 and 7.
+6. Fixed in 3d44a7f and f60b78c: right-clicking an Atom on the Board opens no menu. A long press on a phone was not tried.
+7. Fixed in aa42812: a note on 0019 says that the reason is now about the Slots.
+8. Kept: the user asked to fix only findings 6 and 7.
+
+The [second review](review-2.md) covers the fixes.
