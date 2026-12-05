@@ -483,10 +483,10 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
   - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
   - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best.
   - The layout depends on the order of the atoms in the SMILES. So the same Molecule from two databases can give two reports.
-  - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` is already such a file. They are there because they use `elements.ts`, and their tests are next to those of `generate.ts`.
+  - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` is already such a file. They are there because a test of the Puzzles may use `sharedPoints` later, and their tests are next to those of `generate.ts`.
 - **Alternatives:**
   - A chemistry library, such as OpenChemLib in JavaScript or RDKit in Python. It reads all of SMILES and could fetch structures, but it is a large dependency for the small part we need. RDKit is also another language.
   - Keep writing Bonds by hand, with a script that only runs the seeds. Less code, but a batch of dozens stays slow.
   - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network and its results can change.
   - Print the layout of every seed and let the developer choose. More choice, but a batch of dozens gives a report too long to read.
-  - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But they would import `elements.ts` from there, and a test of the Puzzles may use `sharedPoints` later.
+  - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But a test of the Puzzles may use `sharedPoints` later, and the game's tests don't import from `scripts/`.

@@ -19,7 +19,7 @@ Covers:
 Left out:
 
 - New Puzzles. The tool is for later plans, which add Puzzles in batches as plans 09 and 15 did. Each batch still needs its candidates and its facts, checked against a source.
-- A test that no two Puzzles are alike. It stays in the backlog, and this plan updates that item. Under the count of Generate.06, Cystine and Glutathione share 10 points. That is one more than decision 0020 allows. Large layouts also often share 9 or more points with another by chance. Layouts of Pantetheine, 18 Atoms, share 9 to 11 points with a Puzzle, depending on the seed and on the order of its SMILES. So the limit of 9 may have to change as the list grows. Until then the tool reports the count and uses the limit of decision 0020.
+- A test that no two Puzzles are alike. It stays in the backlog, and this plan updates that item. Under the count of Generate.06, Cystine and Glutathione share 10 points. That is one more than decision 0020 allows. Large layouts also often share 9 or more points with another by chance. Pantetheine has 18 Atoms. Its layouts share 9 to 11 points with a Puzzle, depending on the seed and on the order of its SMILES. So the limit of 9 may have to change as the list grows. Until then the tool reports the count and uses the limit of decision 0020.
 - A difficulty from a solver that plays like a Player. It stays in the backlog. The report could get a column for it later.
 - Aromatic SMILES, such as `c1ccccc1`. To read them, the reader would have to choose where the double Bonds go. That is the hard part of reading SMILES. PubChem gives every SMILES with its double Bonds written out, so the developer takes the SMILES from there. Fluorouracil, Uridine and Idoxuridine have rings that other databases write with aromatic atoms.
 - Charges and Elements with more than one valence. The game has none ([decision 0001](../../decisions.md#0001)).
@@ -39,7 +39,7 @@ If it can't read the SMILES, it throws a `SmilesError`. Its `reason` is one of t
 
 It reads this part of SMILES:
 
-- Atoms: `C`, `N`, `O`, `S`, `F`, `Cl`, `Br` and `I`. In brackets, these and `H`, with a count of hydrogens, such as `[C@@H]`, `[NH2]` or `[H]`.
+- Atoms: `C`, `N`, `O`, `S`, `F`, `Cl`, `Br` and `I`. In brackets, these and `H`, with a count of hydrogens, such as `[C@@H]`, `[NH2]` or `[H]`. Outside brackets, only `Cl` and `Br` are read as two letters. Every other capital letter is one Element, so `Cn` is a C and then an aromatic n.
 - Bonds: `-`, `=` and `#`, and no sign for a single Bond.
 - Branches in `(` and `)`.
 - Ring closures with a digit, or with `%` and two digits. A Bond sign may stand before the digit at either end, as in `C=1CCCCC=1`.
@@ -60,19 +60,21 @@ It reads the text from left to right and stops at the first problem. These are t
 
 - an aromatic atom: `c1ccccc1` gives "aromatic atom c"
 - an atom in brackets with a charge, an isotope or anything else it doesn't read: `[NH4+]` gives "atom [NH4+]"
-- an Element the game doesn't have, in brackets or not: `CP` gives "Element P"
+- an Element the game doesn't have, in brackets or not: `CP` gives "Element P". A capital letter outside brackets that is no Element at all, such as `X`, gives "Element X" too.
 - a dot: `CCO.O` gives "more than one Molecule"
 - any other character it doesn't read, such as `*`, `:` or `~`: `C~C` gives "character ~ at 2"
 - a `)` with no `(` before it: `C)C` gives "character ) at 2"
 - a `(` or a `[` that isn't closed: `C(C` gives "branch not closed" and `C[CH` gives "bracket not closed"
 - a ring that isn't closed: `C1CC` gives "ring 1 not closed"
-- a ring with another Bond sign at each end: `C=1CC-1` gives "ring 1 has two kinds of Bond"
+- a ring with a different Bond sign at each end: `C=1CC-1` gives "ring 1 has two kinds of Bond"
 
 Then it checks the Molecule, Atom by Atom in the order of the SMILES. It gives the first problem:
 
-- a halogen or an H whose one Bond isn't a single Bond to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". So do `C=Cl`, for its Cl 2, and `[H][H]`, for its H 1.
-- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2"
-- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4". The hydrogens of an Atom count as Bonds here.
+- a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". So do `C=Cl` and `CCl(C)C`, for their Cl 2, and `F` and `[H][H]`, for their F 1 and H 1. This check comes before the two below, so a halogen never gets their reasons.
+- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
+- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4"
+
+In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are Atoms bonded to it.
 - one Atom on the Grid: `C`, `O` and `ClC(Cl)(Cl)Cl` give "one Atom on the Grid". `findLayout` needs at least one Bond between Atoms of the Grid.
 
 The number in "at 2" is the character's place in the text. The number after an Element is the Atom's place in the SMILES. Both are counted from 1. An Atom's place counts all atoms, also the halogens and each `[H]`.
@@ -89,20 +91,20 @@ All 630 pairs of the 36 take 1 to 2 s.
 
 ### The candidates script
 
-`node scripts/candidates.ts <file> [seeds]` reads the file. Each line is a name, a tab and a SMILES. Blank lines and lines that start with `#` are skipped. For each candidate it:
+`node scripts/candidates.ts <file> [seeds]` reads the file. Each line is a name, a tab and a SMILES. Blank lines and lines that start with `#` are skipped. The lines are numbered from 1, and blank lines and lines with `#` are counted too. For each candidate it:
 
-1. Reads the SMILES with `readSmiles`. If that throws, the result is the error's reason.
-2. Works out the id. The id keeps the letters a to z and the digits of the name in lower case. Every run of other characters between them becomes one `-`, as in `1-4-benzoquinone`. Other characters at the start or the end are dropped, so "(+)-Limonene" is `limonene` and "α-Tocopherol" is `tocopherol`.
+1. Works out the id. The id keeps the letters a to z and the digits of the name in lower case. Every run of other characters between them becomes one `-`, as in `1-4-benzoquinone`. Other characters at the start or the end are dropped, so "(+)-Limonene" is `limonene` and "α-Tocopherol" is `tocopherol`.
    - If the id is empty, the result is "no id".
    - If a Puzzle has the id, the result is "already Puzzle <n>".
-   - If an earlier line has the id, the result is "the id of line <n>".
+   - If an earlier line has the id, the result is "the id of line <n>". This holds also if the SMILES of that line can't be read.
+2. Reads the SMILES with `readSmiles`. If that throws, the result is the error's reason.
 3. Runs `findLayout` with 2000 tries, at most 6 by 5, for each seed from 1 to `seeds`. If `seeds` is left out, it is 3. If no seed gives a layout, the result is "no layout".
-4. Measures each layout with `sharedPoints` against every Puzzle and every earlier candidate that is ok. A layout that shares more than 9 points with one of them is a look-alike ([decision 0020](../../decisions.md#0020)). If every layout is a look-alike, the result is "look-alike of <name>, <n> points". The name and the count are those of the layout that shares the fewest points.
+4. Measures each layout with `sharedPoints` against every Puzzle and every earlier candidate that is ok. A layout that shares more than 9 points with one of them is a look-alike ([decision 0020](../../decisions.md#0020)). If every layout is a look-alike, the result is "look-alike of <name>, <n> points". The name and the count are those of the layout that shares the fewest points. If two layouts share as few, it is the lower seed.
 5. Otherwise it keeps the layout with the highest difficulty that isn't a look-alike. If two are level, it keeps the Grid with fewer points, rows times columns. If they are still level, it keeps the lower seed. The result is "ok".
 
-Where the script names the one a layout shares the most points with, it names one of the highest count. If several share as many, it names the first Puzzle in the list. If none of them is a Puzzle, it names the first candidate in the file.
+A layout can share its highest count with more than one Puzzle or candidate. Then the script names the first Puzzle in the list among them. If none of them is a Puzzle, it names the first candidate in the file.
 
-The searches take most of the time, 5 to 30 s each for large Molecules. So the script runs them in parallel in worker threads (`node:worker_threads`). It starts one per processor, but no more than it has searches. Step 4 then goes through the candidates in the order of the file. So the same file and seeds always give the same report. The layout depends on the order of the atoms in the SMILES, not only on the Molecule. So the same Molecule from two databases can give two reports.
+The searches take most of the time, 5 to 30 s each for large Molecules. So the script runs them in parallel in worker threads (`node:worker_threads`). It starts one per processor, but no more than it has searches. Then the script measures the layouts, as in item 4 above, candidate by candidate in the order of the file. So the same file and seeds always give the same report. The layout depends on the order of the atoms in the SMILES, not only on the Molecule. So the same Molecule from two databases can give two reports.
 
 The script prints the report on stdout. On stderr it prints a line for each candidate when its searches are done. If it is run with no file, it prints how to use it and stops with status 1. It does the same if the file can't be read, or if a line that isn't skipped doesn't have exactly one tab. Then it names the line. Otherwise its status is 0.
 
@@ -130,7 +132,7 @@ After the table, each candidate that is ok gets a heading with its name, such as
   },
 ```
 
-The drawing and the lines `rows`, `atoms` and `solution` are made as `scripts/generate.ts` makes them now. That code moves into a new `scripts/layout-text.ts`. It has `drawing(layout): string[]`, the rows of the drawing, and `fields(layout): string[]`, the three lines with no comment. `scripts/generate.ts` puts `  // ` before each row of the drawing and the difficulty after `rows`, as it does now. So it prints the same as before.
+The drawing and the lines `rows`, `atoms` and `solution` are made as `scripts/generate.ts` makes them now. That code moves into a new `scripts/layout-text.ts`. It has `drawing(layout): string[]`, the rows of the drawing, and `fields(layout): string[]`, the three lines with no comment. Neither has an indent, so each script adds its own. `scripts/generate.ts` puts `  // ` before each row of the drawing, 2 spaces before each line and the difficulty after `rows`, as it does now. `scripts/candidates.ts` puts 4 spaces before each line. So it prints the same as before.
 
 Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new files in `src/puzzle/`, next to `generate.ts`. They are not in `api.ts`. Only the scripts and the tests import them. `docs/architecture.md` adds them to the list of what is not part of the game, and to its drawing.
 
@@ -156,7 +158,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - blank lines and lines with `#` are skipped
      - a line with no tab stops the script with status 1, and so does no file
      - the same file twice gives the same report
-     - a candidate that is a look-alike of an earlier one in the file: Ascorbic acid, `OCC(O)C1OC(=O)C(O)=C1O`, 12 Atoms, twice. The second is named "Vitamin C". Every seed gives both the same layout, so they share all 12 points. A small Molecule such as Ethanol can't show this, as it has fewer than 10 Atoms.
+     - a candidate that is a look-alike of an earlier one in the file: Ascorbic acid, `OCC(O)C1OC(=O)C(O)=C1O`, twice. The second is named "Vitamin C". The script runs with `seeds` 1. Then both get the same layout, and the second is "look-alike of Ascorbic acid, 12 points". With 3 seeds, Vitamin C would be ok: its seed 2 shares only 6 points with the layout that Ascorbic acid keeps. A small Molecule such as Ethanol can't show a look-alike, as it has fewer than 10 Atoms.
      - the same id twice: "Ethanol" and "ethanol"
      - an isomer gets the note: Methyl formate, `COC=O`, has the formula of Acetic acid, C2H4O2
 
