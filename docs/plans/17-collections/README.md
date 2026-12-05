@@ -63,20 +63,6 @@ If no candidate of a place passes, the place is left out. Then step 1 runs the s
 
 Ethanol, Ethylene and Lactic acid were Puzzles before, and so were the fallbacks Formaldehyde, Acetone and Urea. Earlier plans took them out ([decision 0022](../../decisions.md#0022)). Ethylene and Formaldehyde have two Atoms and one Slot. Ethanol, Acetone and Urea leave no Slot empty. A tutorial may have such Puzzles, as each teaches one thing. Lactic acid's one loop closed on its CH₃ and OH, which gives little to choose. Since [decision 0033](../../decisions.md#0033) no Puzzle needs loops, and it is in the tutorial for its empty Slot. So they come back on purpose, not by mistake ([decision 0032](../../decisions.md#0032)). Global Progress isn't affected, as its key changed after they were taken out.
 
-Draft facts. Step 1 checks each against a source before it goes in:
-
-| Molecule | Fact |
-|---|---|
-| Ethanol | The alcohol in beer and wine. Yeast makes it from sugar. |
-| Ethylene | Ripe fruit gives off this gas. It makes other fruit nearby ripen faster. |
-| Nitrogen | About 78% of the air is nitrogen. Its triple Bond is so strong that most living things can't use it. |
-| Carbon dioxide | The bubbles in fizzy drinks. You breathe out about 1 kg of it a day. |
-| Lactic acid | Bacteria make it from the sugar in milk. It makes yoghurt sour. |
-| Menthol | It gives mint its cool feel. It sets off the same nerves that sense cold. |
-| Limonene | The smell of orange and lemon peel. |
-| Ascorbic acid | Vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it. |
-| Diallyl disulfide | Part of the smell of garlic. Cutting garlic makes allicin, which turns into it. |
-
 Found in step 1. Every first choice passed, so no place is left out. The candidates are in [everyday.tsv](everyday.tsv), and the report of all 20 is [everyday-report.md](everyday-report.md). Run on only the nine kept, the script gave each the same layout as before. Their layouts are in that report.
 
 | Molecule | Grid | Slots | Difficulty | Seed |
@@ -91,23 +77,23 @@ Found in step 1. Every first choice passed, so no place is left out. The candida
 | Ascorbic acid | 6×4 | 16 | 24 | 2 |
 | Diallyl disulfide | 3×3 | 10 | 16 | 1 |
 
-Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2.
+Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. That Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃─OH would split off as a Molecule of its own. So the new layout gives as little to choose as the old one, which is fine for the tutorial. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2.
 
-The final facts. Each was checked on 2026-12-05 against English Wikipedia, on the page named after it:
+The facts. Each was checked on 2026-12-05 against English Wikipedia. The Source names the page, with its section after a comma. A `;` is between two pages.
 
 | Molecule | Fact | Source |
 |---|---|---|
 | Ethanol | The alcohol in drinks such as beer and wine. Yeast makes it from sugar. | Ethanol |
 | Ethylene | Ripe fruit gives off this gas. It makes other fruit nearby ripen faster. | Ethylene (plant hormone), History |
-| Nitrogen | About 78% of the air is nitrogen. Its triple Bond is so strong that most living things can't use it. | Nitrogen; Nitrogen fixation |
+| Nitrogen | About 78% of the air is nitrogen. Its triple bond is so strong that most living things can't use it. | Nitrogen; Nitrogen fixation |
 | Carbon dioxide | The bubbles in fizzy drinks. You breathe out about 1 kg of it a day. | Carbon dioxide, Beverages and Human physiology |
 | Lactic acid | Bacteria make it from the sugar in milk. It makes yoghurt sour. | Yogurt; Lactic acid |
 | Menthol | It gives mint its cool feel. It sets off the same nerves that sense cold. | Menthol, Biological properties |
 | Limonene | Part of the smell of orange and lemon peel. | Limonene, In plants |
 | Ascorbic acid | Vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it. | Vitamin C; Scurvy |
-| Diallyl disulfide | Part of the smell of garlic. Crushing garlic releases allicin, which breaks down into it. | Diallyl disulfide |
+| Diallyl disulfide | Part of the smell of garlic. Crushing garlic makes allicin, which breaks down into it. | Diallyl disulfide |
 
-In `puzzles.ts` a fact names its Molecule, as the facts there do now, such as "Ethanol is the alcohol in drinks such as beer and wine."
+In `puzzles.ts` each new fact names its Molecule, as most facts there do, such as "Ethanol is the alcohol in drinks such as beer and wine." The facts write "bond" in lower case, as the others there do.
 
 The five small Puzzles that leave Everyday molecules:
 
@@ -117,7 +103,7 @@ The five small Puzzles that leave Everyday molecules:
 
 ### The Collections
 
-The order of the Collections and of the Puzzles in them, if every place of Everyday molecules gets its first choice:
+The order of the Collections and of the Puzzles in them. Every place of Everyday molecules got its first choice in step 1.
 
 | # | Collection | Molecule | Difficulty | Was |
 |---|---|---|---|---|
@@ -198,7 +184,7 @@ Global Progress keeps its key. It stores Puzzles by id ([schemas](../../spec/sch
 ### The spec
 
 - The README gets the domain term "Collection: a group of Puzzles with a theme. Example: Kitchen and fruit, with Malic acid, Tartaric acid and Citric acid". It doesn't say how the list shows them, so it is true from step 2 on.
-- Puzzle.01 starts: "There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039))." Then "Each Puzzle:" and its four bullets stay as they are. Its table moves to Puzzle.11. The count is 45 if step 1 keeps a Puzzle for every place.
+- Puzzle.01 starts: "There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039))." Then "Each Puzzle:" and its four bullets stay as they are. Its table moves to Puzzle.11.
 - Puzzle.11, new: "Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039))." Below it is a table per Collection, under a heading with its name. Each table has the columns #, Molecule, Formula and Difficulty, as the table of Puzzle.01 has now. The table of Everyday molecules also has the column Teaches.
 - List.01: the buttons are under the headings of their Collections.
 - List.03, new: "Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 17–27)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading."
@@ -208,7 +194,7 @@ The examples that name a Puzzle by its number change in step 2. Each keeps its M
 
 - Page.01: Puzzle 1 at the start, in `page-start.png`, is Ethanol.
 - Page.02: an unknown open Puzzle opens Puzzle 1, Ethanol.
-- Panel.01: ‹ is disabled on Puzzle 1, with Ethanol's difficulty. The last is "Puzzle 45 of 45".
+- Panel.01: ‹ is disabled on Puzzle 1, with Ethanol's difficulty of 2. The last is "Puzzle 45 of 45".
 - List.01 and List.02: the list starts with "Puzzle 1: Ethanol, solved", "Puzzle 2" and "Puzzle 3", and the header is "Solved 1 of 45".
 - Solution.04: Prostaglandin E2, Puzzle 45, has no "Next puzzle →".
 - The narrative: its first paragraph is written again from Ethanol's layout of step 1. Noor makes Ethanol's single Bonds, and the line under the board counts up to its Bond Budget [Board]. Next puzzle brings Ethylene, where the Slot takes two clicks for a double Bond [Bond]. Then Noor skips ahead to Serine, Puzzle 19. `narrative.spec.ts` follows the narrative.
@@ -234,7 +220,7 @@ export const COLLECTIONS: Collection[] = [
 
 The new Puzzles of step 2 change what plan 16's report gives for some of its examples and tests. Step 2 fixes them, so that `npm run check` passes after it:
 
-- The spec's example of Generate.08 is a file of four lines. Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". If step 1 didn't keep Ethanol, the step uses the new numbers as they are. Halothane's After is "first" now. After step 2 the list isn't in order of difficulty, so step 2 writes the After that the script then gives. Step 4 gives After its new meaning.
+- The spec's example of Generate.08 is a file of four lines. Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". Halothane's After is "first" now. After step 2 the list isn't in order of difficulty, so step 2 writes the After that the script then gives. Step 4 gives After its new meaning.
 - The test of the same id uses "Acetaldehyde" and "acetaldehyde" in place of Ethanol.
 - The test of a look-alike uses a Molecule that isn't a Puzzle in place of Ascorbic acid. It has 10 to 12 Atoms, and with `seeds` 1 its second line is a look-alike of its first. Step 2 chooses it when writing the test.
 - The examples of plan 16 that name a Puzzle by number or count the Puzzles, such as the format row's After "27 Abscisic acid" or "measured on the 36 Puzzles", take the new numbers if they are in the spec.
