@@ -25,3 +25,27 @@ No must fix.
 17. **note** `:283` Gabapentin. The fact doesn't say what GABA is.
 18. **note** `:270` Meldrum's acid. "The right one came only in 1948" is vague.
 19. **note** `:315` The step was marked `[DONE]` before its review.
+
+## Outcome
+
+The fixes are in 9e19ca6.
+
+1. Fixed. The fact says only what the page says.
+2. Fixed. The fact is rewritten from the page Glucuronidation.
+3. Fixed. The fact says what happens in an absence seizure, from the page Absence seizure.
+4. Fixed.
+5. Fixed.
+6. Fixed.
+7. Fixed.
+8. Fixed.
+9. Fixed.
+10. Fixed.
+11. Fixed.
+12. Fixed.
+13. Fixed.
+14. Fixed.
+15. Fixed. Both facts say how the Puzzle differs from the ring in RNA or DNA.
+16. Fixed. The page Gaucher's disease says it is a genetic disorder, and the fact no longer says "rare".
+17. Fixed.
+18. Fixed.
+19. Fixed. The step is marked done with this Outcome.
