@@ -77,7 +77,7 @@ Found in step 1. Every first choice passed, so no place is left out. The candida
 | Ascorbic acid | 6×4 | 16 | 24 | 2 |
 | Diallyl disulfide | 3×3 | 10 | 16 | 1 |
 
-Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. That Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃─OH would split off as a Molecule of its own. So the new layout gives as little to choose as the old one, which is fine for the tutorial. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2.
+Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. That Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃─OH would split off as a Molecule of its own. So the new layout gives as little to choose as the old one, which is fine for the tutorial. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2. The user chose to keep it on 2026-12-05, as difficulty 24 is better.
 
 The facts. Each was checked on 2026-12-05 against English Wikipedia. The Source names the page, with its section after a comma. A `;` is between two pages.
 
@@ -220,7 +220,7 @@ export const COLLECTIONS: Collection[] = [
 
 The new Puzzles of step 2 change what plan 16's report gives for some of its examples and tests. Step 2 fixes them, so that `npm run check` passes after it:
 
-- The spec's example of Generate.08 is a file of four lines. Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". Halothane's After is "first" now. After step 2 the list isn't in order of difficulty, so step 2 writes the After that the script then gives. Step 4 gives After its new meaning.
+- The spec's example of Generate.08 is a file of four lines. Acetic acid is Puzzle 5, so its row becomes "already Puzzle 5". Ethanol is Puzzle 1, so its row becomes "already Puzzle 1". After step 2 the list isn't in order of difficulty, so step 2 writes the After that the script then gives. For Halothane that is "2 Ethylene". Step 4 gives After its new meaning.
 - The test of the same id uses "Acetaldehyde" and "acetaldehyde" in place of Ethanol.
 - The test of a look-alike uses a Molecule that isn't a Puzzle in place of Ascorbic acid. It has 10 to 12 Atoms, and with `seeds` 1 its second line is a look-alike of its first. Step 2 chooses it when writing the test.
 - The examples of plan 16 that name a Puzzle by number or count the Puzzles, such as the format row's After "27 Abscisic acid" or "measured on the 36 Puzzles", take the new numbers if they are in the spec.
