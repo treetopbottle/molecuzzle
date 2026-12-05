@@ -19,6 +19,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "ethanol", name: "Ethanol", formula: "C2H6O",
         fact: "Ethanol is the alcohol in drinks such as beer and wine. Yeast makes it from sugar.",
+        teaches: "single bonds",
         rows: 3, cols: 1,
         atoms: [["C",0,0,3],["C",1,0,2],["O",2,0,1]],
         solution: [[0,1,1],[1,2,1]],
@@ -26,6 +27,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "ethylene", name: "Ethylene", formula: "C2H4",
         fact: "Ripe fruit gives off ethylene. This gas makes other fruit nearby ripen faster.",
+        teaches: "a double bond",
         rows: 2, cols: 1,
         atoms: [["C",0,0,2],["C",1,0,2]],
         solution: [[0,1,2]],
@@ -33,6 +35,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "nitrogen", name: "Nitrogen", formula: "N2",
         fact: "About 78% of the air is nitrogen. Its triple bond is so strong that most living things can't use it.",
+        teaches: "a triple bond",
         rows: 2, cols: 1,
         atoms: [["N",0,0,0],["N",1,0,0]],
         solution: [[0,1,3]],
@@ -40,6 +43,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "carbon-dioxide", name: "Carbon dioxide", formula: "CO2",
         fact: "Carbon dioxide makes the bubbles in fizzy drinks. You breathe out about 1 kg of it a day.",
+        teaches: "two double bonds on one atom",
         rows: 1, cols: 3,
         atoms: [["O",0,0,0],["C",0,1,0],["O",0,2,0]],
         solution: [[0,1,2],[1,2,2]],
@@ -47,6 +51,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "acetic-acid", name: "Acetic acid", formula: "C2H4O2",
         fact: "Vinegar is acetic acid in water, about 4 to 8% of it.",
+        teaches: "where the double bond goes",
         rows: 3, cols: 2,
         atoms: [["O",0,1,0],["C",1,0,3],["C",1,1,0],["O",2,1,1]],
         solution: [[0,2,2],[1,2,1],[2,3,1]],
@@ -54,6 +59,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "lactic-acid", name: "Lactic acid", formula: "C3H6O3",
         fact: "Bacteria make lactic acid from the sugar in milk. It makes yoghurt sour.",
+        teaches: "a slot that stays empty",
         rows: 2, cols: 4,
         atoms: [["C",0,0,3],["C",0,1,1],["O",0,2,1],["O",1,0,1],["C",1,1,0],["O",1,3,0]],
         solution: [[0,1,1],[1,2,1],[1,4,1],[3,4,1],[4,5,2]],
@@ -61,6 +67,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "menthol", name: "Menthol", formula: "C10H20O",
         fact: "Menthol gives mint its cool feel. It sets off the same nerves that sense cold.",
+        teaches: "a ring",
         rows: 5, cols: 3,
         atoms: [["O",0,0,1],["C",0,2,3],["C",1,0,1],["C",1,1,1],["C",1,2,1],["C",2,0,2],["C",2,1,2],["C",3,0,1],["C",3,1,2],["C",3,2,3],["C",4,0,3]],
         solution: [[0,2,1],[1,4,1],[2,3,1],[2,5,1],[3,4,1],[3,6,1],[4,9,1],[5,7,1],[6,8,1],[7,8,1],[7,10,1]],
@@ -68,6 +75,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "limonene", name: "Limonene", formula: "C10H16",
         fact: "Limonene is part of the smell of orange and lemon peel.",
+        teaches: "a ring with a double bond",
         rows: 3, cols: 5,
         atoms: [["C",0,0,3],["C",0,3,0],["C",0,4,2],["C",1,1,1],["C",1,2,2],["C",1,3,1],["C",2,0,3],["C",2,1,0],["C",2,2,2],["C",2,3,2]],
         solution: [[0,1,1],[1,2,2],[1,5,1],[3,4,1],[3,7,2],[4,5,1],[5,9,1],[6,7,1],[7,8,1],[8,9,1]],
@@ -75,6 +83,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "ascorbic-acid", name: "Ascorbic acid", formula: "C6H8O6",
         fact: "Ascorbic acid is vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it.",
+        teaches: "double bonds in a ring and on it",
         rows: 6, cols: 4,
         atoms: [["C",0,0,2],["C",0,2,1],["O",0,3,1],["O",1,0,1],["O",1,1,0],["C",1,2,1],["C",2,2,0],["O",2,3,1],["O",5,0,0],["C",5,1,0],["C",5,2,0],["O",5,3,1]],
         solution: [[0,1,1],[0,3,1],[1,2,1],[1,5,1],[4,5,1],[4,9,1],[5,6,1],[6,7,1],[6,10,2],[8,9,2],[9,10,1],[10,11,1]],
@@ -82,6 +91,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "trichloroisocyanuric-acid", name: "Trichloroisocyanuric acid", formula: "C3Cl3N3O3",
         fact: "The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach.",
+        teaches: "halogens on the atoms",
         rows: 4, cols: 3,
         atoms: [["O",0,1,0],["N",1,0,0,["Cl"]],["C",1,1,0],["N",1,2,0,["Cl"]],["C",2,0,0],["N",2,1,0,["Cl"]],["C",2,2,0],["O",3,0,0],["O",3,2,0]],
         solution: [[0,2,2],[1,2,1],[1,4,1],[2,3,1],[3,6,1],[4,5,1],[4,7,2],[5,6,1],[6,8,2]],
@@ -89,6 +99,7 @@ export const COLLECTIONS: Collection[] = [
       {
         id: "diallyl-disulfide", name: "Diallyl disulfide", formula: "C6H10S2",
         fact: "Diallyl disulfide is part of the smell of garlic. Crushing garlic makes allicin, which breaks down into it.",
+        teaches: "sulfur",
         rows: 3, cols: 3,
         atoms: [["C",0,0,2],["C",0,1,1],["C",1,0,2],["C",1,1,2],["S",1,2,0],["C",2,0,1],["C",2,1,2],["S",2,2,0]],
         solution: [[0,1,2],[1,3,1],[2,5,2],[3,4,1],[4,7,1],[5,6,1],[6,7,1]],

@@ -19,6 +19,8 @@ export interface Puzzle {
   name: string;
   formula: string;
   fact: string;
+  /** What a Puzzle of Everyday molecules teaches, in the words the panel shows (Puzzle.11). */
+  teaches?: string;
   rows: number;
   cols: number;
   atoms: ([GridSymbol, number, number, number] | [GridSymbol, number, number, number, Halogen[]])[];

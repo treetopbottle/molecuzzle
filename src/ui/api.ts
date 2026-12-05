@@ -32,6 +32,8 @@ export interface PuzzleInfo {
   name: string;
   formula: string;
   fact: string;
+  /** What a Puzzle of the tutorial teaches, if it is one (Panel.06). */
+  teaches?: string;
 }
 
 /** A Collection in the Puzzles list: its name, the number of its Puzzles, and their lowest and highest difficulty (List.03). */

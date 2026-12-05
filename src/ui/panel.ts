@@ -1,6 +1,6 @@
 // The panel: the open Puzzle between ‹ and ›, whether it is solved, its
-// difficulty, the mystery molecule or its name, formula and fact, and the
-// rules. ‹, › and "Next puzzle →" carry data-open, the index of the Puzzle
+// Collection and difficulty, what it teaches, the mystery molecule or its name,
+// formula and fact, and the rules. ‹, › and "Next puzzle →" carry data-open, the index of the Puzzle
 // they open: whoever owns the page listens for clicks on them.
 import type { KeyElement, View } from "./api.ts";
 import { ELEMENTS as LOOKS } from "./elements.ts";
@@ -66,6 +66,7 @@ function build(panel: HTMLElement, elements: KeyElement[]): void {
       <span id="badge" class="badge"></span>
     </nav>
     <p id="difficulty" class="legend"></p>
+    <p id="new" class="legend" hidden></p>
     <div class="mystery">
       <div class="eyebrow">Mystery molecule</div>
       <h1 id="title"></h1>
@@ -90,7 +91,7 @@ function build(panel: HTMLElement, elements: KeyElement[]): void {
  * focused button keeps its focus.
  */
 export function renderPanel(panel: HTMLElement,
-  { puzzles, index, progress, status, difficulty, elements = [] }: Pick<View, "puzzles" | "index" | "progress" | "status" | "difficulty"> & { elements?: KeyElement[] }): void {
+  { puzzles, collections, index, progress, status, difficulty, elements = [] }: Pick<View, "puzzles" | "collections" | "index" | "progress" | "status" | "difficulty"> & { elements?: KeyElement[] }): void {
   if (!panel.querySelector("nav")) build(panel, elements);
   const $ = (id: string) => find(panel, `#${id}`);
   const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
@@ -101,7 +102,9 @@ export function renderPanel(panel: HTMLElement,
   };
 
   $("counter").textContent = `Puzzle ${index + 1} of ${puzzles.length}`;
-  $("difficulty").textContent = `Difficulty ${difficulty}`;
+  $("difficulty").textContent = `${collectionOf(collections, index)} · Difficulty ${difficulty}`;
+  $("new").textContent = puzzle.teaches ? `New: ${puzzle.teaches}` : "";
+  $("new").hidden = !puzzle.teaches;
   opens("prev", index - 1, index > 0);
   opens("next", index + 1, !last);
   const state = progress.puzzles[puzzle.id];
@@ -115,6 +118,16 @@ export function renderPanel(panel: HTMLElement,
   $("fact").hidden = !solved;
   opens("nextPuzzle", index + 1, !last);
   $("nextPuzzle").hidden = !solved || last;
+}
+
+/** The name of the Collection that holds the Puzzle at index: the Collections hold the Puzzles in order. */
+function collectionOf(collections: View["collections"], index: number): string {
+  let first = 0;
+  for (const c of collections) {
+    if (index < first + c.size) return c.name;
+    first += c.size;
+  }
+  throw new Error(`no Collection holds Puzzle ${index + 1}`);
 }
 
 /** Formula with its numbers as subscripts, as DOM nodes. */
