@@ -312,7 +312,7 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
 
 ## Steps
 
-1. **Facts.** `[DONE]` No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
+1. **Facts.** ([review](review-step-1.md), findings still open) No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
 2. **The Puzzles added.** Puzzle.01, Puzzle.11, Generate.06, Generate.07, Generate.08, List.02, List.03, Panel.01, Panel.06, Solution.04, Layout.01.
    - (a) Spec and tests. The tables of Puzzle.11, Kitchen and fruit first of the two, and the count in Puzzle.01. List.03's example has the headings in the new order. Every example named in Scope takes the new numbers. For example, Acetonitrile becomes Puzzle 27, Serine becomes 44 and the last Puzzle becomes 101, Anandamide. Tests:
      - `puzzles.test.ts` has the new order with the difficulties.
@@ -320,6 +320,8 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
      - `phone.spec.ts` (Layout.01): on a phone, solve Dicyclohexylcarbodiimide and open its solution. The page doesn't scroll sideways.
      - Every unit and end-to-end test that uses a Puzzle by its number, its index, the count or a Collection's size or range changes. Search the tests for `PUZZLES[`, `openPuzzle(page, `, `toHaveLength(45)`, `toBe(39)`, "Puzzle " with a number, "of 45", "the 45" and "Fluorouracil". Check the comments in `phone.spec.ts` that call a Puzzle the widest or the one with the most Atoms.
    - (b) Implementation: the entries from `chosen-report.md` go into `puzzles.ts`, each with its fact, and Kitchen and fruit moves before In the lab. Run `candidates-script.test.ts`. Where a new layout changes a result there, fix the test or its Molecule. Check that the tests that run over every Puzzle stay within their timeouts. Remake the screenshots that change and look at each.
+
+   Paused on 2026-12-05 after (a) `bd658ed` and (b) `aa91777`. `npm test`, the end-to-end tests and the screenshot tests passed. Left: the open findings on the facts (in this plan and in `puzzles.ts`), the review of this step, and step 3.
 
    This step stays whole. Adding one Collection at a time would renumber the same examples again and again.
 3. **Finish.** No rule ids. Follow [Finish a plan](../../workflow/finish-a-plan.md): move leftovers to the backlog, check the decisions and have them reviewed. [Decision 0039](../../decisions.md#0039) says that In the lab holds three small Puzzles, so look at that cost. Then set `Status: Done (<date>)` in the plan and the table.
