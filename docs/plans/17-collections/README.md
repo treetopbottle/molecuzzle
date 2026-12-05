@@ -1,6 +1,6 @@
 # 17: Collections in the Puzzles list
 
-Status: Draft
+Status: Active
 
 The list should grow to about 100 Puzzles. One long row of numbers is then hard to take in. So the Puzzles are put in Collections, each with a theme, such as Kitchen and fruit or Sugars. The Puzzles list shows a heading per Collection with its range of difficulty, and the Puzzles of that Collection under it.
 
