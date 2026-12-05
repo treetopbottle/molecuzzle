@@ -217,7 +217,7 @@ Then "Puzzle 45 of 45", "Difficulty 67" and "Unsolved" show, and › is disabled
 
 - Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
 - Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
-- Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 17–27)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading ([Puzzle.11](puzzle.md#puzzle)).
+- Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 17–27)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
 
