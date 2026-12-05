@@ -47,9 +47,9 @@ It reads this part of SMILES:
 - Bonds: `-`, `=` and `#`, and no sign for a single Bond.
 - Branches in `(` and `)`.
 - Ring closures with a digit, or with `%` and two digits. A Bond sign may stand before the digit at either end, as in `C=1CCCCC=1`.
-- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none.
+- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none. So `/` and `\` count as no Bond sign, also before a ring number.
 
-An Atom outside brackets gets as many hydrogens as its valence leaves. An Atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as ChEBI writes some. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
+An Atom outside brackets gets as many hydrogens as its valence leaves. An Atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as some SMILES write them. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
 
 Each Atom on the Grid gets a label of its Element, its hydrogens and its halogens, as in Generate.01. The halogens are in alphabetical order, each with its count if it has more than one. After the label comes `:` and the Atom's number among the Atoms on the Grid. These are counted from 1, in the order of the SMILES. The Bonds are listed in the order in which the SMILES makes them. A ring's Bond is made when the ring closes. Examples:
 
@@ -78,14 +78,16 @@ Then it checks the Molecule. It makes each check below for every Atom, in the or
 - an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
 - an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4"
 
-In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are Atoms bonded to it.
-- one Atom on the Grid: `C`, `O` and `ClC(Cl)(Cl)Cl` give "one Atom on the Grid". `findLayout` needs at least one Bond between Atoms of the Grid.
+In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are atoms bonded to it. Last, it checks the number of Atoms on the Grid, as `findLayout` needs at least one Bond between them:
+
+- one Atom on the Grid: `C`, `O` and `ClC(Cl)(Cl)Cl` give "one Atom on the Grid"
+- none: an empty text gives "no Atom on the Grid"
 
 The number in "at 2" is the character's place in the text. The number after an Element is the Atom's place in the SMILES. Both are counted from 1. An Atom's place counts all atoms, also the halogens and each `[H]`.
 
 ### How alike two layouts are
 
-A new `src/puzzle/alike.ts` has `sharedPoints(a, b): number` and `lookAlike(a, b): boolean`.
+A new `src/puzzle/alike.ts` has `sharedPoints(a, b): number` and `lookAlike(a, b): boolean`. It also has `alikeBy(shared, n)`, the rule of `lookAlike` for a count of shared points, so that `scripts/candidates.ts` counts each pair once.
 
 `sharedPoints` takes the `atoms` of two Puzzles. It turns and flips `b` in all 8 ways and shifts it to every place where an Atom of `b` lies on an Atom of `a`. For each it counts the points where both have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([decision 0036](../../decisions.md#0036)). It returns the highest count. Examples, measured on the 36 Puzzles:
 

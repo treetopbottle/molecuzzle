@@ -2,7 +2,7 @@
 
 Any decision made about the project.
 
-One short entry per decision. Don't renumber or rewrite: mark one `Superseded by NNNN` instead, or `Partly superseded by NNNN` when a later one changes only part of it. A correction that keeps the choice, such as a path or a name, is made in place. An open question is `Undecided`. Make sure to add each entry to the index, under its category. Entries stay in number order below the index. There is no 0014: it was dropped before it was merged.
+One short entry per decision. Don't renumber or rewrite: mark one `Superseded by NNNN` instead, or `Partly superseded by NNNN` when a later one changes only part of it. A correction that keeps the choice, such as a path or a name, is made in place. An open question is `Undecided`. Make sure to add each entry to the index, under its category. Entries stay in number order below the index. There is no 0014: it was dropped before it was merged. 0040 was renumbered from 0039 before it was pushed, as plan 17 already used 0039.
 
 ## Index
 
@@ -394,7 +394,7 @@ Global Progress no longer keeps whether a Puzzle's solution was shown. While the
 <a id="0032"></a>
 ## 0032: Removed Puzzles are deleted
 
-Accepted (2026-12-04)
+Accepted (2026-12-04). Since [0038](#0038) a test checks that a new Puzzle is unlike the others ([Puzzle.10](spec/puzzle.md#puzzle)).
 
 Puzzles that are taken out of the game are deleted, with their test. `src/puzzle/removed.ts`, its table in the spec and Puzzle.06 are gone. Nothing stops a removed Puzzle from coming back.
 
@@ -481,15 +481,17 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
   - Every chemistry database gives a Molecule's SMILES, so a candidate takes a minute to add.
   - The game has no charges or Elements with more than one valence ([0001](#0001)). The SMILES come from PubChem, so the reader needs no aromatic atoms ([0040](#0040)). So the part to read is small: about 150 lines.
   - The look-alike check of [0020](#0020) was a script that wasn't kept, in plans 05, 07, 09 and 15. In the tool it is code with tests.
+  - The report notes a candidate with the formula of a Puzzle, but doesn't reject it. Such an isomer is another Molecule with its own layout, so it may make a good Puzzle. But the Player sees the same formula twice, so the developer decides.
 - **Cost:**
   - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
-  - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best.
-  - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` is already such a file. They are there because the test of [Puzzle.10](spec/puzzle.md#puzzle) uses `alike.ts`, and their tests are next to those of `generate.ts`.
+  - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best. Of two level layouts it keeps the smaller Grid, as that fits a phone better ([0019](#0019)).
+  - A search takes 5 to 30 s for a large Molecule. So the tool runs the searches in parallel, and it runs 3 seeds unless it is told more. A batch of dozens then takes minutes.
+  - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` and `solver.ts` are already such files. They are there because the test of [Puzzle.10](spec/puzzle.md#puzzle) uses `alike.ts`.
 - **Alternatives:**
   - A chemistry library, such as OpenChemLib in JavaScript or RDKit in Python. It reads all of SMILES and could fetch structures, but it is a large dependency for the small part we need. RDKit is also another language.
   - Keep writing Bonds by hand, with a script that only runs the seeds. Less code, but a batch of dozens stays slow.
   - Print the layout of every seed and let the developer choose. More choice, but a batch of dozens gives a report too long to read.
-  - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But the test of Puzzle.10 uses `alike.ts`, and the game's tests don't import from `scripts/`.
+  - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But the test of Puzzle.10 uses `alike.ts`, so a test of the game would import from `scripts/`.
 
 <a id="0038"></a>
 ## 0038: The limit for look-alikes grows with the size of the larger layout
@@ -500,14 +502,14 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
 
 - **Why:**
   - The list should grow to about 100 Puzzles, many of them with 20 Atoms or more on the 6 by 5 Grid. Two large layouts share many points by chance. This was measured on the 36 Puzzles, with the Atoms of each shuffled over its points, taking the most of 5 shuffles per pair. In one run, two layouts shared up to 6 points by chance if the larger had up to 13 Atoms, up to 9 with 14 to 19 Atoms and up to 10 with 20 to 25 Atoms. In 35 more runs, made for the review of plan 16, it was 7 to 10 with 14 to 19 Atoms and 9 to 12 with 20 to 25 Atoms.
-  - So a limit of 9 rejects large layouts that are unlike each other. In those runs, 0 to 11 shuffled pairs of the 630 went over it. With this rule, in 30 more runs of one shuffle per pair, 1 pair went over the limit in 1 run. Its part for small layouts added none.
+  - So a limit of 9 rejects large layouts that are unlike each other. In those 35 runs, 0 to 11 shuffled pairs of the 630 went over it. In the same runs, 3 runs had one pair over this rule's limit, and the others none. In 30 more runs of only one shuffle per pair, 1 pair went over this rule's limit in 1 run. Its part for small layouts added none.
   - Cystine and Glutathione share 10 points. That is half of Glutathione's 20 Atoms, so they aren't look-alikes. With the limit of 9 they were the one pair over it, and a test would need an exception.
-  - The limit still catches what [0020](#0020) is for. A layout with other symbols of the same need shares all its points. A small layout one point away from another, such as Morpholine and 1,4-Dioxane on the same points, shares all its points but one or all of them. Without that part of the rule, layouts of fewer than 10 Atoms would never be look-alikes.
+  - The limit still catches what [0020](#0020) is for. A layout with other symbols of the same need shares all its points. A small layout one point away from another shares all its points but one. An example is Morpholine and a copy of it with one CH₂ written as CH₃. Without that part of the rule, layouts of fewer than 10 Atoms would never be look-alikes.
 - **Cost:**
   - A large layout may hold the whole layout of a Puzzle of up to half its size. For example, a layout of 24 Atoms may hold all 12 points of another Puzzle. The Player then meets that layout again, but most of the larger one is new.
-  - From 20 Atoms, the most shared by chance often reaches the limit, and now and then goes over it. So a large new layout may be rejected by chance. The tool then tries the next seed.
+  - From 20 Atoms, the most shared by chance often reaches the limit, and now and then goes over it. So a large new layout may be rejected by chance. The tool then keeps the layout of another seed if one isn't a look-alike.
   - The numbers come from 36 Puzzles. With 100 the most shared by chance may grow, and the limit may have to grow with it.
-  - The test measures every pair of Puzzles: 4950 pairs at 100 Puzzles. Even with a count that measures each shift once, that takes about 4 s.
+  - The test measures every pair of Puzzles: 4950 pairs at 100 Puzzles. With a count that measures each shift once, the review of step 2 of plan 16 measured 1 to 2 s for 100 layouts of 24 Atoms.
   - A rule in three parts is harder to explain than one number.
 - **Alternatives:**
   - Keep more than 9 points, as in [0020](#0020). It is one number, but it rejects more by chance as layouts grow, and Cystine and Glutathione break it.
@@ -552,7 +554,7 @@ The developer copies each candidate's SMILES from PubChem, from its field `SMILE
   - A SMILES with aromatic atoms doesn't say where the double Bonds of a ring are. A reader would have to work them out. That is the hard part of reading SMILES, and it would make the reader much longer.
   - PubChem writes out every double Bond, also in rings. On 2026-12-05 it gave Uracil as `C1=CNC(=O)NC1=O`, Fluorouracil as `C1=C(C(=O)NC(=O)N1)F` and Caffeine as `CN1C=NC2=C1C(=O)N(C(=O)N2C)C`.
   - PubChem has nearly every Molecule that could be a Puzzle, with its name, so one source is enough.
-  - The layout depends on the order of the atoms in the SMILES ([Generate.07](spec/puzzle.md#generate)). With one source, the same Molecule always gets the same SMILES and so the same report.
+  - The layout depends on the order of the atoms in the SMILES, as the Atoms and Bonds are listed in that order ([Generate.04](spec/puzzle.md#generate) and [Generate.01](spec/puzzle.md#generate)). With one source, the same Molecule always gets the same SMILES and so the same report.
 - **Cost:**
   - SMILES from other sources often can't be read. RDKit, ChEMBL and Wikipedia write the ring of Fluorouracil with aromatic atoms, as `O=c1[nH]cc(F)c(=O)[nH]1`. Such a SMILES gives "aromatic atom c", and the developer looks the Molecule up in PubChem.
   - A Molecule that isn't in PubChem has to be written with its double Bonds by hand.
