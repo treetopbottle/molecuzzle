@@ -77,7 +77,7 @@ Found in step 1. Every first choice passed, so no place is left out. The candida
 | Ascorbic acid | 6×4 | 16 | 24 | 2 |
 | Diallyl disulfide | 3×3 | 10 | 16 | 1 |
 
-Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. That Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃─OH would split off as a Molecule of its own. So the new layout gives as little to choose as the old one, which is fine for the tutorial. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2. The user chose to keep it on 2026-12-05, as difficulty 24 is better.
+Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. That Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃─OH would split off as a Molecule of its own. So the new layout gives as little to choose as the old one, which is fine for the tutorial. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2. The user chose to keep it on 2026-12-05, as difficulty 24 is better. The cost is a Board of 6 rows for 12 Atoms, which is taller on a phone. Two Bonds cross both empty rows: O 2,2 to C 6,2, and the double Bond C 3,3 to C 6,3.
 
 The facts. Each was checked on 2026-12-05 against English Wikipedia. The Source names the page, with its section after a comma. A `;` is between two pages.
 
@@ -291,6 +291,6 @@ The scripts:
      - a line with an unknown Collection, and a line with three tabs, each stop the script with status 1 and name the line
      - a line with no Collection has an empty After
    - (b) Implementation: `scripts/candidates.ts`.
-5. **Finish.** No rule ids. The spec is written in steps 2 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done` in the plan and the table.
+5. **Finish.** No rule ids. The spec is written in steps 2 to 4, and the decision with this plan. Check that they still say what was done. Set `Status: Done (<date>)` in the plan and the table.
 
 Each step that has rule ids writes its spec changes first, in its (a) commit. It also changes the end-to-end tests that its change breaks, so `npm run check` passes after it.

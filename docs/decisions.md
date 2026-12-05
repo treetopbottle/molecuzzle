@@ -85,7 +85,7 @@ Every H is an Atom on the Grid that the Player bonds, instead of hydrogens being
 <a id="0003"></a>
 ## 0003: All Puzzles are open
 
-Accepted (2026-11-10). Partly superseded by [0018](#0018), which [0021](#0021) superseded in turn: the order is easiest first again, measured by difficulty. Since [0039](#0039) the Puzzles are in Collections. Only each Collection after the first is easiest first.
+Accepted (2026-11-10). Partly superseded by [0018](#0018), which [0021](#0021) superseded in turn: the order is easiest first again, measured by difficulty. Partly superseded by [0039](#0039) too: the Puzzles are in Collections, and only each Collection after the first is easiest first.
 
 No Puzzle is locked; the order, easiest first, only suggests a path.
 
@@ -339,7 +339,7 @@ The search for layouts, `findLayout`, places each Atom in line with its partners
 <a id="0027"></a>
 ## 0027: The panel shows the open Puzzle's difficulty, as a number
 
-Accepted (2026-11-24)
+Accepted (2026-11-24). Since [0039](#0039) the list is in Collections, so the difficulty falls between two Collections and inside Everyday molecules. The Puzzles list shows the range of each Collection.
 
 Under "Puzzle <n> of <N>" the panel shows "Difficulty <d>", the open Puzzle's difficulty ([Puzzle.05](spec/puzzle.md#puzzle), [Panel.01](spec/ui.md#panel)).
 
@@ -405,7 +405,7 @@ Puzzles that are taken out of the game are deleted, with their test. `src/puzzle
 <a id="0033"></a>
 ## 0033: Puzzles need no loops
 
-Accepted (2026-12-04)
+Accepted (2026-12-04). Since [0039](#0039) Puzzles with no empty Slot come first in their Collection, not in the list. Everyday molecules has some on purpose, in the order of what they teach.
 
 A Puzzle no longer needs loops of Slots. Puzzle.08, which asked for at least 2 loops after the first three Puzzles, is gone, and the generator no longer prints the loops. A new Puzzle earns its place by its difficulty ([0021](#0021)) and by being unlike the others ([0020](#0020)).
 
@@ -524,7 +524,7 @@ Accepted (2026-12-05)
 The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
 
 - **Why:**
-  - The list should grow to about 100 Puzzles, which is too many for one list. A Collection of about 20 can be finished on its own. So a Player has goals on the way to 100.
+  - The list should grow to about 100 Puzzles, which is too many for one list. A Collection can be finished on its own. So a Player has goals on the way to 100.
   - A theme ties the facts of a Collection together.
   - Everyday molecules teaches the rules one at a time. So the other Collections don't each need their own easy start.
   - The Molecules of Everyday molecules are ones a Player knows, such as the alcohol in wine and the gas in fizzy drinks. So the first Puzzles also show that chemistry is all around.
@@ -535,12 +535,16 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - A returning Player's ✓ marks end up spread over the Collections. [0018](#0018) weighed the same problem for new Puzzles.
   - In the lab holds three small Puzzles that fit no other theme. Its theme is weaker than the others'. Morpholine's fact is about power stations, so it doesn't fit the lab well either.
   - Which Collection a Molecule goes in is a judgement. The order of Everyday molecules is a judgement too, and no test can check it.
+  - The order of the Collections is chosen by hand, and no measure gives it. The tutorial comes first. In the lab comes second, as its Puzzles are as small as the tutorial's. The others follow no rule: Building blocks of life comes before Medicine cabinet, though its hardest Puzzle is harder. A new Collection is placed by hand too.
+  - The Puzzles keep one number each, through all the Collections. So a new Puzzle renumbers the Puzzles of every later Collection.
 - **Alternatives:**
   - Everyday molecules also in order of difficulty. A test could check it. But Ethylene and Nitrogen have one Slot each, so their difficulty of 1 would put them before Ethanol's single Bonds, at 2. A Puzzle that teaches something new, such as halogens, may also score lower than one that only repeats what came before. A tutorial should still put it later.
   - Collections by difficulty, such as Easy, Medium and Hard. This is simpler, but it only cuts the list into pieces. It gives no theme, and no Collection has a range of difficulty.
   - Collections by what they add, such as C, H and O first, then N, then rings and then halogens. This teaches well, but each Collection is harder than the one before it. [0018](#0018) named groups or chapters as an alternative for the same reason.
   - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
   - Deleting the small Puzzles that fit no theme, in place of In the lab. There would be fewer Puzzles to look after. But Players would lose their ✓ for them ([0032](#0032)).
+  - The Collections in order of their hardest or their easiest Puzzle. A rule would place a new Collection. But today's order would change, and with it most of the numbers.
+  - Numbers within each Collection, such as "Sugars 3". A new Puzzle would renumber only its own Collection. But the panel, the names of the buttons and the solution view would all change, so it is left for later.
   - The Collection as a field of each Puzzle. Then the names and the order of the Collections need another place, and the Puzzles of a Collection could be spread through the list.
 
 <a id="0040"></a>

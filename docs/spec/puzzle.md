@@ -6,7 +6,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 ### Puzzle
 
-- Puzzles (Puzzle.01): There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039)). Each Puzzle:
+- Puzzles (Puzzle.01): There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. Each of them has a difficulty of at most 25, so that it stays a tutorial. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
   - matches its formula: its Atoms with their hydrogens and halogens are those of the formula
   - gives each Atom its own point on the Grid

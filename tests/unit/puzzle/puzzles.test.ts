@@ -92,6 +92,11 @@ describe("Puzzle.01 the puzzles", () => {
     PUZZLES.forEach((p, i) => expect(p).toBe(all[i]));
   });
 
+  test("Puzzle.01 every Puzzle of Everyday molecules has a difficulty of at most 25", () => {
+    expect(COLLECTIONS[0].name).toBe("Everyday molecules");
+    expect(Math.max(...COLLECTIONS[0].puzzles.map(difficulty))).toBeLessThanOrEqual(25);
+  });
+
   test("Puzzle.01 in every Collection after the first, the difficulty never goes down", () => {
     for (const c of COLLECTIONS.slice(1)) {
       const scores = c.puzzles.map(difficulty);
