@@ -22,3 +22,16 @@ Commits reviewed: f493abc (test), a5caf3b (feat) and 203d9e5 (docs, backlog). Th
 8. **note**, src/ui/api.ts:39: the comment on `CollectionInfo` names only the Puzzles list, but the panel uses it too.
 9. **note**, src/ui/panel.ts:3: a line of the header comment is 101 characters.
 10. **note**, src/puzzle/puzzles.ts:1-12: the header comment doesn't say that a Puzzle of Everyday molecules needs `teaches`.
+
+## Outcome
+
+1. Fixed in 9dc0cc0: Page.01's list has "its Collection and difficulty", then "what it teaches, if it is in Everyday molecules".
+2. Fixed in 9dc0cc0: 0027 is partly superseded by 0041, which adds the Collection to its line.
+3. Fixed in 9dc0cc0: the test names Panel.01, Panel.02, Panel.04, Panel.05 and Panel.06.
+4. Fixed in 9dc0cc0: the example of Panel.06 is a sentence of its own.
+5. Fixed in 9dc0cc0: "The number d is its difficulty".
+6. Fixed in 9dc0cc0: "only a Puzzle of Everyday molecules has `teaches`, and each of them has it".
+7. Fixed in 9dc0cc0: "the Teaches column of its table".
+8. Fixed in 9dc0cc0: the comment names the Puzzles list and the panel.
+9. Fixed in 9dc0cc0: the header comment wraps at 80.
+10. Fixed in 9dc0cc0: the header comment of `puzzles.ts` says a Puzzle of Everyday molecules has `teaches`.
