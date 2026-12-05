@@ -8,6 +8,7 @@
 <style>
 /* The page's colours, font and corners are CSS variables, set from the theme in theme.ts. */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; } /* a view's display: grid would beat the hidden attribute */
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
 button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--button-hover); }
@@ -17,11 +18,15 @@ button.primary { background: var(--primary); border-color: var(--accent); }
 sub { font-size: .72em; line-height: 0; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 header b { font-size: 18px; }
-main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: 1fr 320px; gap: 16px; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+#play { grid-template-columns: 1fr 320px; }
+#solution { grid-template-columns: 1fr 360px; align-items: start; }
+#solution h2 { grid-column: 1 / -1; margin: 0; font-size: 20px; }
+.card h3 { margin: 0; font-size: 24px; }
 section { min-width: 0; }
 .stage { background-color: var(--stage); border: 1px solid var(--line); border-radius: var(--radius-box); padding: 12px; display: flex; justify-content: center; }
 svg { max-width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.panel, .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 h1 { margin: 0; font-size: 24px; }
 p { margin: 0; }
 .info { display: contents; }
@@ -57,7 +62,7 @@ p { margin: 0; }
 .cell { fill: var(--cell); }
 .edge { outline: none; }
 .edge .maybe { stroke: var(--slot); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
-.edge .vis { stroke: var(--bond); stroke-width: 3.4; stroke-linecap: round; }
+.edge .vis, .bond .vis { stroke: var(--bond); stroke-width: 3.4; stroke-linecap: round; }
 .edge .hit { fill: transparent; cursor: pointer; }
 .edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
 .edge:hover .vis, .edge:focus-visible .vis { stroke: var(--bond-hover); }
@@ -67,13 +72,13 @@ p { margin: 0; }
 .atom .shine { fill: var(--shine); opacity: var(--shine-opacity); }
 .atom .sym { font-weight: 700; font-size: 16px; }
 .atom .fixed { stroke: var(--hydrogen-line); stroke-width: 1.6; }
-.atom .hydrogen circle { stroke-width: 1.2; }
-.atom .hydrogen text { font-size: 9px; font-weight: 700; }
+.atom .hydrogen circle, .atom .halogen circle { stroke-width: 1.2; }
+.atom .hydrogen text, .atom .halogen text { font-size: 9px; font-weight: 700; }
 .pulse .atom .body { animation: pulse .55s ease-in-out 3; transform-box: fill-box; transform-origin: center; }
 @keyframes pulse { 50% { transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .pulse .atom .body { animation: none; } }
 
-@media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { #play, #solution { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -81,7 +86,7 @@ p { margin: 0; }
   <b>Molecuzzle</b>
   <span id="score" class="legend"></span>
 </header>
-<main>
+<main id="play">
   <section>
     <div class="stage"><svg id="board"></svg></div>
     <div id="note">
@@ -101,6 +106,11 @@ p { margin: 0; }
       <ol id="puzzles" class="puzzle-list" aria-label="Puzzles"></ol>
     </div>
   </aside>
+</main>
+<main id="solution" hidden>
+  <h2 id="solutionTitle"></h2>
+  <div class="stage"><svg id="solutionBoard"></svg></div>
+  <section id="solutionCard" class="card"></section>
 </main>
 <div id="toast" role="alert"></div>
 <script>
@@ -223,6 +233,16 @@ p { margin: 0; }
       solution: [[0, 1, 2], [0, 3, 1], [1, 4, 1], [2, 3, 2], [3, 6, 1], [4, 5, 2], [4, 7, 1], [6, 7, 2]]
     },
     {
+      id: "fluorouracil",
+      name: "Fluorouracil",
+      formula: "C4H3FN2O2",
+      fact: "A cancer drug. Cells take it for uracil, a base of RNA. Its fluorine then blocks the making of thymine for DNA, so the cells can't divide.",
+      rows: 3,
+      cols: 4,
+      atoms: [["C", 0, 0, 1], ["N", 0, 1, 1], ["C", 0, 2, 0], ["O", 0, 3, 0], ["C", 1, 0, 0, ["F"]], ["C", 1, 1, 0], ["N", 1, 2, 1], ["O", 2, 1, 0]],
+      solution: [[0, 1, 1], [0, 4, 2], [1, 2, 1], [2, 3, 2], [2, 6, 1], [4, 5, 1], [5, 6, 1], [5, 7, 2]]
+    },
+    {
       id: "serine",
       name: "Serine",
       formula: "C3H7NO3",
@@ -231,6 +251,16 @@ p { margin: 0; }
       cols: 2,
       atoms: [["N", 0, 0, 2], ["O", 0, 1, 1], ["C", 1, 0, 1], ["C", 1, 1, 2], ["C", 2, 0, 0], ["O", 2, 1, 1], ["O", 3, 0, 0]],
       solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 4, 1], [4, 5, 1], [4, 6, 2]]
+    },
+    {
+      id: "trichloroisocyanuric-acid",
+      name: "Trichloroisocyanuric acid",
+      formula: "C3Cl3N3O3",
+      fact: "The white tablets that keep swimming pools clean. In water they slowly give off the same germ killer as bleach.",
+      rows: 4,
+      cols: 3,
+      atoms: [["O", 0, 1, 0], ["N", 1, 0, 0, ["Cl"]], ["C", 1, 1, 0], ["N", 1, 2, 0, ["Cl"]], ["C", 2, 0, 0], ["N", 2, 1, 0, ["Cl"]], ["C", 2, 2, 0], ["O", 3, 0, 0], ["O", 3, 2, 0]],
+      solution: [[0, 2, 2], [1, 2, 1], [1, 4, 1], [2, 3, 1], [3, 6, 1], [4, 5, 1], [4, 7, 2], [5, 6, 1], [6, 8, 2]]
     },
     {
       id: "malic-acid",
@@ -263,6 +293,16 @@ p { margin: 0; }
       solution: [[0, 2, 1], [1, 3, 1], [2, 3, 1], [2, 5, 1], [3, 4, 2], [5, 6, 1], [6, 8, 1], [7, 8, 1], [8, 9, 2]]
     },
     {
+      id: "halomon",
+      name: "Halomon",
+      formula: "C10H15Br2Cl3",
+      fact: "A red seaweed makes it. In tests on 60 lines of human tumour cells, it hit brain, kidney and colon cells hardest. No known drug had that pattern.",
+      rows: 4,
+      cols: 3,
+      atoms: [["C", 0, 0, 3], ["C", 0, 1, 0, ["Cl"]], ["C", 0, 2, 3], ["C", 1, 0, 2], ["C", 1, 1, 1, ["Br"]], ["C", 1, 2, 2], ["C", 2, 0, 0, ["Cl"]], ["C", 2, 1, 0, ["Cl"]], ["C", 2, 2, 2], ["C", 3, 1, 2, ["Br"]]],
+      solution: [[0, 1, 1], [1, 2, 1], [1, 4, 1], [3, 6, 2], [4, 5, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 9, 1]]
+    },
+    {
       id: "glucose",
       name: "Glucose",
       formula: "C6H12O6",
@@ -271,6 +311,16 @@ p { margin: 0; }
       cols: 5,
       atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 2, 1], ["O", 0, 3, 1], ["O", 1, 0, 1], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 1], ["O", 2, 1, 0], ["C", 2, 2, 1], ["C", 2, 3, 2], ["O", 2, 4, 1]],
       solution: [[0, 1, 1], [1, 2, 1], [1, 5, 1], [2, 3, 1], [2, 6, 1], [4, 5, 1], [5, 8, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 10, 1], [10, 11, 1]]
+    },
+    {
+      id: "pipobroman",
+      name: "Pipobroman",
+      formula: "C10H16Br2N2O2",
+      fact: "An old drug for blood diseases in which the bone marrow makes too many blood cells.",
+      rows: 6,
+      cols: 4,
+      atoms: [["O", 0, 1, 0], ["C", 0, 2, 0], ["C", 0, 3, 2], ["C", 1, 0, 2], ["N", 1, 2, 0], ["C", 1, 3, 2, ["Br"]], ["C", 2, 1, 2], ["C", 2, 2, 2], ["C", 3, 0, 2], ["N", 3, 1, 0], ["C", 3, 2, 2, ["Br"]], ["C", 4, 1, 0], ["C", 4, 2, 2], ["O", 5, 1, 0]],
+      solution: [[0, 1, 2], [1, 2, 1], [1, 4, 1], [2, 5, 1], [3, 4, 1], [3, 8, 1], [4, 7, 1], [6, 7, 1], [6, 9, 1], [8, 9, 1], [9, 11, 1], [10, 12, 1], [11, 12, 1], [11, 13, 2]]
     },
     {
       id: "citric-acid",
@@ -291,6 +341,16 @@ p { margin: 0; }
       cols: 5,
       atoms: [["C", 0, 0, 2], ["S", 0, 1, 0], ["C", 0, 2, 1], ["C", 0, 4, 2], ["C", 1, 0, 1], ["C", 1, 2, 1], ["N", 1, 3, 1], ["C", 1, 4, 2], ["N", 2, 0, 1], ["C", 2, 3, 0], ["O", 3, 2, 0], ["O", 3, 3, 0], ["O", 4, 1, 1], ["C", 4, 2, 0], ["C", 4, 3, 2], ["C", 4, 4, 2]],
       solution: [[0, 1, 1], [0, 4, 1], [1, 2, 1], [2, 3, 1], [2, 5, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [7, 15, 1], [8, 9, 1], [9, 11, 2], [10, 13, 2], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
+    },
+    {
+      id: "idoxuridine",
+      name: "Idoxuridine",
+      formula: "C9H11IN2O5",
+      fact: "In 1962 it became the first drug shown to work against a virus, as eye drops against herpes. Its iodine sits where thymine has a methyl group, so the virus builds it into its DNA. That DNA then doesn't work.",
+      rows: 6,
+      cols: 4,
+      atoms: [["C", 0, 0, 1], ["C", 0, 2, 0, ["I"]], ["O", 1, 1, 0], ["C", 1, 2, 0], ["N", 1, 3, 1], ["N", 2, 0, 0], ["C", 2, 3, 0], ["C", 3, 0, 1], ["C", 3, 1, 2], ["O", 3, 3, 0], ["C", 4, 1, 1], ["O", 4, 2, 1], ["O", 5, 0, 0], ["C", 5, 1, 1], ["C", 5, 2, 2], ["O", 5, 3, 1]],
+      solution: [[0, 1, 2], [0, 5, 1], [1, 3, 1], [2, 3, 2], [3, 4, 1], [4, 6, 1], [5, 6, 1], [5, 7, 1], [6, 9, 2], [7, 8, 1], [7, 12, 1], [8, 10, 1], [10, 11, 1], [10, 13, 1], [12, 13, 1], [13, 14, 1], [14, 15, 1]]
     },
     {
       id: "n-acetylglucosamine",
@@ -371,6 +431,16 @@ p { margin: 0; }
       cols: 5,
       atoms: [["C", 0, 0, 1], ["C", 0, 1, 0], ["C", 0, 4, 1], ["C", 1, 1, 3], ["C", 1, 2, 3], ["O", 1, 3, 1], ["C", 2, 1, 3], ["C", 2, 2, 0], ["C", 2, 3, 0], ["C", 2, 4, 1], ["C", 3, 0, 0], ["O", 3, 1, 0], ["C", 3, 3, 0], ["C", 3, 4, 3], ["O", 4, 0, 1], ["C", 4, 3, 1], ["C", 5, 2, 2], ["C", 5, 3, 0], ["O", 5, 4, 0]],
       solution: [[0, 1, 2], [0, 10, 1], [1, 2, 1], [1, 3, 1], [2, 9, 2], [4, 7, 1], [5, 8, 1], [6, 7, 1], [7, 8, 1], [7, 16, 1], [8, 9, 1], [8, 12, 1], [10, 11, 2], [10, 14, 1], [12, 13, 1], [12, 15, 2], [15, 17, 1], [16, 17, 1], [17, 18, 2]]
+    },
+    {
+      id: "sucralose",
+      name: "Sucralose",
+      formula: "C12H19Cl3O8",
+      fact: "A sweetener about 600 times as sweet as sugar. It is sucrose with three chlorines in place of three OH groups, and most of it passes through the body unchanged.",
+      rows: 6,
+      cols: 5,
+      atoms: [["O", 0, 0, 1], ["C", 0, 1, 1], ["C", 0, 4, 1, ["Cl"]], ["C", 1, 1, 1], ["C", 1, 2, 1], ["O", 1, 3, 0], ["C", 1, 4, 1], ["O", 2, 1, 1], ["O", 2, 2, 0], ["C", 2, 4, 2], ["O", 3, 1, 0], ["C", 3, 2, 0], ["C", 3, 3, 2, ["Cl"]], ["O", 3, 4, 1], ["C", 4, 2, 1], ["O", 4, 3, 1], ["C", 5, 0, 2, ["Cl"]], ["C", 5, 1, 1], ["C", 5, 2, 1], ["O", 5, 3, 1]],
+      solution: [[0, 1, 1], [1, 2, 1], [1, 3, 1], [2, 6, 1], [3, 4, 1], [3, 7, 1], [4, 5, 1], [4, 8, 1], [5, 6, 1], [6, 9, 1], [8, 11, 1], [9, 13, 1], [10, 11, 1], [10, 17, 1], [11, 12, 1], [11, 14, 1], [14, 15, 1], [14, 18, 1], [16, 17, 1], [17, 18, 1], [18, 19, 1]]
     },
     {
       id: "n-acetylneuraminic-acid",
@@ -467,6 +537,7 @@ p { margin: 0; }
     I: { valence: 1 }
   };
   var MAX_ORDER = 3;
+  var room = ({ el: el2, h = 0, halogens = [] }) => ELEMENTS[el2].valence - h - halogens.length;
 
   // src/puzzle/grid.ts
   function findSlots(atoms) {
@@ -507,8 +578,8 @@ p { margin: 0; }
   // src/puzzle/game.ts
   var UNDO_LIMIT = 100;
   function createGame(puzzle, { bonds: left, undo: past = [] } = {}) {
-    const atoms = puzzle.atoms.map(([el2, r, c, h]) => ({ el: el2, r, c, h }));
-    const room = (i) => ELEMENTS[atoms[i].el].valence - atoms[i].h;
+    const atoms = puzzle.atoms.map(([el2, r, c, h, halogens = []]) => ({ el: el2, r, c, h, halogens }));
+    const room2 = (i) => room(atoms[i]);
     const slots = findSlots(atoms);
     const empty = () => slots.map(() => 0);
     const bondCount = (i, o) => slots.reduce((t, e, k) => t + (e.a === i || e.b === i ? o[k] : 0), 0);
@@ -524,7 +595,6 @@ p { margin: 0; }
     }
     let order = empty();
     let history = [];
-    let revealed = false;
     if (left !== void 0) {
       const now = orders(left), before = past.map(orders);
       const valid = before.filter((o) => o !== null);
@@ -533,25 +603,23 @@ p { margin: 0; }
         history = valid.slice(-UNDO_LIMIT);
       }
     }
-    const remaining = (i) => room(i) - bondCount(i, order);
-    const bondBudget = atoms.reduce((t, _, i) => t + room(i), 0) / 2;
+    const remaining = (i) => room2(i) - bondCount(i, order);
+    const bondBudget = atoms.reduce((t, _, i) => t + room2(i), 0) / 2;
     const counts = () => ({ used: order.reduce((t, n) => t + n, 0), bondBudget });
     function status() {
       if (!order.some(Boolean)) return { kind: "empty" };
       if (atoms.some((_, i) => remaining(i) !== 0)) return { kind: "open" };
       if (!connected(atoms.length, slots, order)) return { kind: "pieces" };
-      return { kind: revealed ? "revealed" : "solved" };
+      return { kind: "solved" };
     }
-    const done = () => ["solved", "revealed"].includes(status().kind);
     if (status().kind === "solved") history = [];
     function commit(next) {
       history.push(order);
       if (history.length > UNDO_LIMIT) history.shift();
       order = next;
-      if (!order.some(Boolean)) revealed = false;
     }
     function change(k, dir) {
-      if (done()) return { changed: false };
+      if (status().kind === "solved") return { changed: false };
       const e = slots[k], cur = order[k];
       let next = cur + dir;
       if (next > MAX_ORDER) next = 0;
@@ -568,23 +636,13 @@ p { margin: 0; }
       const before = history.pop();
       if (!before) return false;
       order = before;
-      if (!order.some(Boolean)) revealed = false;
       return true;
     }
     function reset() {
       if (!order.some(Boolean) && !history.length) return false;
       order = empty();
       history = [];
-      revealed = false;
       return true;
-    }
-    function showSolution() {
-      const next = slots.map((e) => {
-        const s = puzzle.solution.find(([a, b]) => a === e.a && b === e.b || a === e.b && b === e.a);
-        return s ? s[2] : 0;
-      });
-      if (!done()) revealed = true;
-      if (next.some((o, k) => o !== order[k])) commit(next);
     }
     const toBonds = (o) => slots.flatMap((e, k) => {
       const n = o[k];
@@ -605,18 +663,13 @@ p { margin: 0; }
       get canUndo() {
         return history.length > 0;
       },
-      get revealed() {
-        return revealed;
-      },
       remaining,
       bondBudget,
       counts,
       status,
-      done,
       change,
       undo,
       reset,
-      showSolution,
       bonds,
       saved
     };
@@ -649,10 +702,10 @@ p { margin: 0; }
       onReset() {
         if (game.reset()) keep();
       },
-      onSolve() {
-        game.showSolution();
-        keep();
+      onShowSolution() {
+        ui.showSolution(createGame2(puzzles[index], { bonds: puzzles[index].solution }));
       }
+      // the game stays as it is (Help.01)
     });
     function withEntry(p) {
       const id = puzzles[index].id, saved = game.saved();
@@ -662,7 +715,7 @@ p { margin: 0; }
       return Object.keys(next).length ? { ...rest, puzzleProgress: next } : rest;
     }
     function keep() {
-      if (!game.revealed) progress = store.update(withEntry);
+      progress = store.update(withEntry);
       update();
     }
     function open(i) {
@@ -684,7 +737,6 @@ p { margin: 0; }
         status,
         counts: game.counts(),
         difficulty: difficulty(puzzle),
-        done: game.done(),
         canUndo: game.canUndo,
         hasBonds: game.order.some(Boolean)
       });
@@ -733,7 +785,7 @@ p { margin: 0; }
       "radius-pill": "99px"
     },
     // Each Element's ball: its fill, its outline, the colour of its symbol and its radius.
-    // H is also how the small hydrogens beside an Atom look.
+    // H is also how the small hydrogens beside an Atom look, and F, Cl, Br and I its small halogens.
     elements: {
       H: { color: "#eef2f7", stroke: "#9aa6b8", text: "#2a2f38", r: 17 },
       C: { color: "#454b55", stroke: "#1e2228", text: "#ffffff", r: 22 },
@@ -775,7 +827,16 @@ p { margin: 0; }
   var OFFSETS = [[], [0], [-4.5, 4.5], [-8, 0, 8]];
   var HYDROGENS = [[-1, 1], [1, 1], [-1, -1]];
   var H_R = 8.5;
+  var HALOGEN_R = 10.5;
   var H_AT = 28;
+  var smallOf = (a) => [...Array(a.h).fill("H"), ...a.halogens];
+  function countsOf(symbols) {
+    const counts = [...new Set(symbols)].map((s) => {
+      const n = symbols.filter((x) => x === s).length;
+      return `${n} ${ELEMENTS2[s].name.toLowerCase()}${n > 1 ? "s" : ""}`;
+    });
+    return counts.length > 1 ? `${counts.slice(0, -1).join(", ")} and ${counts[counts.length - 1]}` : counts.join("");
+  }
   function el(tag, attrs, parent) {
     const e = parent.ownerDocument.createElementNS(SVGNS, tag);
     for (const k in attrs) e.setAttribute(k, String(attrs[k]));
@@ -783,8 +844,9 @@ p { margin: 0; }
     return e;
   }
   var place = (a) => `${a.r + 1},${a.c + 1}`;
-  function createBoard(svg, game, { onChange }) {
+  function createBoard(svg, game, options) {
     const { puzzle, atoms, slots } = game;
+    const onChange = "onChange" in options ? options.onChange : void 0;
     const xy = (a) => [PAD + a.c * CELL, PAD + a.r * CELL];
     svg.replaceChildren();
     svg.classList.remove("solved", "pulse");
@@ -793,11 +855,17 @@ p { margin: 0; }
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("width", String(width * SCALE));
     svg.setAttribute("role", "group");
-    svg.setAttribute("aria-label", `Board, ${puzzle.rows} by ${puzzle.cols}`);
+    svg.setAttribute("aria-label", `${onChange ? "Board" : "Solution"}, ${puzzle.rows} by ${puzzle.cols}`);
     const cells = el("g", { "aria-hidden": "true" }, svg), edgesLayer = el("g", {}, svg), atomsLayer = el("g", {}, svg);
-    for (let r = 0; r < puzzle.rows; r++)
-      for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
+    if (onChange)
+      for (let r = 0; r < puzzle.rows; r++)
+        for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
     const edgeEls = slots.map((e, k) => {
+      if (!onChange) {
+        if (!game.order[k]) return void 0;
+        const g2 = el("g", { class: "bond", role: "img" }, edgesLayer);
+        return { g: g2, lines: g2 };
+      }
       const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-slot": k }, edgesLayer);
       const lines = el("g", {}, g);
       const [x1, y1] = xy(atoms[e.a]), [x2, y2] = xy(atoms[e.b]);
@@ -821,12 +889,13 @@ p { margin: 0; }
     const atomEls = atoms.map((a) => {
       const E = ELEMENTS2[a.el], [x, y] = xy(a);
       const g = el("g", { class: "atom", role: "img", transform: `translate(${x},${y})` }, atomsLayer);
-      for (const [dx, dy] of HYDROGENS.slice(0, a.h)) {
+      smallOf(a).forEach((symbol, i) => {
+        const [dx, dy] = HYDROGENS[i], look2 = ELEMENTS2[symbol], hydrogen = symbol === "H";
         el("line", { class: "fixed", x1: dx * E.r * 0.7, y1: dy * E.r * 0.7, x2: dx * (H_AT - 3), y2: dy * (H_AT - 3) }, g);
-        const h = el("g", { class: "hydrogen", transform: `translate(${dx * H_AT},${dy * H_AT})` }, g);
-        el("circle", { r: H_R, fill: ELEMENTS2.H.color, stroke: ELEMENTS2.H.stroke }, h);
-        el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: ELEMENTS2.H.text, y: 0.5 }, h).textContent = "H";
-      }
+        const h = el("g", { class: hydrogen ? "hydrogen" : "halogen", transform: `translate(${dx * H_AT},${dy * H_AT})` }, g);
+        el("circle", { r: hydrogen ? H_R : HALOGEN_R, fill: look2.color, stroke: look2.stroke }, h);
+        el("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: look2.text, y: 0.5 }, h).textContent = symbol;
+      });
       el("circle", { class: "body", r: E.r, fill: E.color, stroke: E.stroke }, g);
       el("circle", { class: "shine", r: E.r * 0.42, cx: -E.r * 0.32, cy: -E.r * 0.36 }, g);
       const t = el("text", { class: "sym", "text-anchor": "middle", "dominant-baseline": "central", fill: E.text, y: 1 }, g);
@@ -836,9 +905,11 @@ p { margin: 0; }
     function render() {
       const order = game.order;
       slots.forEach((e, k) => {
+        const edge = edgeEls[k];
+        if (!edge) return;
         const A = atoms[e.a], B = atoms[e.b], [x1, y1] = xy(A), [x2, y2] = xy(B), o = order[k];
         const [nx, ny] = e.horizontal ? [0, 1] : [1, 0];
-        const { g, lines } = edgeEls[k];
+        const { g, lines } = edge;
         lines.replaceChildren();
         if (!o) el("line", { class: "maybe", x1, y1, x2, y2 }, lines);
         for (const d of OFFSETS[o])
@@ -848,8 +919,8 @@ p { margin: 0; }
       });
       atoms.forEach((a, i) => {
         const { g } = atomEls[i];
-        const hydrogens = a.h ? `, with ${a.h} hydrogen${a.h > 1 ? "s" : ""}` : "";
-        g.setAttribute("aria-label", `${ELEMENTS2[a.el].name} ${place(a)}${hydrogens}`);
+        const small = smallOf(a);
+        g.setAttribute("aria-label", `${ELEMENTS2[a.el].name} ${place(a)}${small.length ? `, with ${countsOf(small)}` : ""}`);
       });
       const solved = game.status().kind === "solved";
       svg.classList.toggle("solved", solved);
@@ -866,7 +937,7 @@ p { margin: 0; }
     "Bonds run straight along a row or column, between atoms with nothing in between. The slots, drawn as dotted lines, show where they can go.",
     "Click a slot to bond. Click again for a double, then a triple bond; once more removes it. Right-click goes the other way.",
     "Bonds can't cross.",
-    "Each atom needs exactly its number of bonds, as in the key below. Its small hydrogens are already bonded and count.",
+    "Each atom needs exactly its number of bonds, as in the key below. The small atoms beside it are already bonded and count.",
     "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved.",
     "All atoms join into one molecule. There is exactly one solution."
   ];
@@ -936,10 +1007,10 @@ p { margin: 0; }
     key.append(...elements.map((e) => keyFigure(doc, e)));
     panel.querySelectorAll(".rules li")[RULES.findIndex((r) => r.startsWith("Each atom needs"))].append(key);
   }
-  function renderPanel(panel, { puzzles, index, progress, done, difficulty: difficulty2, elements = [] }) {
+  function renderPanel(panel, { puzzles, index, progress, status, difficulty: difficulty2, elements = [] }) {
     if (!panel.querySelector("nav")) build(panel, elements);
     const $ = (id) => find(panel, `#${id}`);
-    const puzzle = puzzles[index], last = index === puzzles.length - 1;
+    const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
     const opens = (id, i, can) => {
       const button = find(panel, `#${id}`);
       button.disabled = !can;
@@ -952,13 +1023,13 @@ p { margin: 0; }
     const state = progress.puzzles[puzzle.id];
     $("badge").textContent = BADGES[state] ?? "Unsolved";
     $("badge").className = `badge ${state ?? ""}`;
-    $("title").textContent = done ? puzzle.name : "?";
-    if (done) $("formula").replaceChildren(...formulaNodes(panel.ownerDocument, puzzle.formula));
+    $("title").textContent = solved ? puzzle.name : "?";
+    if (solved) $("formula").replaceChildren(...formulaNodes(panel.ownerDocument, puzzle.formula));
     else $("formula").textContent = "Bond every atom to find out what it is.";
     $("fact").textContent = puzzle.fact;
-    $("fact").hidden = !done;
+    $("fact").hidden = !solved;
     opens("nextPuzzle", index + 1, !last);
-    $("nextPuzzle").hidden = !done || last;
+    $("nextPuzzle").hidden = !solved || last;
   }
   function formulaNodes(doc, formula) {
     return formula.split(/(\d+)/).filter(Boolean).map((part) => {
@@ -987,6 +1058,37 @@ p { margin: 0; }
     }));
   }
 
+  // src/ui/solution.ts
+  function renderSolution(title, card, { puzzles, index, difficulty: difficulty2 }) {
+    const doc = card.ownerDocument, puzzle = puzzles[index];
+    const add = (tag, className, text = "") => {
+      const e = doc.createElement(tag);
+      if (className) e.className = className;
+      e.textContent = text;
+      return e;
+    };
+    title.textContent = `The solution of Puzzle ${index + 1}`;
+    const formula = add("p", "legend");
+    formula.append(...formulaNodes(doc, puzzle.formula));
+    const back = add("button", "", "\u2190 Back to my board");
+    back.id = "btnBack";
+    const actions = add("div", "actions");
+    actions.append(back);
+    if (index < puzzles.length - 1) {
+      const next = add("button", "primary", "Next puzzle \u2192");
+      next.dataset.open = String(index + 1);
+      actions.append(next);
+    }
+    card.replaceChildren(
+      add("p", "legend", `Puzzle ${index + 1} \xB7 Difficulty ${difficulty2}`),
+      add("h3", "", puzzle.name),
+      formula,
+      add("p", "legend", puzzle.fact),
+      add("p", "", "Your board is kept as you left it."),
+      actions
+    );
+  }
+
   // src/ui/messages.ts
   function statusText(status, puzzle) {
     switch (status.kind) {
@@ -998,8 +1100,6 @@ p { margin: 0; }
         return "Every atom has its bonds, but they form more than one molecule. Everything must join up.";
       case "solved":
         return `\u2713 Solved! It's ${puzzle.name}.`;
-      case "revealed":
-        return `Here is ${puzzle.name}. Reset and build it yourself to mark it solved.`;
     }
   }
   function reasonText(result) {
@@ -1012,7 +1112,7 @@ p { margin: 0; }
   }
 
   // src/ui/ui.ts
-  var STATUS_CLASS = { solved: "good", revealed: "good", pieces: "warn" };
+  var STATUS_CLASS = { solved: "good", pieces: "warn" };
   function renderCounts(line, { used, bondBudget }) {
     const span = line.ownerDocument.createElement("span");
     span.textContent = `Bonds ${used} of ${bondBudget}`;
@@ -1034,31 +1134,55 @@ p { margin: 0; }
       if (!e) throw new Error(`no #${id} in the page`);
       return e;
     }
-    let board, toastTimer;
-    $("info").addEventListener("click", (e) => {
-      if (!(e.target instanceof win().Element)) return;
-      const button = e.target.closest("button[data-open]");
-      if (button && !button.disabled) handlers.onOpen(Number(button.dataset.open));
-    });
+    let board, last, toastTimer;
+    const solutionShows = () => !$("solution").hidden;
+    function backToPlay() {
+      if (!solutionShows()) return;
+      $("solution").hidden = true;
+      $("play").hidden = false;
+      $("btnSolve").focus();
+    }
+    for (const id of ["info", "solution"])
+      $(id).addEventListener("click", (e) => {
+        if (!(e.target instanceof win().Element)) return;
+        if (e.target.closest("#btnBack")) return backToPlay();
+        const button = e.target.closest("button[data-open]");
+        if (button && !button.disabled) handlers.onOpen(Number(button.dataset.open));
+      });
     $("btnUndo").addEventListener("click", () => handlers.onUndo());
     $("btnReset").addEventListener("click", () => {
       if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
     });
-    $("btnSolve").addEventListener("click", () => {
-      if (confirm("Show the solution?")) handlers.onSolve();
-    });
+    $("btnSolve").addEventListener("click", () => handlers.onShowSolution());
     doc.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+      if (solutionShows()) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          backToPlay();
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
         e.preventDefault();
         handlers.onUndo();
       }
     });
     function open(game) {
+      backToPlay();
       board = createBoard($("board"), game, { onChange: handlers.onChange });
+    }
+    function showSolution(model) {
+      if (!last) throw new Error("showSolution before render");
+      $("board").classList.remove("pulse");
+      createBoard($("solutionBoard"), model, { solution: true });
+      renderSolution($("solutionTitle"), $("solutionCard"), last);
+      $("play").hidden = true;
+      $("solution").hidden = false;
+      win().scrollTo(0, 0);
+      $("btnBack").focus({ preventScroll: true });
     }
     function render(view) {
       const { puzzles, index, progress, status } = view;
       if (!board) throw new Error("render before open");
+      last = view;
       board.render();
       renderPanel($("info"), { ...view, elements });
       renderCounts($("counts"), view.counts);
@@ -1079,7 +1203,7 @@ p { margin: 0; }
       win().clearTimeout(toastTimer);
       toastTimer = win().setTimeout(() => toast.className = "", 1800);
     }
-    return { open, render, say };
+    return { open, render, say, showSolution };
   }
 
   // src/browser.ts
