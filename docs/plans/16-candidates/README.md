@@ -183,6 +183,8 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
 
      The spec also says what the Design left open. The script trims the spaces around a name and a SMILES, as the review of step 1 suggested. It stops with status 1 if `seeds` isn't a whole number from 1. Tests check both, and that stderr has a line for each candidate whose searches are done.
    - (b) Implementation: `scripts/candidates.ts`. The line "New Puzzle" in `README.md` and `docs/architecture.md`. Run the script once on about ten Molecules of 15 to 25 Atoms. This checks that it runs in parallel. Note how long it took in this step's line in the plan. Check that the worker threads start under Node 22.18, as `README.md` asks for.
+
+     Done on 2026-12-05. Ten Molecules from PubChem of 15 to 25 Atoms took 35 s on 12 processors, so 30 searches ran in parallel: Ibuprofen, Melatonin, Tryptophan, Aspartame, Capsaicin, Gingerol, Penicillin G, Testosterone, Muscone and Lactose. Eight had no layout, most of them because a benzene ring has two solutions ([decision 0008](../../decisions.md#0008)). Muscone was a look-alike of Tetraglycine, and Lactose was ok. The worker threads start under Node 22.18 (`docker.io/library/node:22.18.0-slim`). `alike.ts` also exports `alikeBy`, the rule of `lookAlike` for a count of shared points. The script uses it so that it counts each pair only once.
 5. **Finish.** No rule ids. The spec is written in steps 1 to 4, and the decisions with this plan. Check that they still say what was done. Set `Status: Done` in the plan and the table.
 
 Each step that has rule ids writes its spec changes first, in its (a) commit. None of the steps changes the game, so no end-to-end test or screenshot changes.

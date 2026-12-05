@@ -74,7 +74,8 @@ These commands are useful during development. Run them in this folder. Use Node.
 - Look: the colours, font and corners of the page and the Atoms are in `src/ui/theme.ts` ([decision 0030](docs/decisions.md#0030)).
 - Screenshots: after an intended change to the look, `npm run test:screenshots -- --update-snapshots` makes them again. Look at each one in the diff before committing ([decision 0013](docs/decisions.md#0013)).
 - Check: `npm run check` checks the types, builds and runs all tests, including the screenshots.
-- New Puzzle: `node scripts/generate.ts "<bonds>"` prints a layout with exactly one solution. See the comment at the top of that file.
+- New Puzzles: `node scripts/candidates.ts <file>` reads a file of candidate Molecules, each a name, a tab and a SMILES from PubChem. It prints a report in Markdown with an entry for `src/puzzle/puzzles.ts` for each candidate that makes a Puzzle. See the comment at the top of that file.
+- One layout: `node scripts/generate.ts "<bonds>"` prints a layout with exactly one solution. See the comment at the top of that file.
 
 ## Branch builds
 

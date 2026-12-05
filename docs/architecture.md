@@ -66,10 +66,12 @@ flowchart TD
 
 This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progress. It gives the status, the counts, the Bond Budget and the reasons.
 
-`solver.ts` and `generate.ts` are not part of the game itself:
+`solver.ts`, `generate.ts`, `smiles.ts` and `alike.ts` are not part of the game itself. They are not in `api.ts`:
 
 - `scripts/generate.ts` uses `generate.ts` to find new layouts and `difficulty.ts` to score them.
-- The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`.
+- `scripts/candidates.ts` uses `smiles.ts` to read the SMILES of candidate Molecules. It also uses `generate.ts` to find their layouts, `alike.ts` to compare them with the Puzzles and `difficulty.ts` to score them.
+- Both scripts use `scripts/layout-text.ts` to print a layout as a drawing and as the lines of an entry.
+- The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`. They use `alike.ts` to check that no two Puzzles are look-alikes.
 
 The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows.
 
@@ -82,6 +84,8 @@ flowchart TD
   game["<code>game.ts</code><br/>a Puzzle being played"]
   solver["<code>solver.ts</code><br/>finds the solutions"]
   gen["<code>generate.ts</code><br/>finds layouts for new Puzzles"]
+  smiles["<code>smiles.ts</code><br/>reads a SMILES into Bonds"]
+  alike["<code>alike.ts</code><br/>how alike two layouts are"]
   diff["<code>difficulty.ts</code><br/>how hard a Puzzle is"]
   grid["<code>grid.ts</code><br/>where Bonds can go"]
   elements["<code>elements.ts</code><br/>the Elements, their valence<br/>and the room of an Atom"]
@@ -97,6 +101,8 @@ flowchart TD
   gen --> grid
   gen --> elements
   gen --> solver
+  smiles --> elements
+  alike --> elements
   diff --> grid
 ```
 

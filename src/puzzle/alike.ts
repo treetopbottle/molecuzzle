@@ -54,6 +54,8 @@ export function sharedPoints(a: Atoms, b: Atoms): number {
  * (decision 0038).
  */
 export function lookAlike(a: Atoms, b: Atoms): boolean {
-  const n = Math.max(a.length, b.length), shared = sharedPoints(a, b);
-  return shared > n / 2 && (shared >= 10 || shared >= n - 1);
+  return alikeBy(sharedPoints(a, b), Math.max(a.length, b.length));
 }
+
+/** Whether two layouts that share these points are look-alikes, with n Atoms in the larger one. */
+export const alikeBy = (shared: number, n: number): boolean => shared > n / 2 && (shared >= 10 || shared >= n - 1);
