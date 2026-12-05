@@ -162,7 +162,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
 
      The spec also says what the Design left open. An aromatic atom in brackets is named as it is written, as in "aromatic atom [nH]". A character where it can't be gives "character <c> at <n>", such as a Bond sign with no atom after it in `C=`. So does a ring number that closes on its own atom or on an atom it is already bonded to, as in `C11` and `C1C1`. An Element with a valence of 1 has nothing after its symbol in brackets, so `[ClH]` gives "atom [ClH]". An empty text gives "no Atom on the Grid".
    - (b) Implementation: `src/puzzle/smiles.ts`.
-2. **How alike two layouts are.** Generate.06, Puzzle.10.
+2. **How alike two layouts are.** `[DONE]` ([review](review-step-2.md)) Generate.06, Puzzle.10.
    - (a) Spec and tests. Generate.06: what `sharedPoints` counts and when two layouts are look-alikes, with the examples of Design. Puzzle.10: "Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038))." Its example: Cystine and Glutathione share 10 points, which isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes. Tests:
      - `tests/unit/puzzle/alike.test.ts`: the examples of Design, that the count is the same either way round, and that a Halomon with its CH₂Br written as CH₃ shares all its points with Halomon.
      - `tests/unit/puzzle/look-alikes.test.ts`: Puzzle.10, for every pair of Puzzles. It is a file of its own, as a missing import fails a whole file. So at (a) only this file and `alike.test.ts` fail, and the other tests of the Puzzles still run.

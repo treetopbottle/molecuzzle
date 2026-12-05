@@ -62,3 +62,15 @@ Everything ran in a worktree of its own, with node_modules symlinked from the ma
 9. **note**: docs/decisions.md:499-515, Cost. In the timing run of 100 random layouts of 24 Atoms, 13 of the 4950 pairs were look-alikes by chance. That is more than the runs on the 36 Puzzles suggest. As a rough figure, a new 24-Atom layout would be rejected by chance about once in 4 against 99 such Puzzles. The decision already says the numbers come from 36 Puzzles and the limit may have to grow, so this only puts a number on that cost.
 
 No must-fix findings.
+
+## Outcome
+
+1. Fixed in 9cd0940. The spec, decision 0038 and the plan say that the limit is 1 at 2 Atoms, and 2 less than the Atoms from 3 to 10 Atoms. The limit test starts at 2 Atoms.
+2. Fixed in 9cd0940. A test turns and flips Glucose in each of the 8 ways, and each shares all its points with it. It fails with only the identity and the 4 ways that swap rows and columns.
+3. Fixed in 9cd0940. The example says "1,4-Dioxane isn't a Puzzle." in its own sentence.
+4. Fixed in 9cd0940. The need links Puzzle.07 and decision 0036.
+5. Fixed in 9cd0940. `sharedPoints` "measures how alike two layouts are".
+6. Fixed in 9cd0940. The example of Puzzle.10 says the key fact in a line of its own.
+7. Kept. The example belongs to both rules, and `look-alikes.test.ts` has the test of Puzzle.10's example.
+8. Kept. It is information. A Puzzle laid out again has to pass Puzzle.10 like any new one.
+9. Kept. Decision 0038 already says that the limit may have to grow with 100 Puzzles. Step 4's timing run and later batches will show how often a large layout is rejected by chance.
