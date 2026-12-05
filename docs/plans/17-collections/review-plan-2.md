@@ -31,3 +31,20 @@ Checked and correct: the rule ids, and that each has a step. Decisions 0039 and 
 12. **note**: `docs/plans/17-collections/README.md:226`. Only `candidates.ts` gets the new indent. `scripts/generate.ts` still prints for the flat `PUZZLES`, and the top comment of `puzzles.ts` says "Layouts come from scripts/generate.ts". Fix that indent too, or say why it is left.
 13. **note**: `docs/plans/17-collections/README.md:201`. The example's After "by what it teaches" assumes Acetaldehyde `CC=O` is ok. Step 4 should check its result and choose another Molecule if it isn't.
 14. **note**: `docs/plans/17-collections/README.md:76`, `:81` and `:82`. Loose wording: the classic test is bromine water, shown on Cyclohexene. Bombardier beetles spray to drive attackers off, not to warn them. Diallyl disulfide forms from allicin, which forms when garlic is cut. Morpholine's fact is about power stations, so it doesn't fit "In the lab" either, which decision 0039's cost could say.
+
+## Outcome
+
+1. Fixed in 1b0dab5: step 2 fixes plan 16's example and its tests of the same id and of a look-alike, with other Molecules. Step 4 then gives After its new meaning.
+2. Fixed in 1b0dab5: the narrative's first paragraph is written again from Ethanol's layout, with Ethylene's double Bond as the [Bond] part. `narrative.spec.ts` follows it.
+3. Fixed in 1b0dab5: an example that goes on to the next Puzzle names the new next one, as in Solution.04. The List.01 and List.02 example starts with Ethanol.
+4. Fixed in 1b0dab5: step 1 fixes every number and name in Design and Steps if a place is left out.
+5. Fixed in 1b0dab5: the first choices come first in the file, step 1 tries `seeds` 1 and 2 for a candidate over 25, and it runs the kept Puzzles once more at the end.
+6. Fixed in 1b0dab5: the alternative in decision 0039 says why Ethylene and Nitrogen would come before Ethanol by difficulty.
+7. Fixed in 1b0dab5: step 2 names `bonding.spec.ts`, `reset.spec.ts`, the tests that use Puzzle 1 at the start, the test of reduced motion and the README's example. The search adds `openPuzzle(page, ` and `start(page)`.
+8. Fixed in 1b0dab5 and the next commit: the plan says why the six removed Molecules come back on purpose. The next commit corrects the reasons from the spec before 5e8e074.
+9. Fixed in 1b0dab5: step 2 takes the new numbers in plan 16's examples if they are in the spec.
+10. Fixed in 1b0dab5: step 3(a) changes only the example's text.
+11. Fixed in 1b0dab5: the review of step 2(b) uses `--color-moved-ws=allow-indentation-change`.
+12. Kept, with the reason in 1b0dab5: `scripts/generate.ts` prints only three lines, not an entry, and its examples show its indent. The top comment of `puzzles.ts` names both scripts.
+13. Fixed in 1b0dab5: step 4 checks that Acetaldehyde is ok, or takes another Molecule.
+14. Fixed in 1b0dab5: the wording on bromine water, the beetles and allicin, and decision 0039's cost names Morpholine.
