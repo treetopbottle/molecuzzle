@@ -25,6 +25,12 @@ export interface Puzzle {
   solution: Bonds;
 }
 
+/** A Collection: a group of Puzzles with a theme, in their order (Puzzle.11). */
+export interface Collection {
+  name: string;
+  puzzles: Puzzle[];
+}
+
 /** Where a Puzzle was left: its Bonds, and the Bonds to go back to with Undo, oldest first. */
 export interface Saved {
   bonds: Bonds;
@@ -90,7 +96,7 @@ export interface Game {
 /** A game of a Puzzle, with no Bonds or where it was left. */
 export type CreateGame = (puzzle: Puzzle, saved?: Partial<Saved>) => Game;
 
-export { PUZZLES } from "./puzzles.ts";
+export { COLLECTIONS, PUZZLES } from "./puzzles.ts";
 export { createGame } from "./game.ts";
 export { ELEMENTS } from "./elements.ts";
 export { difficulty } from "./difficulty.ts";

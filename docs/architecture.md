@@ -75,12 +75,12 @@ This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progres
 
 The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows.
 
-`api.ts` offers the `Puzzle` and the `Game` that `createGame` makes of it, with its status, counts and change result. It also offers `Saved`, which is where a game was left. It re-exports `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
+`api.ts` offers the `Puzzle` and the `Game` that `createGame` makes of it, with its status, counts and change result. It also offers `Saved`, which is where a game was left, and the `Collection`, a group of Puzzles. It re-exports `COLLECTIONS`, `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
 
 ```mermaid
 flowchart TD
   api["<code>api.ts</code><br/>the Puzzle's interface"]
-  puzzles["<code>puzzles.ts</code><br/>the Puzzles"]
+  puzzles["<code>puzzles.ts</code><br/>the Puzzles, in Collections"]
   game["<code>game.ts</code><br/>a Puzzle being played"]
   solver["<code>solver.ts</code><br/>finds the solutions"]
   gen["<code>generate.ts</code><br/>finds layouts for new Puzzles"]
