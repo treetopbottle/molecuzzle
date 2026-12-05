@@ -11,8 +11,8 @@
 // of an earlier candidate.
 //
 // The report is a table with a row per candidate: its formula, its result, and
-// for a candidate that is ok its Grid, difficulty, the Puzzle it looks most
-// like and where it would go in the list. After it comes a drawing and an entry
+// for a candidate that is ok its Grid, difficulty, the Puzzle or earlier
+// candidate it shares the most points with and where it would go in the list. After it comes a drawing and an entry
 // for src/puzzle/puzzles.ts per candidate that is ok, with a fact to fill in.
 //
 // The searches run in parallel, one worker thread per processor. This file is

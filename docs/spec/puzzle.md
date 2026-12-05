@@ -171,7 +171,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
 
   If a layout shares its highest count with more than one Puzzle or candidate, the script names the first Puzzle in the list among them. If none of them is a Puzzle, it names the first candidate in the file. The same file and seeds always give the same report. If the script is run with no file, it prints how to use it and stops with status 1. It does the same if the file can't be read or if `seeds` isn't a whole number from 1. It also does so if a line that isn't skipped doesn't have exactly one tab, and then it names the line. Otherwise its status is 0.
 - Report (Generate.08): The script prints a report in Markdown on stdout. First comes a table with a row per candidate, in the order of the file. It has these columns:
-  - Molecule: the name. A `|` in it is written as `\|`, so that it doesn't end the cell.
+  - Molecule: the name.
   - Formula and Atoms: the formula and the Atoms on the Grid, as `readSmiles` gives them. They are empty if the SMILES can't be read.
   - Result: the result. If a Puzzle has the same formula, a note follows the result. An example is "ok, the formula of Sucrose". The note isn't added to "no id", "already Puzzle <n>" or "the id of line <n>".
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
@@ -179,7 +179,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
   - Seed: the seed of this layout.
   - After: the Puzzle that the candidate would go after by its difficulty, such as "27 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
 
-  The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. On stderr the script prints a line for each candidate when its searches are done.
+  A `|` in a cell is written as `\|`, so that it doesn't end the cell. The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. The lines of the entry have 4 spaces before them, not 2. On stderr the script prints a line for each candidate when its searches are done.
 
 Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. Each symbol is written once. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
@@ -347,7 +347,7 @@ CHBrCl
 
 #### Reading SMILES
 
-`readSmiles` reads this part of SMILES ([Generate.04](#generate)):
+`readSmiles` reads this part of SMILES ([Generate.04](#generate)). In this section an atom is an atom of the SMILES. Each atom whose Element has a valence of more than 1 is an Atom of the Grid ([Puzzle.07](#puzzle)).
 
 - Atoms: the Elements in the [table of valences](#bonding).
 - Outside brackets, an atom is one capital letter, or `Cl` or `Br`. Only these two are read as two letters, so `Cn` is a C and then an aromatic n. H is read only in brackets.
@@ -356,9 +356,9 @@ CHBrCl
 - Bonds: `-`, `=` and `#`, and no sign for a single Bond.
 - Branches in `(` and `)`.
 - Ring numbers: a digit, or `%` and two digits. A Bond sign may stand before the number at either end, as in `C=1CCCCC=1`. Once a ring is closed, its number can be used again.
-- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none. So `/` and `\` are single Bonds. Before a ring number they count as no Bond sign, so `C=1CC/1` closes its ring with a double Bond.
+- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none. So `/` and `\` count as no Bond sign. `C/C` has a single Bond, and `C=1CC/1` closes its ring with a double Bond.
 
-In this section an atom is an atom of the SMILES. Each atom whose Element has a valence of more than 1 is an Atom of the Grid ([Puzzle.07](#puzzle)). An atom outside brackets gets as many hydrogens as its valence leaves. An atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as some SMILES write them. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
+An atom outside brackets gets as many hydrogens as its valence leaves. An atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as some SMILES write them. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
 
 Each Atom of the Grid gets a label of its Element, its hydrogens and its halogens, as in [Generate.01](#generate). The halogens are in alphabetical order. After the label comes `:` and the Atom's number among the Atoms of the Grid. These are counted from 1, in the order of the SMILES. The Bonds are listed in the order in which the SMILES makes them. A ring's Bond is made when the ring closes. It goes from the Atom that closes the ring to the Atom that opened it.
 
@@ -391,15 +391,15 @@ The formula has C, then H, then the other Elements in alphabetical order, such a
 Then it checks the Molecule. It makes the checks below in this order, and each one Atom by Atom in the order of the SMILES. It gives the first problem:
 
 - a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". `C=Cl` and `CCl(C)C` give it for their Cl 2. `F` and `[H][H]` give it for their F 1 and H 1. As this check comes first, a halogen never gets the reasons below.
-- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". The count is "1 Bond" if it is 1. So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
-- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4". This check comes after the one above for every Atom. So `C[CH]CS(=O)(=O)C` gives "S 4 has 6 Bonds, not 2".
+- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
+- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4". Every Atom is checked for too many Bonds before any is checked for too few. So `C[CH]CS(=O)(=O)C` gives "S 4 has 6 Bonds, not 2".
 
-In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are Atoms bonded to it. Last, it checks the number of Atoms on the Grid, as `findLayout` needs at least one Bond between them:
+In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are atoms bonded to it. The count is "1 Bond" if it is 1, as in "O 1 has 1 Bond, not 2" for `[O][O]`. Last, it checks the number of Atoms on the Grid, as `findLayout` needs at least one Bond between them:
 
 - one Atom on the Grid: `C`, `O` and `ClC(Cl)(Cl)Cl` give "one Atom on the Grid"
 - none: an empty text gives "no Atom on the Grid"
 
-The number in "at 2" is the character's place in the text. The number after an Element is the Atom's place in the SMILES. Both are counted from 1. An Atom's place counts all atoms, also the halogens and each `[H]`.
+The number in "at 2" is the character's place in the text. The number after an Element is the atom's place in the SMILES. Both are counted from 1. An atom's place counts all atoms, also the halogens and each `[H]`.
 
 ## Bonding
 

@@ -1,4 +1,4 @@
-// How alike the layouts of two Puzzles are (Generate.06). The game doesn't use
+// How alike two layouts are (Generate.06). The game doesn't use
 // it: scripts/candidates.ts and the test of Puzzle.10 do (decision 0038).
 import { room } from "./elements.ts";
 import type { Puzzle } from "./api.ts";
