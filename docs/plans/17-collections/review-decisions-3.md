@@ -10,3 +10,10 @@ Checked and right: all seven outcomes do what they say. On a 390 px phone a 6×3
 2. **note**, docs/spec/puzzle.md:9 and docs/plans/17-collections/README.md:187: in "so that it stays a tutorial", "it" grammatically means the Puzzle, but the Collection is meant.
 3. **note**, docs/decisions.md:537: "It keeps out a Molecule … unless another seed gives an easier one" puts the condition after the result.
 4. **note**, src/puzzle/puzzles.ts:4: the new text adds a semicolon. CONTRIBUTING.md asks for a full stop.
+
+## Outcome
+
+1. Fixed in b141218: that test has 20 s too.
+2. Fixed in b141218: "so that the Collection stays a tutorial", in the spec and the plan.
+3. Fixed in b141218: "If no seed gives an easier layout, it keeps out a Molecule that teaches something new."
+4. Fixed in b141218: the semicolon is a full stop.
