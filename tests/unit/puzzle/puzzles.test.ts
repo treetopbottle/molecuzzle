@@ -92,6 +92,23 @@ describe("Puzzle.01 the puzzles", () => {
     PUZZLES.forEach((p, i) => expect(p).toBe(all[i]));
   });
 
+  test("Puzzle.11 the Puzzles of Everyday molecules say what they teach, as in the spec's table, and no other Puzzle does", () => {
+    expect(COLLECTIONS[0].puzzles.map(p => p.teaches)).toEqual([
+      "single bonds",
+      "a double bond",
+      "a triple bond",
+      "two double bonds on one atom",
+      "where the double bond goes",
+      "a slot that stays empty",
+      "a ring",
+      "a ring with a double bond",
+      "double bonds in a ring and on it",
+      "halogens on the atoms",
+      "sulfur",
+    ]);
+    expect(COLLECTIONS.slice(1).flatMap(c => c.puzzles).filter(p => "teaches" in p)).toEqual([]);
+  });
+
   test("Puzzle.01 every Puzzle of Everyday molecules has a difficulty of at most 25", () => {
     expect(COLLECTIONS[0].name).toBe("Everyday molecules");
     expect(Math.max(...COLLECTIONS[0].puzzles.map(difficulty))).toBeLessThanOrEqual(25);

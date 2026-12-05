@@ -10,6 +10,7 @@
     "name": { "type": "string", "minLength": 1, "description": "The Molecule's name" },
     "formula": { "type": "string", "pattern": "^([A-Z][a-z]?[0-9]*)+$", "description": "Element symbols with counts, e.g. C2H5NO2" },
     "fact": { "type": "string", "minLength": 1 },
+    "teaches": { "type": "string", "minLength": 1, "description": "What a Puzzle of Everyday molecules teaches, in the words the panel shows" },
     "rows": { "type": "integer", "minimum": 1 },
     "cols": { "type": "integer", "minimum": 1 },
     "atoms": {

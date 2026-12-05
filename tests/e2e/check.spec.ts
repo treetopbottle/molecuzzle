@@ -34,7 +34,7 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
         - text: Puzzle 18 of 45
         - button "Next puzzle"
         - text: ✓ Solved
-      - paragraph: Difficulty 7
+      - paragraph: Building blocks of life · Difficulty 7
       - text: Mystery molecule
       - heading "Glycine" [level=1]
       - text: C

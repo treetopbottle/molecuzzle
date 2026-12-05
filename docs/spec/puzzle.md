@@ -23,23 +23,23 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 - Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)).
-- Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039)).
+- Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039)). Each Puzzle of Everyday molecules says what it teaches, in the words of the table's Teaches column. The panel shows these words ([Panel.06](ui.md#panel)). The Puzzles of the other Collections say nothing of what they teach.
 
 #### Everyday molecules
 
 | # | Molecule | Formula | Difficulty | Teaches |
 |---|---|---|---|---|
-| 1 | Ethanol | C₂H₆O | 2 | single Bonds |
-| 2 | Ethylene | C₂H₄ | 1 | a double Bond |
-| 3 | Nitrogen | N₂ | 1 | a triple Bond |
-| 4 | Carbon dioxide | CO₂ | 2 | two double Bonds on one Atom |
-| 5 | Acetic acid | C₂H₄O₂ | 3 | where the double Bond goes |
-| 6 | Lactic acid | C₃H₆O₃ | 8 | a Slot that stays empty |
-| 7 | Menthol | C₁₀H₂₀O | 20 | a ring |
-| 8 | Limonene | C₁₀H₁₆ | 16 | a ring with a double Bond |
-| 9 | Ascorbic acid | C₆H₈O₆ | 24 | double Bonds in a ring and on it |
-| 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 | halogens on the Atoms |
-| 11 | Diallyl disulfide | C₆H₁₀S₂ | 16 | sulfur |
+| 1 | Ethanol | C₂H₆O | 2 | "single bonds" |
+| 2 | Ethylene | C₂H₄ | 1 | "a double bond" |
+| 3 | Nitrogen | N₂ | 1 | "a triple bond" |
+| 4 | Carbon dioxide | CO₂ | 2 | "two double bonds on one atom" |
+| 5 | Acetic acid | C₂H₄O₂ | 3 | "where the double bond goes" |
+| 6 | Lactic acid | C₃H₆O₃ | 8 | "a slot that stays empty" |
+| 7 | Menthol | C₁₀H₂₀O | 20 | "a ring" |
+| 8 | Limonene | C₁₀H₁₆ | 16 | "a ring with a double bond" |
+| 9 | Ascorbic acid | C₆H₈O₆ | 24 | "double bonds in a ring and on it" |
+| 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 | "halogens on the atoms" |
+| 11 | Diallyl disulfide | C₆H₁₀S₂ | 16 | "sulfur" |
 
 #### In the lab
 

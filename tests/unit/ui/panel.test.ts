@@ -6,6 +6,10 @@ import { one } from "../../helpers/dom.ts";
 
 const puzzles = Array.from({ length: 13 }, (_, i) => ({ id: `p${i + 1}`, name: `Molecule ${i + 1}`, formula: "H2O", fact: `Fact ${i + 1}.` }));
 puzzles[10] = { id: "glycine", name: "Glycine", formula: "C2H5NO2", fact: "Glycine is the simplest amino acid." };
+const tutorial = ["single bonds", "a double bond", "a triple bond"];
+const withTeaches: { id: string; name: string; formula: string; fact: string; teaches?: string }[] = puzzles.map((p, i) => i < 3 ? { ...p, teaches: tutorial[i] } : p);
+// The first 3 Puzzles in a tutorial, the other 10 in one more Collection.
+const collections = [{ name: "Everyday molecules", size: 3, easiest: 1, hardest: 2 }, { name: "Sweet", size: 10, easiest: 7, hardest: 67 }];
 
 let panel: HTMLElement;
 beforeEach(() => {
@@ -16,7 +20,7 @@ beforeEach(() => {
 // What the Glue gives: each Element's number of Bonds, in the order of the key.
 const elements: KeyElement[] = [{ symbol: "C", valence: 4 }, { symbol: "N", valence: 3 }, { symbol: "O", valence: 2 }, { symbol: "S", valence: 2 }];
 const view = (index: number, { solved = [], status = "open", difficulty = 7 }: { solved?: string[]; status?: "open" | "solved"; difficulty?: number } = {}) => ({
-  puzzles, index, elements, difficulty, status: { kind: status },
+  puzzles: withTeaches, collections, index, elements, difficulty, status: { kind: status },
   progress: { puzzles: Object.fromEntries(solved.map(id => [id, "solved"])), current: puzzles[index].id },
 });
 const button = (name: string) => {
@@ -45,15 +49,38 @@ test("Panel.01 the open Puzzle between ‹ and ›, ‹ disabled on Puzzle 1 and
   expect(button("Next puzzle").disabled).toBe(true);
 });
 
-test("Panel.01 under the nav, the open Puzzle's difficulty, changed in place", () => {
+test("Panel.01 under the nav, the open Puzzle's Collection and difficulty, changed in place", () => {
   renderPanel(panel, view(0, { difficulty: 2 }));
   const shown = one(panel, "nav").nextElementSibling;
   if (!shown) throw new Error("nothing after the nav");
   expect(shown.tagName).toBe("P");
-  expect(shown.textContent).toBe("Difficulty 2");
+  expect(shown.textContent).toBe("Everyday molecules · Difficulty 2");
+  renderPanel(panel, view(2, { difficulty: 1 }));
+  expect(shown.textContent).toBe("Everyday molecules · Difficulty 1");
+  renderPanel(panel, view(3, { difficulty: 7 }));
+  expect(shown.textContent).toBe("Sweet · Difficulty 7");
   renderPanel(panel, view(12, { difficulty: 67 }));
   expect(one(panel, "nav").nextElementSibling).toBe(shown);
-  expect(shown.textContent).toBe("Difficulty 67");
+  expect(shown.textContent).toBe("Sweet · Difficulty 67");
+});
+
+test("Panel.06 under the Collection and difficulty, what a tutorial Puzzle teaches, before and after it is solved, and nothing for the others", () => {
+  const line = () => one(panel, "nav").nextElementSibling?.nextElementSibling as HTMLElement;
+  renderPanel(panel, view(2, { difficulty: 1 }));
+  const shownLine = line();
+  expect(shownLine.tagName).toBe("P");
+  expect(shownLine.textContent).toBe("New: a triple bond");
+  expect(shownLine.hidden).toBe(false);
+  renderPanel(panel, view(2, { difficulty: 1, solved: ["p3"], status: "solved" }));
+  expect(line()).toBe(shownLine);
+  expect(shownLine.textContent).toBe("New: a triple bond");
+  expect(shownLine.hidden).toBe(false);
+  renderPanel(panel, view(3));
+  expect(shownLine.hidden).toBe(true);
+  expect(panel.textContent).not.toContain("New:");
+  renderPanel(panel, view(0));
+  expect(shownLine.textContent).toBe("New: single bonds");
+  expect(shownLine.hidden).toBe(false);
 });
 
 test("Panel.01 a solved Puzzle says so next to it", () => {

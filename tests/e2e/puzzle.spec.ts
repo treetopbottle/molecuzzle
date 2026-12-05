@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { start, openPuzzle } from "./helpers.ts";
+import { start, openPuzzle, build, PUZZLES } from "./helpers.ts";
 
 test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hidden", async ({ page }) => {
   await start(page);
@@ -11,7 +11,7 @@ test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hi
         - text: Puzzle 18 of 45
         - button "Next puzzle"
         - text: Unsolved
-      - paragraph: Difficulty 7
+      - paragraph: Building blocks of life · Difficulty 7
       - text: Mystery molecule
       - heading "?" [level=1]
       - text: Bond every atom to find out what it is.
@@ -34,12 +34,12 @@ test("Panel.01, List.01 any puzzle opens from the list, or with previous and nex
   await start(page);
   await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 45");
   await expect(page.getByRole("button", { name: "Previous puzzle" })).toBeDisabled();
-  await expect(page.locator("#difficulty")).toHaveText("Difficulty 2");
+  await expect(page.locator("#difficulty")).toHaveText("Everyday molecules · Difficulty 2");
   await page.getByRole("button", { name: "Next puzzle" }).click();
   await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 45");
   await openPuzzle(page, 45);
   await expect(page.locator("#counter")).toHaveText("Puzzle 45 of 45");
-  await expect(page.locator("#difficulty")).toHaveText("Difficulty 67");
+  await expect(page.locator("#difficulty")).toHaveText("Nature's signals · Difficulty 67");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
   await expect(page.getByRole("button", { name: "Next puzzle" })).toBeDisabled();
   await page.getByRole("button", { name: "Previous puzzle" }).click();
@@ -87,4 +87,18 @@ test("List.03 the Puzzles are under the headings of their Collections, with thei
     - listitem:
       - button "Puzzle 14"
   `);
+});
+
+test("Panel.06 Nitrogen says what it teaches, also once solved, and Acetonitrile says nothing of it", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 3);
+  const line = page.getByText(/^New:/);
+  await expect(line).toHaveText("New: a triple bond");
+  await expect(page.locator("#difficulty")).toHaveText("Everyday molecules · Difficulty 1");
+  await build(page, PUZZLES[2]);
+  await expect(page.getByRole("status")).toHaveText("✓ Solved! It's Nitrogen.");
+  await expect(line).toHaveText("New: a triple bond");
+  await openPuzzle(page, 12);
+  await expect(page.locator("#difficulty")).toHaveText("In the lab · Difficulty 2");
+  await expect(line).toBeHidden();
 });

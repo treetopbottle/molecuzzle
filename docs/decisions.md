@@ -34,6 +34,7 @@ What the Player does and what the rules are.
 - [0036: Halogens are drawn on their Atom, as hydrogens are](#0036)
 - [0038: The limit for look-alikes grows with the size of the larger layout](#0038)
 - [0039: Puzzles are in Collections, and the first one is a tutorial](#0039)
+- [0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches](#0041)
 
 ### Technical
 
@@ -568,3 +569,25 @@ The developer copies each candidate's SMILES from PubChem, from its field `SMILE
   - Read aromatic atoms, and work out the double Bonds with the game's own rule: every Atom gets its valence. A ring with two ways, such as Benzene, has two solutions, so it can't be a Puzzle anyway ([0008](#0008)). Any source would do, but the reader needs rules for the hydrogens of aromatic atoms, such as `[nH]`, and a search for the double Bonds.
   - Let the developer convert other SMILES with a tool such as RDKit or Open Babel. Any source would do, but the developer has to install another program.
   - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network, and its tests would too.
+
+<a id="0041"></a>
+## 0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches
+
+Accepted (2026-12-05)
+
+The panel shows the Collection of the open Puzzle next to its difficulty, as "Everyday molecules · Difficulty 2" ([Panel.01](spec/ui.md#panel)). A Puzzle of Everyday molecules also shows what it teaches, as "New: a triple bond" ([Panel.06](spec/ui.md#panel)).
+
+- **Why:**
+  - ‹ and › go from one Collection into the next ([0039](#0039)). The Puzzles list is at the bottom of the panel, below the rules and the actions. So while the Player uses ‹ and ›, its headings are out of sight. Without the name the Player can't tell when a new Collection starts.
+  - Everyday molecules is in the order of what each Puzzle teaches, but the page didn't say so. A line on what is new tells the Player what to look for.
+  - The line shows before the Puzzle is solved. That is when the Player needs it.
+  - Next to the difficulty the Collection takes no new line.
+- **Cost:**
+  - The line on what is new takes room at the top of the panel. It pushes the rules, the actions and the Puzzles list down by one line.
+  - It gives a hint, such as "a slot that stays empty". In a tutorial that is meant.
+  - Each new Puzzle of Everyday molecules needs its own words, and a test checks that they are there.
+  - The words are in two places: in `src/puzzle/puzzles.ts` and in the spec's table. A test checks that they match.
+- **Alternatives:**
+  - The Collection in the header or in the solution view. The header is far from ‹ and ›, and the solution view is seen only after Show solution.
+  - A line on what is new only before the Puzzle is solved. Then a solved Puzzle no longer says why it is there.
+  - What each Puzzle teaches in the Puzzles list, beside its button. It shows the whole tutorial at once, but the buttons would no longer fit in rows.

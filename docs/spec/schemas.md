@@ -12,6 +12,7 @@ The formats are language-independent [JSON Schema](https://json-schema.org/)s (d
 - an Atom's halogens are in alphabetical order
 - an Atom's hydrogens and halogens leave it room for at least one Bond
 - the Atoms with their hydrogens and halogens are those of the formula
+- a Puzzle has `teaches` if and only if it is in Everyday molecules ([Puzzle.11](puzzle.md#puzzle))
 
 Example: Puzzle 12, Acetonitrile.
 
