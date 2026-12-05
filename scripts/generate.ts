@@ -6,9 +6,11 @@
 // Bonds are written between labelled Atoms. A label is the Element, then its
 // hydrogens and then its halogens, as in a formula (CH3, CF3, CHBrCl). A `:`
 // and a name tell Atoms with the same label apart (CH2:a, CH2:b). `-` `=` `#`
-// are the Bond order. The search is findLayout in src/puzzle/generate.ts.
+// are the Bond order. The search is findLayout in src/puzzle/generate.ts, and
+// the text is made by scripts/layout-text.ts.
 import { findLayout } from "../src/puzzle/generate.ts";
 import { difficulty, countSlots } from "../src/puzzle/difficulty.ts";
+import { drawing, fields } from "./layout-text.ts";
 
 // Arguments left out are findLayout's defaults, such as a Grid of at most 6
 // rows by 5 columns, as every Puzzle's (decision 0019).
@@ -26,18 +28,8 @@ try {
 }
 if (!layout) { console.error("no unique layout found"); process.exit(2); }
 
-const { rows, cols, atoms, solution } = layout;
 const slots = countSlots(layout);
-// Each Atom by its label as in a formula, CH₂ or CHBrCl, and every point as
-// wide as the longest label, as in the spec's drawings: a shorter one, or ·
-// for no Atom, is padded.
-const count = (symbol: string, n: number) => (n ? symbol + (n > 1 ? "₀₁₂₃₄₅₆₇₈₉"[n] : "") : "");
-const label = ([el, , , h, halogens = []]: (typeof atoms)[number]) =>
-  el + count("H", h) + [...new Set(halogens)].map(x => count(x, halogens.filter(y => y === x).length)).join("");
-const width = Math.max(...atoms.map(a => label(a).length));
-const grid = Array.from({ length: rows }, (): string[] => Array(cols).fill("·"));
-for (const a of atoms) grid[a[1]][a[2]] = label(a);
-console.log(grid.map(row => ("  // " + row.map(p => p.padEnd(width)).join(" ")).trimEnd()).join("\n"));
-console.log(`  rows: ${rows}, cols: ${cols}, // difficulty ${difficulty(layout)}: ${slots} Slots, ${slots - solution.length} empty`);
-console.log(`  atoms: [${atoms.map(a => JSON.stringify(a)).join(",")}],`);
-console.log(`  solution: [${solution.map(x => `[${x}]`).join(",")}],`);
+const [size, ...lines] = fields(layout);
+console.log(drawing(layout).map(row => `  // ${row}`).join("\n"));
+console.log(`  ${size} // difficulty ${difficulty(layout)}: ${slots} Slots, ${slots - layout.solution.length} empty`);
+for (const line of lines) console.log(`  ${line}`);
