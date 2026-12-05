@@ -313,7 +313,7 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
 ## Steps
 
 1. **Facts.** `[DONE]` ([review](review-step-1.md)) No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
-2. **The Puzzles added.** Puzzle.01, Puzzle.11, Generate.06, Generate.07, Generate.08, List.02, List.03, Panel.01, Panel.06, Solution.04, Layout.01.
+2. **The Puzzles added.** `[DONE]` ([review](review-step-2.md)) Puzzle.01, Puzzle.11, Generate.06, Generate.07, Generate.08, List.02, List.03, Panel.01, Panel.06, Solution.04, Layout.01.
    - (a) Spec and tests. The tables of Puzzle.11, Kitchen and fruit first of the two, and the count in Puzzle.01. List.03's example has the headings in the new order. Every example named in Scope takes the new numbers. For example, Acetonitrile becomes Puzzle 27, Serine becomes 44 and the last Puzzle becomes 101, Anandamide. Tests:
      - `puzzles.test.ts` has the new order with the difficulties.
      - `candidates-script.test.ts` and the Generate.08 example take the new numbers. Kojic acid, with a difficulty of 16, then goes after Puzzle 58, Ethosuximide, in Medicine cabinet. The After of Malic acid is 17. 1,4-Benzoquinone is "already Puzzle 87" and Glycine "already Puzzle 42".

@@ -30,3 +30,22 @@ No must fix.
 ## The facts of `9e19ca6`
 
 The rewritten facts follow the Style rules. The checked ones are supported by their pages. The pages Glucuronidation, Gaucher's disease and Absence seizure weren't cached, so the review didn't verify what rests on them.
+
+## Outcome
+
+The fixes are in 249a02e.
+
+1. Fixed.
+2. Fixed.
+3. Fixed. The test checks that the card doesn't say "Anandamide".
+4. Kept. `aa91777` had fixed both, and the commits aren't rewritten.
+5. Fixed.
+6. Fixed.
+7. Fixed. The note is gone.
+8. Fixed. The fact no longer names rhubarb.
+9. Fixed.
+10. Fixed.
+11. Fixed.
+12. Fixed.
+
+The three pages that the review couldn't check were read on 2026-12-05 when the facts were rewritten. Glucuronidation says that it happens mainly in the liver and helps substances leave the body. Absence seizure says that consciousness is briefly lost. Gaucher's disease says that the substance that builds up is a sphingolipid, which is a fat.

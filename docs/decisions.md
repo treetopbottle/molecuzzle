@@ -521,7 +521,7 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
 <a id="0039"></a>
 ## 0039: Puzzles are in Collections, and the first one is a tutorial
 
-Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third.
+Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third. Since [plan 18](plans/18-fifteen-per-collection/README.md) there are 101 Puzzles, and every Collection after the first has 15. So In the lab no longer holds only three small Puzzles, but Morpholine's fact still fits it poorly.
 
 The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
 
