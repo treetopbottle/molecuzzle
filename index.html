@@ -69,7 +69,6 @@ h2.eyebrow { margin: 0; font-weight: normal; }
 .edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
 .edge:hover .vis, .edge:focus-visible .vis { stroke: var(--bond-hover); }
 .edge:focus-visible .hit { fill: var(--focus-hit); }
-.atom { pointer-events: none; }
 .atom .body { stroke-width: 2; }
 .atom .shine { fill: var(--shine); opacity: var(--shine-opacity); }
 .atom .sym { font-weight: 700; font-size: 16px; }
@@ -1594,6 +1593,7 @@ h2.eyebrow { margin: 0; font-weight: normal; }
     const atomEls = atoms.map((a) => {
       const E = ELEMENTS2[a.el], [x, y] = xy(a);
       const g = el("g", { class: "atom", role: "img", transform: `translate(${x},${y})` }, atomsLayer);
+      if (onChange) g.addEventListener("contextmenu", (ev) => ev.preventDefault());
       smallOf(a).forEach((symbol, i) => {
         const [dx, dy] = HYDROGENS[i], look2 = ELEMENTS2[symbol], hydrogen = symbol === "H";
         el("line", { class: "fixed", x1: dx * E.r * 0.7, y1: dy * E.r * 0.7, x2: dx * (H_AT - 3), y2: dy * (H_AT - 3) }, g);
