@@ -290,7 +290,7 @@ The formula has C, then H, then the other Elements in alphabetical order, such a
 - a ring that isn't closed: `C1CC` gives "ring 1 not closed"
 - a ring with a different Bond sign at each end: `C=1CC-1` gives "ring 1 has two kinds of Bond"
 
-Then it checks the Molecule, Atom by Atom in the order of the SMILES. It gives the first problem:
+Then it checks the Molecule. It makes the checks below in this order, and each one Atom by Atom in the order of the SMILES. It gives the first problem:
 
 - a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". So do `C=Cl` and `CCl(C)C`, for their Cl 2, and `F` and `[H][H]`, for their F 1 and H 1. This check comes before the two below, so a halogen never gets their reasons.
 - an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
