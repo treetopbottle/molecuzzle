@@ -68,3 +68,21 @@ Commits reviewed: c245178 (the look-alike limit that grows with the layout, deci
     - `docs/plans/16-candidates/README.md:102`: two ideas in one sentence with two commas.
     - `docs/plans/16-candidates/README.md:9`: "It counts the points two layouts share" has the plan, not the tool, as its subject.
     - `docs/plans/16-candidates/README.md:44`: "These are the only two letters there" is unclear. "Only these two are read as two letters" would be clearer.
+
+## Outcome
+
+All in a0a78f3.
+
+1. Fixed. `lookAlike` is also true for layouts that share all the points of the larger one but one, so Morpholine and 1,4-Dioxane are look-alikes again. No real pair of the 36 and no shuffled pair in 31 runs is a look-alike by this part. Decision 0038 says why it is there, and the plan's examples include Morpholine.
+2. Fixed. Decision 0038 and the plan define the limit once, as the most points two layouts may share without being look-alikes. The cost says that chance often reaches it from 20 Atoms.
+3. Fixed. The cost says that a large layout may hold the whole layout of a Puzzle of up to half its size.
+4. Fixed. The Why gives the 5 shuffles, the spread of the review's 35 runs, and 30 more runs with the final rule: 1 pair over the limit in 1 run.
+5. Fixed. `sharedPoints` counts each shift once. The plan and the decision give about 4 s for 100 Puzzles, as the review measured.
+6. Fixed. Puzzle.10's example is Cystine and Glutathione.
+7. Fixed. Decision 0037 names the test of Puzzle.10 in place of "may use `sharedPoints` later".
+8. Fixed. In brackets a symbol is a capital letter and an optional small letter, so `[Si]` gives "Element Si". The halogens are the Elements with a valence of 1 other than H. The aromatic atoms are listed.
+9. Fixed. For the look-alike result the count is among those it is a look-alike of.
+10. Fixed.
+11. Fixed. The test of Puzzle.10 is in its own file, `look-alikes.test.ts`.
+12. Fixed. The alternative says that 70% with a floor of 10 makes Cystine and Glutathione look-alikes.
+13. Fixed. All four sentences are reworded.
