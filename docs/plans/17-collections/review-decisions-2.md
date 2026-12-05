@@ -13,3 +13,15 @@ Checked and right: outcomes 2 to 7, 9 and 10 do what they say, and outcome 4 is 
 5. **note**, docs/decisions.md:524-551: no decision says why the cap is 25 or what it costs.
 6. **note**, docs/plans/17-collections/README.md:187 and src/puzzle/puzzles.ts:1-6: neither has the new cap, though the plan quotes Puzzle.01 and says the top comment of `puzzles.ts` gives its rules.
 7. **note**, docs/plans/17-collections/README.md:80: Lactic acid's "CH₃ 0,0 to OH 1,0" counts from 0, while the places of Ascorbic acid count from 1, as `docs/spec/README.md:48` says.
+
+## Outcome
+
+1. Fixed in 9bee59f: the cost is a Grid of 24 points for 12 Atoms with two empty rows, and Atoms drawn about a quarter smaller on a phone.
+2. Fixed in 9bee59f: the alternative's reason is that by the easiest Puzzle, Kitchen and fruit goes last and three Collections tie, and by the hardest, In the lab goes before the tutorial.
+3. Fixed in 9bee59f: the two bullets are one.
+4. Fixed in 9bee59f: "Every Puzzle of Everyday molecules has a difficulty of at most 25".
+5. Fixed in 9bee59f: 0039's Why says why there is a cap, and its Cost says the number is a judgement and what it keeps out.
+6. Fixed in 9bee59f: the plan's Design and the top comment of `puzzles.ts` have the cap.
+7. Fixed in 9bee59f: Lactic acid's Slot is CH₃ 1,1 to OH 2,1.
+
+While checking these fixes, the test of the same report took 4.9 to 5.2 s alone, against vitest's limit of 5 s. Fixed in 9fa5203: it uses Kojic acid and has 20 s, as it runs the script twice.
