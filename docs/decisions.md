@@ -49,7 +49,7 @@ How the code and its data are built.
 - [0029: TypeScript, checked by tsc and run as it is](#0029)
 - [0030: The look is one theme, in `src/ui/theme.ts`](#0030)
 - [0037: New Puzzles start from SMILES, read by our own code](#0037)
-- [0039: Candidates take their SMILES from PubChem, with the double Bonds written out](#0039)
+- [0040: Candidates take their SMILES from PubChem, with the double Bonds written out](#0040)
 
 ### Testing and publishing
 
@@ -479,7 +479,7 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
 - **Why:**
   - The list should grow to about 100 Puzzles, so a batch is dozens of candidates. Writing their Bonds by hand is slow, and a Bond written wrong is easy to miss.
   - Every chemistry database gives a Molecule's SMILES, so a candidate takes a minute to add.
-  - The game has no charges or Elements with more than one valence ([0001](#0001)). The SMILES come from PubChem, so the reader needs no aromatic atoms ([0039](#0039)). So the part to read is small: about 150 lines.
+  - The game has no charges or Elements with more than one valence ([0001](#0001)). The SMILES come from PubChem, so the reader needs no aromatic atoms ([0040](#0040)). So the part to read is small: about 150 lines.
   - The look-alike check of [0020](#0020) was a script that wasn't kept, in plans 05, 07, 09 and 15. In the tool it is code with tests.
 - **Cost:**
   - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
@@ -538,8 +538,8 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
   - The Collection as a field of each Puzzle. Then the names and the order of the Collections need another place, and the Puzzles of a Collection could be spread through the list.
 
-<a id="0039"></a>
-## 0039: Candidates take their SMILES from PubChem, with the double Bonds written out
+<a id="0040"></a>
+## 0040: Candidates take their SMILES from PubChem, with the double Bonds written out
 
 Accepted (2026-12-05)
 
