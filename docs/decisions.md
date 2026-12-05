@@ -32,6 +32,7 @@ What the Player does and what the rules are.
 - [0034: Making an empty Slot weaker gives a triple Bond](#0034)
 - [0035: Show solution opens a view of its own, and the Player can still solve the Puzzle](#0035)
 - [0036: Halogens are drawn on their Atom, as hydrogens are](#0036)
+- [0038: The limit for look-alikes grows with the size of the larger layout](#0038)
 
 ### Technical
 
@@ -258,7 +259,7 @@ No Puzzle's Grid is wider than 5 columns or taller than 6 rows, and the generato
 <a id="0020"></a>
 ## 0020: New Puzzles are harder, and unlike the others
 
-Accepted (2026-11-21). Partly superseded by [0021](#0021), which measures how hard every Puzzle is, in place of a threshold for Puzzles 22 to 28, and by [0022](#0022), which removed the look-alikes of the batch before (Halothane stays, Iodoethane went). Its Puzzle numbers are those from before plan 06, and its Puzzle.05 was that threshold; the id now names the difficulty. Since [0023](#0023), "the same valence" means the same need, valence minus hydrogens: CH₂, NH and O all need 2, so Morpholine and 1,4-Dioxane are look-alikes, and its "Cl for H" no longer came up until [0036](#0036). Partly superseded by [0036](#0036), which puts the halogens on their Atoms. The need is then the valence minus the hydrogens and halogens. So CH₂Cl and CH₃ both need 1.
+Accepted (2026-11-21). Partly superseded by [0021](#0021), which measures how hard every Puzzle is, in place of a threshold for Puzzles 22 to 28, and by [0022](#0022), which removed the look-alikes of the batch before (Halothane stays, Iodoethane went). Its Puzzle numbers are those from before plan 06, and its Puzzle.05 was that threshold; the id now names the difficulty. Since [0023](#0023), "the same valence" means the same need, valence minus hydrogens: CH₂, NH and O all need 2, so Morpholine and 1,4-Dioxane are look-alikes, and its "Cl for H" no longer came up until [0036](#0036). Partly superseded by [0036](#0036), which puts the halogens on their Atoms. The need is then the valence minus the hydrogens and halogens. So CH₂Cl and CH₃ both need 1. Partly superseded by [0038](#0038): a look-alike shares at least 10 points and more than half of the larger layout, in place of more than 9 points, and a test checks it.
 
 A batch of larger Puzzles is made harder by the Slots its solution leaves empty: Puzzles 22 to 28 each leave at least 5 ([Puzzle.05](spec/puzzle.md#puzzle)). And no new Puzzle's layout is another's, or nearly so, turned, flipped, or with other symbols of the same valence.
 
@@ -490,3 +491,25 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
   - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network and its results can change.
   - Print the layout of every seed and let the developer choose. More choice, but a batch of dozens gives a report too long to read.
   - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But a test of the Puzzles may use `sharedPoints` later, and the game's tests don't import from `scripts/`.
+
+<a id="0038"></a>
+## 0038: The limit for look-alikes grows with the size of the larger layout
+
+Accepted (2026-12-05)
+
+Two layouts are look-alikes if they share at least 10 points and more than half of the Atoms of the larger one ([Generate.06](spec/puzzle.md#generate)). Up to 19 Atoms that is the old limit of [0020](#0020): more than 9 points. Above it, the limit grows by 1 for every 2 Atoms, to 12 points at 25 Atoms. A test checks that no two Puzzles are look-alikes ([Puzzle.10](spec/puzzle.md#puzzle)).
+
+- **Why:**
+  - The list should grow to about 100 Puzzles, many of them with 20 Atoms or more on the 6 by 5 Grid. Two large layouts share many points by chance. This was measured on the 36 Puzzles, with the Atoms of each shuffled over its points. If the larger layout had up to 13 Atoms, two layouts shared up to 6 points by chance. With 14 to 19 Atoms it was up to 9, and with 20 to 25 Atoms up to 10.
+  - So the limit of 9 rejects large layouts that are unlike each other. 10 of the 630 shuffled pairs went over it. With the new limit none does.
+  - Cystine and Glutathione share 10 points. That is half of Glutathione's 20 Atoms, so they aren't look-alikes. With the limit of 9 they were the one pair over it, and a test would need an exception.
+  - The limit still catches what [0020](#0020) is for. A layout with other symbols of the same need shares nearly all its points. A large layout that holds the whole layout of a Puzzle of 14 Atoms shares 14 points.
+- **Cost:**
+  - A small layout inside a much larger one is allowed. For example, a layout of 24 Atoms may hold 11 of the 12 points of another Puzzle. The Player then meets part of a layout again, but most of the larger one is new.
+  - At 20 Atoms the limit is only 1 point above what chance gave. So a large new layout may still be rejected now and then. The tool then tries the next seed.
+  - The numbers come from 36 Puzzles. With 100 the most shared by chance may grow, and the limit may have to grow with it.
+  - The test measures every pair of Puzzles: 4950 pairs at 100 Puzzles. So it takes a few seconds.
+- **Alternatives:**
+  - Keep more than 9 points, as in [0020](#0020). It is one number, but it rejects more by chance as layouts grow, and Cystine and Glutathione break it.
+  - A share of the smaller layout, such as 70%. A small Puzzle shares all its points with almost any large one, so it would be a look-alike of nearly every Puzzle. Cystine and Glutathione share 71% of Cystine.
+  - A limit measured against chance for each pair, by shuffling. It is nearer to what "alike" means, but slow, and the result depends on the random shuffles.
