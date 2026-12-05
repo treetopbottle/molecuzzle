@@ -12,3 +12,12 @@ Checked: at 8e0e09c, in a separate worktree, `CHROMIUM_PATH=/usr/bin/chromium np
 4. **note**, tests/unit/puzzle/candidates-script.test.ts:138: no test pads a Collection name with spaces, though Generate.07 says the script trims each part. The code trims all three (`scripts/candidates.ts:75`).
 5. **note**, scripts/candidates.ts:8-9: the header comment now says what the script does, which resolves round 2's finding 1 of step 2. Its lines are wrapped unevenly.
 6. **note**, scripts/candidates.ts:167: `afterIn` takes Everyday molecules to be `collection === 0`. This agrees with the spec, as Puzzle.11 puts it first and a test of Puzzle.11 checks the order.
+
+## Outcome
+
+1. Fixed in 56604ce: the line is three sentences, each with at most one comma.
+2. Fixed in 56604ce: the bullet says "the line" each time, and no sentence has more than one comma.
+3. Kept: the outcome of the rule didn't change, and the test guards the new code.
+4. Fixed in 56604ce: the test of trimming pads Kojic acid's Collection, which gives "28 Fluorouracil".
+5. Fixed in 56604ce: the comment is wrapped evenly.
+6. Kept: Puzzle.11's test checks that Everyday molecules comes first.
