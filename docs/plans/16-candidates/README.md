@@ -151,7 +151,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
 
 ## Steps
 
-1. **Reading SMILES.** Generate.04, Generate.05.
+1. **Reading SMILES.** `[DONE]` ([review](review-step-1.md)) Generate.04, Generate.05.
    - (a) Spec and tests. Generate.04: `readSmiles` turns a SMILES into Bonds as in Design, with the four examples. Generate.05: the SMILES it can't read, with the examples `c1ccccc1`, `[NH4+]`, `CS(=O)(=O)C`, `ClCl` and `C`. Tests in `tests/unit/puzzle/smiles.test.ts`:
      - the four examples, with their formula and their count of Atoms
      - each reason in the lists of Design, with its example

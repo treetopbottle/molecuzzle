@@ -69,3 +69,19 @@ The step is in good shape. There are no must-fix findings. There are three shoul
 12. **note**: `tests/unit/puzzle/smiles.test.ts:39-40`. The comment says "both rings close on its C 3". But in `C1CC12CC2`, ring 2 opens on C 3 and closes on C 5. No test has two rings closing on one Atom at the same time, such as `C1CC2CC12`. That case reads correctly: `… CH:5-CH2:1 CH:5-CH:3`.
 
 13. **note** (for step 4, not this step): `readSmiles` doesn't trim its input. A trailing space gives "character   at 4", which is hard to read. A CR from a file with Windows line endings gives "character \r at 4", where the character can't be seen. `scripts/candidates.ts` may want to trim each SMILES, or the spec may want to say what happens.
+
+## Outcome
+
+1. Fixed in 488d578. The places where a character can't be are bullets, with a ring number with no atom before it and a `%` without two digits. Both have a test.
+2. Fixed in 488d578. The spec says that before a ring number `/` and `\` count as no Bond sign, with tests of `C=1CC/1` and `C/1CC=1`.
+3. Fixed in 488d578. The spec says that every Atom is checked for too many Bonds before any for too few, with the example and a test of `C[CH]CS(=O)(=O)C`.
+4. Kept. PubChem doesn't write these, and rejecting them would add code for text that never comes.
+5. Fixed in 488d578. The reason says "1 Bond", with a test of `[O][O]`.
+6. Kept. `[CH0]` is harmless, and PubChem doesn't write it.
+7. Fixed in 488d578. A `[` before the `]` gives "bracket not closed", with the example `C[C[C]` and a test.
+8. Fixed in 488d578. The sentence is split, and the last one says only that a halogen never gets the reasons below.
+9. Fixed in 488d578. The reason is "as some SMILES write them".
+10. Fixed in 488d578. The spec says that an atom is an atom of the SMILES in that section, and that each one with a valence of more than 1 is an Atom of the Grid. The hydrogens are given to atoms.
+11. Fixed in 488d578. The reason "atom [ClH]" is in the list, with its example.
+12. Fixed in 488d578. The comment is right, and `C1CC2CC12` tests two rings that close on one Atom.
+13. For step 4: `scripts/candidates.ts` trims each name and SMILES.
