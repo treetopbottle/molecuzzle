@@ -1,6 +1,6 @@
 # 18: Fifteen Puzzles in each Collection
 
-Status: Draft
+Status: Active
 
 There are 45 Puzzles. Five of the seven Collections have fewer than 10. The user asked on 2026-12-05 for at least 10 in each Collection. They added that 15 is fine and that 20 is the most.
 
@@ -263,7 +263,7 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
 
 ## Outcome of the review of the plan
 
-[Review](review-plan.md).
+[Review](review-plan.md). The fixes are in 40e062d.
 
 1. Fixed. The Design says which three come back, and why.
 2. Fixed. Step 2 names Generate.06 to Generate.08.
