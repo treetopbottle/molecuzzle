@@ -142,8 +142,8 @@ Example (Puzzle.10):
 
 ```
 Given Puzzle 21, Cystine, with 14 Atoms, and Puzzle 31, Glutathione, with 20 Atoms
-Then they share 10 points, which isn't more than half of Glutathione's 20 Atoms
-And so they aren't look-alikes
+Then they share 10 points
+And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes
 ```
 
 ### Generate
@@ -159,7 +159,7 @@ And so they aren't look-alikes
 - Rings (Generate.03): The script places each Atom inside the Grid, in line with its partners that are already placed. If an Atom has no place, the script goes back. This way it finds layouts of Molecules with several rings. Placing Atoms as a tree rarely closes such rings ([decision 0026](../decisions.md#0026)).
 - SMILES (Generate.04): `readSmiles` in `src/puzzle/smiles.ts` reads a SMILES. A SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. `readSmiles` returns the Molecule's Bonds as `findLayout` reads them, its formula and the number of its Atoms on the Grid. It reads the part of SMILES that is [described below](#reading-smiles). The SMILES come from PubChem, which writes out every double Bond ([decisions 0037](../decisions.md#0037) and [0040](../decisions.md#0040)).
 - Can't read (Generate.05): If `readSmiles` can't read a SMILES, it throws a `SmilesError`. Its reason is the first of the [problems below](#reading-smiles). Its message is "can't read <SMILES>: <reason>".
-- Alike (Generate.06): `sharedPoints` in `src/puzzle/alike.ts` measures how alike the layouts of two Puzzles are. It turns and flips the second layout in all 8 ways. It shifts each to every place where one of its Atoms lies on an Atom of the first. For each, it counts the points where both layouts have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([Valence.01](#valence)). It returns the highest count, the points the two layouts share. `lookAlike` is true if they share more than half of the Atoms of the larger layout, and also at least 10 points or all its points but one ([decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)). So the most points two layouts may share without being look-alikes grows with the Atoms of the larger layout. It is 2 less than those Atoms up to 10 Atoms, and 9 from 11 to 19 Atoms. From 20 Atoms it is half of them, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25.
+- Alike (Generate.06): `sharedPoints` in `src/puzzle/alike.ts` measures how alike two layouts are. It turns and flips the second layout in all 8 ways. It shifts each to every place where one of its Atoms lies on an Atom of the first. For each, it counts the points where both layouts have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([Puzzle.07](#puzzle) and [decision 0036](../decisions.md#0036)). It returns the highest count, the points the two layouts share. `lookAlike` is true if they share more than half of the Atoms of the larger layout, and also at least 10 points or all its points but one ([decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)). So the most points two layouts may share without being look-alikes grows with the Atoms of the larger layout. It is 1 at 2 Atoms, and 2 less than those Atoms from 3 to 10 Atoms. It is 9 from 11 to 19 Atoms. From 20 Atoms it is half of them, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25.
 
 Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. Each symbol is written once. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
@@ -273,7 +273,7 @@ Given Puzzle 4, Morpholine, and Morpholine turned a quarter and flipped
 Then they share all 6 points, so they are look-alikes
 ```
 
-Example (Generate.06): a 1,4-Dioxane on the points of Morpholine, which isn't a Puzzle.
+Example (Generate.06): a 1,4-Dioxane on the points of Morpholine. 1,4-Dioxane isn't a Puzzle.
 
 ```
 Given Puzzle 4, Morpholine, with NH at 1,1 and O at 3,2

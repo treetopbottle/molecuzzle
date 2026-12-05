@@ -93,7 +93,7 @@ A new `src/puzzle/alike.ts` has `sharedPoints(a, b): number` and `lookAlike(a, b
 - A Puzzle turned a quarter and flipped shares all its points with itself.
 - Acetonitrile and Acetic acid share 2 points.
 
-`lookAlike` is true if the two layouts share more than half of the Atoms of the larger one, and also at least 10 points or all its points but one ([decision 0038](../../decisions.md#0038)). The limit is the most points two layouts may share without being look-alikes. With n Atoms in the larger layout, it is n − 2 up to 10 Atoms, 9 from 11 to 19 Atoms, and then half of n, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25. Examples:
+`lookAlike` is true if the two layouts share more than half of the Atoms of the larger one, and also at least 10 points or all its points but one ([decision 0038](../../decisions.md#0038)). The limit is the most points two layouts may share without being look-alikes. With n Atoms in the larger layout, it is 1 at 2 Atoms, n − 2 from 3 to 10 Atoms, 9 from 11 to 19 Atoms, and then half of n, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25. Examples:
 
 - Cystine, 14 Atoms, and Glutathione, 20 Atoms, share 10 points. That isn't more than half of 20, so they aren't look-alikes.
 - Glucose and Sucrose share 9 points, so they aren't look-alikes.

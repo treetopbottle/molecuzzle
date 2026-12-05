@@ -31,6 +31,19 @@ describe("Generate.06 how alike two layouts are", () => {
     }
   });
 
+  test("Generate.06 each of the 8 turns and flips of a Puzzle shares all its points with it", () => {
+    const atoms = puzzle("glucose").atoms;
+    const R = Math.max(...atoms.map(a => a[1])), C = Math.max(...atoms.map(a => a[2]));
+    const ways: ((r: number, c: number) => [number, number])[] = [
+      (r, c) => [r, c], (r, c) => [r, C - c], (r, c) => [R - r, c], (r, c) => [R - r, C - c],
+      (r, c) => [c, r], (r, c) => [c, R - r], (r, c) => [C - c, r], (r, c) => [C - c, R - r],
+    ];
+    for (const way of ways) {
+      const turned = atoms.map(([el, r, c, ...rest]) => [el, ...way(r, c), ...rest] as Atoms[number]);
+      expect(sharedPoints(atoms, turned)).toBe(atoms.length);
+    }
+  });
+
   test("Generate.06 Cystine, 14 Atoms, and Glutathione, 20 Atoms, share 10 points, which isn't more than half of 20", () => {
     const [cystine, glutathione] = [puzzle("cystine").atoms, puzzle("glutathione").atoms];
     expect([cystine.length, glutathione.length]).toEqual([14, 20]);
@@ -61,6 +74,8 @@ describe("Generate.06 how alike two layouts are", () => {
 
   // The larger layout has n Atoms, and the smaller one is on some of its points.
   test.each([
+    [2, 1, false], [2, 2, true],
+    [3, 1, false], [3, 2, true],
     [4, 2, false], [4, 3, true],
     [10, 8, false], [10, 9, true],
     [11, 9, false], [11, 10, true],
