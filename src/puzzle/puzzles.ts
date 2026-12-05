@@ -1,7 +1,7 @@
 // The Puzzles, in their Collections (Puzzle.11). The Collections are in order,
 // and the Puzzles are numbered from 1 through them. In Everyday molecules the
 // Puzzles are in the order of what each one teaches, and a new one goes after
-// those that teach what it needs; each has a difficulty of at most 25. In every
+// those that teach what it needs. Each has a difficulty of at most 25. In every
 // other Collection they are in order of difficulty, easiest first, and a new
 // one goes after those of its Collection with the same difficulty (Puzzle.01,
 // decisions 0021 and 0039).

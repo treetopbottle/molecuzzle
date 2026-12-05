@@ -534,7 +534,7 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - The Puzzles get new numbers now. The numbers run on through all the Collections, so a new Puzzle still renumbers all the Puzzles after its place.
   - The list as a whole is no longer from easy to hard ([0003](#0003)). A Player who goes through it with › meets a hard Puzzle at the end of one Collection and then an easy one.
   - A returning Player's ✓ marks end up spread over the Collections. [0018](#0018) weighed the same problem for new Puzzles.
-  - The cap of 25 is a judgement. It keeps out a Molecule that teaches something new but has a hard layout, unless another seed gives an easier one.
+  - The cap of 25 is a judgement. If no seed gives an easier layout, it keeps out a Molecule that teaches something new.
   - In the lab holds three small Puzzles that fit no other theme. Its theme is weaker than the others'. Morpholine's fact is about power stations, so it doesn't fit the lab well either.
   - Which Collection a Molecule goes in is a judgement. The order of Everyday molecules is a judgement too, and no test can check it.
   - The order of the Collections is chosen by hand, and no measure gives it. The tutorial comes first. In the lab comes second, as its Puzzles are as small as the tutorial's. The others follow no rule: Building blocks of life comes before Medicine cabinet, though its hardest Puzzle is harder. A new Collection is placed by hand too.

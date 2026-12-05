@@ -193,7 +193,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     // With 3 seeds, Achilleic acid keeps a layout of another seed, unlike Aconitic acid's.
     const three = table(run(lines).stdout).map(r => r.split(" | ")[3]);
     expect(three).toEqual(["ok", "ok"]);
-  });
+  }, 20_000); // two runs, each starting its workers
 
   test("Generate.07 the id of an earlier line: Acetaldehyde and acetaldehyde, also if the earlier SMILES can't be read", () => {
     const { stdout } = run(["Acetaldehyde\tCC~O", "acetaldehyde\tCC=O"]);
