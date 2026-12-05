@@ -22,6 +22,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Difficulty (Puzzle.05): A Puzzle's difficulty is the number of its Slots, plus twice the number of Slots that its solution leaves empty. A ring that the Player only traces leaves no Slot empty, so it isn't a choice ([decision 0021](../decisions.md#0021)).
 - Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
+- Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)).
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
@@ -137,6 +138,14 @@ When O≡C and C─OH are made
 Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 ```
 
+Example (Puzzle.10):
+
+```
+Given Puzzle 21, Cystine, with 14 Atoms, and Puzzle 31, Glutathione, with 20 Atoms
+Then they share 10 points, which isn't more than half of Glutathione's 20 Atoms
+And so they aren't look-alikes
+```
+
 ### Generate
 
 - Layout (Generate.01): `node scripts/generate.ts "<bonds>" [tries] [maxRows] [maxCols] [seed]` searches for a Grid on which the Molecule with these Bonds is the only solution. The Grid is at most `maxRows` by `maxCols`. If these are left out, the Grid is at most 6 by 5 ([Puzzle.04](#puzzle)). The script prints the `rows`, `cols`, `atoms` and `solution` as in a [Puzzle](schemas.md#puzzle). The Atoms are in reading order. The script also prints the difficulty ([Puzzle.05](#puzzle)). The same arguments print the same layout.
@@ -150,6 +159,7 @@ Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 - Rings (Generate.03): The script places each Atom inside the Grid, in line with its partners that are already placed. If an Atom has no place, the script goes back. This way it finds layouts of Molecules with several rings. Placing Atoms as a tree rarely closes such rings ([decision 0026](../decisions.md#0026)).
 - SMILES (Generate.04): `readSmiles` in `src/puzzle/smiles.ts` reads a SMILES. A SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. `readSmiles` returns the Molecule's Bonds as `findLayout` reads them, its formula and the number of its Atoms on the Grid. It reads the part of SMILES that is [described below](#reading-smiles). The SMILES come from PubChem, which writes out every double Bond ([decisions 0037](../decisions.md#0037) and [0040](../decisions.md#0040)).
 - Can't read (Generate.05): If `readSmiles` can't read a SMILES, it throws a `SmilesError`. Its reason is the first of the [problems below](#reading-smiles). Its message is "can't read <SMILES>: <reason>".
+- Alike (Generate.06): `sharedPoints` in `src/puzzle/alike.ts` measures how alike the layouts of two Puzzles are. It turns and flips the second layout in all 8 ways. It shifts each to every place where one of its Atoms lies on an Atom of the first. For each, it counts the points where both layouts have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([Valence.01](#valence)). It returns the highest count, the points the two layouts share. `lookAlike` is true if they share more than half of the Atoms of the larger layout, and also at least 10 points or all its points but one ([decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)). So the most points two layouts may share without being look-alikes grows with the Atoms of the larger layout. It is 2 less than those Atoms up to 10 Atoms, and 9 from 11 to 19 Atoms. From 20 Atoms it is half of them, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25.
 
 Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. Each symbol is written once. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
@@ -250,6 +260,26 @@ Example (Generate.05): Methane, one Atom on the Grid.
 ```
 Given the SMILES "C"
 Then readSmiles throws "can't read C: one Atom on the Grid"
+```
+
+Example (Generate.06):
+
+```
+Given Puzzle 15, Glucose, and Puzzle 33, Sucrose
+Then they share 9 points, so they aren't look-alikes
+Given Puzzle 1, Acetonitrile, and Puzzle 2, Acetic acid
+Then they share 2 points
+Given Puzzle 4, Morpholine, and Morpholine turned a quarter and flipped
+Then they share all 6 points, so they are look-alikes
+```
+
+Example (Generate.06): a 1,4-Dioxane on the points of Morpholine, which isn't a Puzzle.
+
+```
+Given Puzzle 4, Morpholine, with NH at 1,1 and O at 3,2
+And a 1,4-Dioxane with O at 1,1 and 3,2, and CH₂ on the other points of Morpholine
+Then they share all 6 points, as CH₂, NH and O all need 2
+And so they are look-alikes
 ```
 
 #### Reading SMILES
