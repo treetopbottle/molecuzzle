@@ -1,0 +1,22 @@
+# Candidates for Everyday molecules (plan 17, step 1). SMILES from PubChem, field SMILES, 2026-12-05.
+# First the first choice of each place, in the order of the places. Then the other candidates.
+Ethanol	CCO
+Ethylene	C=C
+Nitrogen	N#N
+Carbon dioxide	C(=O)=O
+Lactic acid	CC(C(=O)O)O
+Menthol	CC1CCC(C(C1)O)C(C)C
+Limonene	CC1=CCC(CC1)C(=C)C
+Ascorbic acid	C([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O
+Diallyl disulfide	C=CCSSCC=C
+Hydrogen peroxide	OO
+Ethylene glycol	C(CO)O
+Formaldehyde	C=O
+Acetylene	C#C
+Isopropanol	CC(C)O
+Acetone	CC(=O)C
+Urea	C(=O)(N)N
+Caprolactam	C1CCC(=O)NCC1
+Carvone	CC1=CCC(CC1=O)C(=C)C
+Maltol	CC1=C(C(=O)C=CO1)O
+Ethanethiol	CCS

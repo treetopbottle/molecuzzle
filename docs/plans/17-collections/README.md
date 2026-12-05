@@ -77,6 +77,38 @@ Draft facts. Step 1 checks each against a source before it goes in:
 | Ascorbic acid | Vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it. |
 | Diallyl disulfide | Part of the smell of garlic. Cutting garlic makes allicin, which turns into it. |
 
+Found in step 1. Every first choice passed, so no place is left out. The candidates are in [everyday.tsv](everyday.tsv), and the report of all 20 is [everyday-report.md](everyday-report.md). Run on only the nine kept, the script gave each the same layout as before. Their layouts are in that report.
+
+| Molecule | Grid | Slots | Difficulty | Seed |
+|---|---|---|---|---|
+| Ethanol | 3×1 | 2 | 2 | 1 |
+| Ethylene | 2×1 | 1 | 1 | 1 |
+| Nitrogen | 2×1 | 1 | 1 | 1 |
+| Carbon dioxide | 1×3 | 2 | 2 | 1 |
+| Lactic acid | 2×4 | 6 | 8 | 1 |
+| Menthol | 5×3 | 14 | 20 | 2 |
+| Limonene | 3×5 | 12 | 16 | 1 |
+| Ascorbic acid | 6×4 | 16 | 24 | 2 |
+| Diallyl disulfide | 3×3 | 10 | 16 | 1 |
+
+Lactic acid's difficulty of 8 is more than its 6 Slots, so its layout leaves a Slot empty. Ascorbic acid's layout has two empty rows. Its seed 1 gives a 6×3 Grid without them, with difficulty 21. The rule above keeps the hardest layout, so it is seed 2.
+
+The final facts. Each was checked on 2026-12-05 against English Wikipedia, on the page named after it:
+
+| Molecule | Fact | Source |
+|---|---|---|
+| Ethanol | The alcohol in drinks such as beer and wine. Yeast makes it from sugar. | Ethanol |
+| Ethylene | Ripe fruit gives off this gas. It makes other fruit nearby ripen faster. | Ethylene (plant hormone), History |
+| Nitrogen | About 78% of the air is nitrogen. Its triple Bond is so strong that most living things can't use it. | Nitrogen; Nitrogen fixation |
+| Carbon dioxide | The bubbles in fizzy drinks. You breathe out about 1 kg of it a day. | Carbon dioxide, Beverages and Human physiology |
+| Lactic acid | Bacteria make it from the sugar in milk. It makes yoghurt sour. | Yogurt; Lactic acid |
+| Menthol | It gives mint its cool feel. It sets off the same nerves that sense cold. | Menthol, Biological properties |
+| Limonene | Part of the smell of orange and lemon peel. | Limonene, In plants |
+| Ascorbic acid | Vitamin C. Sailors on long voyages without fresh fruit got scurvy from too little of it. | Vitamin C; Scurvy |
+| Diallyl disulfide | Part of the smell of garlic. Crushing garlic releases allicin, which breaks down into it. | Diallyl disulfide |
+
+In `puzzles.ts` a fact names its Molecule, as the facts there do now, such as "Ethanol is the alcohol in drinks such as beer and wine."
+
 The five small Puzzles that leave Everyday molecules:
 
 - Glycine goes to Building blocks of life. It is the simplest amino acid.
@@ -89,17 +121,17 @@ The order of the Collections and of the Puzzles in them, if every place of Every
 
 | # | Collection | Molecule | Difficulty | Was |
 |---|---|---|---|---|
-| 1 | Everyday molecules | Ethanol | step 1 | new |
-| 2 | | Ethylene | step 1 | new |
-| 3 | | Nitrogen | step 1 | new |
-| 4 | | Carbon dioxide | step 1 | new |
+| 1 | Everyday molecules | Ethanol | 2 | new |
+| 2 | | Ethylene | 1 | new |
+| 3 | | Nitrogen | 1 | new |
+| 4 | | Carbon dioxide | 2 | new |
 | 5 | | Acetic acid | 3 | 2 |
-| 6 | | Lactic acid | step 1 | new |
-| 7 | | Menthol | step 1 | new |
-| 8 | | Limonene | step 1 | new |
-| 9 | | Ascorbic acid | step 1 | new |
+| 6 | | Lactic acid | 8 | new |
+| 7 | | Menthol | 20 | new |
+| 8 | | Limonene | 16 | new |
+| 9 | | Ascorbic acid | 24 | new |
 | 10 | | Trichloroisocyanuric acid | 15 | 10 |
-| 11 | | Diallyl disulfide | step 1 | new |
+| 11 | | Diallyl disulfide | 16 | new |
 | 12 | In the lab | Acetonitrile | 2 | 1 |
 | 13 | | Morpholine | 9 | 4 |
 | 14 | | Cyclohexene | 9 | 5 |
@@ -151,7 +183,7 @@ Some Molecules could go in two Collections. These are the choices:
 
 The headings with their ranges, as List.03 gives them:
 
-- Everyday molecules (difficulty from step 1)
+- Everyday molecules (difficulty 1–24)
 - In the lab (difficulty 2–9)
 - Kitchen and fruit (difficulty 17–27)
 - Building blocks of life (difficulty 7–52)
