@@ -95,3 +95,18 @@
 12. **note**, `docs/decisions.md:3` against 0bcb233. The header says "Don't renumber". 0040 was renumbered from 0039 four minutes after it was written, because plan 17's draft already used 0039. Nothing was pushed in between and no link was left behind. It is the same kind of exception as the dropped 0014, which the header mentions. The header could mention this one in the same way.
 
 No must-fix findings.
+
+## Outcome
+
+1. Fixed in a790a29. Decision 0038 gives both rules on the 5-shuffle basis of the same 35 runs: 0 to 11 pairs over 9, and 3 runs with one pair over this rule's limit. The 30 runs of one shuffle are named as such.
+2. Fixed in a790a29. Decision 0040 links Generate.04 and Generate.01, and says the Atoms and Bonds are listed in the order of the SMILES.
+3. Fixed in a790a29. Decision 0037's Why says that the report notes an isomer of a Puzzle and doesn't reject it, and why the developer decides.
+4. Fixed in 4e5d81d and a790a29. The Design checks every Atom for one problem before the next, and leaves the note off "no id" and "the id of line". It writes a `|` as `\|`, drops ChEBI and says that `/` and `\` count as no Bond sign. It has the empty text and `alikeBy`.
+5. Fixed in a790a29. Decision 0038 gives the 1 to 2 s measured in the review of step 2.
+6. Fixed in a790a29. The tool keeps the layout of another seed if one isn't a look-alike.
+7. Fixed in a790a29. The example of "all its points but one" is Morpholine and a copy with one CH₂ written as CH₃.
+8. Kept. The limit for each size is the why of the rule: it shows how the rule follows chance as layouts grow.
+9. Fixed in a790a29. Decision 0037 names `generate.ts` and `solver.ts`, and gives the test of Puzzle.10 as the reason.
+10. Fixed in a790a29. Decision 0032 says that since 0038 a test checks that a new Puzzle is unlike the others.
+11. Fixed in a790a29. Decision 0037's Cost says why the smaller Grid wins a tie, and why the searches run in parallel with 3 seeds.
+12. Fixed in a790a29. The header names the renumbering of 0040, next to the dropped 0014.
