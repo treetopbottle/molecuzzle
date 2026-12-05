@@ -527,23 +527,24 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - The list should grow to about 100 Puzzles, which is too many for one list. A Collection can be finished on its own. So a Player has goals on the way to 100.
   - A theme ties the facts of a Collection together.
   - Everyday molecules teaches the rules one at a time. So the other Collections don't each need their own easy start.
+  - Its Puzzles have a difficulty of at most 25. Each should teach one thing, without a long search for the one solution.
   - The Molecules of Everyday molecules are ones a Player knows, such as the alcohol in wine and the gas in fizzy drinks. So the first Puzzles also show that chemistry is all around.
   - A range per Collection lets a Player pick a Collection by how hard it is. The range is worked out from the Puzzles, so it stays right when a Puzzle is added.
 - **Cost:**
-  - The Puzzles get new numbers now. A new Puzzle still renumbers all the Puzzles after its place.
+  - The Puzzles get new numbers now. The numbers run on through all the Collections, so a new Puzzle still renumbers all the Puzzles after its place.
   - The list as a whole is no longer from easy to hard ([0003](#0003)). A Player who goes through it with › meets a hard Puzzle at the end of one Collection and then an easy one.
   - A returning Player's ✓ marks end up spread over the Collections. [0018](#0018) weighed the same problem for new Puzzles.
+  - The cap of 25 is a judgement. It keeps out a Molecule that teaches something new but has a hard layout, unless another seed gives an easier one.
   - In the lab holds three small Puzzles that fit no other theme. Its theme is weaker than the others'. Morpholine's fact is about power stations, so it doesn't fit the lab well either.
   - Which Collection a Molecule goes in is a judgement. The order of Everyday molecules is a judgement too, and no test can check it.
   - The order of the Collections is chosen by hand, and no measure gives it. The tutorial comes first. In the lab comes second, as its Puzzles are as small as the tutorial's. The others follow no rule: Building blocks of life comes before Medicine cabinet, though its hardest Puzzle is harder. A new Collection is placed by hand too.
-  - The Puzzles keep one number each, through all the Collections. So a new Puzzle renumbers the Puzzles of every later Collection.
 - **Alternatives:**
   - Everyday molecules also in order of difficulty. A test could check it. But Ethylene and Nitrogen have one Slot each, so their difficulty of 1 would put them before Ethanol's single Bonds, at 2. A Puzzle that teaches something new, such as halogens, may also score lower than one that only repeats what came before. A tutorial should still put it later.
   - Collections by difficulty, such as Easy, Medium and Hard. This is simpler, but it only cuts the list into pieces. It gives no theme, and no Collection has a range of difficulty.
   - Collections by what they add, such as C, H and O first, then N, then rings and then halogens. This teaches well, but each Collection is harder than the one before it. [0018](#0018) named groups or chapters as an alternative for the same reason.
   - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
   - Deleting the small Puzzles that fit no theme, in place of In the lab. There would be fewer Puzzles to look after. But Players would lose their ✓ for them ([0032](#0032)).
-  - The Collections in order of their hardest or their easiest Puzzle. A rule would place a new Collection. But today's order would change, and with it most of the numbers.
+  - The Collections in order of their hardest or their easiest Puzzle. A rule would place a new Collection. But by the easiest Puzzle, Kitchen and fruit would go last and three Collections would tie at 11. By the hardest, In the lab would go before the tutorial.
   - Numbers within each Collection, such as "Sugars 3". A new Puzzle would renumber only its own Collection. But the panel, the names of the buttons and the solution view would all change, so it is left for later.
   - The Collection as a field of each Puzzle. Then the names and the order of the Collections need another place, and the Puzzles of a Collection could be spread through the list.
 
