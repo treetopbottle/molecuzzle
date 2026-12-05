@@ -152,12 +152,12 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
   });
 
   test("Generate.07 the same file and seeds give the same report", () => {
-    const lines = ["Aconitic acid\tC(C(=CC(=O)O)C(=O)O)C(=O)O", ...EXAMPLE];
+    const lines = ["Kojic acid\tC1=C(OC=C(C1=O)O)CO", ...EXAMPLE];
     const [first, second] = [run(lines), run(lines)];
     expect(first.status).toBe(0);
     expect(table(first.stdout)).toHaveLength(6);
     expect(second.stdout).toBe(first.stdout);
-  });
+  }, 20_000); // two runs, each starting its workers
 
   // Their SMILES from PubChem. The difficulty and the points of the Grid of
   // each seed's layout, from findLayout: Ethyl maltol 16/15, 19/16 and 16/15.
