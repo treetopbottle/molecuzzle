@@ -61,7 +61,6 @@ h2.eyebrow { margin: 0; font-weight: normal; }
 .edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
 .edge:hover .vis, .edge:focus-visible .vis { stroke: var(--bond-hover); }
 .edge:focus-visible .hit { fill: var(--focus-hit); }
-.atom { pointer-events: none; }
 .atom .body { stroke-width: 2; }
 .atom .shine { fill: var(--shine); opacity: var(--shine-opacity); }
 .atom .sym { font-weight: 700; font-size: 16px; }
