@@ -111,14 +111,14 @@ export const COLLECTIONS: Collection[] = [
     puzzles: [
       {
         id: "allyl-isothiocyanate", name: "Allyl isothiocyanate", formula: "C4H5NS",
-        fact: "Allyl isothiocyanate gives mustard and wasabi their sharp bite. The plant makes it when it is crushed or chewed, to defend itself.",
+        fact: "Allyl isothiocyanate gives mustard and wasabi their sharp bite. These plants make it when they are crushed or chewed, as a defence.",
         rows: 4, cols: 2,
         atoms: [["C",0,0,2],["C",0,1,1],["C",1,1,2],["C",2,0,0],["N",2,1,0],["S",3,0,0]],
         solution: [[0,1,2],[1,2,1],[2,4,1],[3,4,2],[3,5,2]],
       },
       {
         id: "oxalic-acid", name: "Oxalic acid", formula: "C2H2O4",
-        fact: "Oxalic acid is in many foods. Rhubarb leaves hold about 0.5% of it, and it is also used to remove rust.",
+        fact: "Oxalic acid is in many foods, such as rhubarb. People also use it to remove rust.",
         rows: 4, cols: 2,
         atoms: [["O",0,0,0],["C",1,0,0],["O",1,1,1],["C",2,0,0],["O",2,1,1],["O",3,0,0]],
         solution: [[0,1,2],[1,2,1],[1,3,1],[3,4,1],[3,5,2]],
@@ -139,7 +139,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "sorbic-acid", name: "Sorbic acid", formula: "C6H8O2",
-        fact: "Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. The tree's Latin name, Sorbus, gave it its name.",
+        fact: "Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. Its name comes from Sorbus, the Latin name of that tree.",
         rows: 2, cols: 5,
         atoms: [["O",0,0,0],["C",0,1,0],["C",0,2,1],["C",0,3,1],["C",0,4,1],["O",1,1,1],["C",1,3,3],["C",1,4,1]],
         solution: [[0,1,2],[1,2,1],[1,5,1],[2,3,2],[3,4,1],[4,7,2],[6,7,1]],
@@ -153,7 +153,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "isoamyl-acetate", name: "Isoamyl acetate", formula: "C7H14O2",
-        fact: "Isoamyl acetate smells like banana and pear. A honey bee's sting also releases it, which calls other bees to sting.",
+        fact: "Isoamyl acetate smells like banana and pear. A honey bee's sting also releases it. The smell calls other bees to sting.",
         rows: 3, cols: 4,
         atoms: [["C",0,1,3],["O",0,3,0],["C",1,0,3],["C",1,1,1],["O",1,2,0],["C",1,3,0],["C",2,1,2],["C",2,2,2],["C",2,3,3]],
         solution: [[0,3,1],[1,5,2],[2,3,1],[3,6,1],[4,5,1],[4,7,1],[5,8,1],[6,7,1]],
@@ -174,7 +174,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "linalool", name: "Linalool", formula: "C10H18O",
-        fact: "Linalool is a sweet, flowery smell found in lavender, coriander and basil. Soaps and perfumes use it.",
+        fact: "Linalool smells sweet and flowery. It is found in lavender, coriander and basil. Soaps and perfumes use it.",
         rows: 4, cols: 4,
         atoms: [["C",0,1,2],["C",0,3,3],["C",1,1,1],["C",1,2,3],["C",1,3,0],["C",2,0,3],["C",2,1,0],["C",2,2,2],["O",3,1,1],["C",3,2,2],["C",3,3,1]],
         solution: [[0,2,2],[1,4,1],[2,6,1],[3,4,1],[4,10,2],[5,6,1],[6,7,1],[6,8,1],[7,9,1],[9,10,1]],
@@ -235,7 +235,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "n-n-dimethylformamide", name: "N,N-Dimethylformamide", formula: "C3H7NO",
-        fact: "N,N-Dimethylformamide, or DMF, is a common solvent in labs. Factories use it to make acrylic fibres.",
+        fact: "N,N-Dimethylformamide is a common solvent in labs, known as DMF. Factories use it to make acrylic fibres.",
         rows: 4, cols: 2,
         atoms: [["O",0,1,0],["C",1,1,1],["C",2,0,3],["N",2,1,0],["C",3,1,3]],
         solution: [[0,1,2],[1,3,1],[2,3,1],[3,4,1]],
@@ -284,35 +284,35 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "tromethamine", name: "Tromethamine", formula: "C4H11NO3",
-        fact: "Tromethamine, known in labs as Tris, keeps the acidity of a solution steady. Some COVID-19 vaccines contain it.",
+        fact: "Tromethamine keeps the acidity of a solution steady. In labs it is called Tris. Some COVID-19 vaccines contain it.",
         rows: 3, cols: 3,
         atoms: [["O",0,0,1],["C",0,1,2],["C",1,0,2],["C",1,1,0],["N",1,2,2],["O",2,0,1],["C",2,1,2],["O",2,2,1]],
         solution: [[0,1,1],[1,3,1],[2,3,1],[2,5,1],[3,4,1],[3,6,1],[6,7,1]],
       },
       {
         id: "dithiothreitol", name: "Dithiothreitol", formula: "C4H10O2S2",
-        fact: "Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs often use it to break these bonds.",
+        fact: "Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs use it to unfold proteins or to keep such bonds from forming.",
         rows: 2, cols: 4,
         atoms: [["S",0,0,1],["O",0,1,1],["C",0,2,2],["S",0,3,1],["C",1,0,2],["C",1,1,1],["C",1,2,1],["O",1,3,1]],
         solution: [[0,4,1],[1,5,1],[2,3,1],[2,6,1],[4,5,1],[5,6,1],[6,7,1]],
       },
       {
         id: "meldrum-s-acid", name: "Meldrum's acid", formula: "C6H8O4",
-        fact: "Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong, and the right one came only in 1948.",
+        fact: "Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong. The right structure was reported only in 1948.",
         rows: 3, cols: 5,
         atoms: [["O",0,1,0],["C",0,3,0],["O",0,4,0],["C",1,0,3],["C",1,1,0],["C",1,2,3],["C",1,3,2],["O",2,1,0],["C",2,3,0],["O",2,4,0]],
         solution: [[0,1,1],[0,4,1],[1,2,2],[1,6,1],[3,4,1],[4,5,1],[4,7,1],[6,8,1],[7,8,1],[8,9,2]],
       },
       {
         id: "diazabicycloundecene", name: "Diazabicycloundecene", formula: "C9H16N2",
-        fact: "Diazabicycloundecene, or DBU, is a strong base that chemists use as a catalyst.",
+        fact: "Diazabicycloundecene is a strong base that chemists use as a catalyst. They call it DBU.",
         rows: 3, cols: 5,
         atoms: [["C",0,1,2],["N",0,2,0],["C",0,3,2],["C",0,4,2],["C",1,0,2],["C",1,1,2],["C",1,4,2],["N",2,0,0],["C",2,2,0],["C",2,3,2],["C",2,4,2]],
         solution: [[0,1,1],[0,5,1],[1,2,1],[1,8,1],[2,3,1],[3,6,1],[4,5,1],[4,7,1],[6,10,1],[7,8,2],[8,9,1],[9,10,1]],
       },
       {
         id: "dicyclohexylcarbodiimide", name: "Dicyclohexylcarbodiimide", formula: "C13H22N2",
-        fact: "Dicyclohexylcarbodiimide, or DCC, joins amino acids together when chemists build peptides.",
+        fact: "Dicyclohexylcarbodiimide joins amino acids together when chemists build peptides. They call it DCC.",
         rows: 5, cols: 4,
         atoms: [["C",0,0,2],["C",0,1,2],["C",0,2,1],["N",0,3,0],["C",1,3,0],["C",2,0,2],["C",2,1,2],["C",2,2,2],["N",2,3,0],["C",3,0,2],["C",3,3,1],["C",4,0,2],["C",4,1,2],["C",4,2,2],["C",4,3,2]],
         solution: [[0,1,1],[0,5,1],[1,2,1],[2,3,1],[2,7,1],[3,4,2],[4,8,2],[5,6,1],[6,7,1],[8,10,1],[9,10,1],[9,11,1],[10,14,1],[11,12,1],[12,13,1],[13,14,1]],
@@ -448,7 +448,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "ethosuximide", name: "Ethosuximide", formula: "C7H11NO2",
-        fact: "Ethosuximide is a medicine against absence seizures, a kind of epilepsy.",
+        fact: "Ethosuximide is a medicine against absence seizures. In such a seizure a person is briefly not aware of anything.",
         rows: 4, cols: 4,
         atoms: [["C",0,1,3],["C",1,0,2],["C",1,1,0],["C",1,2,2],["C",2,0,3],["C",2,2,0],["O",2,3,0],["O",3,0,0],["C",3,1,0],["N",3,2,1]],
         solution: [[0,2,1],[1,2,1],[1,4,1],[2,3,1],[2,8,1],[3,5,1],[5,6,2],[5,9,1],[7,8,2],[8,9,1]],
@@ -462,7 +462,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "penicillamine", name: "Penicillamine", formula: "C5H11NO2S",
-        fact: "Penicillamine treats Wilson's disease. It grips the copper that builds up in the body, which then leaves in the urine.",
+        fact: "Penicillamine treats Wilson's disease. It grips the copper that builds up in the body. The copper then leaves in the urine.",
         rows: 3, cols: 4,
         atoms: [["C",0,1,3],["N",0,2,2],["O",0,3,1],["C",1,0,3],["C",1,1,0],["C",1,2,1],["C",1,3,0],["S",2,1,1],["O",2,3,0]],
         solution: [[0,4,1],[1,5,1],[2,6,1],[3,4,1],[4,5,1],[4,7,1],[5,6,1],[6,8,2]],
@@ -483,7 +483,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "gabapentin", name: "Gabapentin", formula: "C9H17NO2",
-        fact: "Gabapentin treats nerve pain and epilepsy. It was designed to look like GABA, yet it doesn't act on the receptors of GABA.",
+        fact: "Gabapentin treats nerve pain and epilepsy. It was designed to look like GABA, a signal between nerve cells. Yet it doesn't act on the receptors of GABA.",
         rows: 5, cols: 3,
         atoms: [["O",0,0,1],["C",0,1,0],["O",0,2,0],["C",1,1,2],["N",1,2,2],["C",2,0,2],["C",2,1,0],["C",2,2,2],["C",3,0,2],["C",3,1,2],["C",4,0,2],["C",4,1,2]],
         solution: [[0,1,1],[1,2,2],[1,3,1],[3,6,1],[4,7,1],[5,6,1],[5,8,1],[6,7,1],[6,9,1],[8,10,1],[9,11,1],[10,11,1]],
@@ -518,14 +518,14 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "miglustat", name: "Miglustat", formula: "C10H21NO4",
-        fact: "Miglustat treats Gaucher disease, a rare disease in which a fatty substance builds up in the body.",
+        fact: "Miglustat treats Gaucher disease. In this genetic disorder a fatty substance builds up in the body.",
         rows: 3, cols: 5,
         atoms: [["O",0,0,1],["C",0,1,1],["C",0,2,2],["C",0,3,3],["C",0,4,2],["O",1,0,1],["C",1,1,1],["N",1,2,0],["C",1,3,2],["C",1,4,2],["O",2,0,1],["C",2,1,1],["C",2,2,1],["C",2,3,2],["O",2,4,1]],
         solution: [[0,1,1],[1,2,1],[1,6,1],[2,7,1],[3,4,1],[4,9,1],[5,6,1],[6,11,1],[7,8,1],[7,12,1],[8,9,1],[10,11,1],[11,12,1],[12,13,1],[13,14,1]],
       },
       {
         id: "disulfiram", name: "Disulfiram", formula: "C10H20N2S4",
-        fact: "Disulfiram makes drinking alcohol feel awful at once. This was found because workers in rubber factories couldn't stand alcohol.",
+        fact: "Disulfiram makes drinking alcohol feel awful at once. Workers in rubber factories who touched it on the job found that they couldn't stand alcohol.",
         rows: 4, cols: 5,
         atoms: [["C",0,0,2],["N",0,1,0],["C",0,2,2],["C",0,3,3],["S",0,4,0],["C",1,0,3],["C",1,1,0],["S",1,2,0],["S",1,3,0],["C",1,4,0],["S",2,1,0],["C",2,2,3],["C",2,3,2],["N",2,4,0],["C",3,2,3],["C",3,4,2]],
         solution: [[0,1,1],[0,5,1],[1,2,1],[1,6,1],[2,3,1],[4,9,2],[6,7,1],[6,10,2],[7,8,1],[8,9,1],[9,13,1],[11,12,1],[12,13,1],[13,15,1],[14,15,1]],
@@ -539,7 +539,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "oseltamivir", name: "Oseltamivir", formula: "C16H28N2O4",
-        fact: "Oseltamivir, sold as Tamiflu, treats the flu. Making it started from shikimic acid, which first came only from star anise.",
+        fact: "Oseltamivir treats the flu and is sold as Tamiflu. It was first made from shikimic acid. At that time only star anise gave this acid.",
         rows: 6, cols: 5,
         atoms: [["O",0,1,0],["O",1,0,0],["C",1,1,0],["C",1,3,0],["C",1,4,1],["C",2,0,2],["N",2,1,2],["C",2,2,1],["C",2,3,2],["C",3,0,3],["N",3,1,1],["C",3,2,1],["C",3,4,1],["O",4,0,0],["C",4,1,0],["C",4,2,2],["C",4,3,1],["O",4,4,0],["C",5,1,3],["C",5,2,3],["C",5,3,2],["C",5,4,3]],
         solution: [[0,2,2],[1,2,1],[1,5,1],[2,3,1],[3,4,2],[3,8,1],[4,12,1],[5,9,1],[6,7,1],[7,8,1],[7,11,1],[10,11,1],[10,14,1],[11,12,1],[12,17,1],[13,14,2],[14,18,1],[15,16,1],[15,19,1],[16,17,1],[16,20,1],[20,21,1]],
@@ -565,14 +565,14 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "deoxyribose", name: "Deoxyribose", formula: "C5H10O4",
-        fact: "Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less.",
+        fact: "Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less. Here it is shown as a chain, but in DNA it forms a ring.",
         rows: 2, cols: 5,
         atoms: [["O",0,0,1],["C",0,1,2],["C",0,2,1],["O",0,3,1],["O",0,4,0],["O",1,1,1],["C",1,2,1],["C",1,3,2],["C",1,4,1]],
         solution: [[0,1,1],[1,2,1],[2,3,1],[2,6,1],[4,8,2],[5,6,1],[6,7,1],[7,8,1]],
       },
       {
         id: "ribose", name: "Ribose", formula: "C5H10O5",
-        fact: "Ribose is the sugar in RNA. Emil Fischer and Oscar Piloty made its mirror image in 1891, years before ribose was found in nature.",
+        fact: "Ribose is the sugar in RNA, where its ring has five atoms. Here it has six. Emil Fischer and Oscar Piloty made its mirror image in 1891, years before ribose was found in nature.",
         rows: 4, cols: 3,
         atoms: [["O",0,0,1],["C",0,1,1],["O",0,2,0],["O",1,0,1],["C",1,1,1],["C",1,2,2],["C",2,1,1],["C",2,2,1],["O",3,1,1],["O",3,2,1]],
         solution: [[0,1,1],[1,2,1],[1,4,1],[2,5,1],[3,4,1],[4,6,1],[5,7,1],[6,7,1],[6,8,1],[7,9,1]],
@@ -600,7 +600,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "glucuronic-acid", name: "Glucuronic acid", formula: "C6H10O7",
-        fact: "The liver joins glucuronic acid to many drugs and poisons, so that they can leave the body.",
+        fact: "The body joins glucuronic acid to drugs and other substances, mostly in the liver. They then leave the body more easily.",
         rows: 5, cols: 4,
         atoms: [["O",0,1,1],["C",1,1,0],["O",1,2,0],["O",1,3,1],["O",2,0,0],["C",2,1,1],["C",2,3,1],["C",3,0,1],["C",3,1,1],["C",3,3,1],["O",4,0,1],["O",4,1,1],["O",4,3,1]],
         solution: [[0,1,1],[1,2,2],[1,5,1],[3,6,1],[4,5,1],[4,7,1],[5,6,1],[6,9,1],[7,8,1],[7,10,1],[8,9,1],[8,11,1],[9,12,1]],
@@ -668,14 +668,14 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "frontalin", name: "Frontalin", formula: "C8H14O2",
-        fact: "Frontalin is a scent that bark beetles use to call each other. Elephants use it too.",
+        fact: "Frontalin is a pheromone of some bark beetles. Male Asian elephants release it too, when they are ready to mate.",
         rows: 6, cols: 3,
         atoms: [["C",0,1,3],["C",1,0,2],["C",1,1,0],["O",1,2,0],["C",2,0,2],["O",3,1,0],["C",4,0,2],["C",4,1,0],["C",4,2,2],["C",5,1,3]],
         solution: [[0,2,1],[1,2,1],[1,4,1],[2,3,1],[2,5,1],[3,8,1],[4,6,1],[5,7,1],[6,7,1],[7,8,1],[7,9,1]],
       },
       {
         id: "gamma-aminobutyric-acid", name: "Gamma-Aminobutyric acid", formula: "C4H9NO2",
-        fact: "Gamma-aminobutyric acid, or GABA, is the main signal that calms down nerve cells in your brain.",
+        fact: "Gamma-aminobutyric acid is the main signal that calms down nerve cells in your brain. It is called GABA for short.",
         rows: 2, cols: 4,
         atoms: [["C",0,0,2],["C",0,1,2],["C",0,2,0],["O",0,3,0],["C",1,0,2],["N",1,1,2],["O",1,2,1]],
         solution: [[0,1,1],[0,4,1],[1,2,1],[2,3,2],[2,6,1],[4,5,1]],
@@ -689,7 +689,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         id: "9-oxodecenoic-acid", name: "9-Oxodecenoic acid", formula: "C10H16O3",
-        fact: "A queen honey bee makes 9-oxodecenoic acid. It is part of the scent that tells the workers she is there, and it stops them from raising new queens.",
+        fact: "A queen honey bee makes 9-oxodecenoic acid. It is part of a mix of scents from the queen. This mix stops the workers from raising new queens.",
         rows: 3, cols: 5,
         atoms: [["C",0,0,2],["C",0,1,2],["C",0,2,2],["O",0,4,0],["C",1,0,2],["C",1,1,2],["C",1,2,1],["C",1,3,1],["C",1,4,0],["C",2,0,3],["C",2,1,0],["O",2,2,0],["O",2,4,1]],
         solution: [[0,1,1],[0,4,1],[1,2,1],[2,6,1],[3,8,2],[4,5,1],[5,10,1],[6,7,2],[7,8,1],[8,12,1],[9,10,1],[10,11,2]],

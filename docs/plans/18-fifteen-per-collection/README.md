@@ -247,57 +247,57 @@ Each fact was checked on 2026-12-05 against English Wikipedia. The Source names 
 
 | Molecule | Fact | Source |
 |---|---|---|
-| Allyl isothiocyanate | Allyl isothiocyanate gives mustard and wasabi their sharp bite. The plant makes it when it is crushed or chewed, to defend itself. | Allyl isothiocyanate, lead and Biosynthesis |
-| Oxalic acid | Oxalic acid is in many foods. Rhubarb leaves hold about 0.5% of it, and it is also used to remove rust. | Oxalic acid, lead and Occurrence |
+| Allyl isothiocyanate | Allyl isothiocyanate gives mustard and wasabi their sharp bite. These plants make it when they are crushed or chewed, as a defence. | Allyl isothiocyanate, lead and Biosynthesis |
+| Oxalic acid | Oxalic acid is in many foods, such as rhubarb. People also use it to remove rust. | Oxalic acid, lead and Occurrence |
 | 2-Acetyl-1-pyrroline | 2-Acetyl-1-pyrroline gives basmati rice and freshly baked bread their smell. Some people say it smells like buttered popcorn. | 2-Acetyl-1-pyrroline |
 | Furaneol | Furaneol is also called strawberry furanone. It smells like strawberry when diluted and like caramel when strong. | Furaneol, Odor and occurrence |
-| Sorbic acid | Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. The tree's Latin name, Sorbus, gave it its name. | Sorbic acid |
-| Isoamyl acetate | Isoamyl acetate smells like banana and pear. A honey bee's sting also releases it, which calls other bees to sting. | Isoamyl acetate, lead and Natural occurrence |
+| Sorbic acid | Sorbic acid keeps food from spoiling. It was first taken from the unripe berries of the rowan tree. Its name comes from Sorbus, the Latin name of that tree. | Sorbic acid |
+| Isoamyl acetate | Isoamyl acetate smells like banana and pear. A honey bee's sting also releases it. The smell calls other bees to sting. | Isoamyl acetate, lead and Natural occurrence |
 | Theobromine | Theobromine is the main alkaloid of cacao and tastes bitter. It is why chocolate can poison dogs, which break it down slowly. | Theobromine, lead and Animals |
-| Linalool | Linalool is a sweet, flowery smell found in lavender, coriander and basil. Soaps and perfumes use it. | Linalool, lead and Occurrence |
+| Linalool | Linalool smells sweet and flowery. It is found in lavender, coriander and basil. Soaps and perfumes use it. | Linalool, lead and Occurrence |
 | Caffeine | Caffeine wakes you up. In plants such as coffee and tea it works as a pesticide against insects. | Caffeine, lead and Natural occurrence |
 | Quinic acid | Quinic acid is found in coffee beans. It is also found in the bark of the cinchona tree. | Quinic acid, Occurrence and preparation |
 | Beta-Ionone | Beta-ionone is a large part of the smell of roses, though roses hold little of it. It comes from the breakdown of carotenes. | Ionone |
 | Nootkatone | Nootkatone is the most prized smell of grapefruit. It also keeps away ticks and mosquitoes. | Nootkatone, lead and Uses |
 | Oxalyl chloride | Chemists use oxalyl chloride to turn alcohols into aldehydes and ketones. This is called the Swern oxidation. | Oxalyl chloride, Oxidation of alcohols |
-| N,N-Dimethylformamide | N,N-Dimethylformamide, or DMF, is a common solvent in labs. Factories use it to make acrylic fibres. | Dimethylformamide, lead and Applications |
+| N,N-Dimethylformamide | N,N-Dimethylformamide is a common solvent in labs, known as DMF. Factories use it to make acrylic fibres. | Dimethylformamide, lead and Applications |
 | Maleic anhydride | About half of all maleic anhydride goes into polyester resins. | Maleic anhydride, Plastics & resins |
 | Ethyl acetate | Ethyl acetate smells like pear drops. It is used in nail polish remover and to take the caffeine out of coffee. | Ethyl acetate, lead and Uses |
 | Triethylamine | Triethylamine is a base that chemists often use. It smells fishy, and it is part of the heavy smell of hawthorn flowers. | Triethylamine, lead and Natural occurrence |
 | Acetic anhydride | Acetic anhydride smells strongly of vinegar. It is used to make aspirin. | Acetic anhydride, lead and Applications |
-| Tromethamine | Tromethamine, known in labs as Tris, keeps the acidity of a solution steady. Some COVID-19 vaccines contain it. | Tris, lead and Uses |
-| Dithiothreitol | Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs often use it to break these bonds. | Dithiothreitol, Applications |
-| Meldrum's acid | Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong, and the right one came only in 1948. | Meldrum's acid |
-| Diazabicycloundecene | Diazabicycloundecene, or DBU, is a strong base that chemists use as a catalyst. | 1,8-Diazabicyclo(5.4.0)undec-7-ene |
-| Dicyclohexylcarbodiimide | Dicyclohexylcarbodiimide, or DCC, joins amino acids together when chemists build peptides. | N,N'-Dicyclohexylcarbodiimide |
+| Tromethamine | Tromethamine keeps the acidity of a solution steady. In labs it is called Tris. Some COVID-19 vaccines contain it. | Tris, lead and Uses |
+| Dithiothreitol | Dithiothreitol breaks the bonds between two sulfur atoms in proteins. Labs use it to unfold proteins or to keep such bonds from forming. | Dithiothreitol, Applications |
+| Meldrum's acid | Meldrum's acid is named after Andrew Meldrum, who first made it in 1908. He had its structure wrong. The right structure was reported only in 1948. | Meldrum's acid |
+| Diazabicycloundecene | Diazabicycloundecene is a strong base that chemists use as a catalyst. They call it DBU. | 1,8-Diazabicyclo(5.4.0)undec-7-ene |
+| Dicyclohexylcarbodiimide | Dicyclohexylcarbodiimide joins amino acids together when chemists build peptides. They call it DCC. | N,N'-Dicyclohexylcarbodiimide |
 | EDTA | EDTA grips metal ions tightly. It keeps food from losing its colour, and a form of it treats lead poisoning. | Ethylenediaminetetraacetic acid, Food and Medicine |
 | Alanine | Alanine is one of the amino acids of proteins. Only leucine is more common in them. | Alanine |
 | Cysteine | Cysteine is an amino acid with sulfur. Much of the cysteine that is sold comes from feathers or hog hair. | Cysteine, lead and Industrial sources |
 | Thymine | Thymine is one of the four bases of DNA, the T. In RNA, uracil takes its place. | Thymine |
 | Lysine | Lysine is an amino acid that your body can't make. You have to get it from food. | Lysine |
 | Thymidine | Thymidine is thymine joined to the sugar of DNA. Much of it once came from the sperm of herring. | Thymidine |
-| Ethosuximide | Ethosuximide is a medicine against absence seizures, a kind of epilepsy. | Ethosuximide |
+| Ethosuximide | Ethosuximide is a medicine against absence seizures. In such a seizure a person is briefly not aware of anything. | Ethosuximide; Absence seizure, lead |
 | Metformin | Metformin is the main first medicine for type 2 diabetes. It came out of research on a plant called French lilac. | Metformin, lead and History |
-| Penicillamine | Penicillamine treats Wilson's disease. It grips the copper that builds up in the body, which then leaves in the urine. | Penicillamine, Medical uses |
+| Penicillamine | Penicillamine treats Wilson's disease. It grips the copper that builds up in the body. The copper then leaves in the urine. | Penicillamine, Medical uses |
 | Acetylcysteine | Acetylcysteine thins thick mucus. It is also the remedy for an overdose of paracetamol. | Acetylcysteine |
-| Gabapentin | Gabapentin treats nerve pain and epilepsy. It was designed to look like GABA, yet it doesn't act on the receptors of GABA. | Gabapentin, lead, Pharmacodynamics and History |
+| Gabapentin | Gabapentin treats nerve pain and epilepsy. It was designed to look like GABA, a signal between nerve cells. Yet it doesn't act on the receptors of GABA. | Gabapentin, lead, Pharmacodynamics and History |
 | Captopril | Captopril lowers blood pressure. It was modelled on part of the venom of a Brazilian pit viper. | Captopril, History |
 | Ribavirin | Ribavirin is a medicine against viruses, such as those of hepatitis C and Lassa fever. | Ribavirin |
-| Miglustat | Miglustat treats Gaucher disease, a rare disease in which a fatty substance builds up in the body. | Miglustat; Gaucher's disease, lead |
-| Disulfiram | Disulfiram makes drinking alcohol feel awful at once. This was found because workers in rubber factories couldn't stand alcohol. | Disulfiram, lead and Chemistry |
-| Oseltamivir | Oseltamivir, sold as Tamiflu, treats the flu. Making it started from shikimic acid, which first came only from star anise. | Oseltamivir, lead and History |
+| Miglustat | Miglustat treats Gaucher disease. In this genetic disorder a fatty substance builds up in the body. | Miglustat; Gaucher's disease, lead |
+| Disulfiram | Disulfiram makes drinking alcohol feel awful at once. Workers in rubber factories who touched it on the job found that they couldn't stand alcohol. | Disulfiram, lead and Chemistry |
+| Oseltamivir | Oseltamivir treats the flu and is sold as Tamiflu. It was first made from shikimic acid. At that time only star anise gave this acid. | Oseltamivir, lead and History |
 | Erythritol | Erythritol is a sweetener with almost no calories. Small amounts of it are in watermelons, pears and grapes. | Erythritol, lead and Occurrence |
-| Deoxyribose | Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less. | Deoxyribose |
-| Ribose | Ribose is the sugar in RNA. Emil Fischer and Oscar Piloty made its mirror image in 1891, years before ribose was found in nature. | Ribose |
+| Deoxyribose | Deoxyribose is the sugar in DNA. It is ribose with one oxygen atom less. Here it is shown as a chain, but in DNA it forms a ring. | Deoxyribose |
+| Ribose | Ribose is the sugar in RNA, where its ring has five atoms. Here it has six. Emil Fischer and Oscar Piloty made its mirror image in 1891, years before ribose was found in nature. | Ribose |
 | Xylitol | Xylitol is a sweetener, also called birch sugar. It is dangerous for dogs. | Xylitol, lead and Dogs and other animals |
 | Fructose | Fructose is the sugar of fruit and honey. It is about twice as sweet as glucose. | Fructose |
-| Glucuronic acid | The liver joins glucuronic acid to many drugs and poisons, so that they can leave the body. | Glucuronic acid, Glucuronidation |
+| Glucuronic acid | The body joins glucuronic acid to drugs and other substances, mostly in the liver. They then leave the body more easily. | Glucuronidation |
 | Sorbitol | Sorbitol is a sweetener found in apples and berries. Most of it is made from potato starch. | Sorbitol |
 | Lactose | Lactose is the sugar of milk. Many adults can't digest it well, as they make less of the enzyme lactase than babies do. | Lactose, lead and Metabolism |
-| Frontalin | Frontalin is a scent that bark beetles use to call each other. Elephants use it too. | Frontalin |
-| Gamma-Aminobutyric acid | Gamma-aminobutyric acid, or GABA, is the main signal that calms down nerve cells in your brain. | GABA |
+| Frontalin | Frontalin is a pheromone of some bark beetles. Male Asian elephants release it too, when they are ready to mate. | Frontalin |
+| Gamma-Aminobutyric acid | Gamma-aminobutyric acid is the main signal that calms down nerve cells in your brain. It is called GABA for short. | GABA |
 | Geosmin | Geosmin is part of the smell of rain on dry earth. People can smell it in tiny amounts. | Geosmin |
-| 9-Oxodecenoic acid | A queen honey bee makes 9-oxodecenoic acid. It is part of the scent that tells the workers she is there, and it stops them from raising new queens. | Queen mandibular pheromone, Chemical composition and Workers |
+| 9-Oxodecenoic acid | A queen honey bee makes 9-oxodecenoic acid. It is part of a mix of scents from the queen. This mix stops the workers from raising new queens. | Queen mandibular pheromone, Chemical composition and Workers |
 | Jasmonic acid | Jasmonic acid is a plant hormone. When insects attack a plant, it sets off the plant's defences. | Jasmonic acid, Function |
 | Kainic acid | Kainic acid comes from some seaweeds. It strongly excites nerve cells. | Kainic acid |
 | Civetone | Civetone is the main smell of civet oil, from the African civet. Its musky smell becomes pleasant when it is much diluted. | Civetone |
@@ -312,7 +312,7 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
 
 ## Steps
 
-1. **Facts.** ([review](review-step-1.md), findings still open) No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
+1. **Facts.** `[DONE]` ([review](review-step-1.md)) No rule ids. Write a fact for each of the 56 Puzzles. Check each against a source and name it in this plan, as plan 17 did.
 2. **The Puzzles added.** Puzzle.01, Puzzle.11, Generate.06, Generate.07, Generate.08, List.02, List.03, Panel.01, Panel.06, Solution.04, Layout.01.
    - (a) Spec and tests. The tables of Puzzle.11, Kitchen and fruit first of the two, and the count in Puzzle.01. List.03's example has the headings in the new order. Every example named in Scope takes the new numbers. For example, Acetonitrile becomes Puzzle 27, Serine becomes 44 and the last Puzzle becomes 101, Anandamide. Tests:
      - `puzzles.test.ts` has the new order with the difficulties.
