@@ -6,7 +6,7 @@ The vision is hundreds of Puzzles. After plan 15 there are 36. Each new Puzzle n
 
 This plan adds `scripts/candidates.ts`. It reads a file of candidate Molecules, each with its name and its SMILES. SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. For each candidate the tool works out the Bonds, searches for a layout with several seeds and checks that the layout is unlike the Puzzles. It prints a table of the results. For each candidate that passes, it also prints an entry ready for `src/puzzle/puzzles.ts`. Someone still picks the candidates and writes each fact ([decision 0037](../../decisions.md#0037)).
 
-The backlog has no item for this. The user asked for it directly on 2026-12-04, to get to about 100 Puzzles. It also takes the backlog item on look-alikes. It counts the points two layouts share, with a limit that grows with the size of the larger one ([decision 0038](../../decisions.md#0038)). A test then checks that no two Puzzles are look-alikes.
+The backlog has no item for this. The user asked for it directly on 2026-12-04, to get to about 100 Puzzles. It also takes the backlog item on look-alikes. The tool counts the points two layouts share. The limit for look-alikes grows with the size of the larger layout ([decision 0038](../../decisions.md#0038)). A new test checks that no two Puzzles are look-alikes.
 
 ## Scope
 
@@ -40,9 +40,10 @@ If it can't read the SMILES, it throws a `SmilesError`. Its `reason` is one of t
 
 It reads this part of SMILES:
 
-- Atoms: the Elements of `ELEMENTS` in `src/puzzle/elements.ts`, with the valence it gives them. Now these are C, N, O, S, F, Cl, Br, I and H.
-- Outside brackets, an atom is one capital letter, or `Cl` or `Br`. These are the only two letters there, so `Cn` is a C and then an aromatic n. H is read only in brackets.
-- In brackets, an atom is any Element of `ELEMENTS`, with a count of hydrogens, such as `[C@@H]`, `[NH2]` or `[H]`.
+- Atoms: the Elements of `ELEMENTS` in `src/puzzle/elements.ts`, with the valence it gives them. Now these are C, N, O, S, F, Cl, Br, I and H. The halogens are the Elements with a valence of 1 other than H ([Puzzle.07](../../spec/puzzle.md#puzzle)).
+- Outside brackets, an atom is one capital letter, or `Cl` or `Br`. Only these two are read as two letters, so `Cn` is a C and then an aromatic n. H is read only in brackets.
+- In brackets, an atom's symbol is a capital letter and an optional small letter, such as `[Si]`. It must be an Element of `ELEMENTS`, so `[Si]` gives "Element Si" now and reads once a plan adds Si. A count of hydrogens may follow, such as `[C@@H]`, `[NH2]` or `[H]`.
+- An aromatic atom is a small `b`, `c`, `n`, `o`, `p` or `s` outside brackets, or a symbol that starts with a small letter in brackets, such as `[nH]`. The reader doesn't read them. Any other small letter is a character it doesn't read.
 - Bonds: `-`, `=` and `#`, and no sign for a single Bond.
 - Branches in `(` and `)`.
 - Ring closures with a digit, or with `%` and two digits. A Bond sign may stand before the digit at either end, as in `C=1CCCCC=1`.
@@ -86,20 +87,20 @@ The number in "at 2" is the character's place in the text. The number after an E
 
 A new `src/puzzle/alike.ts` has `sharedPoints(a, b): number` and `lookAlike(a, b): boolean`.
 
-`sharedPoints` It takes the `atoms` of two Puzzles. It turns and flips `b` in all 8 ways and shifts it to every place where an Atom of `b` lies on an Atom of `a`. For each it counts the points where both have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([decision 0036](../../decisions.md#0036)). It returns the highest count. Examples, measured on the 36 Puzzles:
+`sharedPoints` takes the `atoms` of two Puzzles. It turns and flips `b` in all 8 ways and shifts it to every place where an Atom of `b` lies on an Atom of `a`. For each it counts the points where both have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([decision 0036](../../decisions.md#0036)). It returns the highest count. Examples, measured on the 36 Puzzles:
 
 - Glucose and Sucrose share 9 points.
 - A Puzzle turned a quarter and flipped shares all its points with itself.
 - Acetonitrile and Acetic acid share 2 points.
 
-`lookAlike` is true if the two share at least 10 points, and more than half of the Atoms of the larger one ([decision 0038](../../decisions.md#0038)). So the limit is 9 points up to 19 Atoms, 10 at 20 or 21, and 12 at 25. Examples:
+`lookAlike` is true if the two layouts share more than half of the Atoms of the larger one, and also at least 10 points or all its points but one ([decision 0038](../../decisions.md#0038)). The limit is the most points two layouts may share without being look-alikes. With n Atoms in the larger layout, it is n − 2 up to 10 Atoms, 9 from 11 to 19 Atoms, and then half of n, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25. Examples:
 
 - Cystine, 14 Atoms, and Glutathione, 20 Atoms, share 10 points. That isn't more than half of 20, so they aren't look-alikes.
 - Glucose and Sucrose share 9 points, so they aren't look-alikes.
-- A Puzzle turned a quarter and flipped is a look-alike of itself, if it has at least 10 Atoms.
-- Acetonitrile is no look-alike of itself, as it has 3 Atoms.
+- A Puzzle turned a quarter and flipped is a look-alike of itself.
+- Morpholine, 6 Atoms, and a 1,4-Dioxane on the same points share all 6 points, so they are look-alikes. 1,4-Dioxane isn't a Puzzle.
 
-A script that isn't kept measured all 630 pairs of the 36 in 1 to 2 s. None is a look-alike. With 100 Puzzles there are 4950 pairs. So `sharedPoints` keeps the points of a layout in an array per row, not in a map of strings, and the test of Puzzle.10 has a timeout of 20 s.
+A script that isn't kept measured all 630 pairs of the 36. None is a look-alike. With 100 Puzzles there are 4950 pairs. A naive count would take about 30 s for them. So `sharedPoints` keeps the points of a layout in an array per row, not in a map of strings. It also counts each shift only once, though many pairs of Atoms give the same shift. The review of this plan measured that this takes about 4 s for 100 large layouts. The test of Puzzle.10 has a timeout of 20 s.
 
 ### The candidates script
 
@@ -111,10 +112,10 @@ A script that isn't kept measured all 630 pairs of the 36 in 1 to 2 s. None is a
    - If an earlier line has the id, the result is "the id of line <n>". This holds also if the SMILES of that line can't be read.
 2. Reads the SMILES with `readSmiles`. If that throws, the result is the error's reason.
 3. Runs `findLayout` with 2000 tries, at most 6 by 5, for each seed from 1 to `seeds`. If `seeds` is left out, it is 3. If no seed gives a layout, the result is "no layout".
-4. Checks each layout with `lookAlike` against every Puzzle and every earlier candidate that is ok. If every layout is a look-alike of one of them, the result is "look-alike of <name>, <n> points". The name and the count are those of the lowest seed's layout. If that layout is a look-alike of more than one, the name is the one it shares the most points with.
+4. Checks each layout with `lookAlike` against every Puzzle and every earlier candidate that is ok. If every layout is a look-alike of one of them, the result is "look-alike of <name>, <n> points". The name and the count are those of the lowest seed's layout. If that layout is a look-alike of more than one, the name is the one among them that it shares the most points with.
 5. Otherwise it keeps the layout with the highest difficulty that isn't a look-alike. If two are level, it keeps the Grid with fewer points, rows times columns. If they are still level, it keeps the lower seed. The result is "ok".
 
-A layout can share its highest count with more than one Puzzle or candidate. Then the script names the first Puzzle in the list among them. This holds for the look-alike result and for the column Most points shared. If none of them is a Puzzle, it names the first candidate in the file.
+A layout can share its highest count with more than one Puzzle or candidate. For the look-alike result this count is among those it is a look-alike of, and for the column Most points shared it is among all. If more than one share it, the script names the first Puzzle in the list among them. If none of them is a Puzzle, it names the first candidate in the file.
 
 The searches take most of the time, 5 to 30 s each for large Molecules. So the script runs them in parallel in worker threads (`node:worker_threads`). It starts one per processor, but no more than it has searches. Then the script measures the layouts, as in item 4 above, candidate by candidate in the order of the file. So the same file and seeds always give the same report. The layout depends on the order of the atoms in the SMILES, not only on the Molecule. So the same Molecule from two databases can give two reports.
 
@@ -160,9 +161,9 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - the Bonds of Halothane's SMILES give a layout with `findLayout` that is the one in Generate.01's example. This checks that the format fits.
    - (b) Implementation: `src/puzzle/smiles.ts`.
 2. **How alike two layouts are.** Generate.06, Puzzle.10.
-   - (a) Spec and tests. Generate.06: what `sharedPoints` counts and when two layouts are look-alikes, with the examples of Design. Puzzle.10: "Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038))." Tests:
+   - (a) Spec and tests. Generate.06: what `sharedPoints` counts and when two layouts are look-alikes, with the examples of Design. Puzzle.10: "Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038))." Its example: Cystine and Glutathione share 10 points, which isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes. Tests:
      - `tests/unit/puzzle/alike.test.ts`: the examples of Design, that the count is the same either way round, and that a Halomon with its CH₂Br written as CH₃ shares all its points with Halomon.
-     - `tests/unit/puzzle/puzzles.test.ts`: Puzzle.10, for every pair of Puzzles. It fails at (a), as `alike.ts` doesn't exist yet.
+     - `tests/unit/puzzle/look-alikes.test.ts`: Puzzle.10, for every pair of Puzzles. It is a file of its own, as a missing import fails a whole file. So at (a) only this file and `alike.test.ts` fail, and the other tests of the Puzzles still run.
    - (b) Implementation: `src/puzzle/alike.ts`.
 3. **The text of a layout moves.** No rule ids. `scripts/generate.ts`'s drawing and lines move into `scripts/layout-text.ts`, as in Design. `generate-script.test.ts` doesn't change and still passes.
 4. **The candidates script.** Generate.07, Generate.08.
