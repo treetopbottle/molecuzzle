@@ -14,3 +14,14 @@ Checked: `CHROMIUM_PATH=/usr/bin/chromium npm run check` at ebf24ae passes 535 u
 6. **note**, tests/unit/puzzle/candidates-script.test.ts:28-57: Ethanol is now "already Puzzle 1", so the example prints only one entry. No test checks a report with two ok entries. Step 4's Acetaldehyde brings one back.
 7. **note**, candidates-script.test.ts:145-152: the look-alike test still covers what it did. Aconitic acid has 12 Atoms, isn't a Puzzle, and Achilleic acid is another name of it.
 8. **note**, docs/spec/ui.md:231: List.01's example "clicks 'Puzzle 13'" kept its number. Glutamic acid was Puzzle 13 and is now 20. The example names no Molecule and its tests agree, so it is harmless, but it is an exception to Design's rule.
+
+## Outcome
+
+1. Fixed in 539d6ae: the loop opens Puzzles 34 and 45.
+2. Fixed in 539d6ae: Ethyl maltol (16/15, 19/16 and 16/15) keeps seed 2, the hardest, though its Grid has more points than seed 1's.
+3. Fixed in 539d6ae: After is the number n of the Puzzles whose difficulty is at most the candidate's, and the name of Puzzle n, such as "2 Ethylene". Step 4 gives it its meaning in a Collection.
+4. Fixed in 539d6ae: Page.02's example opens Puzzle 5, Acetic acid, and `app.test.ts` does too.
+5. Fixed in 539d6ae: the comment says what the script counts.
+6. Kept: step 4 adds Acetaldehyde to the example, which brings back a second entry.
+7. Kept: nothing to fix.
+8. Kept: the example names no Molecule, so its number stays, and its tests agree.
