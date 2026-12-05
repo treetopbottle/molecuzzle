@@ -19,3 +19,14 @@ No must fix.
 - The return of three removed Puzzles is consistent with [0032](../../decisions.md#0032) and [0033](../../decisions.md#0033).
 - Decisions 0015, 0021, 0027, 0037, 0040 and 0041 aren't made wrong by this plan.
 - The spec shows the new count and order. The backlog item on more Puzzles is gone.
+
+## Outcome
+
+The fixes are in 737a17b.
+
+1. Fixed. The note on 0039 says both.
+2. Fixed. 0042 weighs the order by the hardest Puzzle.
+3. Fixed. [Decision 0043](../../decisions.md#0043) records the size.
+4. Fixed. The backlog has an item.
+5. Fixed. The sentence is dated to plan 09.
+6. Fixed. The backlog has an item.

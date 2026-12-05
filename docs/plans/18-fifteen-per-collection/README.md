@@ -1,6 +1,6 @@
 # 18: Fifteen Puzzles in each Collection
 
-Status: Active
+Status: Done (2026-12-05)
 
 There are 45 Puzzles. Five of the seven Collections have fewer than 10. The user asked on 2026-12-05 for at least 10 in each Collection. They added that 15 is fine and that 20 is the most.
 
@@ -322,7 +322,7 @@ If a long name such as Dicyclohexylcarbodiimide makes the page scroll sideways o
    - (b) Implementation: the entries from `chosen-report.md` go into `puzzles.ts`, each with its fact, and Kitchen and fruit moves before In the lab. Run `candidates-script.test.ts`. Where a new layout changes a result there, fix the test or its Molecule. Check that the tests that run over every Puzzle stay within their timeouts. Remake the screenshots that change and look at each.
 
    This step stays whole. Adding one Collection at a time would renumber the same examples again and again.
-3. **Finish.** No rule ids. Follow [Finish a plan](../../workflow/finish-a-plan.md): move leftovers to the backlog, check the decisions and have them reviewed. [Decision 0039](../../decisions.md#0039) says that In the lab holds three small Puzzles, so look at that cost. Then set `Status: Done (<date>)` in the plan and the table.
+3. **Finish.** `[DONE]` ([review of the decisions](review-decisions.md)) No rule ids. Follow [Finish a plan](../../workflow/finish-a-plan.md): move leftovers to the backlog, check the decisions and have them reviewed. [Decision 0039](../../decisions.md#0039) says that In the lab holds three small Puzzles, so look at that cost. Then set `Status: Done (<date>)` in the plan and the table.
 
 ## Outcome of the review of the plan
 

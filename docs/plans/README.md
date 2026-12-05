@@ -22,7 +22,7 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 | [15: Halogens on their Atoms, and six Puzzles with them](15-halogens-on-atoms/README.md) | Done (2026-12-04) |
 | [16: A tool that turns candidate Molecules into Puzzles](16-candidates/README.md) | Done (2026-12-05) |
 | [17: Collections in the Puzzles list](17-collections/README.md) | Done (2026-12-05) |
-| [18: Fifteen Puzzles in each Collection](18-fifteen-per-collection/README.md) | Active |
+| [18: Fifteen Puzzles in each Collection](18-fifteen-per-collection/README.md) | Done (2026-12-05) |
 | [19: Review of the Collection and what a tutorial Puzzle teaches in the panel](19-review-panel-collection/README.md) | Done (2026-12-05) |
 
 ## Backlog
