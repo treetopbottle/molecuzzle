@@ -219,7 +219,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
   - Most points shared: the most points that this layout shares with a Puzzle or with an earlier candidate that is ok. The name of that Puzzle or candidate follows the count, as in "9, Cystine".
   - Seed: the seed of this layout.
-  - After: the Puzzle that the candidate would go after by its difficulty, such as "41 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
+  - After: the number n of the Puzzles whose difficulty is at most the candidate's, and the name of Puzzle n, such as "2 Ethylene" ([Puzzle.05](#puzzle)). The other candidates aren't counted. If no Puzzle is that easy, After is "first".
 
   A `|` in a cell is written as `\|`, so that it doesn't end the cell. The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. The lines of the entry have 4 spaces before them, not 2. On stderr the script prints a line for each candidate when its searches are done.
 

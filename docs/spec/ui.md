@@ -32,8 +32,8 @@ Example (Page.02): the open Puzzle and the solved Puzzles are shown again after 
 
 ```
 Given a new browser
-When the Player solves Puzzle 12, opens Puzzle 13 and reloads the page
-Then Puzzle 13 is open, with no Bonds, and the button "Puzzle 12: Acetonitrile, solved" shows
+When the Player solves Puzzle 12, opens Puzzle 5 and reloads the page
+Then Puzzle 5 is open, with no Bonds, and the button "Puzzle 12: Acetonitrile, solved" shows
 When the Player opens Puzzle 12
 Then it is solved, as it was built, and Undo is disabled
   CH₃
@@ -41,7 +41,7 @@ Then it is solved, as it was built, and Undo is disabled
   C
   ⦀
   N
-When the Player resets it, opens Puzzle 13 and opens Puzzle 12
+When the Player resets it, opens Puzzle 5 and opens Puzzle 12
 Then it has no Bonds, and "✓ Solved" and "Puzzle 12: Acetonitrile, solved" still show
 ```
 

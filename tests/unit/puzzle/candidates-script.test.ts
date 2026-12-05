@@ -117,15 +117,17 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
   });
 
   // Their SMILES from PubChem. The difficulty and the points of the Grid of
-  // each seed's layout, from findLayout: Aconitic acid 26/20, 23/20 and
-  // 26/16. Kojic acid 16/18, 16/16 and 16/16.
+  // each seed's layout, from findLayout: Ethyl maltol 16/15, 19/16 and 16/15.
+  // Aconitic acid 26/20, 23/20 and 26/16. Kojic acid 16/18, 16/16 and 16/16.
   test("Generate.07 a candidate keeps the hardest layout, then the one with fewer points, then the lower seed", () => {
     const { stdout } = run([
+      "Ethyl maltol\tCCC1=C(C(=O)C=CO1)O",
       "Aconitic acid\tC(C(=CC(=O)O)C(=O)O)C(=O)O",
       "Kojic acid\tC1=C(OC=C(C1=O)O)CO",
     ]);
     // Grid, Difficulty and Seed
     expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[4], cells[6], cells[8]].join(" "); })).toEqual([
+      "| Ethyl maltol 4×4 19 2",
       "| Aconitic acid 4×4 26 3",
       "| Kojic acid 4×4 16 2",
     ]);

@@ -125,7 +125,7 @@ async function main() {
     const row = [c.name, c.read?.formula ?? "", String(c.read?.atoms ?? ""), result];
     if (kept) {
       const { seed, layout } = kept, d = difficulty(layout);
-      // The Puzzles are in order of difficulty, so it goes after the last of those that aren't harder (Puzzle.01).
+      // n is the number of Puzzles that aren't harder, and After names Puzzle n (Generate.08).
       const after = PUZZLES.filter(p => difficulty(p) <= d).length;
       row.push(`${layout.rows}×${layout.cols}`, String(countSlots(layout)), String(d), most, String(seed), after ? `${after} ${PUZZLES[after - 1].name}` : "first");
       entries.push([

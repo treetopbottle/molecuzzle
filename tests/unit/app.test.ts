@@ -189,7 +189,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onChange(0, 1);
     for (let n = 0; n < 3; n++) ui.handlers.onChange(1, 1);
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile", puzzleProgress: { acetonitrile: solved } });
-    ui.handlers.onOpen(12);
+    ui.handlers.onOpen(4);
     ui.handlers.onOpen(11);
     expect(ui.created.at(-1)).toEqual(["acetonitrile", solved]);
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });

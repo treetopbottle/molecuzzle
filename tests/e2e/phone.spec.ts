@@ -39,7 +39,7 @@ for (const [number, name, board] of [[34, "Glucose's, the widest", "Board, 3 by 
     expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);
   });
 
-for (const [number, name] of [[15, "Glucose's, the widest"], [36, "Prostaglandin E2's, with the most Atoms"]] as const)
+for (const [number, name] of [[34, "Glucose's, the widest"], [45, "Prostaglandin E2's, with the most Atoms"]] as const)
   test(`Solution.01 on a phone, the solution view of ${name} doesn't scroll sideways`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);
