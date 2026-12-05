@@ -22,10 +22,10 @@ function run(lines: string[], ...args: string[]) {
 /** The rows of the report's table, after its header and the line under it. */
 const table = (stdout: string) => stdout.split("\n").filter(l => l.startsWith("| ")).slice(1);
 
-const EXAMPLE = ["Acetic acid\tCC(=O)O", "Benzene\tC1=CC=CC=C1", "Halothane\tFC(F)(F)C(Cl)Br", "Ethanol\tCCO"];
+const EXAMPLE = ["Acetic acid\tCC(=O)O", "Benzene\tC1=CC=CC=C1", "Halothane\tFC(F)(F)C(Cl)Br\tMedicine cabinet", "Ethanol\tCCO", "Acetaldehyde\tCC=O\tEveryday molecules"];
 
 describe("Generate.07 and Generate.08 the candidates script", () => {
-  test("Generate.08 the spec's example: its table, and the entry of the one that is ok", () => {
+  test("Generate.08 the spec's example: its table, and the entries of the two that are ok, indented to fit in a Collection", () => {
     const { stdout, status } = run(EXAMPLE);
     expect(status).toBe(0);
     expect(stdout).toBe([
@@ -33,8 +33,9 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
       "|---|---|---|---|---|---|---|---|---|---|",
       "| Acetic acid | C2H4O2 | 4 | already Puzzle 5 |  |  |  |  |  |  |",
       "| Benzene | C6H6 | 6 | no layout |  |  |  |  |  |  |",
-      "| Halothane | C2HBrClF3 | 2 | ok | 2×1 | 1 | 1 | 2, Lactic acid | 1 | 2 Ethylene |",
+      "| Halothane | C2HBrClF3 | 2 | ok | 2×1 | 1 | 1 | 2, Lactic acid | 1 | first in Medicine cabinet |",
       "| Ethanol | C2H6O | 3 | already Puzzle 1 |  |  |  |  |  |  |",
+      "| Acetaldehyde | C2H4O | 3 | ok | 3×1 | 2 | 2 | 3, Menthol | 1 | by what it teaches |",
       "",
       "### Halothane",
       "",
@@ -44,21 +45,60 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
       "```",
       "",
       "```ts",
-      "  {",
-      '    id: "halothane", name: "Halothane", formula: "C2HBrClF3",',
-      '    fact: "",',
-      "    rows: 2, cols: 1,",
-      '    atoms: [["C",0,0,0,["F","F","F"]],["C",1,0,1,["Br","Cl"]]],',
-      "    solution: [[0,1,1]],",
-      "  },",
+      "      {",
+      '        id: "halothane", name: "Halothane", formula: "C2HBrClF3",',
+      '        fact: "",',
+      "        rows: 2, cols: 1,",
+      '        atoms: [["C",0,0,0,["F","F","F"]],["C",1,0,1,["Br","Cl"]]],',
+      "        solution: [[0,1,1]],",
+      "      },",
+      "```",
+      "",
+      "### Acetaldehyde",
+      "",
+      "```text",
+      "CH₃",
+      "CH",
+      "O",
+      "```",
+      "",
+      "```ts",
+      "      {",
+      '        id: "acetaldehyde", name: "Acetaldehyde", formula: "C2H4O",',
+      '        fact: "",',
+      "        rows: 3, cols: 1,",
+      '        atoms: [["C",0,0,3],["C",1,0,1],["O",2,0,0]],',
+      "        solution: [[0,1,1],[1,2,2]],",
+      "      },",
       "```",
       "",
     ].join("\n"));
   });
 
+  test("Generate.08 a candidate in Medicine cabinet whose difficulty is from 12 to 20 goes after Puzzle 28, Fluorouracil", () => {
+    // Kojic acid's SMILES from PubChem: 10 Atoms, difficulty 16.
+    const { stdout } = run(["Kojic acid\tC1=C(OC=C(C1=O)O)CO\tMedicine cabinet"]);
+    expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[6], cells[9]].join(" | "); })).toEqual(["| Kojic acid | 16 | 28 Fluorouracil |"]);
+  });
+
+  test("Generate.08 a line with no Collection has an empty After", () => {
+    const { stdout } = run(["Acetaldehyde\tCC=O"]);
+    expect(table(stdout)[0]).toMatch(/^\| Acetaldehyde \| C2H4O \| 3 \| ok \| .* \| 1 \|  \|$/);
+  });
+
+  test("Generate.07 a line with an unknown Collection, or with three tabs, stops the script with status 1, and names the line", () => {
+    for (const bad of ["Acetaldehyde\tCC=O\tKitchen", "Acetaldehyde\tCC=O\tSugars\textra"]) {
+      const { stdout, stderr, status } = run(["Ethanol\tCCO", "", bad]);
+      expect(status).toBe(1);
+      expect(stdout).toBe("");
+      expect(stderr).toContain("line 3");
+      expect(stderr).toContain("usage: node scripts/candidates.ts <file> [seeds]");
+    }
+  });
+
   test("Generate.07 on stderr, a line for each candidate whose searches are done", () => {
     const { stderr } = run(EXAMPLE);
-    expect(stderr.trim().split("\n").map(l => l.split(":")[0]).sort()).toEqual(["line 2, Benzene", "line 3, Halothane"]);
+    expect(stderr.trim().split("\n").map(l => l.split(":")[0]).sort()).toEqual(["line 2, Benzene", "line 3, Halothane", "line 5, Acetaldehyde"]);
   });
 
   test("Generate.08 a SMILES that can't be read gives its reason, with Formula and Atoms empty", () => {
@@ -112,7 +152,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     const lines = ["Aconitic acid\tC(C(=CC(=O)O)C(=O)O)C(=O)O", ...EXAMPLE];
     const [first, second] = [run(lines), run(lines)];
     expect(first.status).toBe(0);
-    expect(table(first.stdout)).toHaveLength(5);
+    expect(table(first.stdout)).toHaveLength(6);
     expect(second.stdout).toBe(first.stdout);
   });
 
