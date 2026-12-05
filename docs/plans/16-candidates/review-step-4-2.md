@@ -32,3 +32,11 @@ With `scripts/candidates.ts` from 2ba4e61^, the new tests of seeds "1.0", "0x2" 
 4. **note**: `docs/plans/16-candidates/README.md:130-131`. The plan's Design still says the note "isn't added to "already Puzzle <n>"" only, and doesn't mention `|`. The spec now says more. Step 5 of the plan checks the spec against the plan, so this can wait until then.
 
 5. **note**: `scripts/candidates.ts:14`. The new comment says the report gives "the Puzzle it looks most like". Most points shared can also name an earlier candidate that is ok.
+
+## Outcome
+
+1. Fixed in 1a2ae9a. The spec says once for the table that a `|` in a cell is written as `\|`.
+2. Kept, as in the Outcome of the first review.
+3. Fixed in 1a2ae9a. The spec says that the lines of the entry have 4 spaces before them, not 2.
+4. For step 5, which brings the plan's Design in line with the spec.
+5. Fixed in 1a2ae9a. The comment says "the Puzzle or earlier candidate it shares the most points with".

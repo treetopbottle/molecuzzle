@@ -16,3 +16,7 @@ Commit reviewed: 9cd0940 (fix: the findings of the review of step 2 of plan 16),
 ## Findings
 
 1. **note**: `src/puzzle/alike.ts:1`. The file comment still says "How alike the layouts of two Puzzles are". The spec now says "two layouts", following finding 5, and `scripts/candidates.ts` uses the code on candidates that aren't Puzzles.
+
+## Outcome
+
+1. Fixed in 1a2ae9a. The comment says "How alike two layouts are".

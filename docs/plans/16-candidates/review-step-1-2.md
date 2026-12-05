@@ -41,3 +41,11 @@ At HEAD (ac2f0f5), `npm run typecheck` passes, `npm test` passes 23 files and 48
    - "Before a ring number they count as no Bond sign."
 
    The code treats `/` and `\` as no Bond sign everywhere. One sentence would say this without the apparent conflict: "They count as no Bond sign, so `C/C` is a single Bond and `C=1CC/1` closes its ring with a double Bond."
+
+## Outcome
+
+1. Fixed in 1a2ae9a. "1 Bond" is after "In both of these checks…", with the example `[O][O]`.
+2. Fixed in 1a2ae9a. The spec says "Every Atom is checked for too many Bonds before any is checked for too few."
+3. Fixed in 1a2ae9a. The halogens "are atoms bonded to it", and the number after an Element is the atom's place.
+4. Fixed in 1a2ae9a. The sentence on atoms comes before the list.
+5. Fixed in 1a2ae9a. `/` and `\` count as no Bond sign, with `C/C` and `C=1CC/1` as examples.
