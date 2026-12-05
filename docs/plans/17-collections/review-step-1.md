@@ -15,3 +15,15 @@ Checked and right: `node scripts/candidates.ts docs/plans/17-collections/everyda
 7. **note**, docs/plans/17-collections/README.md:94: Lactic acid's one empty Slot is CH₃ 0,0 to OH 1,0. It is ruled out only because CH₃–OH would split off as a Molecule of its own. This is the "little to choose" that README.md:64 gave as the reason Lactic acid was taken out.
 8. **note**, docs/plans/17-collections/README.md:102: the Nitrogen fact writes "triple Bond" with a capital B. The facts in `puzzles.ts` write "double bond" in lower case.
 9. **note**, docs/plans/17-collections/README.md:120, :201, :211 and :237: some conditions written before step 1 still read as open, such as "if every place … gets its first choice", "The count is 45 if step 1 keeps a Puzzle for every place" and "If step 1 didn't keep Ethanol". Panel.01's "with Ethanol's difficulty" could say 2.
+
+## Outcome
+
+1. Fixed in 24d06e0: "Crushing garlic makes allicin, which breaks down into it."
+2. Fixed in 24d06e0: the line says the Source is the page, with its section after a comma and `;` between two pages.
+3. Fixed in 24d06e0: each new fact names its Molecule, as most facts there do.
+4. Fixed in 24d06e0: the draft table is removed.
+5. Kept: the page was fetched on 2026-12-05. "Ethylene as a plant hormone" redirects to "Ethylene (plant hormone)", and the quote is in its section History.
+6. Kept: the plan's rule keeps the hardest layout. It is left to the user, who was told of seed 1.
+7. Fixed in 24d06e0: the plan says which Slot is empty and that it gives as little to choose as before.
+8. Fixed in 24d06e0: "triple bond", and the plan says facts write "bond" in lower case.
+9. Fixed in 24d06e0: the open conditions are settled, and Panel.01 says Ethanol's difficulty of 2.
