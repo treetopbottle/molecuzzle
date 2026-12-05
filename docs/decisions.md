@@ -476,14 +476,17 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
 - **Why:**
   - The list should grow to about 100 Puzzles, so a batch is dozens of candidates. Writing their Bonds by hand is slow, and a Bond written wrong is easy to miss.
   - Every chemistry database gives a Molecule's SMILES, so a candidate takes a minute to add.
-  - The game has no aromatic atoms, charges or Elements with more than one valence ([0001](#0001), [0008](#0008)). So the part to read is small: about 150 lines.
-  - The look-alike check of [0020](#0020) was a script that wasn't kept, three times over. In the tool it is code with tests.
+  - The game has no charges or Elements with more than one valence ([0001](#0001)). PubChem writes out the double Bonds of every ring, so the reader needs no aromatic atoms. Choosing where those double Bonds go is the hard part of reading SMILES. So the part to read is small: about 150 lines.
+  - The look-alike check of [0020](#0020) was a script that wasn't kept, in plans 05, 07, 09 and 15. In the tool it is code with tests.
 - **Cost:**
-  - SMILES that use aromatic atoms, such as `c1ccccc1`, can't be read. They have to be written with their double Bonds, as PubChem gives them.
+  - SMILES that use aromatic atoms can't be read. RDKit, ChEMBL and Wikipedia write the ring of Fluorouracil so, as `O=c1[nH]cc(F)c(=O)[nH]1`. The developer takes the SMILES from PubChem instead.
   - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
   - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best.
-  - Two more files in `src/puzzle/` that the game doesn't use, as `generate.ts` already is.
+  - The layout depends on the order of the atoms in the SMILES. So the same Molecule from two databases can give two reports.
+  - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` is already such a file. They are there because they use `elements.ts`, and their tests are next to those of `generate.ts`.
 - **Alternatives:**
   - A chemistry library, such as OpenChemLib in JavaScript or RDKit in Python. It reads all of SMILES and could fetch structures, but it is a large dependency for the small part we need. RDKit is also another language.
   - Keep writing Bonds by hand, with a script that only runs the seeds. Less code, but a batch of dozens stays slow.
   - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network and its results can change.
+  - Print the layout of every seed and let the developer choose. More choice, but a batch of dozens gives a report too long to read.
+  - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But they would import `elements.ts` from there, and a test of the Puzzles may use `sharedPoints` later.
