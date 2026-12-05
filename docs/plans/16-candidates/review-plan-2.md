@@ -80,3 +80,17 @@ I read the files at HEAD, against `src/` and `scripts/` as plan 15 left them. I 
    - **Line 103:** "Where the script names the one a layout shares the most points with, it names one of the highest count" is hard to read.
    - **Line 105:** "Step 4 then goes through the candidates" means item 4 of the list above. It reads like the plan's Step 4.
    - **Line 22:** "Layouts of Pantetheine, 18 Atoms, share…" puts information between commas.
+
+## Outcome
+
+All in 49b37c1.
+
+1. Fixed. The Vitamin C test runs with `seeds` 1, and the plan says why 3 seeds would make it ok.
+2. Fixed. The halogen check says "doesn't have exactly one Bond, a single one to an Atom of the Grid", with `CCl(C)C` and `F` as examples. It comes before the valence checks. In both valence checks the hydrogens and halogens count, with `[NH3]C` as an example.
+3. Fixed. Outside brackets only `Cl` and `Br` are two letters. A capital letter that is no Element gives "Element X".
+4. Fixed. Of two look-alike layouts that share as few points, the lower seed is reported.
+5. Fixed. The id is worked out before the SMILES is read, so an unreadable line still claims its id. Lines are numbered from 1, counting blank lines and `#` lines.
+6. Fixed. `drawing` and `fields` have no indent. `generate.ts` adds 2 spaces and `candidates.ts` adds 4.
+7. Fixed. Decision 0037 gives the later test of the Puzzles as the reason, in the cost and in the alternative.
+8. Fixed. The backlog item says "9 or more" and names Pantetheine's 11.
+9. Fixed. All four sentences are reworded.
