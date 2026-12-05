@@ -135,9 +135,12 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     expect(missing.stderr).toContain("usage: node scripts/candidates.ts <file> [seeds]");
   });
 
-  test("Generate.07 the spaces around a name and a SMILES are trimmed", () => {
-    const { stdout } = run(["  Acetaldehyde \t CC=O \r"]);
-    expect(table(stdout).map(r => r.split(" | ").slice(0, 4).join(" | "))).toEqual(["| Acetaldehyde | C2H4O | 3 | ok"]);
+  test("Generate.07 the spaces around a name, a SMILES and a Collection are trimmed", () => {
+    const { stdout } = run(["  Acetaldehyde \t CC=O \r", " Kojic acid\tC1=C(OC=C(C1=O)O)CO \t Medicine cabinet \r"]);
+    expect(table(stdout).map(r => { const cells = r.split(" | "); return [...cells.slice(0, 4), cells[9]].join(" | "); })).toEqual([
+      "| Acetaldehyde | C2H4O | 3 | ok |  |",
+      "| Kojic acid | C6H6O4 | 10 | ok | 28 Fluorouracil |",
+    ]);
   });
 
   test("Generate.07 seeds that aren't a whole number from 1 stop the script with status 1", () => {

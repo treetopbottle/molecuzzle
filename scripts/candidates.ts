@@ -5,10 +5,9 @@
 //   node scripts/candidates.ts <file> [seeds]
 //
 // Each line of the file is a name, a tab and a SMILES from PubChem (decision
-// 0040). It may end with another tab and the name of a Collection. Blank
-// lines and lines that start with # are skipped. Each candidate
-// gets a layout from findLayout for each seed from 1 to `seeds`, 3 if it is
-// left out. It keeps the hardest layout that isn't a look-alike of a Puzzle or
+// 0040). It may end with another tab and the name of a Collection. Blank lines
+// and lines that start with # are skipped. Each candidate gets a layout from
+// findLayout for each seed from 1 to `seeds`, 3 if it is left out. It keeps the hardest layout that isn't a look-alike of a Puzzle or
 // of an earlier candidate.
 //
 // The report is a table with a row per candidate: its formula, its result, and

@@ -219,7 +219,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
   - Most points shared: the most points that this layout shares with a Puzzle or with an earlier candidate that is ok. The name of that Puzzle or candidate follows the count, as in "9, Cystine".
   - Seed: the seed of this layout.
-  - After: where the candidate would go in the Collection that its line names ([Puzzle.01](#puzzle)). If that is a Collection after the first, After is the number and name of the Puzzle of that Collection that it would go after by its difficulty, such as "15 Malic acid". If it would go before all of them, After is "first in <Collection>". If it names Everyday molecules, After is "by what it teaches", as that order is chosen by hand. If the line names no Collection, After is empty. The other candidates aren't counted.
+  - After: where the candidate would go in the Collection that its line names ([Puzzle.01](#puzzle)). If the line names a Collection after the first, After names the Puzzle there that the candidate would go after by its difficulty. It gives the number and the name of that Puzzle, such as "15 Malic acid". If the candidate would go before all of them, After is "first in <Collection>". If the line names Everyday molecules, After is "by what it teaches". That order is chosen by hand. If the line names no Collection, After is empty. The other candidates aren't counted.
 
   A `|` in a cell is written as `\|`, so that it doesn't end the cell. The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. The entry's `{` and `},` have 6 spaces before them, and the lines between them have 8. So the entry fits in the `puzzles` of a Collection in `src/puzzle/puzzles.ts`. On stderr the script prints a line for each candidate when its searches are done.
 
@@ -357,7 +357,9 @@ When node scripts/candidates.ts runs on it
 Then it prints the table below
 And Acetic acid is already Puzzle 5, and Ethanol is already Puzzle 1
 And Benzene has no layout, as it has two solutions (decision 0008)
-And Halothane, with a difficulty of 1, would go before Puzzle 28, Fluorouracil, with 11, so it is first in Medicine cabinet
+And Halothane has a difficulty of 1
+And Puzzle 28, Fluorouracil, has 11 and is the easiest in Medicine cabinet
+So Halothane is first in Medicine cabinet
 And Acetaldehyde goes by what it teaches, as it is in Everyday molecules
 ```
 
