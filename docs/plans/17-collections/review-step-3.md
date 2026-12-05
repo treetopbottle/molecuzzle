@@ -9,3 +9,9 @@ Checked: at a385ee9, in a separate worktree, 20 unit tests and the 4 tests of `p
 1. **note**, docs/spec/screenshots/page-phone.png: on the phone none of the headings wraps, as the longest fits on one line. So the screenshot can't show that they wrap. Nothing stops them on a narrower screen: the `h3` is a block with normal `white-space` (`src/ui/style.css:32`). The page doesn't scroll sideways (`tests/e2e/layout.spec.ts:11`).
 2. **note**, src/ui/style.css:32: `.collection` copies the values of `.legend` instead of reusing them. They can drift apart if `.legend` changes.
 3. **note**, docs/spec/ui.md:220: List.03 ends "Their list is named by the heading ([Puzzle.11](puzzle.md#puzzle))". There it reads as if Puzzle.11 says how the list is named. It would read better after "Each Collection".
+
+## Outcome
+
+1. Kept: the headings can wrap, as the `h3` is a block with normal `white-space`, and the page doesn't scroll sideways at 390 px. A screen narrow enough to wrap them isn't one of the test's sizes.
+2. Fixed in f24a692: `.legend, .collection` share the colour and the size. The 13 screenshots still match pixel for pixel.
+3. Fixed in f24a692: the link to Puzzle.11 follows "Each Collection".
