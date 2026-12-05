@@ -35,6 +35,7 @@ What the Player does and what the rules are.
 - [0038: The limit for look-alikes grows with the size of the larger layout](#0038)
 - [0039: Puzzles are in Collections, and the first one is a tutorial](#0039)
 - [0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches](#0041)
+- [0042: Kitchen and fruit comes before In the lab](#0042)
 
 ### Technical
 
@@ -520,7 +521,7 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
 <a id="0039"></a>
 ## 0039: Puzzles are in Collections, and the first one is a tutorial
 
-Accepted (2026-12-05)
+Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third.
 
 The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
 
@@ -591,3 +592,18 @@ The panel shows the Collection of the open Puzzle next to its difficulty, as "Ev
   - The Collection in the header or in the solution view. The header is far from ‹ and ›, and the solution view is seen only after Show solution.
   - A line on what is new only before the Puzzle is solved. Then a solved Puzzle no longer says why it is there.
   - What each Puzzle teaches in the Puzzles list, beside its button. It shows the whole tutorial at once, but the buttons would no longer fit in rows.
+
+<a id="0042"></a>
+## 0042: Kitchen and fruit comes before In the lab
+
+Accepted (2026-12-05)
+
+Kitchen and fruit is the second Collection and In the lab the third ([Puzzle.11](spec/puzzle.md#puzzle)). The order is still chosen by hand, as [0039](#0039) says.
+
+- **Why:**
+  - The user asked for it.
+  - With 15 Puzzles each, the hardest Puzzle of Kitchen and fruit has a difficulty of 32 and that of In the lab 52. So the step up after the tutorial is smaller.
+- **Cost:**
+  - The Puzzles of both Collections get new numbers.
+  - [0039](#0039) put In the lab second as its Puzzles were as small as the tutorial's. Its easiest ones now come after all of Kitchen and fruit.
+- **Alternatives:** keep the order of [0039](#0039). Fewer numbers would move, but nearly all of them move anyway with the new Puzzles.

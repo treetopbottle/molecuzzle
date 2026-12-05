@@ -1,0 +1,57 @@
+# The 56 Molecules chosen for plan 18, in the order of candidates.tsv, with the names of their Puzzles.
+N,N-Dimethylformamide	CN(C)C=O	In the lab
+Ethyl acetate	CCOC(=O)C	In the lab
+Triethylamine	CCN(CC)CC	In the lab
+Acetic anhydride	CC(=O)OC(=O)C	In the lab
+Dicyclohexylcarbodiimide	C1CCC(CC1)N=C=NC2CCCCC2	In the lab
+Tromethamine	C(C(CO)(CO)N)O	In the lab
+Dithiothreitol	C([C@@H]([C@H](CS)O)O)S	In the lab
+Maleic anhydride	C1=CC(=O)OC1=O	In the lab
+Meldrum's acid	CC1(OC(=O)CC(=O)O1)C	In the lab
+Diazabicycloundecene	C1CCC2=NCCCN2CC1	In the lab
+Oxalyl chloride	C(=O)(C(=O)Cl)Cl	In the lab
+EDTA	C(CN(CC(=O)O)CC(=O)O)N(CC(=O)O)CC(=O)O	In the lab
+Isoamyl acetate	CC(C)CCOC(=O)C	Kitchen and fruit
+Linalool	CC(=CCCC(C)(C=C)O)C	Kitchen and fruit
+Furaneol	CC1C(=O)C(=C(O1)C)O	Kitchen and fruit
+Allyl isothiocyanate	C=CCN=C=S	Kitchen and fruit
+Sorbic acid	C/C=C/C=C/C(=O)O	Kitchen and fruit
+Oxalic acid	C(=O)(C(=O)O)O	Kitchen and fruit
+Caffeine	CN1C=NC2=C1C(=O)N(C(=O)N2C)C	Kitchen and fruit
+Theobromine	CN1C=NC2=C1C(=O)NC(=O)N2C	Kitchen and fruit
+Quinic acid	C1[C@H](C([C@@H](CC1(C(=O)O)O)O)O)O	Kitchen and fruit
+Nootkatone	C[C@@H]1CC(=O)C=C2[C@]1(C[C@@H](CC2)C(=C)C)C	Kitchen and fruit
+Beta-Ionone	CC1=C(C(CCC1)(C)C)/C=C/C(=O)C	Kitchen and fruit
+2-Acetyl-1-pyrroline	CC(=O)C1=NCCC1	Kitchen and fruit
+Gabapentin	C1CCC(CC1)(CC(=O)O)CN	Medicine cabinet
+Metformin	CN(C)C(=N)N=C(N)N	Medicine cabinet
+Oseltamivir	CCC(CC)O[C@@H]1C=C(C[C@@H]([C@H]1NC(=O)C)N)C(=O)OCC	Medicine cabinet
+Captopril	C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O	Medicine cabinet
+Penicillamine	CC(C)([C@H](C(=O)O)N)S	Medicine cabinet
+Disulfiram	CCN(CC)C(=S)SSC(=S)N(CC)CC	Medicine cabinet
+Ethosuximide	CCC1(CC(=O)NC1=O)C	Medicine cabinet
+Ribavirin	C1=NC(=NN1[C@H]2[C@@H]([C@@H]([C@H](O2)CO)O)O)C(=O)N	Medicine cabinet
+Acetylcysteine	CC(=O)N[C@@H](CS)C(=O)O	Medicine cabinet
+Miglustat	CCCCN1C[C@@H]([C@H]([C@@H]([C@H]1CO)O)O)O	Medicine cabinet
+Ribose	C1[C@H]([C@H]([C@H](C(O1)O)O)O)O	Sugars
+Deoxyribose	C(C=O)[C@@H]([C@@H](CO)O)O	Sugars
+Fructose	C([C@@H]1[C@H]([C@@H]([C@](O1)(CO)O)O)O)O	Sugars
+Xylitol	C([C@H](C([C@H](CO)O)O)O)O	Sugars
+Erythritol	C([C@H]([C@H](CO)O)O)O	Sugars
+Sorbitol	C([C@H]([C@H]([C@@H]([C@H](CO)O)O)O)O)O	Sugars
+Lactose	C([C@@H]1[C@@H]([C@@H]([C@H]([C@@H](O1)O[C@@H]2[C@H](O[C@H]([C@@H]([C@H]2O)O)O)CO)O)O)O)O	Sugars
+Glucuronic acid	[C@@H]1([C@@H]([C@H](OC([C@@H]1O)O)C(=O)O)O)O	Sugars
+Jasmonic acid	CC/C=C\C[C@@H]1[C@H](CCC1=O)CC(=O)O	Nature's signals
+Bombykol	CCC/C=C\C=C\CCCCCCCCCO	Nature's signals
+9-Oxodecenoic acid	CC(=O)CCCCC/C=C/C(=O)O	Nature's signals
+Frontalin	C[C@@]12CCC[C@@](O1)(OC2)C	Nature's signals
+Civetone	C1CCC/C=C\CCCCCCCC(=O)CCC1	Nature's signals
+Anandamide	CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)NCCO	Nature's signals
+Kainic acid	CC(=C)[C@H]1CN[C@@H]([C@H]1CC(=O)O)C(=O)O	Nature's signals
+Gamma-Aminobutyric acid	C(CC(=O)O)CN	Nature's signals
+Geosmin	C[C@H]1CCC[C@@]2([C@@]1(CCCC2)O)C	Nature's signals
+Alanine	C[C@@H](C(=O)O)N	Building blocks of life
+Lysine	C(CCN)C[C@@H](C(=O)O)N	Building blocks of life
+Cysteine	C([C@@H](C(=O)O)N)S	Building blocks of life
+Thymidine	CC1=CN(C(=O)NC1=O)[C@H]2C[C@@H]([C@H](O2)CO)O	Building blocks of life
+Thymine	CC1=CNC(=O)NC1=O	Building blocks of life

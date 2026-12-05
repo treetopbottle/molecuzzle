@@ -22,6 +22,7 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 | [15: Halogens on their Atoms, and six Puzzles with them](15-halogens-on-atoms/README.md) | Done (2026-12-04) |
 | [16: A tool that turns candidate Molecules into Puzzles](16-candidates/README.md) | Done (2026-12-05) |
 | [17: Collections in the Puzzles list](17-collections/README.md) | Done (2026-12-05) |
+| [18: Fifteen Puzzles in each Collection](18-fifteen-per-collection/README.md) | Draft |
 
 ## Backlog
 
@@ -43,7 +44,6 @@ The backlog contains features, slices or small tasks to work on, in order of imp
 - Formatting and linting. There are none yet. Add a formatter and a linter (Biome alone, or Prettier with ESLint) and run them in `npm run check`.
 - Use event sourcing for undo history.
 - Detect cycles in the undo history. If the same actions are done in a row and lead to the same state as before, the latest actions are removed from the undo history. An example is cycling through zero, one, two and three Bonds between two Atoms.
-- More Puzzles in the Collections after the first, found with `scripts/candidates.ts`, towards about 100 ([decision 0039](../decisions.md#0039)). Plan 17 added Puzzles only to Everyday molecules.
 - The Collection of the open Puzzle in the panel, the solution view or the header. Now the panel shows only "Puzzle <n> of <N>", and ‹ and › go from one Collection into the next (plan 17).
 - A count per Collection, such as "3 of 7 solved", beside its heading in the Puzzles list (plan 17).
 - A line per Puzzle of Everyday molecules that says what it teaches, such as "a triple Bond". The spec's table has it, but the page doesn't show it (plan 17).
