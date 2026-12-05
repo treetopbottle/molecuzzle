@@ -34,6 +34,14 @@ export interface PuzzleInfo {
   fact: string;
 }
 
+/** A Collection in the Puzzles list: its name, the number of its Puzzles, and their lowest and highest difficulty (List.03). */
+export interface CollectionInfo {
+  name: string;
+  size: number;
+  easiest: number;
+  hardest: number;
+}
+
 /** Which Puzzles are solved, by id. */
 export interface GlobalProgressView {
   puzzles: Record<string, string>;
@@ -67,6 +75,8 @@ export interface Handlers {
 /** What to show, beside the Board. */
 export interface View {
   puzzles: PuzzleInfo[];
+  /** In order: the first has the first `size` of puzzles, and so on. */
+  collections: CollectionInfo[];
   index: number;
   progress: GlobalProgressView;
   status: Status;

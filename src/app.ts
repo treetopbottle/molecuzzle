@@ -1,18 +1,23 @@
 // Wires the Puzzles, the open game, Global Progress and the UI. No DOM:
 // browser.ts makes the dependencies and passes them in.
 import { markSolved, type GlobalProgress, type Store } from "./storage/api.ts";
-import { difficulty, type CreateGame, type Game, type Puzzle, type Saved } from "./puzzle/api.ts";
-import type { Handlers, Ui } from "./ui/api.ts";
+import { difficulty, type Collection, type CreateGame, type Game, type Saved } from "./puzzle/api.ts";
+import type { CollectionInfo, Handlers, Ui } from "./ui/api.ts";
 
-/** What the Glue is given: the Puzzles, and each component's part. */
+/** What the Glue is given: the Puzzles in their Collections, and each component's part. */
 export interface AppDeps {
-  puzzles: Puzzle[];
+  collections: Collection[];
   createGame: CreateGame;
   store: Store;
   createUi: (handlers: Handlers) => Ui;
 }
 
-export function startApp({ puzzles, createGame, store, createUi }: AppDeps): void {
+export function startApp({ collections, createGame, store, createUi }: AppDeps): void {
+  const puzzles = collections.flatMap(c => c.puzzles);
+  const infos: CollectionInfo[] = collections.map(c => {
+    const scores = c.puzzles.map(difficulty);
+    return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
+  });
   let progress = store.load();
   let index = Math.max(0, puzzles.findIndex(p => p.id === progress.current));
   let game: Game;
@@ -59,7 +64,7 @@ export function startApp({ puzzles, createGame, store, createUi }: AppDeps): voi
     if (status.kind === "solved" && progress.puzzles[puzzle.id] !== "solved")
       progress = store.update(p => markSolved(p, puzzle.id));
     ui.render({
-      puzzles, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
+      puzzles, collections: infos, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
       canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
     });
   }

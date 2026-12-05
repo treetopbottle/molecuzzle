@@ -101,7 +101,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     $<HTMLButtonElement>("btnReset").disabled = !view.hasBonds && !view.canUndo;
     const solved = puzzles.filter(p => progress.puzzles[p.id] === "solved").length;
     $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
-    renderPuzzleList($<HTMLOListElement>("puzzles"), puzzles, progress, index, handlers.onOpen);
+    renderPuzzleList($("puzzles"), puzzles, view.collections, progress, index, handlers.onOpen);
   }
 
   /** Shows for a moment why a change made no Bond, if it has a reason. */

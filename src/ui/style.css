@@ -28,6 +28,8 @@ p { margin: 0; }
 .panel > .actions { order: 3; }
 .eyebrow { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .legend { color: var(--muted); font-size: 14px; }
+h2.eyebrow { margin: 0; font-weight: normal; }
+.collection { color: var(--muted); font-size: 14px; font-weight: normal; margin: 14px 0 0; }
 .rules { margin: 0; padding-left: 20px; font-size: 14px; }
 .rules li { margin: 4px 0; }
 .key { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 6px 0 2px -20px; }

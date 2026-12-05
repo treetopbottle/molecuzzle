@@ -1,7 +1,7 @@
 // The entry point: the only file that uses the browser's globals. Makes the
 // dependencies and starts the app.
 import { startApp } from "./app.ts";
-import { PUZZLES, createGame, ELEMENTS } from "./puzzle/api.ts";
+import { COLLECTIONS, createGame, ELEMENTS } from "./puzzle/api.ts";
 import { createGlobalProgressStore } from "./storage/api.ts";
 import { createUi } from "./ui/api.ts";
 
@@ -10,4 +10,4 @@ const KEY = (["C", "N", "O", "S"] as const).map(symbol => ({ symbol, valence: EL
 
 let storage: Storage | undefined;
 try { storage = window.localStorage; } catch { /* blocked: play without saving */ }
-startApp({ puzzles: PUZZLES, createGame, store: createGlobalProgressStore(storage), createUi: handlers => createUi(document, handlers, { elements: KEY }) });
+startApp({ collections: COLLECTIONS, createGame, store: createGlobalProgressStore(storage), createUi: handlers => createUi(document, handlers, { elements: KEY }) });

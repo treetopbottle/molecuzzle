@@ -14,7 +14,7 @@ Each diagram shows the files of one component. An arrow is an import. Arrows are
 
 ## Glue
 
-`browser.ts` is the only file that uses the browser's globals. It makes the dependencies and starts `app.ts`, which wires the components together. The type `AppDeps` in `app.ts` is what it is given: the Puzzles, `createGame`, the store and `createUi`. Each is typed by the `api.ts` of its component.
+`browser.ts` is the only file that uses the browser's globals. It makes the dependencies and starts `app.ts`, which wires the components together. The type `AppDeps` in `app.ts` is what it is given: the Collections with their Puzzles, `createGame`, the store and `createUi`. Each is typed by the `api.ts` of its component.
 
 `tsc` checks that the types of the components fit each other where they meet:
 
@@ -34,7 +34,7 @@ For Show solution, `app.ts` makes a second game from the Bonds of the Puzzle's s
 
 `board.ts` draws in two modes. The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers. The drawing of a solution has only the Atoms with their hydrogens and halogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
 
-`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
+`api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Collections, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
 ```mermaid
 flowchart TD
@@ -43,7 +43,7 @@ flowchart TD
   board["<code>board.ts</code><br/>the Board, or a solution, in SVG"]
   panel["<code>panel.ts</code><br/>the open Puzzle, the rules and the key"]
   solution["<code>solution.ts</code><br/>the heading and the card of the solution view"]
-  list["<code>puzzle-list.ts</code><br/>the list of Puzzles"]
+  list["<code>puzzle-list.ts</code><br/>the list of Puzzles, by Collection"]
   messages["<code>messages.ts</code><br/>the texts for the Player"]
   looks["<code>elements.ts</code><br/>how Elements look"]
   theme["<code>theme.ts</code><br/>the look: colours, font, corners"]
@@ -73,7 +73,7 @@ This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progres
 - Both scripts use `scripts/layout-text.ts` to print a layout as a drawing and as the lines of an entry.
 - The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`. They use `alike.ts` to check that no two Puzzles are look-alikes.
 
-The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows.
+The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows, and for the range of difficulty of each Collection in the Puzzles list.
 
 `api.ts` offers the `Puzzle` and the `Game` that `createGame` makes of it, with its status, counts and change result. It also offers `Saved`, which is where a game was left, and the `Collection`, a group of Puzzles. It re-exports `COLLECTIONS`, `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
 
