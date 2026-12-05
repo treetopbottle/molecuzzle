@@ -36,7 +36,9 @@ describe("Generate.04 readSmiles", () => {
   });
 
   test("Generate.04 two rings that close on one Atom, and a ring number used again", () => {
-    // Spiro[2.2]pentane: both rings close on its C 3.
+    // Bicyclo[2.1.0]pentane: rings 1 and 2 both close on its CH 5.
+    expect(readSmiles("C1CC2CC12").bonds).toBe("CH2:1-CH2:2 CH2:2-CH:3 CH:3-CH2:4 CH2:4-CH:5 CH:5-CH2:1 CH:5-CH:3");
+    // Spiro[2.2]pentane: ring 1 closes on its C 3, and ring 2 opens there.
     expect(readSmiles("C1CC12CC2").bonds).toBe("CH2:1-CH2:2 CH2:2-C:3 C:3-CH2:1 C:3-CH2:4 CH2:4-CH2:5 CH2:5-C:3");
     expect(readSmiles("C1CC1C1CC1").bonds).toBe("CH2:1-CH2:2 CH2:2-CH:3 CH:3-CH2:1 CH:3-CH:4 CH:4-CH2:5 CH2:5-CH2:6 CH2:6-CH:4");
   });
@@ -48,6 +50,9 @@ describe("Generate.04 readSmiles", () => {
   test("Generate.04 the marks of stereochemistry are left out, and / and \\ are single Bonds", () => {
     expect(readSmiles("C/C=C\\C").bonds).toBe("CH3:1-CH:2 CH:2=CH:3 CH:3-CH3:4");
     expect(readSmiles("C[C@H](O)CC").bonds).toBe("CH3:1-CH:2 CH:2-OH:3 CH:2-CH2:4 CH2:4-CH3:5");
+    // Before a ring number, / and \ count as no Bond sign.
+    expect(readSmiles("C=1CC/1").bonds).toBe("CH:1-CH2:2 CH2:2-CH:3 CH:3=CH:1");
+    expect(readSmiles("C/1CC=1").bonds).toBe("CH:1-CH2:2 CH2:2-CH:3 CH:3=CH:1");
   });
 
   test("Generate.04 a triple Bond, a Bond sign for a single Bond, and Elements in brackets", () => {
@@ -117,8 +122,11 @@ describe("Generate.05 SMILES that readSmiles can't read", () => {
     ["C11", "character 1 at 3"],
     ["C1C1", "character 1 at 4"],
     ["C%1C", "character % at 2"],
+    ["C%", "character % at 2"],
+    ["1CC1", "character 1 at 1"],
     ["C(C", "branch not closed"],
     ["C[CH", "bracket not closed"],
+    ["C[C[C]", "bracket not closed"],
     ["C1CC", "ring 1 not closed"],
     ["C=1CC-1", "ring 1 has two kinds of Bond"],
   ])("Generate.05 %s gives \"%s\"", (smiles, expected) => {
@@ -134,6 +142,7 @@ describe("Generate.05 SMILES that readSmiles can't read", () => {
     ["CS(=O)(=O)C", "S 2 has 6 Bonds, not 2"],
     ["[NH3]C", "N 1 has 4 Bonds, not 3"],
     ["C[CH]C", "C 2 has 3 Bonds, not 4"],
+    ["[O][O]", "O 1 has 1 Bond, not 2"],
     ["C", "one Atom on the Grid"],
     ["O", "one Atom on the Grid"],
     ["ClC(Cl)(Cl)Cl", "one Atom on the Grid"],
@@ -146,5 +155,7 @@ describe("Generate.05 SMILES that readSmiles can't read", () => {
     expect(reason("C(Cl)=Cl")).toBe("Cl 3 isn't on an Atom of the Grid with a single Bond");
     expect(reason("S(C)(C)C=Cl")).toBe("Cl 5 isn't on an Atom of the Grid with a single Bond");
     expect(reason("c1ccccc1~")).toBe("aromatic atom c");
+    // Every Atom is checked for too many Bonds before any is checked for too few.
+    expect(reason("C[CH]CS(=O)(=O)C")).toBe("S 4 has 6 Bonds, not 2");
   });
 });

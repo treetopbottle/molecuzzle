@@ -263,9 +263,9 @@ Then readSmiles throws "can't read C: one Atom on the Grid"
 - Bonds: `-`, `=` and `#`, and no sign for a single Bond.
 - Branches in `(` and `)`.
 - Ring numbers: a digit, or `%` and two digits. A Bond sign may stand before the number at either end, as in `C=1CCCCC=1`. Once a ring is closed, its number can be used again.
-- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none. So `/` and `\` are single Bonds.
+- The marks of stereochemistry, `@`, `@@`, `/` and `\`. They are left out, as the game has none. So `/` and `\` are single Bonds. Before a ring number they count as no Bond sign, so `C=1CC/1` closes its ring with a double Bond.
 
-An Atom of the Grid is an Atom whose Element has a valence of more than 1 ([Puzzle.07](#puzzle)). An Atom outside brackets gets as many hydrogens as its valence leaves. An Atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as ChEBI writes some. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
+In this section an atom is an atom of the SMILES. Each atom whose Element has a valence of more than 1 is an Atom of the Grid ([Puzzle.07](#puzzle)). An atom outside brackets gets as many hydrogens as its valence leaves. An atom in brackets has the hydrogens it says. An `[H]` is a hydrogen of the Atom it is bonded to, as some SMILES write them. Every halogen goes onto the Atom it is bonded to, as one of its halogens. So `FC(F)(F)C(Cl)Br` is Halothane, `CF3:1-CHBrCl:2`.
 
 Each Atom of the Grid gets a label of its Element, its hydrogens and its halogens, as in [Generate.01](#generate). The halogens are in alphabetical order. After the label comes `:` and the Atom's number among the Atoms of the Grid. These are counted from 1, in the order of the SMILES. The Bonds are listed in the order in which the SMILES makes them. A ring's Bond is made when the ring closes. It goes from the Atom that closes the ring to the Atom that opened it.
 
@@ -281,20 +281,25 @@ The formula has C, then H, then the other Elements in alphabetical order, such a
 `readSmiles` reads the text from left to right and stops at the first problem ([Generate.05](#generate)). These are the reasons, with an example of each:
 
 - an aromatic atom, named as it is written: `c1ccccc1` gives "aromatic atom c" and `C[nH]C` gives "aromatic atom [nH]"
-- an atom in brackets with a charge, an isotope or anything else it doesn't read: `[NH4+]` gives "atom [NH4+]"
+- an atom in brackets with a charge, an isotope or anything else it doesn't read: `[NH4+]` gives "atom [NH4+]". So does a hydrogen on an Element with a valence of 1: `[ClH]` gives "atom [ClH]".
 - an Element the game doesn't have, in brackets or not: `CP` gives "Element P" and `C[Si]` gives "Element Si". A capital letter outside brackets that is no Element at all, such as `X`, gives "Element X" too.
 - a dot: `CCO.O` gives "more than one Molecule"
 - any other character it doesn't read, such as `*`, `:` or `~`: `C~C` gives "character ~ at 2". So does an H outside brackets: `CH` gives "character H at 2".
-- a character where it can't be. These are a `)` with no `(` before it, a Bond sign or a `(` with no atom before it, and a Bond sign with no atom or ring number after it. They are also a ring number that closes on its own atom or on an atom it is already bonded to. So `C)C`, `=C`, `C=` and `C11` give "character ) at 2", "character = at 1", "character = at 2" and "character 1 at 3".
-- a `(` or a `[` that isn't closed: `C(C` gives "branch not closed" and `C[CH` gives "bracket not closed"
+- a character where it can't be. These are the places:
+  - a `)` with no `(` before it: `C)C` gives "character ) at 2"
+  - a Bond sign, a `(` or a ring number with no atom before it: `=C` gives "character = at 1" and `1CC1` gives "character 1 at 1"
+  - a Bond sign with no atom or ring number after it: `C=` gives "character = at 2"
+  - a `%` without two digits after it: `C%1C` gives "character % at 2"
+  - a ring number that closes on its own atom or on an atom it is already bonded to: `C11` gives "character 1 at 3" and `C1C1` gives "character 1 at 4"
+- a `(` or a `[` that isn't closed: `C(C` gives "branch not closed", and `C[CH` and `C[C[C]` give "bracket not closed"
 - a ring that isn't closed: `C1CC` gives "ring 1 not closed"
 - a ring with a different Bond sign at each end: `C=1CC-1` gives "ring 1 has two kinds of Bond"
 
 Then it checks the Molecule. It makes the checks below in this order, and each one Atom by Atom in the order of the SMILES. It gives the first problem:
 
-- a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". So do `C=Cl` and `CCl(C)C`, for their Cl 2, and `F` and `[H][H]`, for their F 1 and H 1. This check comes before the two below, so a halogen never gets their reasons.
-- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
-- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4"
+- a halogen or an H that doesn't have exactly one Bond, a single one to an Atom of the Grid: `ClCl` gives "Cl 1 isn't on an Atom of the Grid with a single Bond". `C=Cl` and `CCl(C)C` give it for their Cl 2. `F` and `[H][H]` give it for their F 1 and H 1. As this check comes first, a halogen never gets the reasons below.
+- an Atom with more Bonds than its valence: `CS(=O)(=O)C` gives "S 2 has 6 Bonds, not 2". The count is "1 Bond" if it is 1. So does `[NH3]C`, as "N 1 has 4 Bonds, not 3".
+- an Atom in brackets with fewer: `C[CH]C` gives "C 2 has 3 Bonds, not 4". This check comes after the one above for every Atom. So `C[CH]CS(=O)(=O)C` gives "S 4 has 6 Bonds, not 2".
 
 In both of these checks the hydrogens of an Atom count as Bonds. Its halogens do too, as they are Atoms bonded to it. Last, it checks the number of Atoms on the Grid, as `findLayout` needs at least one Bond between them:
 

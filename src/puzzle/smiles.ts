@@ -56,7 +56,7 @@ export function readSmiles(text: string): { bonds: string; formula: string; atom
     const ch = text[i];
     if (ch === "[") {
       const end = text.indexOf("]", i);
-      if (end < 0) fail("bracket not closed");
+      if (end < 0 || text.slice(i + 1, end).includes("[")) fail("bracket not closed");
       const inside = text.slice(i + 1, end), whole = text.slice(i, end + 1);
       if (/^[a-z]/.test(inside)) fail(`aromatic atom ${whole}`);
       const m = inside.match(/^([A-Z][a-z]?)(@@?)?(H(\d)?)?$/);
@@ -124,7 +124,7 @@ export function readSmiles(text: string): { bonds: string; formula: string; atom
   for (const fewer of [false, true])
     for (const i of grid) {
       const { el } = atoms[i];
-      if (fewer ? total(i) < valence(el) : total(i) > valence(el)) fail(`${el} ${i + 1} has ${total(i)} Bonds, not ${valence(el)}`);
+      if (fewer ? total(i) < valence(el) : total(i) > valence(el)) fail(`${el} ${i + 1} has ${total(i)} Bond${total(i) === 1 ? "" : "s"}, not ${valence(el)}`);
     }
   if (grid.length === 0) fail("no Atom on the Grid");
   if (grid.length === 1) fail("one Atom on the Grid");
