@@ -160,6 +160,26 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
 - SMILES (Generate.04): `readSmiles` in `src/puzzle/smiles.ts` reads a SMILES. A SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. `readSmiles` returns the Molecule's Bonds as `findLayout` reads them, its formula and the number of its Atoms on the Grid. It reads the part of SMILES that is [described below](#reading-smiles). The SMILES come from PubChem, which writes out every double Bond ([decisions 0037](../decisions.md#0037) and [0040](../decisions.md#0040)).
 - Can't read (Generate.05): If `readSmiles` can't read a SMILES, it throws a `SmilesError`. Its reason is the first of the [problems below](#reading-smiles). Its message is "can't read <SMILES>: <reason>".
 - Alike (Generate.06): `sharedPoints` in `src/puzzle/alike.ts` measures how alike two layouts are. It turns and flips the second layout in all 8 ways. It shifts each to every place where one of its Atoms lies on an Atom of the first. For each, it counts the points where both layouts have an Atom of the same need. The need is the valence minus the hydrogens and halogens ([Puzzle.07](#puzzle) and [decision 0036](../decisions.md#0036)). It returns the highest count, the points the two layouts share. `lookAlike` is true if they share more than half of the Atoms of the larger layout, and also at least 10 points or all its points but one ([decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)). So the most points two layouts may share without being look-alikes grows with the Atoms of the larger layout. It is 1 at 2 Atoms, and 2 less than those Atoms from 3 to 10 Atoms. It is 9 from 11 to 19 Atoms. From 20 Atoms it is half of them, rounded down: 10 at 20 or 21 Atoms and 12 at 24 or 25.
+- Candidates (Generate.07): `node scripts/candidates.ts <file> [seeds]` reads a file of candidate Molecules. Each line is a name, a tab and a SMILES. The script trims the spaces around each. Blank lines and lines that start with `#` are skipped. The lines are numbered from 1, and the skipped lines are counted too. If `seeds` is left out, it is 3. For each candidate, the result is the first of these that applies:
+  - "no id", if the id is empty. The id keeps the letters a to z and the digits of the name in lower case. Every run of other characters between them becomes one `-`, as in `1-4-benzoquinone`. Other characters at the start or the end are dropped, so "(+)-Limonene" is `limonene` and "α-Tocopherol" is `tocopherol`.
+  - "already Puzzle <n>", if Puzzle n has the id.
+  - "the id of line <n>", if an earlier line has the id. This holds also if the SMILES of that line can't be read.
+  - the reason of `readSmiles`, if it can't read the SMILES ([Generate.05](#generate)).
+  - "no layout", if no seed from 1 to `seeds` gives a layout. Each seed runs `findLayout` with 2000 tries and a Grid of at most 6 by 5.
+  - "look-alike of <name>, <n> points", if every layout is a look-alike of a Puzzle or of an earlier candidate that is ok ([Generate.06](#generate)). The name and the count are those of the lowest seed's layout. If that layout is a look-alike of more than one, the name is the one among them that it shares the most points with.
+  - "ok", otherwise. The candidate keeps the layout with the highest difficulty that isn't a look-alike. If two are level, it keeps the Grid with fewer points, rows times columns. If they are still level, it keeps the lower seed.
+
+  If a layout shares its highest count with more than one Puzzle or candidate, the script names the first Puzzle in the list among them. If none of them is a Puzzle, it names the first candidate in the file. The same file and seeds always give the same report. If the script is run with no file, it prints how to use it and stops with status 1. It does the same if the file can't be read or if `seeds` isn't a whole number from 1. It also does so if a line that isn't skipped doesn't have exactly one tab, and then it names the line. Otherwise its status is 0.
+- Report (Generate.08): The script prints a report in Markdown on stdout. First comes a table with a row per candidate, in the order of the file. It has these columns:
+  - Molecule: the name.
+  - Formula and Atoms: the formula and the Atoms on the Grid, as `readSmiles` gives them. They are empty if the SMILES can't be read.
+  - Result: the result. If a Puzzle has the same formula, a note follows it, such as "ok, the formula of Sucrose". The note isn't added to "already Puzzle <n>".
+  - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
+  - Most points shared: the most points that this layout shares with a Puzzle or an earlier candidate that is ok, and with which, such as "9, Cystine".
+  - Seed: the seed of this layout.
+  - After: the Puzzle that the candidate would go after by its difficulty, such as "27 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
+
+  The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). On stderr the script prints a line for each candidate when its searches are done.
 
 Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. Each symbol is written once. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
@@ -281,6 +301,49 @@ And a 1,4-Dioxane with O at 1,1 and 3,2, and CH₂ on the other points of Morpho
 Then they share all 6 points, as CH₂, NH and O all need 2
 And so they are look-alikes
 ```
+
+Example (Generate.07, Generate.08): a file of four candidates.
+
+```
+Given a file with these lines, each a name, a tab and a SMILES
+  Acetic acid   CC(=O)O
+  Benzene       C1=CC=CC=C1
+  Halothane     FC(F)(F)C(Cl)Br
+  Ethanol       CCO
+When node scripts/candidates.ts runs on it
+Then it prints the table below
+And Acetic acid is already Puzzle 2
+And Benzene has no layout, as it has two solutions (decision 0008)
+And Halothane, with a difficulty of 1, would go before Puzzle 1, Acetonitrile
+```
+
+| Molecule | Formula | Atoms | Result | Grid | Slots | Difficulty | Most points shared | Seed | After |
+|---|---|---|---|---|---|---|---|---|---|
+| Acetic acid | C2H4O2 | 4 | already Puzzle 2 |  |  |  |  |  |  |
+| Benzene | C6H6 | 6 | no layout |  |  |  |  |  |  |
+| Halothane | C2HBrClF3 | 2 | ok | 2×1 | 1 | 1 | 2, Glycine | 1 | first |
+| Ethanol | C2H6O | 3 | ok | 3×1 | 2 | 2 | 3, Glycerol | 1 | 1 Acetonitrile |
+
+After the table it prints Halothane's heading, drawing and entry, and then Ethanol's:
+
+````
+### Halothane
+
+```text
+CF₃
+CHBrCl
+```
+
+```ts
+  {
+    id: "halothane", name: "Halothane", formula: "C2HBrClF3",
+    fact: "",
+    rows: 2, cols: 1,
+    atoms: [["C",0,0,0,["F","F","F"]],["C",1,0,1,["Br","Cl"]]],
+    solution: [[0,1,1]],
+  },
+```
+````
 
 #### Reading SMILES
 

@@ -180,6 +180,8 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - an isomer gets the note: Methyl formate, `COC=O`, has the formula of Acetic acid, C2H4O2
 
      The file of each test has Molecules of at most 12 Atoms, whose searches take under 0.5 s each. So each test takes a few seconds.
+
+     The spec also says what the Design left open. The script trims the spaces around a name and a SMILES, as the review of step 1 suggested. It stops with status 1 if `seeds` isn't a whole number from 1. Tests check both, and that stderr has a line for each candidate whose searches are done.
    - (b) Implementation: `scripts/candidates.ts`. The line "New Puzzle" in `README.md` and `docs/architecture.md`. Run the script once on about ten Molecules of 15 to 25 Atoms. This checks that it runs in parallel. Note how long it took in this step's line in the plan. Check that the worker threads start under Node 22.18, as `README.md` asks for.
 5. **Finish.** No rule ids. The spec is written in steps 1 to 4, and the decisions with this plan. Check that they still say what was done. Set `Status: Done` in the plan and the table.
 
