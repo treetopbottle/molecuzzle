@@ -50,7 +50,7 @@ test("GlobalProgress.05 a Puzzle in progress, Undo included, is kept after the b
 
   const again = await context.newPage();
   await start(again);
-  await openPuzzle(again, 12);
+  await openPuzzle(again, 27);
   await expect(bond(again, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: single bond");
   await expect(bond(again, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: no bond");
   await again.getByRole("button", { name: "Undo" }).click();

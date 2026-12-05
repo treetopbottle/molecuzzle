@@ -71,7 +71,7 @@ test("Panel.01 the view has the open Puzzle's difficulty", () => {
   const { ui } = start();
   expect(ui.view().difficulty).toBe(2); // Ethanol
   ui.handlers.onOpen(100);
-  expect(ui.view().difficulty).toBe(67); // Prostaglandin E2
+  expect(ui.view().difficulty).toBe(69); // Anandamide
 });
 
 test("GlobalProgress.01 the open Puzzle is saved", () => {
