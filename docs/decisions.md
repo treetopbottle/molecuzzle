@@ -49,6 +49,7 @@ How the code and its data are built.
 - [0029: TypeScript, checked by tsc and run as it is](#0029)
 - [0030: The look is one theme, in `src/ui/theme.ts`](#0030)
 - [0037: New Puzzles start from SMILES, read by our own code](#0037)
+- [0039: Candidates take their SMILES from PubChem, with the double Bonds written out](#0039)
 
 ### Testing and publishing
 
@@ -478,18 +479,15 @@ A candidate for a new Puzzle is written as a name and a SMILES, the text form of
 - **Why:**
   - The list should grow to about 100 Puzzles, so a batch is dozens of candidates. Writing their Bonds by hand is slow, and a Bond written wrong is easy to miss.
   - Every chemistry database gives a Molecule's SMILES, so a candidate takes a minute to add.
-  - The game has no charges or Elements with more than one valence ([0001](#0001)). PubChem writes out the double Bonds of every ring, so the reader needs no aromatic atoms. Choosing where those double Bonds go is the hard part of reading SMILES. So the part to read is small: about 150 lines.
+  - The game has no charges or Elements with more than one valence ([0001](#0001)). The SMILES come from PubChem, so the reader needs no aromatic atoms ([0039](#0039)). So the part to read is small: about 150 lines.
   - The look-alike check of [0020](#0020) was a script that wasn't kept, in plans 05, 07, 09 and 15. In the tool it is code with tests.
 - **Cost:**
-  - SMILES that use aromatic atoms can't be read. RDKit, ChEMBL and Wikipedia write the ring of Fluorouracil so, as `O=c1[nH]cc(F)c(=O)[nH]1`. The developer takes the SMILES from PubChem instead.
   - The tool still doesn't pick the candidates or write the facts. Those are now most of the work of a batch.
   - The tool keeps the layout with the highest difficulty. That is not always the Puzzle that plays best.
-  - The layout depends on the order of the atoms in the SMILES. So the same Molecule from two databases can give two reports.
   - `src/puzzle/` gets two more files that the game doesn't use. `generate.ts` is already such a file. They are there because the test of [Puzzle.10](spec/puzzle.md#puzzle) uses `alike.ts`, and their tests are next to those of `generate.ts`.
 - **Alternatives:**
   - A chemistry library, such as OpenChemLib in JavaScript or RDKit in Python. It reads all of SMILES and could fetch structures, but it is a large dependency for the small part we need. RDKit is also another language.
   - Keep writing Bonds by hand, with a script that only runs the seeds. Less code, but a batch of dozens stays slow.
-  - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network and its results can change.
   - Print the layout of every seed and let the developer choose. More choice, but a batch of dozens gives a report too long to read.
   - Put `smiles.ts` and `alike.ts` in `scripts/`. Then `src/puzzle/` keeps only what the game and its tests use. But the test of Puzzle.10 uses `alike.ts`, and the game's tests don't import from `scripts/`.
 
@@ -539,3 +537,24 @@ The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#pu
   - Collections by what they add, such as C, H and O first, then N, then rings and then halogens. This teaches well, but each Collection is harder than the one before it. [0018](#0018) named groups or chapters as an alternative for the same reason.
   - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
   - The Collection as a field of each Puzzle. Then the names and the order of the Collections need another place, and the Puzzles of a Collection could be spread through the list.
+
+<a id="0039"></a>
+## 0039: Candidates take their SMILES from PubChem, with the double Bonds written out
+
+Accepted (2026-12-05)
+
+The developer copies each candidate's SMILES from PubChem, from its field `SMILES`. The reader of [0037](#0037) doesn't read aromatic atoms, such as the `c` of `c1ccccc1` ([Generate.05](spec/puzzle.md#generate)).
+
+- **Why:**
+  - A SMILES with aromatic atoms doesn't say where the double Bonds of a ring are. A reader would have to work them out. That is the hard part of reading SMILES, and it would make the reader much longer.
+  - PubChem writes out every double Bond, also in rings. On 2026-12-05 it gave Uracil as `C1=CNC(=O)NC1=O`, Fluorouracil as `C1=C(C(=O)NC(=O)N1)F` and Caffeine as `CN1C=NC2=C1C(=O)N(C(=O)N2C)C`.
+  - PubChem has nearly every Molecule that could be a Puzzle, with its name, so one source is enough.
+  - The layout depends on the order of the atoms in the SMILES ([Generate.07](spec/puzzle.md#generate)). With one source, the same Molecule always gets the same SMILES and so the same report.
+- **Cost:**
+  - SMILES from other sources often can't be read. RDKit, ChEMBL and Wikipedia write the ring of Fluorouracil with aromatic atoms, as `O=c1[nH]cc(F)c(=O)[nH]1`. Such a SMILES gives "aromatic atom c", and the developer looks the Molecule up in PubChem.
+  - A Molecule that isn't in PubChem has to be written with its double Bonds by hand.
+  - The tool counts on PubChem keeping this form. If PubChem starts to write aromatic atoms, the reader has to learn them.
+- **Alternatives:**
+  - Read aromatic atoms, and work out the double Bonds with the game's own rule: every Atom gets its valence. A ring with two ways, such as Benzene, has two solutions, so it can't be a Puzzle anyway ([0008](#0008)). Any source would do, but the reader needs rules for the hydrogens of aromatic atoms, such as `[nH]`, and a search for the double Bonds.
+  - Let the developer convert other SMILES with a tool such as RDKit or Open Babel. Any source would do, but the developer has to install another program.
+  - Fetch the SMILES from PubChem by name in the tool. Less copying, but the tool then needs the network, and its tests would too.

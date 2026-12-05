@@ -4,7 +4,7 @@ Status: Draft
 
 The vision is hundreds of Puzzles. After plan 15 there are 36. Each new Puzzle now starts with someone writing its Bonds by hand, such as `CH3:a-C:1 C:1=O:1 ...`. Then they run `scripts/generate.ts` with a few seeds. A script that isn't kept checks that the layout is unlike the others ([decision 0020](../../decisions.md#0020)). That is slow, and a Bond written wrong is easy to miss.
 
-This plan adds `scripts/candidates.ts`. It reads a file of candidate Molecules, each with its name and its SMILES. SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. For each candidate the tool works out the Bonds, searches for a layout with several seeds and checks that the layout is unlike the Puzzles. It prints a table of the results. For each candidate that passes, it also prints an entry ready for `src/puzzle/puzzles.ts`. Someone still picks the candidates and writes each fact ([decision 0037](../../decisions.md#0037)).
+This plan adds `scripts/candidates.ts`. It reads a file of candidate Molecules, each with its name and its SMILES. SMILES is the text form of a Molecule that every chemistry database gives, such as `CC(=O)O` for Acetic acid. For each candidate the tool works out the Bonds, searches for a layout with several seeds and checks that the layout is unlike the Puzzles. It prints a table of the results. For each candidate that passes, it also prints an entry ready for `src/puzzle/puzzles.ts`. Someone still picks the candidates and writes each fact ([decisions 0037](../../decisions.md#0037) and [0039](../../decisions.md#0039)).
 
 The backlog has no item for this. The user asked for it directly on 2026-12-04, to get to about 100 Puzzles. It also takes the backlog item on look-alikes. The tool counts the points two layouts share. The limit for look-alikes grows with the size of the larger layout ([decision 0038](../../decisions.md#0038)). A new test checks that no two Puzzles are look-alikes.
 
@@ -21,10 +21,10 @@ Left out:
 
 - New Puzzles. The tool is for later plans, which add Puzzles in batches as plans 09 and 15 did. Each batch still needs its candidates and its facts, checked against a source.
 - A difficulty from a solver that plays like a Player. It stays in the backlog. The report could get a column for it later.
-- Aromatic SMILES, such as `c1ccccc1`. To read them, the reader would have to choose where the double Bonds go. That is the hard part of reading SMILES. PubChem gives every SMILES with its double Bonds written out, so the developer takes the SMILES from there. Fluorouracil, Uridine and Idoxuridine have rings that other databases write with aromatic atoms.
+- Aromatic SMILES, such as `c1ccccc1`. The developer takes the SMILES from PubChem, which writes out every double Bond ([decision 0039](../../decisions.md#0039)).
 - Charges and Elements with more than one valence. The game has none ([decision 0001](../../decisions.md#0001)).
 - New Elements, such as P or Si. The reader takes the Elements from `ELEMENTS`, so a later plan that adds one to the game needs no change to the tool.
-- Fetching SMILES from a database by name. The developer copies them into the file.
+- Fetching SMILES from a database by name. The developer copies them from PubChem into the file ([decision 0039](../../decisions.md#0039)).
 
 ## Design
 
@@ -157,7 +157,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - each reason in the lists of Design, with its example
      - a ring closure with `%10`, a Bond sign before a ring digit, and two rings that close on one Atom
      - `[H]C(=O)O`, Formic acid, gives `CH:1=O:2 CH:1-OH:3`
-     - for six Puzzles, a SMILES written in the test gives the Puzzle's formula and its count of Atoms: Acetic acid, Glycine, Morpholine, Glucose, Halomon and Biotin
+     - for seven Puzzles, their SMILES from PubChem give the Puzzle's formula and its count of Atoms: Acetic acid, Glycine, Morpholine, Fluorouracil, Glucose, Halomon and Biotin. The test has the SMILES as text, so it needs no network. Fluorouracil checks a ring that other sources write with aromatic atoms.
      - the Bonds of Halothane's SMILES give a layout with `findLayout` that is the one in Generate.01's example. This checks that the format fits.
    - (b) Implementation: `src/puzzle/smiles.ts`.
 2. **How alike two layouts are.** Generate.06, Puzzle.10.
