@@ -64,3 +64,15 @@ There are no must-fix findings, two should-fix and several notes. Every check pa
 8. **note**, `scripts/candidates.ts:1-9`. README.md:77 says "See the comment at the top of that file". The comment doesn't say what `seeds` is or that it defaults to 3. It doesn't say what the report holds either. Compare `scripts/generate.ts:1-10`.
 
 9. **note**, `src/puzzle/alike.ts:61`. `alikeBy(shared, n)` takes two bare numbers, which are easy to swap. It has no test of its own, but it is the body of `lookAlike`, so `alike.test.ts` covers it. The plan's note records it.
+
+## Outcome
+
+1. Fixed in 2ba4e61. The test checks status 0 and the 5 rows of the table, and then that the second report is the same.
+2. Fixed in 2ba4e61. A test runs Ascorbic acid, Aconitic acid and Kojic acid with their SMILES from PubChem. They keep seed 2 as it is the hardest, seed 3 as it has fewer points than seed 1, and seed 2 as it ties with seed 3. A test with 3 seeds gives Alcohol, `OCC`, as a look-alike of Ethanol. A file whose seeds are look-alikes of different Puzzles with different counts wasn't found among small Molecules, so the rule of the lowest seed's name is only tested where every seed gives the same layout.
+3. Fixed in 2ba4e61. Both sentences are split.
+4. Fixed in 2ba4e61. The spec says that the drawing has no `//` and the line `rows` no difficulty.
+5. Fixed in 2ba4e61. `seeds` must match `^[1-9][0-9]*$`, and the test also tries "1.0", "0x2" and "1e0". Extra arguments are still ignored, as `scripts/generate.ts` does.
+6. Fixed in 2ba4e61. A `|` in a cell is written as `\|`, as the spec now says, with a test.
+7. Fixed in 2ba4e61. The note isn't added to "no id" or "the id of line <n>" either, with a test.
+8. Fixed in 2ba4e61. The comment says what `seeds` is, its default, which layout is kept and what the report holds.
+9. Kept. It is the body of `lookAlike`, so its tests cover it, and the plan records it.

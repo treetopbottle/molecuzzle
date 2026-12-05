@@ -168,7 +168,7 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - `tests/unit/puzzle/look-alikes.test.ts`: Puzzle.10, for every pair of Puzzles. It is a file of its own, as a missing import fails a whole file. So at (a) only this file and `alike.test.ts` fail, and the other tests of the Puzzles still run.
    - (b) Implementation: `src/puzzle/alike.ts`.
 3. **The text of a layout moves.** `[DONE]` ([review](review-step-3.md)) No rule ids. `scripts/generate.ts`'s drawing and lines move into `scripts/layout-text.ts`, as in Design. `generate-script.test.ts` doesn't change and still passes.
-4. **The candidates script.** Generate.07, Generate.08.
+4. **The candidates script.** `[DONE]` ([review](review-step-4.md)) Generate.07, Generate.08.
    - (a) Spec and tests. Generate.07: the file, the seeds and the results, as in Design. Generate.08: the report and the entries. The spec's example is a file of four lines: Acetic acid as `CC(=O)O`, Benzene as `C1=CC=CC=C1`, Halothane as `FC(F)(F)C(Cl)Br` and Ethanol as `CCO`. Its report has "already Puzzle 2", "no layout" (Benzene has two solutions), "ok" and "ok". Halothane's After is "first", with its difficulty of 1. Tests in `tests/unit/puzzle/candidates-script.test.ts` run the script on a file in a temporary folder:
      - the example, with its table and the two entries
      - a line that can't be read gives the reason in its row, with Formula and Atoms empty
