@@ -159,6 +159,8 @@ Interfaces that change: none of the game's. `smiles.ts` and `alike.ts` are new f
      - `[H]C(=O)O`, Formic acid, gives `CH:1=O:2 CH:1-OH:3`
      - for seven Puzzles, their SMILES from PubChem give the Puzzle's formula and its count of Atoms: Acetic acid, Glycine, Morpholine, Fluorouracil, Glucose, Halomon and Biotin. The test has the SMILES as text, so it needs no network. Fluorouracil checks a ring that other sources write with aromatic atoms.
      - the Bonds of Halothane's SMILES give a layout with `findLayout` that is the one in Generate.01's example. This checks that the format fits.
+
+     The spec also says what the Design left open. An aromatic atom in brackets is named as it is written, as in "aromatic atom [nH]". A character where it can't be gives "character <c> at <n>", such as a Bond sign with no atom after it in `C=`. So does a ring number that closes on its own atom or on an atom it is already bonded to, as in `C11` and `C1C1`. An Element with a valence of 1 has nothing after its symbol in brackets, so `[ClH]` gives "atom [ClH]". An empty text gives "no Atom on the Grid".
    - (b) Implementation: `src/puzzle/smiles.ts`.
 2. **How alike two layouts are.** Generate.06, Puzzle.10.
    - (a) Spec and tests. Generate.06: what `sharedPoints` counts and when two layouts are look-alikes, with the examples of Design. Puzzle.10: "Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038))." Its example: Cystine and Glutathione share 10 points, which isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes. Tests:
