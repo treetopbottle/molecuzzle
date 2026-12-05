@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { createUi } from "../../../src/ui/ui.ts";
 import { createGame } from "../../../src/puzzle/game.ts";
 import { difficulty } from "../../../src/puzzle/difficulty.ts";
-import { PUZZLES } from "../../../src/puzzle/puzzles.ts";
+import { COLLECTIONS, PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import type { ChangeResult, Game, Puzzle } from "../../../src/puzzle/api.ts";
 import type { GlobalProgress } from "../../../src/storage/api.ts";
 import type { Handlers } from "../../../src/ui/api.ts";
@@ -25,8 +25,12 @@ beforeEach(() => {
   handlers = { onChange: vi.fn(), onOpen: vi.fn(), onUndo: vi.fn(), onReset: vi.fn(), onShowSolution: vi.fn() };
 });
 
+const collections = COLLECTIONS.map(c => {
+  const scores = c.puzzles.map(difficulty);
+  return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
+});
 const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }) => ({
-  puzzles: PUZZLES, index, progress, difficulty: difficulty(PUZZLES[index]),
+  puzzles: PUZZLES, collections, index, progress, difficulty: difficulty(PUZZLES[index]),
   status: game.status(), counts: game.counts(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
 });
 function show(index: number, { progress, confirm }: { progress?: GlobalProgress; confirm?: () => boolean } = {}) {
@@ -188,9 +192,33 @@ test("Panel.01, Panel.03 ‹, › and Next puzzle → open their Puzzle", () => 
   expect(handlers.onOpen.mock.calls).toEqual([[3], [5], [5]]);
 });
 
+/** The group named "Puzzles" by its heading. */
+function puzzlesGroup(): HTMLElement {
+  const group = one(document, '[role="group"][aria-labelledby]');
+  expect(document.getElementById(attr(group, "aria-labelledby"))?.textContent).toBe("Puzzles");
+  return group;
+}
+
+test("List.03 the page shows the headings of the Collections in the group Puzzles, each naming the list of its buttons", () => {
+  show(0);
+  const group = puzzlesGroup();
+  const headings = [...group.querySelectorAll("h3")];
+  expect(headings.map(h => h.textContent)).toEqual([
+    "Everyday molecules (difficulty 1–24)",
+    "In the lab (difficulty 2–9)",
+    "Kitchen and fruit (difficulty 17–27)",
+    "Building blocks of life (difficulty 7–52)",
+    "Medicine cabinet (difficulty 11–42)",
+    "Sugars (difficulty 11–57)",
+    "Nature's signals (difficulty 11–67)",
+  ]);
+  const lab = one(group, `ol[aria-labelledby="${headings[1].id}"]`);
+  expect([...lab.querySelectorAll("button")].map(b => b.getAttribute("aria-label"))).toEqual(["Puzzle 12", "Puzzle 13", "Puzzle 14"]);
+});
+
 test("List.01, List.02 a button per Puzzle opens it, and the header shows the score", () => {
   show(2, { progress: { puzzles: { ethanol: "solved" }, current: "nitrogen" } });
-  const list = one(document, '[aria-label="Puzzles"]');
+  const list = puzzlesGroup();
   expect([...list.querySelectorAll("button")].slice(0, 3).map(b => b.getAttribute("aria-label")))
     .toEqual(["Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3"]);
   expect(list.querySelectorAll("button")).toHaveLength(45);

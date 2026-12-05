@@ -215,12 +215,13 @@ Then "Puzzle 45 of 45", "Difficulty 67" and "Unsolved" show, and › is disabled
 
 ### List
 
-- Buttons (List.01): Each Puzzle has a button with its number. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
+- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
 - Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
+- Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 17–27)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading ([Puzzle.11](puzzle.md#puzzle)).
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
 
-![The Puzzles list, with 1 solved and 3 marked](screenshots/list.png)
+![The Puzzles list under the headings of the Collections, with 1 solved and 3 marked](screenshots/list.png)
 
 Example (List.01, List.02):
 
@@ -230,6 +231,21 @@ When the Player opens the game
 Then the list has "Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3", and the header "Solved 1 of 45"
 When the Player clicks "Puzzle 13"
 Then Puzzle 13 opens
+```
+
+Example (List.03):
+
+```
+When the Player opens the game
+Then the group "Puzzles" has the headings, in order:
+  Everyday molecules (difficulty 1–24)
+  In the lab (difficulty 2–9)
+  Kitchen and fruit (difficulty 17–27)
+  Building blocks of life (difficulty 7–52)
+  Medicine cabinet (difficulty 11–42)
+  Sugars (difficulty 11–57)
+  Nature's signals (difficulty 11–67)
+And under "In the lab (difficulty 2–9)" are the buttons "Puzzle 12", "Puzzle 13" and "Puzzle 14"
 ```
 
 ## Solution

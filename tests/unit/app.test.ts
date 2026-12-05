@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { startApp } from "../../src/app.ts";
 import { createGame } from "../../src/puzzle/game.ts";
-import { PUZZLES } from "../../src/puzzle/puzzles.ts";
+import { COLLECTIONS, PUZZLES } from "../../src/puzzle/puzzles.ts";
 import type { Game, Saved } from "../../src/puzzle/api.ts";
 import type { PuzzleProgressEntry, GlobalProgress, Store } from "../../src/storage/api.ts";
 import type { BoardModel, Handlers, SayResult, Ui, View } from "../../src/ui/api.ts";
@@ -28,7 +28,7 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
   const created: [string, Partial<Saved> | undefined][] = [];
   let handlers: Handlers | undefined;
   startApp({
-    puzzles: PUZZLES, store,
+    collections: COLLECTIONS, store,
     createGame(puzzle, saved) { created.push([puzzle.id, saved]); return createGame(puzzle, saved); },
     createUi(given) {
       handlers = given;
@@ -51,6 +51,20 @@ test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unkn
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.game().puzzle.id).toBe("1-4-benzoquinone");
   expect(start({ puzzles: {}, current: null }).ui.view().index).toBe(0);
   expect(start({ puzzles: {}, current: "no-such-puzzle" }).ui.view().index).toBe(0);
+});
+
+test("List.03 the view has the Puzzles in order, and the Collections with their sizes and ranges of difficulty", () => {
+  const { ui } = start();
+  expect(ui.view().puzzles.map(p => p.id)).toEqual(PUZZLES.map(p => p.id));
+  expect(ui.view().collections).toEqual([
+    { name: "Everyday molecules", size: 11, easiest: 1, hardest: 24 },
+    { name: "In the lab", size: 3, easiest: 2, hardest: 9 },
+    { name: "Kitchen and fruit", size: 3, easiest: 17, hardest: 27 },
+    { name: "Building blocks of life", size: 10, easiest: 7, hardest: 52 },
+    { name: "Medicine cabinet", size: 5, easiest: 11, hardest: 42 },
+    { name: "Sugars", size: 7, easiest: 11, hardest: 57 },
+    { name: "Nature's signals", size: 6, easiest: 11, hardest: 67 },
+  ]);
 });
 
 test("Panel.01 the view has the open Puzzle's difficulty", () => {

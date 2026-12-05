@@ -49,7 +49,7 @@ export async function build(page: Page, puzzle: Puzzle): Promise<void> {
 }
 
 export async function openPuzzle(page: Page, number: number): Promise<void> {
-  await page.getByRole("list", { name: "Puzzles" }).getByRole("button", { name: new RegExp(`^Puzzle ${number}\\b`) }).click();
+  await page.getByRole("group", { name: "Puzzles" }).getByRole("button", { name: new RegExp(`^Puzzle ${number}\\b`) }).click();
   await expect(page.locator("#counter")).toHaveText(`Puzzle ${number} of ${PUZZLES.length}`);
 }
 

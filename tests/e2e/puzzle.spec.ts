@@ -48,7 +48,7 @@ test("Panel.01, List.01 any puzzle opens from the list, or with previous and nex
 
 test("Panel.01, List.01, List.02 the list and the badge show what is solved", async ({ page }) => {
   await start(page, { puzzles: { ethanol: "solved" }, current: "nitrogen" });
-  await expect(page.getByRole("list", { name: "Puzzles" })).toMatchAriaSnapshot(`
+  await expect(page.getByRole("list", { name: "Everyday molecules (difficulty 1–24)" })).toMatchAriaSnapshot(`
     - listitem:
       - 'button "Puzzle 1: Ethanol, solved"'
     - listitem:
@@ -65,4 +65,26 @@ test("Panel.01, List.01, List.02 the list and the badge show what is solved", as
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
   await openPuzzle(page, 2);
   await expect(page.locator("#badge")).toHaveText("Unsolved");
+});
+
+test("List.03 the Puzzles are under the headings of their Collections, with their ranges of difficulty", async ({ page }) => {
+  await start(page);
+  const group = page.getByRole("group", { name: "Puzzles" });
+  await expect(group.getByRole("heading", { level: 3 })).toHaveText([
+    "Everyday molecules (difficulty 1–24)",
+    "In the lab (difficulty 2–9)",
+    "Kitchen and fruit (difficulty 17–27)",
+    "Building blocks of life (difficulty 7–52)",
+    "Medicine cabinet (difficulty 11–42)",
+    "Sugars (difficulty 11–57)",
+    "Nature's signals (difficulty 11–67)",
+  ]);
+  await expect(group.getByRole("list", { name: "In the lab (difficulty 2–9)" })).toMatchAriaSnapshot(`
+    - listitem:
+      - button "Puzzle 12"
+    - listitem:
+      - button "Puzzle 13"
+    - listitem:
+      - button "Puzzle 14"
+  `);
 });
