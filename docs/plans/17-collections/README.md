@@ -277,14 +277,14 @@ The scripts:
    - (b) Implementation: `api.ts` and `puzzles.ts` as in Design, with the new Puzzles of step 1 and their facts, and the top comment of `puzzles.ts`. The Puzzle part of `docs/architecture.md`. Remake the screenshots that show a Puzzle's number or Puzzle 1: `page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png`, `panel-solved.png`, `list.png` and `solution.png`. Look at each.
 
    This step stays whole. If the new Puzzles came in a step of their own, it would renumber the same examples and tests again. Most of the diff moves text. The review of (b) uses `git diff --color-moved --color-moved-ws=allow-indentation-change` to check that no Puzzle that was there changed its data. Every entry moves 4 spaces deeper, so a plain `--color-moved` shows it as changed.
-3. **Headings in the Puzzles list.** `[DONE]` ([review](review-step-3.md)) List.01, List.03.
+3. **Headings in the Puzzles list.** `[DONE]` ([review](review-step-3.md), [round 2](review-step-3-4-2.md)) List.01, List.03.
    - (a) Spec and tests. List.01 and List.03 as in Design. List.03's example: when the game opens, the group "Puzzles" has the seven headings of Design, in order. Under "In the lab (difficulty 2–9)" are the buttons of Puzzles 12 to 14. The text of List.01's example of the screenshot changes. The screenshot itself is made again in (b). Tests:
      - `puzzle-list.test.ts`: two made-up Collections give two `h3` headings, each with its range and its list of buttons, numbered on across them. A Collection whose Puzzles have one difficulty shows one number. Each list is named by its heading. The test of List.01 changes to pass a `div` and one Collection, and its buttons stay the same.
      - `app.test.ts`: the Glue passes the Collections with their sizes and ranges, and the Puzzles in order.
      - `ui.test.ts`: the page shows the headings of the real Collections in a group named "Puzzles". Its test of List.01 finds the list by `[aria-label="Puzzles"]`, which changes.
      - The end-to-end tests that find the list as one `ol` or by the name "Puzzles". The helper `openPuzzle` in `tests/e2e/helpers.ts` does, and almost every end-to-end test uses it. Search the unit and the end-to-end tests for `#puzzles` and `"Puzzles"`.
    - (b) Implementation: `ui/api.ts`, `puzzle-list.ts`, `index.html`, `style.css`, `ui.ts`, `app.ts`, `browser.ts` and the Glue and UI parts of `docs/architecture.md`. Remake the screenshots that show the list (`list.png`, `page-start.png`, `page-solved.png`, `page-phone.png`, `panel-mystery.png` and `panel-solved.png`) and look at each. On the phone, check that the headings wrap and the page doesn't scroll sideways.
-4. **The report knows the Collections.** Generate.07, Generate.08.
+4. **The report knows the Collections.** `[DONE]` ([review](review-step-4.md), [round 2](review-step-3-4-2.md)) Generate.07, Generate.08.
    - (a) Spec and tests. Generate.07: a line may name a Collection, and a name that isn't a Collection's stops the script. Generate.08: After and the indent of the entries, with the example of Design. Tests in `candidates-script.test.ts`:
      - the example, with its table and its entries at the new indent
      - a candidate of at most 12 Atoms in Medicine cabinet, with a difficulty from 12 to 20, has After "28 Fluorouracil". Choose the Molecule when writing the test.
