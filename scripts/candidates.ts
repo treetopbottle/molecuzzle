@@ -5,8 +5,18 @@
 //   node scripts/candidates.ts <file> [seeds]
 //
 // Each line of the file is a name, a tab and a SMILES from PubChem (decision
-// 0040). Blank lines and lines that start with # are skipped. The searches run
-// in parallel, one worker thread per processor. This file is also the worker.
+// 0040). Blank lines and lines that start with # are skipped. Each candidate
+// gets a layout from findLayout for each seed from 1 to `seeds`, 3 if it is
+// left out. It keeps the hardest layout that isn't a look-alike of a Puzzle or
+// of an earlier candidate.
+//
+// The report is a table with a row per candidate: its formula, its result, and
+// for a candidate that is ok its Grid, difficulty, the Puzzle it looks most
+// like and where it would go in the list. After it comes a drawing and an entry
+// for src/puzzle/puzzles.ts per candidate that is ok, with a fact to fill in.
+//
+// The searches run in parallel, one worker thread per processor. This file is
+// also the worker.
 import { readFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
@@ -40,8 +50,8 @@ type Candidate = {
 async function main() {
   const [file, seedsArg] = process.argv.slice(2);
   if (!file) usage();
+  if (seedsArg !== undefined && !/^[1-9]\d*$/.test(seedsArg)) usage(`seeds must be a whole number from 1: ${seedsArg}`);
   const seeds = seedsArg === undefined ? 3 : Number(seedsArg);
-  if (!Number.isInteger(seeds) || seeds < 1) usage(`seeds must be a whole number from 1: ${seedsArg}`);
   let text: string;
   try {
     text = readFileSync(file, "utf8");
@@ -111,7 +121,7 @@ async function main() {
         others.push({ name: c.name, atoms: best.layout.atoms });
       }
     }
-    if (sameFormula && !result.startsWith("already Puzzle")) result += `, the formula of ${sameFormula.name}`;
+    if (sameFormula && !c.result?.match(/^(no id|already Puzzle|the id of line)/)) result += `, the formula of ${sameFormula.name}`;
     const row = [c.name, c.read?.formula ?? "", String(c.read?.atoms ?? ""), result];
     if (kept) {
       const { seed, layout } = kept, d = difficulty(layout);
@@ -134,7 +144,7 @@ async function main() {
   }
 
   const header = ["Molecule", "Formula", "Atoms", "Result", "Grid", "Slots", "Difficulty", "Most points shared", "Seed", "After"];
-  console.log([`| ${header.join(" | ")} |`, `|${header.map(() => "---|").join("")}`, ...rows.map(r => `| ${r.join(" | ")} |`)].join("\n"));
+  console.log([`| ${header.join(" | ")} |`, `|${header.map(() => "---|").join("")}`, ...rows.map(r => `| ${r.map(cell => cell.replaceAll("|", "\\|")).join(" | ")} |`)].join("\n"));
   for (const entry of entries) console.log(`\n${entry}`);
 }
 

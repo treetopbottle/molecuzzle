@@ -119,7 +119,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
   });
 
   test("Generate.07 seeds that aren't a whole number from 1 stop the script with status 1", () => {
-    for (const seeds of ["0", "two"]) {
+    for (const seeds of ["0", "two", "1.0", "0x2", "1e0"]) {
       const { stderr, status } = run(["Ethanol\tCCO"], seeds);
       expect(status).toBe(1);
       expect(stderr).toContain("usage: node scripts/candidates.ts <file> [seeds]");
@@ -128,7 +128,37 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
 
   test("Generate.07 the same file and seeds give the same report", () => {
     const lines = ["Ascorbic acid\tOCC(O)C1OC(=O)C(O)=C1O", ...EXAMPLE];
-    expect(run(lines).stdout).toBe(run(lines).stdout);
+    const [first, second] = [run(lines), run(lines)];
+    expect(first.status).toBe(0);
+    expect(table(first.stdout)).toHaveLength(5);
+    expect(second.stdout).toBe(first.stdout);
+  });
+
+  // Their SMILES from PubChem. The difficulty and the points of the Grid of
+  // each seed's layout, from findLayout: Ascorbic acid 21/18, 24/24 and 21/18.
+  // Aconitic acid 26/20, 23/20 and 26/16. Kojic acid 16/18, 16/16 and 16/16.
+  test("Generate.07 a candidate keeps the hardest layout, then the one with fewer points, then the lower seed", () => {
+    const { stdout } = run([
+      "Ascorbic acid\tC([C@@H]([C@@H]1C(=C(C(=O)O1)O)O)O)O",
+      "Aconitic acid\tC(C(=CC(=O)O)C(=O)O)C(=O)O",
+      "Kojic acid\tC1=C(OC=C(C1=O)O)CO",
+    ]);
+    // Grid, Difficulty and Seed
+    expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[4], cells[6], cells[8]].join(" "); })).toEqual([
+      "| Ascorbic acid 6×4 24 2",
+      "| Aconitic acid 4×4 26 3",
+      "| Kojic acid 4×4 16 2",
+    ]);
+  });
+
+  test("Generate.07 with 3 seeds, every layout of Alcohol is a look-alike of Ethanol's", () => {
+    const { stdout } = run(["Ethanol\tCCO", "Alcohol\tOCC"]);
+    expect(table(stdout).map(r => r.split(" | ")[3])).toEqual(["ok", "look-alike of Ethanol, 3 points"]);
+  });
+
+  test("Generate.08 a | in a name is written as \\|", () => {
+    const { stdout } = run(["Ethyl|alcohol\tCCO"]);
+    expect(table(stdout)[0]).toMatch(/^\| Ethyl\\\|alcohol \| C2H6O \| 3 \| ok \|/);
   });
 
   test("Generate.07 with 1 seed, a candidate is a look-alike of an earlier one: Ascorbic acid and Vitamin C", () => {
@@ -153,5 +183,10 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
   test("Generate.08 an isomer of a Puzzle gets a note: Methyl formate has the formula of Acetic acid", () => {
     const { stdout } = run(["Methyl formate\tCOC=O"]);
     expect(table(stdout).map(r => r.split(" | ")[3])).toEqual(["ok, the formula of Acetic acid"]);
+  });
+
+  test("Generate.08 the note isn't added to no id, already Puzzle or the id of line", () => {
+    const { stdout } = run(["()\tCOC=O", "Acetic acid\tCC(=O)O", "Methyl formate\tCOC=O", "methyl formate\tCOC=O"]);
+    expect(table(stdout).map(r => r.split(" | ")[3])).toEqual(["no id", "already Puzzle 2", "ok, the formula of Acetic acid", "the id of line 3"]);
   });
 });

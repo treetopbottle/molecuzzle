@@ -171,15 +171,15 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
 
   If a layout shares its highest count with more than one Puzzle or candidate, the script names the first Puzzle in the list among them. If none of them is a Puzzle, it names the first candidate in the file. The same file and seeds always give the same report. If the script is run with no file, it prints how to use it and stops with status 1. It does the same if the file can't be read or if `seeds` isn't a whole number from 1. It also does so if a line that isn't skipped doesn't have exactly one tab, and then it names the line. Otherwise its status is 0.
 - Report (Generate.08): The script prints a report in Markdown on stdout. First comes a table with a row per candidate, in the order of the file. It has these columns:
-  - Molecule: the name.
+  - Molecule: the name. A `|` in it is written as `\|`, so that it doesn't end the cell.
   - Formula and Atoms: the formula and the Atoms on the Grid, as `readSmiles` gives them. They are empty if the SMILES can't be read.
-  - Result: the result. If a Puzzle has the same formula, a note follows it, such as "ok, the formula of Sucrose". The note isn't added to "already Puzzle <n>".
+  - Result: the result. If a Puzzle has the same formula, a note follows the result. An example is "ok, the formula of Sucrose". The note isn't added to "no id", "already Puzzle <n>" or "the id of line <n>".
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
-  - Most points shared: the most points that this layout shares with a Puzzle or an earlier candidate that is ok, and with which, such as "9, Cystine".
+  - Most points shared: the most points that this layout shares with a Puzzle or with an earlier candidate that is ok. The name of that Puzzle or candidate follows the count, as in "9, Cystine".
   - Seed: the seed of this layout.
   - After: the Puzzle that the candidate would go after by its difficulty, such as "27 Abscisic acid" ([Puzzle.01](#puzzle)). The other candidates aren't counted. If it would go before Puzzle 1, After is "first".
 
-  The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). On stderr the script prints a line for each candidate when its searches are done.
+  The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. On stderr the script prints a line for each candidate when its searches are done.
 
 Bonds are written between labelled Atoms. A single Bond is `-`, a double Bond is `=` and a triple Bond is `#`. A label is the Atom as in a formula: its Element, then its hydrogens and then its halogens, such as `C`, `CH3`, `OH`, `CF3` or `CHBrCl`. Each symbol is written once. A count from 2 to 9 follows a symbol that is there more than once. The halogens may be in any order in a label. The script lists them in alphabetical order. Atoms with the same label are told apart by `:` and a name after it, such as `CH2:a` and `CH2:b`.
 
