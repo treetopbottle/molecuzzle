@@ -33,6 +33,7 @@ What the Player does and what the rules are.
 - [0035: Show solution opens a view of its own, and the Player can still solve the Puzzle](#0035)
 - [0036: Halogens are drawn on their Atom, as hydrogens are](#0036)
 - [0038: The limit for look-alikes grows with the size of the larger layout](#0038)
+- [0039: Puzzles are in Collections, and the first one is a tutorial](#0039)
 
 ### Technical
 
@@ -83,7 +84,7 @@ Every H is an Atom on the Grid that the Player bonds, instead of hydrogens being
 <a id="0003"></a>
 ## 0003: All Puzzles are open
 
-Accepted (2026-11-10). Partly superseded by [0018](#0018), which [0021](#0021) superseded in turn: the order is easiest first again, measured by difficulty.
+Accepted (2026-11-10). Partly superseded by [0018](#0018), which [0021](#0021) superseded in turn: the order is easiest first again, measured by difficulty. Since [0039](#0039) the Puzzles are in Collections. Only each Collection after the first is easiest first.
 
 No Puzzle is locked; the order, easiest first, only suggests a path.
 
@@ -270,7 +271,7 @@ A batch of larger Puzzles is made harder by the Slots its solution leaves empty:
 <a id="0021"></a>
 ## 0021: Puzzles are in order of difficulty
 
-Accepted (2026-11-21). [0024](#0024) counted loops in place of empty Slots; that is undone (2026-11-22, below). Since [0027](#0027) the panel shows the difficulty, the last of its Alternatives. Since [0033](#0033) Puzzles need no loops, so Puzzle.08 is gone.
+Accepted (2026-11-21). [0024](#0024) counted loops in place of empty Slots; that is undone (2026-11-22, below). Since [0027](#0027) the panel shows the difficulty, the last of its Alternatives. Since [0033](#0033) Puzzles need no loops, so Puzzle.08 is gone. Partly superseded by [0039](#0039): the order by difficulty holds within each Collection after the first, not in the whole list.
 
 Every Puzzle has a difficulty, its Slots plus twice those its solution leaves empty ([Puzzle.05](spec/puzzle.md#puzzle)), and the list is in that order, easiest first. A new Puzzle goes where its difficulty puts it, after those of the same difficulty, and the Puzzles after it move up a number.
 
@@ -514,3 +515,27 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
   - Keep more than 9 points, as in [0020](#0020). It is one number, but it rejects more by chance as layouts grow, and Cystine and Glutathione break it.
   - A share of the smaller layout, such as 70%. A small Puzzle shares all its points with almost any large one, so it would be a look-alike of nearly every Puzzle. With a floor of 10 points that is gone, but Cystine and Glutathione share 71% of Cystine and 10 points, so they would be look-alikes.
   - A limit measured against chance for each pair, by shuffling. It is nearer to what "alike" means, but slow, and the result depends on the random shuffles.
+
+<a id="0039"></a>
+## 0039: Puzzles are in Collections, and the first one is a tutorial
+
+Accepted (2026-12-05)
+
+The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
+
+- **Why:**
+  - The list should grow to about 100 Puzzles, which is too many for one list. A Collection of about 20 can be finished on its own. So a Player has goals on the way to 100.
+  - A theme ties the facts of a Collection together.
+  - Everyday molecules teaches the rules one at a time. So the other Collections don't each need their own easy start.
+  - A range per Collection lets a Player pick a Collection by how hard it is. The range is worked out from the Puzzles, so it stays right when a Puzzle is added.
+- **Cost:**
+  - The Puzzles get new numbers now. A new Puzzle still renumbers all the Puzzles after its place.
+  - The list as a whole is no longer from easy to hard ([0003](#0003)). A Player who goes through it with › meets a hard Puzzle at the end of one Collection and then an easy one.
+  - A returning Player's ✓ marks end up spread over the Collections. [0018](#0018) weighed the same problem for new Puzzles.
+  - Which Collection a Molecule goes in is a judgement. The order of Everyday molecules is a judgement too, and no test can check it.
+- **Alternatives:**
+  - Everyday molecules also in order of difficulty. A test could check it, and today the two orders are the same. But a Puzzle that teaches something new, such as halogens, may score lower than one that only repeats what came before. A tutorial should still put it later.
+  - Collections by difficulty, such as Easy, Medium and Hard. This is simpler, but it only cuts the list into pieces. It gives no theme, and no Collection has a range of difficulty.
+  - Collections by what they add, such as C, H and O first, then N, then rings and then halogens. This teaches well, but each Collection is harder than the one before it. [0018](#0018) named groups or chapters as an alternative for the same reason.
+  - A fixed range per Collection, written by hand, such as "difficulty 10–30". It shows what a Collection is meant to be, but it can be wrong once a Puzzle is added.
+  - The Collection as a field of each Puzzle. Then the names and the order of the Collections need another place, and the Puzzles of a Collection could be spread through the list.
