@@ -84,6 +84,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
   const atomEls = atoms.map(a => {
     const E = ELEMENTS[a.el], [x, y] = xy(a);
     const g = el("g", { class: "atom", role: "img", transform: `translate(${x},${y})` }, atomsLayer);
+    if (onChange) g.addEventListener("contextmenu", ev => ev.preventDefault()); // as on a Slot, so a missed right-click opens no menu
     // Its hydrogens and then its halogens, already bonded: inside the Atom's
     // group, so not clickable, and drawn first, under it. They aren't .body, so
     // they don't glow or pulse.
