@@ -6,7 +6,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 
 ### Puzzle
 
-- Puzzles (Puzzle.01): There are 45 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. Every Puzzle of Everyday molecules has a difficulty of at most 25, so that the Collection stays a tutorial. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039)). Each Puzzle:
+- Puzzles (Puzzle.01): There are 101 Puzzles, in the order of their Collections ([Puzzle.11](#puzzle)). In Everyday molecules, they are in the order of what each one teaches. A new Puzzle there goes after the Puzzles that teach what it needs. Every Puzzle of Everyday molecules has a difficulty of at most 25, so that the Collection stays a tutorial. In every other Collection, they are ordered by difficulty ([Puzzle.05](#puzzle)), from easy to hard. A new Puzzle there goes after those of its Collection with the same difficulty ([decisions 0021](../decisions.md#0021) and [0039](../decisions.md#0039)). Each Puzzle:
   - is in the format of a [Puzzle](schemas.md#puzzle)
   - matches its formula: its Atoms with their hydrogens and halogens are those of the formula
   - gives each Atom its own point on the Grid
@@ -41,69 +41,125 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 | 10 | Trichloroisocyanuric acid | C₃Cl₃N₃O₃ | 15 | "halogens on the atoms" |
 | 11 | Diallyl disulfide | C₆H₁₀S₂ | 16 | "sulfur" |
 
-#### In the lab
-
-| # | Molecule | Formula | Difficulty |
-|---|---|---|---|
-| 12 | Acetonitrile | C₂H₃N | 2 |
-| 13 | Morpholine | C₄H₉NO | 9 |
-| 14 | Cyclohexene | C₆H₁₀ | 9 |
-
 #### Kitchen and fruit
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 15 | Malic acid | C₄H₆O₅ | 17 |
-| 16 | Tartaric acid | C₄H₆O₆ | 21 |
-| 17 | Citric acid | C₆H₈O₇ | 27 |
+| 12 | Allyl isothiocyanate | C₄H₅NS | 8 |
+| 13 | Oxalic acid | C₂H₂O₄ | 8 |
+| 14 | 2-Acetyl-1-pyrroline | C₆H₉NO | 11 |
+| 15 | Furaneol | C₆H₈O₃ | 12 |
+| 16 | Sorbic acid | C₆H₈O₂ | 13 |
+| 17 | Malic acid | C₄H₆O₅ | 17 |
+| 18 | Isoamyl acetate | C₇H₁₄O₂ | 17 |
+| 19 | Theobromine | C₇H₈N₄O₂ | 20 |
+| 20 | Tartaric acid | C₄H₆O₆ | 21 |
+| 21 | Linalool | C₁₀H₁₈O | 22 |
+| 22 | Caffeine | C₈H₁₀N₄O₂ | 24 |
+| 23 | Quinic acid | C₇H₁₂O₆ | 25 |
+| 24 | Citric acid | C₆H₈O₇ | 27 |
+| 25 | Beta-Ionone | C₁₃H₂₀O | 29 |
+| 26 | Nootkatone | C₁₅H₂₂O | 32 |
+
+#### In the lab
+
+| # | Molecule | Formula | Difficulty |
+|---|---|---|---|
+| 27 | Acetonitrile | C₂H₃N | 2 |
+| 28 | Oxalyl chloride | C₂Cl₂O₂ | 3 |
+| 29 | N,N-Dimethylformamide | C₃H₇NO | 4 |
+| 30 | Maleic anhydride | C₄H₂O₃ | 7 |
+| 31 | Ethyl acetate | C₄H₈O₂ | 8 |
+| 32 | Morpholine | C₄H₉NO | 9 |
+| 33 | Cyclohexene | C₆H₁₀ | 9 |
+| 34 | Triethylamine | C₆H₁₅N | 12 |
+| 35 | Acetic anhydride | C₄H₆O₃ | 12 |
+| 36 | Tromethamine | C₄H₁₁NO₃ | 16 |
+| 37 | Dithiothreitol | C₄H₁₀O₂S₂ | 16 |
+| 38 | Meldrum's acid | C₆H₈O₄ | 16 |
+| 39 | Diazabicycloundecene | C₉H₁₆N₂ | 18 |
+| 40 | Dicyclohexylcarbodiimide | C₁₃H₂₂N₂ | 31 |
+| 41 | EDTA | C₁₀H₁₆N₂O₈ | 52 |
 
 #### Building blocks of life
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 18 | Glycine | C₂H₅NO₂ | 7 |
-| 19 | Serine | C₃H₇NO₃ | 12 |
-| 20 | Glutamic acid | C₅H₉NO₄ | 21 |
-| 21 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
-| 22 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
-| 23 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
-| 24 | Uridine | C₉H₁₂N₂O₆ | 36 |
-| 25 | Carnosine | C₉H₁₄N₄O₃ | 37 |
-| 26 | Tetraglycine | C₈H₁₄N₄O₅ | 43 |
-| 27 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
+| 42 | Glycine | C₂H₅NO₂ | 7 |
+| 43 | Alanine | C₃H₇NO₂ | 8 |
+| 44 | Serine | C₃H₇NO₃ | 12 |
+| 45 | Cysteine | C₃H₇NO₂S | 12 |
+| 46 | Thymine | C₅H₆N₂O₂ | 12 |
+| 47 | Glutamic acid | C₅H₉NO₄ | 21 |
+| 48 | Lysine | C₆H₁₄N₂O₂ | 21 |
+| 49 | Biotin | C₁₀H₁₆N₂O₃S | 32 |
+| 50 | Thymidine | C₁₀H₁₄N₂O₅ | 33 |
+| 51 | Cystine | C₆H₁₂N₂O₄S₂ | 34 |
+| 52 | Pantothenic acid | C₉H₁₇NO₅ | 35 |
+| 53 | Uridine | C₉H₁₂N₂O₆ | 36 |
+| 54 | Carnosine | C₉H₁₄N₄O₃ | 37 |
+| 55 | Tetraglycine | C₈H₁₄N₄O₅ | 43 |
+| 56 | Glutathione | C₁₀H₁₇N₃O₆S | 52 |
 
 #### Medicine cabinet
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 28 | Fluorouracil | C₄H₃FN₂O₂ | 11 |
-| 29 | Halomon | C₁₀H₁₅Br₂Cl₃ | 21 |
-| 30 | Pipobroman | C₁₀H₁₆Br₂N₂O₂ | 26 |
-| 31 | Idoxuridine | C₉H₁₁IN₂O₅ | 32 |
-| 32 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
+| 57 | Fluorouracil | C₄H₃FN₂O₂ | 11 |
+| 58 | Ethosuximide | C₇H₁₁NO₂ | 16 |
+| 59 | Metformin | C₄H₁₁N₅ | 17 |
+| 60 | Penicillamine | C₅H₁₁NO₂S | 17 |
+| 61 | Halomon | C₁₀H₁₅Br₂Cl₃ | 21 |
+| 62 | Acetylcysteine | C₅H₉NO₃S | 21 |
+| 63 | Gabapentin | C₉H₁₇NO₂ | 24 |
+| 64 | Pipobroman | C₁₀H₁₆Br₂N₂O₂ | 26 |
+| 65 | Captopril | C₉H₁₅NO₃S | 29 |
+| 66 | Idoxuridine | C₉H₁₁IN₂O₅ | 32 |
+| 67 | Ribavirin | C₈H₁₂N₄O₅ | 33 |
+| 68 | Miglustat | C₁₀H₂₁NO₄ | 36 |
+| 69 | Disulfiram | C₁₀H₂₀N₂S₄ | 39 |
+| 70 | Streptozotocin | C₈H₁₅N₃O₇ | 42 |
+| 71 | Oseltamivir | C₁₆H₂₈N₂O₄ | 55 |
 
 #### Sugars
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 33 | Glycerol | C₃H₈O₃ | 11 |
-| 34 | Glucose | C₆H₁₂O₆ | 24 |
-| 35 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
-| 36 | Sucralose | C₁₂H₁₉Cl₃O₈ | 45 |
-| 37 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
-| 38 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
-| 39 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
+| 72 | Glycerol | C₃H₈O₃ | 11 |
+| 73 | Erythritol | C₄H₁₀O₄ | 16 |
+| 74 | Deoxyribose | C₅H₁₀O₄ | 17 |
+| 75 | Ribose | C₅H₁₀O₅ | 19 |
+| 76 | Xylitol | C₅H₁₂O₅ | 21 |
+| 77 | Glucose | C₆H₁₂O₆ | 24 |
+| 78 | Fructose | C₆H₁₂O₆ | 24 |
+| 79 | Glucuronic acid | C₆H₁₀O₇ | 25 |
+| 80 | Sorbitol | C₆H₁₄O₆ | 29 |
+| 81 | N-Acetylglucosamine | C₈H₁₅NO₆ | 33 |
+| 82 | Sucralose | C₁₂H₁₉Cl₃O₈ | 45 |
+| 83 | N-Acetylneuraminic acid | C₁₁H₁₉NO₉ | 51 |
+| 84 | Sucrose | C₁₂H₂₂O₁₁ | 57 |
+| 85 | Picrocrocin | C₁₆H₂₆O₇ | 57 |
+| 86 | Lactose | C₁₂H₂₂O₁₁ | 57 |
 
 #### Nature's signals
 
 | # | Molecule | Formula | Difficulty |
 |---|---|---|---|
-| 40 | 1,4-Benzoquinone | C₆H₄O₂ | 11 |
-| 41 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
-| 42 | Retinol | C₂₀H₃₀O | 51 |
-| 43 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
-| 44 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
-| 45 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
+| 87 | 1,4-Benzoquinone | C₆H₄O₂ | 11 |
+| 88 | Frontalin | C₈H₁₄O₂ | 11 |
+| 89 | Gamma-Aminobutyric acid | C₄H₉NO₂ | 12 |
+| 90 | Geosmin | C₁₂H₂₂O | 23 |
+| 91 | 9-Oxodecenoic acid | C₁₀H₁₆O₃ | 30 |
+| 92 | Jasmonic acid | C₁₂H₁₈O₃ | 33 |
+| 93 | Kainic acid | C₁₀H₁₅NO₄ | 33 |
+| 94 | Civetone | C₁₇H₃₀O | 42 |
+| 95 | Abscisic acid | C₁₅H₂₀O₄ | 43 |
+| 96 | Bombykol | C₁₆H₃₀O | 43 |
+| 97 | Retinol | C₂₀H₃₀O | 51 |
+| 98 | Domoic acid | C₁₅H₂₁NO₆ | 55 |
+| 99 | Mugineic acid | C₁₂H₂₀N₂O₈ | 58 |
+| 100 | Prostaglandin E2 | C₂₀H₃₂O₅ | 67 |
+| 101 | Anandamide | C₂₂H₃₇NO₂ | 69 |
 
 The Grids, solutions and facts of the Puzzles are in `src/puzzle/puzzles.ts`.
 
@@ -128,7 +184,7 @@ And its one solution is
 Example (Puzzle.03):
 
 ```
-Given Puzzle 12, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
+Given Puzzle 27, Acetonitrile, the Bonds [[0, 1, 1]] and the undo history [[]]
 Then it starts with a single Bond CH₃ 1,1 to C 2,1, and no other
 When the last change is undone
 Then there are no Bonds
@@ -139,16 +195,16 @@ Then it starts with no Bonds, and nothing to undo
 Example (Puzzle.04):
 
 ```
-Given Puzzle 34, Glucose, Puzzle 17, Citric acid, Puzzle 35, N-Acetylglucosamine, and Puzzle 37, N-Acetylneuraminic acid
+Given Puzzle 77, Glucose, Puzzle 24, Citric acid, Puzzle 81, N-Acetylglucosamine, and Puzzle 83, N-Acetylneuraminic acid
 Then their Grids have 3 rows and 5 columns, 6 rows and 3 columns, 5 rows and 5 columns, and 6 rows and 5 columns
 ```
 
 Example (Puzzle.05):
 
 ```
-Given Puzzle 18, Glycine, with 5 Slots, of which its solution leaves 1 empty
+Given Puzzle 42, Glycine, with 5 Slots, of which its solution leaves 1 empty
 Then its difficulty is 5 + 2 × 1 = 7
-Given Puzzle 13, Morpholine, a ring with 7 Slots, of which its solution leaves 1 empty
+Given Puzzle 32, Morpholine, a ring with 7 Slots, of which its solution leaves 1 empty
 Then its difficulty is 7 + 2 × 1 = 9
 ```
 
@@ -183,7 +239,7 @@ Then 3 + 1 = 4 Bonds are used, as many as the Bond Budget, and it isn't solved
 Example (Puzzle.10):
 
 ```
-Given Puzzle 22, Cystine, with 14 Atoms, and Puzzle 27, Glutathione, with 20 Atoms
+Given Puzzle 51, Cystine, with 14 Atoms, and Puzzle 56, Glutathione, with 20 Atoms
 Then they share 10 points
 And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alikes
 ```
@@ -219,7 +275,7 @@ And 10 isn't more than half of Glutathione's 20 Atoms, so they aren't look-alike
   - Grid, Slots and Difficulty: the rows×columns of the layout that the candidate keeps, its Slots and its difficulty ([Puzzle.05](#puzzle)).
   - Most points shared: the most points that this layout shares with a Puzzle or with an earlier candidate that is ok. The name of that Puzzle or candidate follows the count, as in "9, Cystine".
   - Seed: the seed of this layout.
-  - After: where the candidate would go in the Collection that its line names ([Puzzle.01](#puzzle)). If the line names a Collection after the first, After names the Puzzle there that the candidate would go after by its difficulty. It gives the number and the name of that Puzzle, such as "15 Malic acid". If the candidate would go before all the Puzzles of that Collection, After is "first in <Collection>". If the line names Everyday molecules, After is "by what it teaches". The order of Everyday molecules is chosen by hand. If the line names no Collection, After is empty. The other candidates aren't counted.
+  - After: where the candidate would go in the Collection that its line names ([Puzzle.01](#puzzle)). If the line names a Collection after the first, After names the Puzzle there that the candidate would go after by its difficulty. It gives the number and the name of that Puzzle, such as "17 Malic acid". If the candidate would go before all the Puzzles of that Collection, After is "first in <Collection>". If the line names Everyday molecules, After is "by what it teaches". The order of Everyday molecules is chosen by hand. If the line names no Collection, After is empty. The other candidates aren't counted.
 
   A `|` in a cell is written as `\|`, so that it doesn't end the cell. The columns from Grid to After are empty unless the result is ok. After the table, each candidate that is ok gets a heading with its name. Under it come the drawing of its layout in a `text` block and its entry for `src/puzzle/puzzles.ts` in a `ts` block. The entry has `fact: ""` for the developer to fill in. The drawing and the lines `rows`, `atoms` and `solution` are as `scripts/generate.ts` prints them ([Generate.01](#generate)). But the drawing has no `//` before its rows, and the line `rows` has no difficulty after it. The entry's `{` and `},` have 6 spaces before them, and the lines between them have 8. So the entry fits in the `puzzles` of a Collection in `src/puzzle/puzzles.ts`. On stderr the script prints a line for each candidate when its searches are done.
 
@@ -327,18 +383,18 @@ Then readSmiles throws "can't read C: one Atom on the Grid"
 Example (Generate.06):
 
 ```
-Given Puzzle 34, Glucose, and Puzzle 38, Sucrose
+Given Puzzle 77, Glucose, and Puzzle 84, Sucrose
 Then they share 9 points, so they aren't look-alikes
-Given Puzzle 12, Acetonitrile, and Puzzle 5, Acetic acid
+Given Puzzle 27, Acetonitrile, and Puzzle 5, Acetic acid
 Then they share 2 points
-Given Puzzle 13, Morpholine, and Morpholine turned a quarter and flipped
+Given Puzzle 32, Morpholine, and Morpholine turned a quarter and flipped
 Then they share all 6 points, so they are look-alikes
 ```
 
 Example (Generate.06): a 1,4-Dioxane on the points of Morpholine. 1,4-Dioxane isn't a Puzzle.
 
 ```
-Given Puzzle 13, Morpholine, with NH at 1,1 and O at 3,2
+Given Puzzle 32, Morpholine, with NH at 1,1 and O at 3,2
 And a 1,4-Dioxane with O at 1,1 and 3,2, and CH₂ on the other points of Morpholine
 Then they share all 6 points, as CH₂, NH and O all need 2
 And so they are look-alikes
@@ -358,7 +414,7 @@ Then it prints the table below
 And Acetic acid is already Puzzle 5, and Ethanol is already Puzzle 1
 And Benzene has no layout, as it has two solutions (decision 0008)
 And Halothane has a difficulty of 1
-And Puzzle 28, Fluorouracil, has 11 and is the easiest in Medicine cabinet
+And Puzzle 57, Fluorouracil, has 11 and is the easiest in Medicine cabinet
 And so Halothane is first in Medicine cabinet
 And Acetaldehyde goes by what it teaches, as it is in Everyday molecules
 ```
@@ -487,7 +543,7 @@ H, F, Cl, Br and I are only ever bonded to an Atom from the start ([Puzzle.07](#
 Example (Grid.01):
 
 ```
-Given Puzzle 18, Glycine
+Given Puzzle 42, Glycine
 Then the Board is
   OH··NH₂
   ·   ·
@@ -506,7 +562,7 @@ Then the Slot O 1,2 to O 3,2 crosses CH₂ 2,1 to CH₂ 2,3, at 2,2
 Example (Grid.02):
 
 ```
-Given Puzzle 18, Glycine
+Given Puzzle 42, Glycine
 Then the Slots OH 1,1 to NH₂ 1,2 and OH 1,1 to C 2,1 meet at OH 1,1, and don't cross
 ```
 
@@ -528,7 +584,7 @@ _A change makes an empty Slot or a Bond one stronger or one weaker._
 Example (Bond.01, Bond.02, Bond.03):
 
 ```
-Given Puzzle 12, Acetonitrile, with no Bonds
+Given Puzzle 27, Acetonitrile, with no Bonds
 When C 2,1 to N 3,1 is made stronger once, twice, three times, four times
 Then it is a single, a double and a triple Bond, and then no Bond
 ```
@@ -536,7 +592,7 @@ Then it is a single, a double and a triple Bond, and then no Bond
 Example (Bond.04):
 
 ```
-Given Puzzle 18, Glycine, with a Bond OH 1,1 to C 2,1
+Given Puzzle 42, Glycine, with a Bond OH 1,1 to C 2,1
 When the Slot OH 1,1 to NH₂ 1,2 is made stronger
 Then there is a single Bond OH 1,1 to NH₂ 1,2, and OH needs −1
 When it is made stronger three more times
@@ -554,7 +610,7 @@ Then no Bond is made, and the reason is crossing
 Example (Bond.06):
 
 ```
-Given Puzzle 12, with a triple Bond C 2,1 to N 3,1
+Given Puzzle 27, with a triple Bond C 2,1 to N 3,1
 When it is made weaker once, twice, three times, four times
 Then it is a double, a single and no Bond, and then a triple Bond again
 ```
@@ -562,7 +618,7 @@ Then it is a double, a single and no Bond, and then a triple Bond again
 Example (Bond.08):
 
 ```
-Given Puzzle 12, with no Bonds
+Given Puzzle 27, with no Bonds
 When C 2,1 to N 3,1 is made stronger 101 times
 Then Undo goes back 100 times, to the Puzzle Progress after the first change, a single Bond C 2,1 to N 3,1, and then does nothing
 ```
@@ -580,7 +636,7 @@ Then there are no Bonds, and nothing to undo
 Example (Bond.10):
 
 ```
-Given Puzzle 12, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
+Given Puzzle 27, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
 When C 2,1 to N 3,1 is made stronger three times
 Then it is solved, and there is nothing to undo
 ```
@@ -588,7 +644,7 @@ Then it is solved, and there is nothing to undo
 Example (Bond.11):
 
 ```
-Given Puzzle 12, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
+Given Puzzle 27, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1
 Then the Bonds are [[0, 1, 1]]
 ```
 
@@ -629,7 +685,7 @@ Then the status is open
 Example (Check.03):
 
 ```
-Given Puzzle 33, Glycerol
+Given Puzzle 72, Glycerol
 When OH─OH is built apart from the rest
   OH──CH₂
   ·   │
@@ -642,7 +698,7 @@ Then the status is pieces
 Example (Check.04):
 
 ```
-Given Puzzle 18
+Given Puzzle 42
 When Glycine is built
 Then the status is solved
 ```
@@ -655,7 +711,7 @@ Then the status is solved
 Example (Help.01, Help.02):
 
 ```
-Given Puzzle 19, Serine, with a Bond NH₂ 1,1 to CH 2,1
+Given Puzzle 44, Serine, with a Bond NH₂ 1,1 to CH 2,1
 When the solution is shown
 Then the Puzzle Progress still has only that Bond, the same undo history, and the status open
 When the Player builds Serine

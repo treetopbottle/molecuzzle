@@ -21,7 +21,7 @@ Example (GlobalProgress.01): the solved mark and the open Puzzle are saved.
 
 ```
 Given a new browser
-When the Player solves Puzzle 12, Acetonitrile, and opens Puzzle 5, Acetic acid
+When the Player solves Puzzle 27, Acetonitrile, and opens Puzzle 5, Acetic acid
 Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetic-acid","puzzleProgress":{"acetonitrile":{"bonds":[[0,1,1],[1,2,3]],"undo":[]}}}
 ```
 
@@ -44,9 +44,9 @@ Then the only request the page made is for the page itself
 Example (GlobalProgress.05): a Puzzle in progress and its undo history are kept after the browser closes.
 
 ```
-Given Puzzle 12, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1, and then Puzzle 5, Acetic acid, open
+Given Puzzle 27, Acetonitrile, with a Bond CH₃ 1,1 to C 2,1, and then Puzzle 5, Acetic acid, open
 Then the browser stores {"puzzles":{},"current":"acetic-acid","puzzleProgress":{"acetonitrile":{"bonds":[[0,1,1]],"undo":[[]]}}}
-When the Player closes the browser, opens the game again and opens Puzzle 12
+When the Player closes the browser, opens the game again and opens Puzzle 27
 Then it has that Bond, and Undo leaves no Bonds
 ```
 
@@ -62,7 +62,7 @@ Example (GlobalProgress.06): a solved Puzzle keeps its Bonds.
 
 ```
 Given a new browser
-When the Player solves Puzzle 12, Acetonitrile
+When the Player solves Puzzle 27, Acetonitrile
 Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile","puzzleProgress":{"acetonitrile":{"bonds":[[0,1,1],[1,2,3]],"undo":[]}}}
 ```
 
@@ -70,6 +70,6 @@ Example (GlobalProgress.07): Reset removes the Bonds of a solved Puzzle, but not
 
 ```
 Given a new browser
-When the Player solves Puzzle 12, Acetonitrile, and resets it
+When the Player solves Puzzle 27, Acetonitrile, and resets it
 Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile"}
 ```

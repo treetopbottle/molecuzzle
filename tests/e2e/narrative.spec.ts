@@ -6,7 +6,7 @@ test("First day", async ({ page }) => {
   // Noor opens Molecuzzle: Puzzle 1, a mystery molecule of three atoms in a
   // column, a C with three small hydrogens, a C with two and an O with one.
   await start(page);
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 45");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 101");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("?");
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.getByRole("group", { name: "Board, 3 by 1" })).toMatchAriaSnapshot(`
@@ -35,7 +35,7 @@ test("First day", async ({ page }) => {
   await expect(status(page)).toHaveText("✓ Solved! It's Ethylene.");
 
   // On Serine, an OH can be bonded twice, which gives it one bond too many.
-  await openPuzzle(page, 19);
+  await openPuzzle(page, 44);
   await clickBond(page, "1,2", "2,2");
   await clickBond(page, "1,1", "1,2");
   await expect(page.getByRole("alert")).toHaveText("");
@@ -44,18 +44,18 @@ test("First day", async ({ page }) => {
   // Stuck, Noor reads the solution. Back on the board, Noor removes the extra
   // bond on the OH and builds the rest of Serine, which marks it solved.
   await page.getByRole("button", { name: "Show solution" }).click();
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 19");
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 44");
   await expect(page.getByRole("heading", { name: "Serine" })).toBeVisible();
   await page.getByRole("button", { name: "← Back to my board" }).click();
   await expect(bond(page, "1,1", "1,2")).toHaveAccessibleName("N 1,1 to O 1,2: single bond");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
   await clickBond(page, "1,1", "1,2", { button: "right" });
-  await build(page, { ...PUZZLES[18], solution: PUZZLES[18].solution.filter(([a, b]) => !(a === 1 && b === 3)) }); // OH─CH₂ is there already
+  await build(page, { ...PUZZLES[43], solution: PUZZLES[43].solution.filter(([a, b]) => !(a === 1 && b === 3)) }); // OH─CH₂ is there already
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
 
-  // The next day, in the same browser, the game opens on Puzzle 19, still showing Serine.
+  // The next day, in the same browser, the game opens on Puzzle 44, still showing Serine.
   await page.reload();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 19 of 45");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 44 of 101");
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
-  await expect(page.locator("#score")).toHaveText("Solved 3 of 45");
+  await expect(page.locator("#score")).toHaveText("Solved 3 of 101");
 });

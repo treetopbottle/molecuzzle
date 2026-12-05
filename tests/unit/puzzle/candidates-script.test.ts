@@ -75,10 +75,10 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     ].join("\n"));
   });
 
-  test("Generate.08 a candidate in Medicine cabinet whose difficulty is from 12 to 20 goes after Puzzle 28, Fluorouracil", () => {
+  test("Generate.08 a candidate in Medicine cabinet whose difficulty is of 16 goes after Puzzle 58, Ethosuximide", () => {
     // Kojic acid's SMILES from PubChem: 10 Atoms, difficulty 16.
     const { stdout } = run(["Kojic acid\tC1=C(OC=C(C1=O)O)CO\tMedicine cabinet"]);
-    expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[6], cells[9]].join(" | "); })).toEqual(["| Kojic acid | 16 | 28 Fluorouracil |"]);
+    expect(table(stdout).map(r => { const cells = r.split(" | "); return [cells[0], cells[6], cells[9]].join(" | "); })).toEqual(["| Kojic acid | 16 | 58 Ethosuximide |"]);
   });
 
   test("Generate.08 a line with no Collection has an empty After", () => {
@@ -139,7 +139,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
     const { stdout } = run(["  Acetaldehyde \t CC=O \r", " Kojic acid\tC1=C(OC=C(C1=O)O)CO \t Medicine cabinet \r"]);
     expect(table(stdout).map(r => { const cells = r.split(" | "); return [...cells.slice(0, 4), cells[9]].join(" | "); })).toEqual([
       "| Acetaldehyde | C2H4O | 3 | ok |  |",
-      "| Kojic acid | C6H6O4 | 10 | ok | 28 Fluorouracil |",
+      "| Kojic acid | C6H6O4 | 10 | ok | 58 Ethosuximide |",
     ]);
   });
 
@@ -202,7 +202,7 @@ describe("Generate.07 and Generate.08 the candidates script", () => {
 
   test("Generate.07 the id keeps a to z and digits, with one - for other characters between them", () => {
     const { stdout } = run(["1,4-Benzoquinone\tC1=CC(=O)C=CC1=O", "(+)-Glycine\tC(C(=O)O)N", "α-β\tCCO"]);
-    expect(table(stdout).map(r => r.split(" | ")[3])).toEqual(["already Puzzle 40", "already Puzzle 18", "no id"]);
+    expect(table(stdout).map(r => r.split(" | ")[3])).toEqual(["already Puzzle 87", "already Puzzle 42", "no id"]);
   });
 
   test("Generate.08 an isomer of a Puzzle gets a note: Methyl formate has the formula of Acetic acid", () => {

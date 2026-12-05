@@ -47,7 +47,7 @@ function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
 }
 
 test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unknown", () => {
-  expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.view().index).toBe(39);
+  expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.view().index).toBe(86);
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.game().puzzle.id).toBe("1-4-benzoquinone");
   expect(start({ puzzles: {}, current: null }).ui.view().index).toBe(0);
   expect(start({ puzzles: {}, current: "no-such-puzzle" }).ui.view().index).toBe(0);
@@ -58,19 +58,19 @@ test("List.03 the view has the Puzzles in order, and the Collections with their 
   expect(ui.view().puzzles.map(p => p.id)).toEqual(PUZZLES.map(p => p.id));
   expect(ui.view().collections).toEqual([
     { name: "Everyday molecules", size: 11, easiest: 1, hardest: 24 },
-    { name: "In the lab", size: 3, easiest: 2, hardest: 9 },
-    { name: "Kitchen and fruit", size: 3, easiest: 17, hardest: 27 },
-    { name: "Building blocks of life", size: 10, easiest: 7, hardest: 52 },
-    { name: "Medicine cabinet", size: 5, easiest: 11, hardest: 42 },
-    { name: "Sugars", size: 7, easiest: 11, hardest: 57 },
-    { name: "Nature's signals", size: 6, easiest: 11, hardest: 67 },
+    { name: "Kitchen and fruit", size: 15, easiest: 8, hardest: 32 },
+    { name: "In the lab", size: 15, easiest: 2, hardest: 52 },
+    { name: "Building blocks of life", size: 15, easiest: 7, hardest: 52 },
+    { name: "Medicine cabinet", size: 15, easiest: 11, hardest: 55 },
+    { name: "Sugars", size: 15, easiest: 11, hardest: 57 },
+    { name: "Nature's signals", size: 15, easiest: 11, hardest: 69 },
   ]);
 });
 
 test("Panel.01 the view has the open Puzzle's difficulty", () => {
   const { ui } = start();
   expect(ui.view().difficulty).toBe(2); // Ethanol
-  ui.handlers.onOpen(44);
+  ui.handlers.onOpen(100);
   expect(ui.view().difficulty).toBe(67); // Prostaglandin E2
 });
 
@@ -169,7 +169,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onChange(1, 1);
     ui.handlers.onShowSolution();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid", puzzleProgress: { "acetic-acid": before } });
-    ui.handlers.onOpen(11);
+    ui.handlers.onOpen(26);
     ui.handlers.onOpen(4);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", before]);
     expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true });
@@ -204,7 +204,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     for (let n = 0; n < 3; n++) ui.handlers.onChange(1, 1);
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile", puzzleProgress: { acetonitrile: solved } });
     ui.handlers.onOpen(4);
-    ui.handlers.onOpen(11);
+    ui.handlers.onOpen(26);
     expect(ui.created.at(-1)).toEqual(["acetonitrile", solved]);
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });
     ui.handlers.onReset();
@@ -225,7 +225,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(ui.created.at(-1)).toEqual(["acetic-acid", kept]);
     expect(ui.game().bonds()).toEqual([[1, 2, 1]]);
     expect(ui.view().canUndo).toBe(true);
-    ui.handlers.onOpen(11);
+    ui.handlers.onOpen(26);
     ui.handlers.onChange(0, 1);
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": kept, acetonitrile: { bonds: [[0, 1, 1]], undo: [[]] } });
   });

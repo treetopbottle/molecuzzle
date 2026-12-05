@@ -24,7 +24,7 @@ These are the domain entities. Each has an example that can be used in the speci
 - Element: a type of Atom, with the number of Bonds it needs (its valence). Example: Carbon, 4 Bonds
 - Bond: a link between two Atoms, single, double or triple. Example: a C=O double Bond
 - Molecule: Atoms are connected by Bonds into one molecule. Example: Acetic acid C₂H₄O₂
-- Puzzle: Atoms on a Grid that can be bonded in exactly one way to form a Molecule. Example: Puzzle 18, Glycine, C₂H₅NO₂
+- Puzzle: Atoms on a Grid that can be bonded in exactly one way to form a Molecule. Example: Puzzle 42, Glycine, C₂H₅NO₂
 - Collection: a group of Puzzles with a theme. Example: Kitchen and fruit, with Malic acid, Tartaric acid and Citric acid
 - Grid: the rows and columns that the Atoms in a Puzzle can be on. Example: Glycine's Grid of 3 rows and 2 columns
 - Slot: a possible Bond between an Atom and the nearest Atom in the same row or column. Example: the dotted line from OH 1,1 to NH₂ 1,2 in Glycine

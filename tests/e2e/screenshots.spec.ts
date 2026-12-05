@@ -11,10 +11,10 @@ test.describe("at 1280×800", () => {
     await expect(page).toHaveScreenshot("page-start.png", { fullPage: true });
   });
 
-  test("Page.01 Puzzle 18 solved", async ({ page }) => {
+  test("Page.01 Puzzle 42 solved", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 18);
-    await build(page, PUZZLES[17]);
+    await openPuzzle(page, 42);
+    await build(page, PUZZLES[41]);
     await expect(page).toHaveScreenshot("page-solved.png", { fullPage: true });
   });
 
@@ -27,13 +27,13 @@ test.describe("at 1280×800", () => {
 
   test("Board.01, Board.02 Glucose with no Bonds", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 34);
+    await openPuzzle(page, 77);
     await expect(page.locator("#play .stage")).toHaveScreenshot("board-glucose.png");
   });
 
   test("Board.01, Board.02 Halomon with no Bonds: its halogens beside its Atoms", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 29);
+    await openPuzzle(page, 61);
     await expect(page.locator("#play .stage")).toHaveScreenshot("board-halomon.png");
   });
 
@@ -51,10 +51,10 @@ test.describe("at 1280×800", () => {
     await expect(page.locator(".panel")).toHaveScreenshot("panel-mystery.png");
   });
 
-  test("Panel.01, Panel.03 the panel of Puzzle 18, solved", async ({ page }) => {
+  test("Panel.01, Panel.03 the panel of Puzzle 42, solved", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 18);
-    await build(page, PUZZLES[17]);
+    await openPuzzle(page, 42);
+    await build(page, PUZZLES[41]);
     await page.mouse.move(0, 0);
     await expect(page.locator(".panel")).toHaveScreenshot("panel-solved.png");
   });
@@ -66,7 +66,7 @@ test.describe("at 1280×800", () => {
 
   test("Solution.01, Solution.02 the solution view of Serine", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 19);
+    await openPuzzle(page, 44);
     await page.getByRole("button", { name: "Show solution" }).click();
     await page.mouse.move(0, 0);
     await expect(page).toHaveScreenshot("solution.png", { fullPage: true });
@@ -75,8 +75,8 @@ test.describe("at 1280×800", () => {
   test("Board.01, Board.03 with reduced motion, the solved Atoms don't pulse; their hydrogens never do", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await start(page);
-    await openPuzzle(page, 12);
-    await build(page, PUZZLES[11]);
+    await openPuzzle(page, 27);
+    await build(page, PUZZLES[26]);
     await expect(page.locator("#board")).toHaveClass(/\bpulse\b/);
     const animations = () => page.locator("#board .atom .body").evaluateAll(els => els.map(e => getComputedStyle(e).animationName));
     expect(await animations()).toEqual(["none", "none", "none"]);
@@ -90,8 +90,8 @@ test.describe("at 1280×800", () => {
 
   test("Board.01, Board.03 Halomon's halogens never pulse with their solved Atoms", async ({ page }) => {
     await start(page);
-    await openPuzzle(page, 29);
-    await build(page, PUZZLES[28]);
+    await openPuzzle(page, 61);
+    await build(page, PUZZLES[60]);
     await expect(page.locator("#board")).toHaveClass(/\bpulse\b/);
     const halogens = () => page.locator("#board .halogen *").evaluateAll(els => els.map(e => getComputedStyle(e).animationName));
     expect(await halogens()).toEqual(Array(10).fill("none")); // 5 balls and their symbols: 3 Cl and 2 Br

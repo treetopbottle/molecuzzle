@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 // only in the unit tests, on a made-up Grid (Bond.05, Messages.02).
 
 test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ page }) => {
-  await openPuzzle(page, 12); // Acetonitrile: CH₃ / C / N
+  await openPuzzle(page, 27); // Acetonitrile: CH₃ / C / N
   for (const name of ["single bond", "double bond", "triple bond", "no bond"]) {
     await clickBond(page, "2,1", "3,1");
     await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName(`C 2,1 to N 3,1: ${name}`);
@@ -17,7 +17,7 @@ test("Input.01 clicking makes a Bond, then stronger, then removes it", async ({ 
 });
 
 test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Glycine's OH 1,1, bonded to C 2,1 and to N 1,2", async ({ page }) => {
-  await openPuzzle(page, 18);
+  await openPuzzle(page, 42);
   await clickBond(page, "1,1", "2,1");
   await clickBond(page, "1,1", "1,2");
   await expect(page.getByRole("alert")).toHaveText("");
@@ -25,7 +25,7 @@ test("Bond.04, Messages.02 an Atom can have too many bonds, with no message: Gly
 });
 
 test("Input.01 right-click makes a Bond one weaker, and an empty Slot a triple Bond", async ({ page }) => {
-  await openPuzzle(page, 12);
+  await openPuzzle(page, 27);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
   await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: double bond");
@@ -34,7 +34,7 @@ test("Input.01 right-click makes a Bond one weaker, and an empty Slot a triple B
 });
 
 test("Input.01, Input.02 Acetonitrile: three clicks, a right-click, Delete and Ctrl+Z", async ({ page }) => {
-  await openPuzzle(page, 12);
+  await openPuzzle(page, 27);
   await clickBond(page, "2,1", "3,1", { times: 3 });
   await clickBond(page, "2,1", "3,1", { button: "right" });
   await expect(bond(page, "2,1", "3,1")).toHaveAccessibleName("C 2,1 to N 3,1: double bond");
@@ -48,7 +48,7 @@ test("Input.01, Input.02 Acetonitrile: three clicks, a right-click, Delete and C
 });
 
 test("Input.02 Enter and Space act as a click, Backspace and - as a right-click", async ({ page }) => {
-  await openPuzzle(page, 12);
+  await openPuzzle(page, 27);
   await bond(page, "2,1", "3,1").focus();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");

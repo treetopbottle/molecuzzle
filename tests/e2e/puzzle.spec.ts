@@ -3,12 +3,12 @@ import { start, openPuzzle, build, PUZZLES } from "./helpers.ts";
 
 test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hidden", async ({ page }) => {
   await start(page);
-  await openPuzzle(page, 18);
+  await openPuzzle(page, 42);
   await expect(page.getByRole("complementary")).toMatchAriaSnapshot(`
     - complementary:
       - navigation "Puzzle":
         - button "Previous puzzle"
-        - text: Puzzle 18 of 45
+        - text: Puzzle 42 of 101
         - button "Next puzzle"
         - text: Unsolved
       - paragraph: Building blocks of life · Difficulty 7
@@ -32,18 +32,18 @@ test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hi
 
 test("Panel.01, List.01 any puzzle opens from the list, or with previous and next", async ({ page }) => {
   await start(page);
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 45");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 101");
   await expect(page.getByRole("button", { name: "Previous puzzle" })).toBeDisabled();
   await expect(page.locator("#difficulty")).toHaveText("Everyday molecules · Difficulty 2");
   await page.getByRole("button", { name: "Next puzzle" }).click();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 45");
-  await openPuzzle(page, 45);
-  await expect(page.locator("#counter")).toHaveText("Puzzle 45 of 45");
-  await expect(page.locator("#difficulty")).toHaveText("Nature's signals · Difficulty 67");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 2 of 101");
+  await openPuzzle(page, 101);
+  await expect(page.locator("#counter")).toHaveText("Puzzle 101 of 101");
+  await expect(page.locator("#difficulty")).toHaveText("Nature's signals · Difficulty 69");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
   await expect(page.getByRole("button", { name: "Next puzzle" })).toBeDisabled();
   await page.getByRole("button", { name: "Previous puzzle" }).click();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 44 of 45");
+  await expect(page.locator("#counter")).toHaveText("Puzzle 100 of 101");
 });
 
 test("Panel.01, List.01, List.02 the list and the badge show what is solved", async ({ page }) => {
@@ -58,9 +58,9 @@ test("Panel.01, List.01, List.02 the list and the badge show what is solved", as
   `);
   await expect(page.getByRole("button", { name: "Puzzle 3", exact: true })).toHaveAttribute("aria-current", "true");
   await expect(page.locator("#badge")).toHaveText("Unsolved");
-  await expect(page.locator("#score")).toHaveText("Solved 1 of 45");
-  await page.getByRole("button", { name: "Puzzle 13", exact: true }).click();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 13 of 45");
+  await expect(page.locator("#score")).toHaveText("Solved 1 of 101");
+  await page.getByRole("button", { name: "Puzzle 32", exact: true }).click();
+  await expect(page.locator("#counter")).toHaveText("Puzzle 32 of 101");
   await openPuzzle(page, 1);
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
   await openPuzzle(page, 2);
@@ -72,21 +72,14 @@ test("List.03 the Puzzles are under the headings of their Collections, with thei
   const group = page.getByRole("group", { name: "Puzzles" });
   await expect(group.getByRole("heading", { level: 3 })).toHaveText([
     "Everyday molecules (difficulty 1–24)",
-    "In the lab (difficulty 2–9)",
-    "Kitchen and fruit (difficulty 17–27)",
+    "Kitchen and fruit (difficulty 8–32)",
+    "In the lab (difficulty 2–52)",
     "Building blocks of life (difficulty 7–52)",
-    "Medicine cabinet (difficulty 11–42)",
+    "Medicine cabinet (difficulty 11–55)",
     "Sugars (difficulty 11–57)",
-    "Nature's signals (difficulty 11–67)",
+    "Nature's signals (difficulty 11–69)",
   ]);
-  await expect(group.getByRole("list", { name: "In the lab (difficulty 2–9)" })).toMatchAriaSnapshot(`
-    - listitem:
-      - button "Puzzle 12"
-    - listitem:
-      - button "Puzzle 13"
-    - listitem:
-      - button "Puzzle 14"
-  `);
+  await expect(group.getByRole("list", { name: "In the lab (difficulty 2–52)" }).getByRole("button")).toHaveText(Array.from({ length: 15 }, (_, i) => `${27 + i}`));
 });
 
 test("Panel.06 Nitrogen says what it teaches, also once solved, and Acetonitrile says nothing of it", async ({ page }) => {
@@ -98,7 +91,7 @@ test("Panel.06 Nitrogen says what it teaches, also once solved, and Acetonitrile
   await build(page, PUZZLES[2]);
   await expect(page.getByRole("status")).toHaveText("✓ Solved! It's Nitrogen.");
   await expect(line).toHaveText("New: a triple bond");
-  await openPuzzle(page, 12);
+  await openPuzzle(page, 27);
   await expect(page.locator("#difficulty")).toHaveText("In the lab · Difficulty 2");
   await expect(line).toBeHidden();
 });

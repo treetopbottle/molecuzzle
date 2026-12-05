@@ -84,7 +84,7 @@ test("Input.03 Reset is enabled with no Bonds but something to undo", () => {
 
 test("Input.03 Show solution calls onShowSolution at once, and asks nothing", () => {
   const confirm = vi.fn(() => false);
-  show(18, { confirm });
+  show(43, { confirm });
   button("Show solution").click();
   expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
   expect(confirm).not.toHaveBeenCalled();
@@ -205,15 +205,15 @@ test("List.03 the page shows the headings of the Collections in the group Puzzle
   const headings = [...group.querySelectorAll("h3")];
   expect(headings.map(h => h.textContent)).toEqual([
     "Everyday molecules (difficulty 1–24)",
-    "In the lab (difficulty 2–9)",
-    "Kitchen and fruit (difficulty 17–27)",
+    "Kitchen and fruit (difficulty 8–32)",
+    "In the lab (difficulty 2–52)",
     "Building blocks of life (difficulty 7–52)",
-    "Medicine cabinet (difficulty 11–42)",
+    "Medicine cabinet (difficulty 11–55)",
     "Sugars (difficulty 11–57)",
-    "Nature's signals (difficulty 11–67)",
+    "Nature's signals (difficulty 11–69)",
   ]);
-  const lab = one(group, `ol[aria-labelledby="${headings[1].id}"]`);
-  expect([...lab.querySelectorAll("button")].map(b => b.getAttribute("aria-label"))).toEqual(["Puzzle 12", "Puzzle 13", "Puzzle 14"]);
+  const lab = one(group, `ol[aria-labelledby="${headings[2].id}"]`);
+  expect([...lab.querySelectorAll("button")].map(b => b.getAttribute("aria-label"))).toEqual(Array.from({ length: 15 }, (_, i) => `Puzzle ${27 + i}`));
 });
 
 test("List.01, List.02 a button per Puzzle opens it, and the header shows the score", () => {
@@ -221,11 +221,11 @@ test("List.01, List.02 a button per Puzzle opens it, and the header shows the sc
   const list = puzzlesGroup();
   expect([...list.querySelectorAll("button")].slice(0, 3).map(b => b.getAttribute("aria-label")))
     .toEqual(["Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3"]);
-  expect(list.querySelectorAll("button")).toHaveLength(45);
+  expect(list.querySelectorAll("button")).toHaveLength(101);
   expect(attr(one(list, '[aria-current="true"]'), "aria-label")).toBe("Puzzle 3");
-  expect(one(document, "header").textContent).toContain("Solved 1 of 45");
-  button("Puzzle 13").click();
-  expect(handlers.onOpen).toHaveBeenCalledWith(12);
+  expect(one(document, "header").textContent).toContain("Solved 1 of 101");
+  button("Puzzle 32").click();
+  expect(handlers.onOpen).toHaveBeenCalledWith(31);
 });
 
 describe("Solution", () => {
@@ -233,21 +233,21 @@ describe("Solution", () => {
   const focused = () => document.activeElement?.id;
   /** Serine, with a Bond NH₂ 1,1 to CH 2,1, and its solution view open. */
   function solution() {
-    const { ui, game } = show(18);
+    const { ui, game } = show(43);
     game.change(1, 1);
-    ui.render(view(18, game));
+    ui.render(view(43, game));
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    ui.showSolution(createGame(PUZZLES[18], { bonds: PUZZLES[18].solution }));
+    ui.showSolution(createGame(PUZZLES[43], { bonds: PUZZLES[43].solution }));
     return { ui, game, scrollTo };
   }
 
   test("Page.01, Solution.01 the page opens on the play view, and showSolution shows the solution view instead", () => {
-    show(18);
+    show(43);
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     solution();
     expect([shows("play"), shows("solution")]).toEqual([false, true]);
-    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 19");
-    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 19 · Difficulty 12");
+    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 44");
+    expect(one(document, "#solutionCard").textContent).toContain("Puzzle 44 · Difficulty 12");
     expect(attr(one(document, "#solutionBoard"), "aria-label")).toBe("Solution, 4 by 2");
     expect(document.querySelectorAll("#solutionBoard .bond")).toHaveLength(6);
   });
@@ -288,14 +288,14 @@ describe("Solution", () => {
   });
 
   test("Solution.03 a Board that was solved doesn't pulse again after Back", () => {
-    const { ui, game } = show(11); // Acetonitrile
+    const { ui, game } = show(26); // Acetonitrile
     build(game);
-    ui.render(view(11, game));
+    ui.render(view(26, game));
     const board = one(document, "#board");
     expect(board.classList.contains("pulse")).toBe(true);
-    ui.showSolution(createGame(PUZZLES[11], { bonds: PUZZLES[11].solution }));
+    ui.showSolution(createGame(PUZZLES[26], { bonds: PUZZLES[26].solution }));
     button("← Back to my board").click();
-    ui.render(view(11, game));
+    ui.render(view(26, game));
     expect(board.classList.contains("pulse")).toBe(false);
     expect(board.classList.contains("solved")).toBe(true);
   });
@@ -306,18 +306,18 @@ describe("Solution", () => {
     const card = one(document, "#solutionCard button[data-open]");
     expect(card.textContent).toBe("Next puzzle →");
     card.click();
-    expect(handlers.onOpen).toHaveBeenCalledWith(19);
-    const next = createGame(PUZZLES[19]);
+    expect(handlers.onOpen).toHaveBeenCalledWith(44);
+    const next = createGame(PUZZLES[46]);
     ui.open(next);
-    ui.render(view(19, next));
+    ui.render(view(44, next));
     expect([shows("play"), shows("solution")]).toEqual([true, false]);
     expect(focused()).toBe("btnSolve");
   });
 
   test("Solution.04 open on the play view leaves focus where it is", () => {
-    const { ui } = show(18);
+    const { ui } = show(43);
     button("Next puzzle").focus();
-    ui.open(createGame(PUZZLES[19]));
+    ui.open(createGame(PUZZLES[46]));
     expect(focused()).toBe("next");
   });
 });
