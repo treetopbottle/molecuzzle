@@ -44,7 +44,4 @@ The backlog contains features, slices or small tasks to work on, in order of imp
 - Formatting and linting. There are none yet. Add a formatter and a linter (Biome alone, or Prettier with ESLint) and run them in `npm run check`.
 - Use event sourcing for undo history.
 - Detect cycles in the undo history. If the same actions are done in a row and lead to the same state as before, the latest actions are removed from the undo history. An example is cycling through zero, one, two and three Bonds between two Atoms.
-- The Collection of the open Puzzle in the panel, the solution view or the header. Now the panel shows only "Puzzle <n> of <N>", and ‹ and › go from one Collection into the next (plan 17).
-- A count per Collection, such as "3 of 7 solved", beside its heading in the Puzzles list (plan 17).
-- A line per Puzzle of Everyday molecules that says what it teaches, such as "a triple Bond". The spec's table has it, but the page doesn't show it (plan 17).
 - The rest of the redesign in `prototypes/ui-redesign.html`. Plan 14 took only its solution view. Left are the overview of all Puzzles, which could show the Collections as cards, the app bar with "← All puzzles", the folding "How to play" and the new layout of the panel. The solution view could also show a small picture of the Player's Board, which it now only names in words. A third view makes the browser's Back matter more, so look again at [decision 0035](../decisions.md#0035).
