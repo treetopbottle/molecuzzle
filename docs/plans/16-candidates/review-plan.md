@@ -98,3 +98,26 @@ I read everything from a private `git worktree` at c0bb17f, which I have since r
     - Line 7 puts "for each candidate that passes" between commas.
     - Line 77 has "each run of other characters than letters and digits", which is hard to read.
     - Line 40 implies only through the Halothane example that the halogens in a label are in alphabetical order. One sentence would save the implementer a guess.
+
+## Outcome
+
+All in 39b9ad4.
+
+1. Fixed. After is "first" if a candidate would go before Puzzle 1. Step 4's example says so for Halothane.
+2. Fixed. Generate.05 has the reason "one Atom on the Grid", with `C`, `O` and `ClC(Cl)(Cl)Cl`. The bullet on more than 3 halogens is gone, as no Atom can have them and room for a Bond.
+3. Fixed. An `[H]` is a hydrogen of its neighbour. Step 1 tests `[H]C(=O)O`.
+4. Fixed. Design gives every reason with its example. The reader stops at the first problem: first while it reads the text, then Atom by Atom. The halogen check comes before the valence check, so `C=Cl` gives the halogen's reason, for its Cl 2. Other characters give "character <c> at <n>". A Bond sign before a ring digit is read.
+5. Fixed. The rules for each column are bullets under the example row. The isomer note follows any result except "already Puzzle <n>".
+6. Fixed. A Grid with fewer points, rows times columns, wins. Then the lower seed.
+7. Fixed. The plan and decision 0037 give the real reason: choosing where the double Bonds go is the hard part. The cost names the databases that write aromatic rings.
+8. Fixed. The backlog item now names the halogens, `sharedPoints` and the 10 points of Cystine and Glutathione. Step 5 adds the exception to decision 0020.
+9. Fixed. The move into `scripts/layout-text.ts` is step 3, with no rule ids. The script is step 4.
+10. Fixed. The entries have the exact form of `puzzles.ts`, with no comments. The drawing goes in its own block under a heading per candidate. `layout-text.ts` has `drawing` and `fields`.
+11. Fixed. The example row says its values are made up. The plan and decision 0037 say that the layout depends on the order of the atoms in the SMILES. The Left out gives the 9 to 11 points that the review measured.
+12. Fixed. The id rule drops other characters at the start and the end. It gives "no id" and "the id of line <n>". A line without exactly one tab and a missing file stop the script with status 1. Progress goes to stderr.
+13. Fixed. `readSmiles` throws a `SmilesError` with a `reason`. The reason for an atom in brackets is "atom [NH4+]".
+14. Fixed. The script starts no more workers than it has searches. The test files have Molecules of at most 12 Atoms. The timing by hand goes into step 4's line in the plan.
+15. Fixed. The plan says that the user asked for it directly, and that it builds `sharedPoints` for the backlog item.
+16. Fixed. Plans 05, 07, 09 and 15.
+17. Fixed. Decision 0037 has both alternatives. The fragment is now a full bullet that says why the files are in `src/puzzle/`.
+18. Fixed. The sentence on line 7 is split, the id rule is reworded, and Design says that the halogens of a label are in alphabetical order.
