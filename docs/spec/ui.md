@@ -1,6 +1,6 @@
 # UI
 
-This file describes what the Player sees and does on the one page of the game. The page shows the [Puzzle](puzzle.md)s with their rules and what [Storage](storage.md) keeps in the browser.
+This file describes what the Player sees and does on the user interface of the game. The page shows the [Puzzle](puzzle.md)s with their rules and is initialized with the data from [Storage](storage.md).
 
 The screenshots show how the page looks at 1280×800, or at 390×844 for a phone. A test compares the page with each screenshot, pixel for pixel with Playwright's default tolerance. The test runs in a container that is the same on every machine ([decision 0013](../decisions.md#0013)). Names in quotes are what a screen reader says.
 
