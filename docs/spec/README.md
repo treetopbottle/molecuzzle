@@ -10,7 +10,9 @@ The features are split into one file per component ([decision 0011](../decisions
 
 `src/app.ts` wires the components into the game. It has no features of its own.
 
-Each feature lists its rules. A rule has an example and an id. The id is `<Feature>.<NN>` and is unique over all files. Each rule is covered by a test. The name of that test starts with the id of the rule.
+A feature is a set of rules. A rule has an example and an id. The id is `<Feature>.<NN>` and is unique over all files. Each rule is covered by a test. The name of that test starts with the id of the rule.
+
+In `puzzle.md` and `storage.md`, each feature has a section with its rules. In `ui.md`, each part of the page has a section instead ([decision 0044](../decisions.md#0044)). So the section of a rule there can have another name than its feature. For example, Input.03 is in the section of the panel.
 
 A general narrative describes how the game is typically used, see [narratives.md](./narratives.md).
 

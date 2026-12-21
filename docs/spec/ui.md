@@ -4,6 +4,20 @@ This file describes what the Player sees and does on the user interface of the g
 
 The screenshots show how the page looks at 1280×800, or at 390×844 for a phone. A test compares the page with each screenshot, pixel for pixel with Playwright's default tolerance. The test runs in a container that is the same on every machine ([decision 0013](../decisions.md#0013)). Names in quotes are what a screen reader says.
 
+The page has two views, the play view and the solution view. These are their parts, with the rules that say their names for a screen reader:
+
+| View | Part | What it is | Names |
+|---|---|---|---|
+| Both | [Page](#page) | What the page shows and what it opens with | |
+| Both | [Layout](#layout) | Where the parts are on a wide and on a narrow screen | |
+| Both | [Header](#header) | The name of the game and how many Puzzles are solved | |
+| [Play view](#play-view) | [Board](#board) | The drawing where the Player makes Bonds | [Board.04](#board) |
+| [Play view](#play-view) | [Status box](#status-box) | The status line and the counts line, below the Board | [Board.05](#status-box) |
+| [Play view](#play-view) | [Message](#message) | Why a Bond isn't made | |
+| [Play view](#play-view) | [Panel](#panel) | The open Puzzle, the actions and the rules of the game | [Panel.05](#panel) |
+| [Play view](#play-view) | [Puzzles list](#puzzles-list) | A button for each Puzzle, in the panel | [List.01](#puzzles-list), [List.03](#puzzles-list) |
+| [Solution view](#solution-view) | All of it | The solution of the open Puzzle and what the Molecule is | [Solution.02](#solution-view) |
+
 ## Page
 
 - Parts (Page.01): The page has a header with "Molecuzzle" and "Solved <k> of <N>", where N is the number of Puzzles ([Puzzle.01](puzzle.md#puzzle)). Below the header is one of two views:
