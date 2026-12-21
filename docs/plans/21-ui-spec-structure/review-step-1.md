@@ -23,3 +23,7 @@ No must fix or should fix.
 - **Links outside `ui.md`:** The anchors of List.02 in decision 0022, Solution.01 and Solution.06 in decision 0035, and Solution.01 in Help.01 of `puzzle.md` are right. Nothing else in those two files changed. Outside the plans, no link to `ui.md#solution` is left.
 - **Scope:** The commit changes three files, all in `docs/`. It matches decision 0044 and makes no new choice that needs a decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The step has no tests commit, so there were no new tests to see fail.
+
+## Outcome
+
+1. Fixed in 29e100f: step 4 adds the sentence with the map.
