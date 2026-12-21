@@ -6,11 +6,9 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
 
 ## Page
 
-### Page
-
 - Parts (Page.01): The page has a header with "Molecuzzle" and "Solved <k> of <N>", where N is the number of Puzzles ([Puzzle.01](puzzle.md#puzzle)). Below the header is one of two views:
   - the play view, with the Board, a box below the Board with the status line and then the counts line ([Board.05](#board)), and the panel
-  - the solution view ([Solution.01](#solution))
+  - the solution view ([Solution.01](#solution-view))
 
   The panel shows these in order, so that the actions are in view on a phone:
   - the number of the open Puzzle
@@ -57,11 +55,16 @@ Then Puzzle 1, Ethanol, is open
 ### Layout
 
 - Screens (Layout.01): If the screen is wider than 820 px, the Board is left of the panel. Otherwise, the Board is above the panel. The page never scrolls sideways.
-- Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
 Example (Layout.01): the page on a phone.
 
 ![The page on a phone, the Board above the panel](screenshots/page-phone.png)
+
+### Header
+
+- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
+
+Its example is with [List.01](#list).
 
 ## Board
 
@@ -77,6 +80,7 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
   - The Board is "Board, <rows> by <cols>".
   - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
+- Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
 Example (Board.01, Board.02, Board.05): Puzzle 5, Acetic acid, with C═O.
 
@@ -230,7 +234,6 @@ Then "In the lab · Difficulty 2" shows, and no line says what is new
 ### List
 
 - Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
-- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
 - Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 8–32)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
@@ -262,13 +265,11 @@ Then the group "Puzzles" has the headings, in order:
 And under "In the lab (difficulty 2–52)" are the buttons "Puzzle 27" to "Puzzle 41"
 ```
 
-## Solution
-
-### Solution
+## Solution view
 
 - View (Solution.01): The solution view has, in order:
   - the heading "The solution of Puzzle <n>"
-  - the drawing of the solution ([Solution.02](#solution))
+  - the drawing of the solution ([Solution.02](#solution-view))
   - a card with "Puzzle <n> · Difficulty <d>", the Molecule's name, its formula with subscripts, its fact, the line "Your board is kept as you left it." and the buttons "← Back to my board" and "Next puzzle →"
 
   The last Puzzle doesn't have "Next puzzle →". If the screen is wider than 820 px, the card is right of the drawing. Otherwise, the card is below the drawing. The page never scrolls sideways ([Layout.01](#layout)).

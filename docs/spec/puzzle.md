@@ -705,7 +705,7 @@ Then the status is solved
 
 ### Help
 
-- Show solution (Help.01): Show solution shows the solution of the Puzzle in a view of its own ([Solution.01](ui.md#solution)). It changes nothing in the Puzzle Progress. Its Bonds, its undo history and its status stay as they were ([decision 0035](../decisions.md#0035)).
+- Show solution (Help.01): Show solution shows the solution of the Puzzle in a view of its own ([Solution.01](ui.md#solution-view)). It changes nothing in the Puzzle Progress. Its Bonds, its undo history and its status stay as they were ([decision 0035](../decisions.md#0035)).
 - Afterwards (Help.02): After the Player has seen the solution, building the Molecule solves the Puzzle as usual ([Check.04](#check)).
 
 Example (Help.01, Help.02):
