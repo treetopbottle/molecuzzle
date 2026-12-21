@@ -86,23 +86,47 @@ Its example is with [List.01](#puzzles-list).
 
 The Board is the drawing of the open Puzzle with its Puzzle Progress.
 
-- Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey and S yellow. Its hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls, each on a short thin line from the Atom. A hydrogen is white with an H. A halogen has its Element's colour and symbol: F light green, Cl green, Br dark red and I violet. A halogen is a little larger than a hydrogen, so that two letters fit. The small balls are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens and halogens can't be clicked and don't pulse with their Atom. Each Grid point has a small dot. An Atom's ball covers its dot. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
+- Drawing (Board.01): The Board shows the Atoms, the Grid points, the Slots and the Bonds:
+  - Each Atom is a ball with its Element's symbol. The ball has its Element's colour, as in the table below.
+  - The Atom's hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls. Each is on a short thin line from the Atom and has its own Element's colour and symbol. A halogen is a little larger than a hydrogen, so that two letters fit.
+  - The small balls are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there.
+  - Hydrogens and halogens can't be clicked and don't pulse with their Atom.
+  - Each Grid point has a small dot. An Atom's ball covers its dot.
+  - An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
+
+| Element | Colour |
+|---|---|
+| C | dark grey |
+| N | blue |
+| O | red |
+| S | yellow |
+| H | white |
+| F | light green |
+| Cl | green |
+| Br | dark red |
+| I | violet |
+
+How many Bonds each Element needs is in the [table of valences](puzzle.md#bonding).
+
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
 - Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.02](#page)) doesn't pulse either.
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
-  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
+  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). The name doesn't say what the Atom needs. If the Atom has hydrogens or halogens, ", with" and their counts come after the place:
+    - Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine.
+    - The hydrogens come first and then the halogens in alphabetical order of their symbols.
+    - The last two counts are joined by "and" and the others by commas.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
 - Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
 - Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
 - Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
 - Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
-Example (Board.01, Board.02, Board.05): Puzzle 5, Acetic acid, with C═O.
+Example (Board.01, Board.02): Puzzle 5, Acetic acid, with C═O.
 
 ![The Board of Acetic acid with a double Bond from C to O](screenshots/board.png)
 
-Example (Board.01, Board.02, Board.05): Puzzle 77, Glucose, with no Bonds.
+Example (Board.01, Board.02): Puzzle 77, Glucose, with no Bonds.
 
 ![The Board of Glucose, its C and O Atoms with their hydrogens](screenshots/board-glucose.png)
 
