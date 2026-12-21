@@ -58,3 +58,25 @@ The committed `ui.md` has 31 rules, 26 examples and 11 screenshots. All the rule
 18. **note**, `docs/spec/ui.md:81`: This problem is older than the plan, but moving the examples touches it. The examples at lines 81 and 85 name Board.05, but `board.png` and `board-glucose.png` show only the Board and not the counts line. Their tests name only Board.01 and Board.02 (`tests/e2e/screenshots.spec.ts:21` and `:28`). Without the Board.05 tag, both examples stay whole with the Board.
 
 19. **note**, `docs/plans/21-ui-spec-structure/README.md:18`: Layout.02 is about tapping a Slot, not about the layout. It fits better with Input.01 under the Board than in the shared layout part.
+
+## Outcome
+
+1. Fixed in cc9066c: the plan has a Design with a table that gives each of the 31 rules its section. The heading of Solution.01 stays in that rule.
+2. Fixed in cc9066c: the fixed parts are gone. A rule stays whole in its section.
+3. Fixed in cc9066c: the panel order stays in Page.01 and the 820 px stay in both rules. The sections only link, so no test is renamed.
+4. Fixed in cc9066c: the plan says "views", also in its title. "Page" is both views together.
+5. Fixed in cc9066c: the Header is under Page, with List.02.
+6. Fixed in cc9066c: Messages.02 has its own section, Message.
+7. Fixed in cc9066c: the table lists the new anchors, and each step names the links it changes outside `ui.md`. `check-links.sh` checks them. Finished plans stay as they are.
+8. Fixed in cc9066c: an example goes to the section of the first rule it names.
+9. Fixed in cc9066c: a rule gets bullets under the same id. No rule is added or split into two.
+10. Fixed in cc9066c: the table has only the colours and links to the table of valences.
+11. Fixed in cc9066c: the "Names" part is gone. The map in the intro says which rules give the names.
+12. Fixed in cc9066c: the keyboard table is Input.02 itself. Its row for Escape only links to Solution.03.
+13. Fixed in cc9066c: decision 0044 has the why, the cost and the alternatives. Step 4 updates `docs/spec/README.md`.
+14. Fixed in cc9066c: the Scope names the rule ids, and the plan says that the user asked for it.
+15. Fixed in cc9066c: the rules of one feature stay together, in the order of their numbers. The table gives the order of the features.
+16. Fixed in cc9066c: step 9 is now under Checks, and the Design lists the new text that Stage 1 may add.
+17. Fixed in cc9066c: the sentence is gone.
+18. Fixed in cc9066c: step 5 removes Board.05 from both examples.
+19. Fixed in cc9066c: Layout.02 goes to the Board, after the Input rules.
