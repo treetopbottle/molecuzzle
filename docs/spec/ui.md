@@ -19,7 +19,7 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
   - its formula or "Bond every atom to find out what it is."
   - the rules
   - the Puzzles list
-- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#list), [Panel.01](#panel)).
+- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#puzzles-list), [Panel.01](#panel)).
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 42 solved.
 
@@ -64,7 +64,7 @@ Example (Layout.01): the page on a phone.
 
 - Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
 
-Its example is with [List.01](#list).
+Its example is with [List.01](#puzzles-list).
 
 ## Play view
 
@@ -172,31 +172,9 @@ When the Player clicks the Slot O 1,2 to O 3,2
 Then the message is "Bonds can't cross."
 ```
 
-### Input
-
-- Actions (Input.03): The actions are:
-  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
-  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
-  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
-- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
-
-Example (Input.05):
-
-```
-Given Puzzle 5, Acetic acid, with CH₃ 2,1 to C 2,2
-When the Player clicks Reset and cancels
-Then CH₃ 2,1 to C 2,2 is still there, and Undo is enabled
-When the Player clicks Reset and confirms
-Then there are no Bonds, and Undo is disabled
-```
-
-Example (Input.03): a Puzzle with Bonds and something to undo.
-
-![The Undo, Reset and Show solution buttons](screenshots/actions.png)
-
-## Panel
-
 ### Panel
+
+The order of its parts is in [Page.01](#page).
 
 - Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), next to › is "✓ Solved". Otherwise it is "Unsolved". Under these is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
@@ -206,6 +184,11 @@ Example (Input.03): a Puzzle with Bonds and something to undo.
   - The rule after it is on the counts: "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved."
 - Key (Panel.05): After the rule on valence is a key of the Elements on the Grid: C, N, O and S. Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
 - New (Panel.06): If the open Puzzle is in Everyday molecules, the panel shows "New: <what it teaches>" under its Collection and difficulty ([Puzzle.11](puzzle.md#puzzle)). An example is "New: a triple bond". The line shows before and after the Puzzle is solved. A Puzzle of another Collection has no such line ([decision 0041](../decisions.md#0041)).
+- Actions (Input.03): The actions are:
+  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
+  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
+  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
+- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
 
 Example (Panel.01, Panel.02, Panel.04, Panel.05, Panel.06): Puzzle 5, unsolved.
 
@@ -235,9 +218,23 @@ When the Player opens Puzzle 27
 Then "In the lab · Difficulty 2" shows, and no line says what is new
 ```
 
-### List
+Example (Input.05):
 
-- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
+```
+Given Puzzle 5, Acetic acid, with CH₃ 2,1 to C 2,2
+When the Player clicks Reset and cancels
+Then CH₃ 2,1 to C 2,2 is still there, and Undo is enabled
+When the Player clicks Reset and confirms
+Then there are no Bonds, and Undo is disabled
+```
+
+Example (Input.03): a Puzzle with Bonds and something to undo.
+
+![The Undo, Reset and Show solution buttons](screenshots/actions.png)
+
+### Puzzles list
+
+- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#puzzles-list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
 - Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 8–32)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.

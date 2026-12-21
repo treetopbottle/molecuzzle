@@ -525,7 +525,7 @@ Two layouts are look-alikes if they share more than half of the Atoms of the lar
 
 Accepted (2026-12-05). Partly superseded by [0042](#0042): Kitchen and fruit comes second and In the lab third. Since [plan 18](plans/18-fifteen-per-collection/README.md) there are 101 Puzzles, and every Collection after the first has 15. So In the lab no longer holds only three small Puzzles, but Morpholine's fact still fits it poorly. Two things it says about the order of the Collections are no longer true. Medicine cabinet's hardest Puzzle is now harder than that of Building blocks of life. And the order now happens to follow each Collection's hardest Puzzle ([0042](#0042)).
 
-The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
+The Puzzles are in Collections, each with a theme ([Puzzle.11](spec/puzzle.md#puzzle)). The Puzzles list shows a heading per Collection, with the range of its difficulty ([List.03](spec/ui.md#puzzles-list)). The first Collection, Everyday molecules, is in the order of what each Puzzle teaches. Each other Collection is in order of difficulty, as [0021](#0021) says.
 
 - **Why:**
   - The list should grow to about 100 Puzzles, which is too many for one list. A Collection can be finished on its own. So a Player has goals on the way to 100.
