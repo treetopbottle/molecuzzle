@@ -78,7 +78,7 @@ No step has a split into tests and implementation. The behaviour and the rule id
 ### Stage 1: Structure
 
 1. **The page and the solution view.** `[DONE]` ([review](review-step-1.md)) Page.01–02, Layout.01–02, List.02, Solution.01–06. Make `## Page` with Layout and Header, and `## Solution view`. Layout.02 moves to the Board. Links to change outside `ui.md`: decisions 0022 (List.02) and 0035 (Solution.01, Solution.06), and Help.01 in `puzzle.md` (Solution.01).
-2. **The Board, the status box and the message.** Board.01–05, Input.01–02, Input.06, Messages.01–02. Make `## Play view` with these three components. Links to change outside `ui.md`: decisions 0019 (Input.06), 0025 (Board.05) and 0034 (Input.01, Input.02).
+2. **The Board, the status box and the message.** `[DONE]` ([review](review-step-2.md)) Board.01–05, Input.01–02, Input.06, Messages.01–02. Make `## Play view` with these three components. Links to change outside `ui.md`: decisions 0019 (Input.06), 0025 (Board.05) and 0034 (Input.01, Input.02).
 3. **The panel and the Puzzles list.** Panel.01–06, Input.03, Input.05, List.01, List.03. Links to change outside `ui.md`: decision 0039 (List.03).
 4. **The map.** No rule ids. Add the map and the sentence on the two views to the intro of `ui.md`. In `docs/spec/README.md`, say that `ui.md` is ordered by view and component, that the first part of a rule's id is its feature, and that the feature can differ from the section.
 
