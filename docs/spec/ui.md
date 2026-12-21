@@ -118,13 +118,13 @@ How many Bonds each Element needs is in the [table of valences](puzzle.md#bondin
     - The last two counts are joined by "and" and the others by commas.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
 - Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
-- Keys (Input.02): The table below says what each key does. If no rule gives a key an action on a view, the table has "–".
+- Keys (Input.02): The table below says what each key does. "–" means that this spec doesn't say what the key does on that view.
 
 | Key | Play view | Solution view |
 |---|---|---|
 | Tab | Reaches each Slot, empty or with a Bond | Reaches nothing on the drawing ([Solution.02](#solution-view)) |
-| Enter, Space | Works as a click on the Slot | – |
-| Backspace, Delete, `-` | Works as a right-click on the Slot | – |
+| Enter, Space | Works as a click on the Slot that has focus | – |
+| Backspace, Delete, `-` | Works as a right-click on the Slot that has focus | – |
 | Ctrl+Z, Cmd+Z | Works as Undo | Does nothing |
 | Escape | – | See [Solution.03](#solution-view) |
 
@@ -226,7 +226,7 @@ The order of its parts is in [Page.01](#page).
 - Puzzle (Panel.01): The panel shows which Puzzle is open:
   - "Puzzle <n> of <N>" is between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle.
   - If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), "✓ Solved" is next to ›. Otherwise, "Unsolved" is there.
-  - Under these is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
+  - Under the number and the solved mark is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
