@@ -118,7 +118,16 @@ How many Bonds each Element needs is in the [table of valences](puzzle.md#bondin
     - The last two counts are joined by "and" and the others by commas.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
 - Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
-- Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
+- Keys (Input.02): The table below says what each key does. If no rule gives a key an action on a view, the table has "–".
+
+| Key | Play view | Solution view |
+|---|---|---|
+| Tab | Reaches each Slot, empty or with a Bond | Reaches nothing on the drawing ([Solution.02](#solution-view)) |
+| Enter, Space | Works as a click on the Slot | – |
+| Backspace, Delete, `-` | Works as a right-click on the Slot | – |
+| Ctrl+Z, Cmd+Z | Works as Undo | Does nothing |
+| Escape | – | See [Solution.03](#solution-view) |
+
 - Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
 - Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
