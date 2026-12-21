@@ -42,3 +42,11 @@ No must fix.
 - **Other docs:** `docs/architecture.md` and the root `README.md` still describe the spec and the two views correctly. Decision 0044 matches the result.
 - **Scope:** Step 4 changes only two files, both in `docs/spec/`. It makes no choice that needs a new decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The step has no tests commit, so there were no new tests to see fail. The Markdown was read as source, not rendered. The rules moved in step 3 were not compared one by one, as another reviewer does that.
+
+## Outcome
+
+1. Fixed in 1492495: the text says that the last column has the rules that say what a screen reader calls the things in that section.
+2. Fixed in 1492495: the row of Layout is about the Board and the panel. The row of the solution view says that it has its own layout.
+3. Fixed in 1492495: the table shows the sections of the file instead of parts. The first three are about the whole page.
+4. Kept: the tags are the names of features and are still right. The TODO in `narratives.md` covers the rest.
+5. Fixed in 1492495: the names of ‹, › and their group are in the backlog.
