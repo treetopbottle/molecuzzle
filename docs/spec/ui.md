@@ -214,7 +214,10 @@ Then the message is "Bonds can't cross."
 
 The order of its parts is in [Page.01](#page).
 
-- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), next to › is "✓ Solved". Otherwise it is "Unsolved". Under these is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
+- Puzzle (Panel.01): The panel shows which Puzzle is open:
+  - "Puzzle <n> of <N>" is between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle.
+  - If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), "✓ Solved" is next to ›. Otherwise, "Unsolved" is there.
+  - Under these is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
