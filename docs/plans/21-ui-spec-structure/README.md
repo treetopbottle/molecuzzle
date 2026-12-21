@@ -86,9 +86,9 @@ Review Stage 1 before Stage 2 starts.
 
 ### Stage 2: Wording
 
-5. **The Board.** Board.01, Board.04. Also remove Board.05 from the examples of `board.png` and `board-glucose.png`, as these screenshots don't show the counts line.
-6. **The panel.** Panel.01.
-7. **The keys.** Input.02.
+5. **The Board.** `[DONE]` ([review](review-step-5-7.md)) Board.01, Board.04. Also remove Board.05 from the examples of `board.png` and `board-glucose.png`, as these screenshots don't show the counts line.
+6. **The panel.** `[DONE]` ([review](review-step-5-7.md)) Panel.01.
+7. **The keys.** `[DONE]` ([review](review-step-5-7.md)) Input.02.
 8. **Finish.** No rule ids. Review Stage 2 and the decision. Then set `Status: Done` in the plan and the table.
 
 ## Checks

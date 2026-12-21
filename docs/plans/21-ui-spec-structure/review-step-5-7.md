@@ -44,3 +44,11 @@ No must fix. No fact was lost and no meaning changed in the four rules.
 - **Links:** `check-links.sh`, run in a separate worktree on `e0f64c8`, prints no wrong link. It counts 31 rules and 49 links.
 - **Scope:** Steps 5 to 7 change only `docs/spec/ui.md`, and only the rules and examples that the plan names. `1492495` changes only `docs/spec/ui.md` and `docs/plans/README.md`. No choice needs a new decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The steps have no tests commits, so there were no new tests to see fail.
+
+## Outcome
+
+1. Fixed in 64d602e: "–" means that the spec doesn't say what the key does on that view.
+2. Fixed in 64d602e: the table says "the Slot that has focus".
+3. Fixed in 64d602e: the bullet starts with "Under the number and the solved mark".
+4. Fixed in 64d602e: it is in the backlog.
+5. Kept: the lost links were repeated links to the two views. No link to a rule is lost.
