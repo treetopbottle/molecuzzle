@@ -7,7 +7,7 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
 ## Page
 
 - Parts (Page.01): The page has a header with "Molecuzzle" and "Solved <k> of <N>", where N is the number of Puzzles ([Puzzle.01](puzzle.md#puzzle)). Below the header is one of two views:
-  - the play view, with the Board, a box below the Board with the status line and then the counts line ([Board.05](#board)), and the panel
+  - the play view, with the Board, a box below the Board with the status line and then the counts line ([Board.05](#status-box)), and the panel
   - the solution view ([Solution.01](#solution-view))
 
   The panel shows these in order, so that the actions are in view on a phone:
@@ -66,20 +66,22 @@ Example (Layout.01): the page on a phone.
 
 Its example is with [List.01](#list).
 
-## Board
-
-The Board is the drawing of the open Puzzle with its Puzzle Progress.
+## Play view
 
 ### Board
+
+The Board is the drawing of the open Puzzle with its Puzzle Progress.
 
 - Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey and S yellow. Its hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls, each on a short thin line from the Atom. A hydrogen is white with an H. A halogen has its Element's colour and symbol: F light green, Cl green, Br dark red and I violet. A halogen is a little larger than a hydrogen, so that two letters fit. The small balls are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens and halogens can't be clicked and don't pulse with their Atom. Each Grid point has a small dot. An Atom's ball covers its dot. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
 - Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.02](#page)) doesn't pulse either.
-- Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
   - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
+- Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
+- Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
+- Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
 - Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
 Example (Board.01, Board.02, Board.05): Puzzle 5, Acetic acid, with C═O.
@@ -113,28 +115,6 @@ And the C at 1,2 has an H below it on the left, a dark red Br below it on the ri
 And the Atoms are "Carbon 1,1, with 3 fluorines" and "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine"
 ```
 
-Example (Board.05): Puzzle 5, Acetic acid, with a Bond Budget of 4.
-
-```
-Given no Bonds
-Then the line is "Bonds 0 of 4"
-When O≡C and C─OH are made
-Then it is "Bonds 4 of 4", in the colour of the rest, although the Puzzle isn't solved
-When C─OH is made a double Bond, and CH₃─C is made
-Then it is "Bonds 6 of 4", in orange
-```
-
-### Input
-
-- Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
-- Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
-- Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
-- Actions (Input.03): The actions are:
-  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
-  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
-  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
-- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
-
 Example (Input.01, Input.02):
 
 ```
@@ -146,6 +126,59 @@ Then it is a single Bond
 When the Player presses Ctrl+Z
 Then it is a double Bond
 ```
+
+### Status box
+
+- Status (Messages.01): After every change, the status line below the Board shows the text for the status ([Check](puzzle.md#check)). The texts are in the table below. The text of solved is green. The text of pieces is orange.
+
+| Status | Text |
+|---|---|
+| empty | Click a slot between two atoms to bond them. |
+| open | Not every atom has the right number of bonds yet. |
+| pieces | Every atom has its bonds, but they form more than one molecule. Everything must join up. |
+| solved | ✓ Solved! It's <name>. |
+
+- Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
+
+Example (Messages.01):
+
+```
+Given Puzzle 5, Acetic acid, with no Bonds
+Then the status line is "Click a slot between two atoms to bond them."
+When the Player bonds CH₃ 2,1 to C 2,2
+Then it is "Not every atom has the right number of bonds yet."
+```
+
+Example (Board.05): Puzzle 5, Acetic acid, with a Bond Budget of 4.
+
+```
+Given no Bonds
+Then the line is "Bonds 0 of 4"
+When O≡C and C─OH are made
+Then it is "Bonds 4 of 4", in the colour of the rest, although the Puzzle isn't solved
+When C─OH is made a double Bond, and CH₃─C is made
+Then it is "Bonds 6 of 4", in orange
+```
+
+### Message
+
+- No Bond (Messages.02): When a Bond isn't made, a message shows for a moment. For `crossing` it is "Bonds can't cross." ([Bond.05](puzzle.md#bond)).
+
+Example (Messages.02):
+
+```
+Given the Grid of the Grid.02 example, a made-up one, with a Bond CH₂ 2,1 to CH₂ 2,3
+When the Player clicks the Slot O 1,2 to O 3,2
+Then the message is "Bonds can't cross."
+```
+
+### Input
+
+- Actions (Input.03): The actions are:
+  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
+  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
+  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
+- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
 
 Example (Input.05):
 
@@ -160,35 +193,6 @@ Then there are no Bonds, and Undo is disabled
 Example (Input.03): a Puzzle with Bonds and something to undo.
 
 ![The Undo, Reset and Show solution buttons](screenshots/actions.png)
-
-### Messages
-
-- Status (Messages.01): After every change, the status line below the Board shows the text for the status ([Check](puzzle.md#check)). The texts are in the table below. The text of solved is green. The text of pieces is orange.
-- No Bond (Messages.02): When a Bond isn't made, a message shows for a moment. For `crossing` it is "Bonds can't cross." ([Bond.05](puzzle.md#bond)).
-
-| Status | Text |
-|---|---|
-| empty | Click a slot between two atoms to bond them. |
-| open | Not every atom has the right number of bonds yet. |
-| pieces | Every atom has its bonds, but they form more than one molecule. Everything must join up. |
-| solved | ✓ Solved! It's <name>. |
-
-Example (Messages.01):
-
-```
-Given Puzzle 5, Acetic acid, with no Bonds
-Then the status line is "Click a slot between two atoms to bond them."
-When the Player bonds CH₃ 2,1 to C 2,2
-Then it is "Not every atom has the right number of bonds yet."
-```
-
-Example (Messages.02):
-
-```
-Given the Grid of the Grid.02 example, a made-up one, with a Bond CH₂ 2,1 to CH₂ 2,3
-When the Player clicks the Slot O 1,2 to O 3,2
-Then the message is "Bonds can't cross."
-```
 
 ## Panel
 
