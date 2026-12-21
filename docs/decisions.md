@@ -56,13 +56,13 @@ How the code and its data are built.
 
 ### Testing and publishing
 
-How changes are checked and shared.
+How changes are specified, checked and shared.
 
 - [0007: Vitest for the components, Playwright for the built page](#0007)
 - [0009: A GitHub Pages build per branch, from a gh-pages branch](#0009)
 - [0010: Failing checks block production, not branch builds](#0010)
 - [0013: Screenshots in the spec, made in a container](#0013)
-- [0044: The UI spec is ordered by view and component, and rules keep their ids](#0044)
+- [0044: The UI spec is ordered by part of the page, and rules keep their ids](#0044)
 
 <a id="0001"></a>
 ## 0001: A simplified valence model
@@ -633,7 +633,7 @@ Accepted (2026-12-05)
   - Sizes that follow the candidates. The best Molecules would all get in, but some Collections would be twice as long as others.
 
 <a id="0044"></a>
-## 0044: The UI spec is ordered by view and component, and rules keep their ids
+## 0044: The UI spec is ordered by part of the page, and rules keep their ids
 
 Accepted (2026-12-21)
 
@@ -643,11 +643,12 @@ Each rule of the [UI spec](spec/ui.md) is in the section of the part of the page
   - The user asked for it.
   - A reader who wants to know or change one part of the page finds its rules together.
   - The tests, the decisions and the finished plans name the rules by id. They stay right if the ids don't change.
+  - A new rule joins the feature that it fits best, such as List.04 for a rule on the score in the header. So all rules get their ids in the same way, old and new.
 - **Cost:**
   - The id of a rule doesn't always say where the rule is. Input.03 is under the panel and List.02 is under the header.
   - `ui.md` is ordered in another way than `puzzle.md` and `storage.md`, which have one section per feature.
-  - A rule about two parts is in only one of them. Input.02 is with the Board, although Ctrl+Z works on the whole play view.
-  - Links to moved rules in finished plans no longer go to the right section.
+  - A rule about two parts is in only one of them. Input.02 is with the Board, although it is about the keys on both views.
+  - Finished plans and their reviews name some of the old sections, such as "List".
 - **Alternatives:**
   - New ids that follow the sections, such as Panel.07 for the actions. The ids would match the sections, but tests and decisions would have to change and finished plans would name rules that don't exist.
   - Keep one section per feature and only add a map of the page. No link would break, but the rules of one part would still be spread out.

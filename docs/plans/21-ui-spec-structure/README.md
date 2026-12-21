@@ -16,7 +16,7 @@ Left out:
 
 - Any change to the UI, the code, the tests or the screenshots.
 - The order of `puzzle.md` and `storage.md`. They have no parts of a page to order by.
-- Links in finished plans. They are history. Some will open `ui.md` at the top instead of at the rule.
+- Finished plans. They are history. Some name the old sections.
 
 ## Design
 

@@ -14,6 +14,13 @@ A feature is a set of rules. A rule has an example and an id. The id is `<Featur
 
 In `puzzle.md` and `storage.md`, each feature has a section with its rules. In `ui.md`, each part of the page has a section instead ([decision 0044](../decisions.md#0044)). So the section of a rule there can have another name than its feature. For example, Input.03 is in the section of the panel.
 
+To add a rule to `ui.md`:
+
+- Put it in the section of the part of the page that it is about.
+- Give it the feature that it fits best and the number after the highest one of that feature.
+- Keep the rules of one feature together in a section, in the order of their numbers.
+- Put an example in the section of the first rule that it names.
+
 A general narrative describes how the game is typically used, see [narratives.md](./narratives.md).
 
 ## Scope

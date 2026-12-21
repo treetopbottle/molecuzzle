@@ -43,6 +43,7 @@ The backlog contains features, slices or small tasks to work on, in order of imp
 - Clicking the open Puzzle in the Puzzles list opens it again. This stops the pulse of a Puzzle that was just solved. The click could do nothing instead (review of step 2 of plan 03).
 - The buttons of the Puzzles list keep one width. Now a solved one, "11 ✓", is wider. The buttons after it in its row are then out of line with the rows above and below (review of step 4 of plan 04).
 - Rules for the names that a screen reader says for ‹, › and the group around them in the panel. The code has "Previous puzzle", "Next puzzle" and "Puzzle", but no rule says so (review of step 4 of plan 21).
+- A test that each link to a rule of `ui.md` goes to the section that has the rule. The id of a rule doesn't tell its section ([decision 0044](../decisions.md#0044)). `21-ui-spec-structure/check-links.sh` does this check, but nothing runs it (review of the decisions of plan 21).
 - Placeholders such as `<n>` in `docs/spec/` as code. Now they are plain text, and a Markdown renderer such as GitHub's may hide them as HTML tags (review of steps 5 to 7 of plan 21).
 - The Puzzles list keeps focus. Now it rebuilds its buttons on every render, so the button that the Player clicked or tabbed to loses focus (review of step 7 of plan 02).
 - Import and export Global Progress, e.g. as a file or a code to paste. The Player can then move it to another browser or device, or keep it when site data is cleared ([decision 0005](../decisions.md#0005)).
