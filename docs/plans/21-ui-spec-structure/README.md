@@ -1,6 +1,6 @@
 # Plan 21: Organize the UI spec by views and components
 
-Status: Active
+Status: Done (2026-12-21)
 
 Asked by the user, not from the backlog. `docs/spec/ui.md` is ordered by feature. To find all that the spec says about one part of the page, such as the panel, you have to read several features. This plan puts each rule under the part of the page that it is about, and then makes the hardest rules easier to read.
 
@@ -89,7 +89,7 @@ Review Stage 1 before Stage 2 starts.
 5. **The Board.** `[DONE]` ([review](review-step-5-7.md)) Board.01, Board.04. Also remove Board.05 from the examples of `board.png` and `board-glucose.png`, as these screenshots don't show the counts line.
 6. **The panel.** `[DONE]` ([review](review-step-5-7.md)) Panel.01.
 7. **The keys.** `[DONE]` ([review](review-step-5-7.md)) Input.02.
-8. **Finish.** No rule ids. Review Stage 2 and the decision. Then set `Status: Done` in the plan and the table.
+8. **Finish.** `[DONE]` ([review](review-decisions.md)) No rule ids. Review Stage 2 and the decision. Then set `Status: Done` in the plan and the table.
 
 ## Checks
 

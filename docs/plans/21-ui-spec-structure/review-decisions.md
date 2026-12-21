@@ -41,3 +41,12 @@ No must fix.
 - **Choices without a decision:** The Design and the outcomes of the five reviews have no other choice that needs one. The map, the table of colours and the table of keys are ways to write the spec. Messages.01 already had a table as part of a rule.
 - **Leftovers:** The missing rules for the names of ‹ and › are in the backlog. The tags in `narratives.md` were kept on purpose, and the TODO in that file covers them.
 - **Not checked:** `npm run check` was not run, as the plan changes only files in `docs/`. The wording of Stage 2 was not compared sentence by sentence with the old rules, as that belongs to the review of Stage 2.
+
+## Outcome
+
+1. Fixed in af767d7: the cost says that finished plans and their reviews name old sections. The plan's Scope says so too.
+2. Fixed in af767d7: the title and the index say "part of the page".
+3. Fixed in af767d7: a test for these links is in the backlog. The plan itself changes no tests.
+4. Fixed in af767d7: `docs/spec/README.md` says how to add a rule to `ui.md`. Decision 0044 gives the reason for the id of a new rule.
+5. Fixed in af767d7: the example says that Input.02 is about both views.
+6. Fixed in af767d7: the category is "How changes are specified, checked and shared."
