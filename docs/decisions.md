@@ -62,6 +62,7 @@ How changes are checked and shared.
 - [0009: A GitHub Pages build per branch, from a gh-pages branch](#0009)
 - [0010: Failing checks block production, not branch builds](#0010)
 - [0013: Screenshots in the spec, made in a container](#0013)
+- [0044: The UI spec is ordered by view and component, and rules keep their ids](#0044)
 
 <a id="0001"></a>
 ## 0001: A simplified valence model
@@ -630,3 +631,24 @@ Accepted (2026-12-05)
   - 10 in each Collection. Less work and fewer facts to check, but only 76 Puzzles.
   - 20 in each Collection. More to play, but 131 Puzzles, and not every theme has that many good Molecules at hand.
   - Sizes that follow the candidates. The best Molecules would all get in, but some Collections would be twice as long as others.
+
+<a id="0044"></a>
+## 0044: The UI spec is ordered by view and component, and rules keep their ids
+
+Accepted (2026-12-21)
+
+Each rule of the [UI spec](spec/ui.md) is in the section of the part of the page that it is about, such as the panel. Its id still starts with its feature, such as Input.03 for the actions in the panel. A rule stays whole, also if it is about more than one part. [Plan 21](plans/21-ui-spec-structure/README.md) makes this change.
+
+- **Why:**
+  - The user asked for it.
+  - A reader who wants to know or change one part of the page finds its rules together.
+  - The tests, the decisions and the finished plans name the rules by id. They stay right if the ids don't change.
+- **Cost:**
+  - The id of a rule doesn't always say where the rule is. Input.03 is under the panel and List.02 is under the header.
+  - `ui.md` is ordered in another way than `puzzle.md` and `storage.md`, which have one section per feature.
+  - A rule about two parts is in only one of them. Input.02 is with the Board, although Ctrl+Z works on the whole play view.
+  - Links to moved rules in finished plans no longer go to the right section.
+- **Alternatives:**
+  - New ids that follow the sections, such as Panel.07 for the actions. The ids would match the sections, but tests and decisions would have to change and finished plans would name rules that don't exist.
+  - Keep one section per feature and only add a map of the page. No link would break, but the rules of one part would still be spread out.
+  - Split rules that are about more than one part. Each section would be complete, but the new rules would need ids and tests of their own.
