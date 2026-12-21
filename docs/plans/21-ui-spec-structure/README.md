@@ -1,6 +1,6 @@
 # Plan 21: Organize the UI spec by views and components
 
-Status: Draft
+Status: Active
 
 Asked by the user, not from the backlog. `docs/spec/ui.md` is ordered by feature. To find all that the spec says about one part of the page, such as the panel, you have to read several features. This plan puts each rule under the part of the page that it is about, and then makes the hardest rules easier to read.
 
