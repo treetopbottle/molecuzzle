@@ -21,7 +21,7 @@ No must fix or should fix.
 - **Places of the rules:** Page.01–02 are under Page, Layout.01 under Layout, List.02 under Header and Solution.01–06 under Solution view. Layout.02 is the last rule of the Board. This is what the Design says.
 - **Places of the examples:** The example of List.01 and List.02 stays with the list. The example of Solution.01 and Input.02 stays in the solution view. The examples of Page.01, Page.02 and Layout.01 stay with their rules.
 - **Links outside `ui.md`:** The anchors of List.02 in decision 0022, Solution.01 and Solution.06 in decision 0035, and Solution.01 in Help.01 of `puzzle.md` are right. Nothing else in those two files changed. Outside the plans, no link to `ui.md#solution` is left.
-- **Scope:** The commit changes three files, all in `docs/`. It matches decision 0044 and makes no new choice that needs a decision.
+- **Scope:** The commit changes three files, all in `docs/`. It makes no choice that needs a decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The step has no tests commit, so there were no new tests to see fail.
 
 ## Outcome

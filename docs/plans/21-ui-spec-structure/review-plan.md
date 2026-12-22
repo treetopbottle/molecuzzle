@@ -45,7 +45,7 @@ The committed `ui.md` has 31 rules, 26 examples and 11 screenshots. All the rule
 
 12. **should fix**, `docs/plans/21-ui-spec-structure/README.md:30`: The keyboard table repeats Input.02 and Solution.03, and the plan doesn't say which text counts. `docs/spec/README.md` says that each feature lists its rules and that a rule has an id and a test. A table outside the rules has neither. Make it part of Input.02, or say that it only sums up the rules.
 
-13. **should fix**, `docs/plans/21-ui-spec-structure/README.md:7`: `docs/spec/README.md` says that a rule's id is `<Feature>.<NN>` and that each feature lists its rules. After this plan, Input.03 is under the Panel, List.02 under the Header and Messages.01 under the Status box. The ids then no longer match their headings, and `ui.md` is ordered differently from `puzzle.md` and `storage.md`. No step updates `docs/spec/README.md`. The choice to organize by component and keep the old ids isn't obvious, so it needs a decision with its cost and alternatives.
+13. **should fix**, `docs/plans/21-ui-spec-structure/README.md:7`: `docs/spec/README.md` says that a rule's id is `<Feature>.<NN>` and that each feature lists its rules. After this plan, Input.03 is under the Panel, List.02 under the Header and Messages.01 under the Status box. The ids then no longer match their headings, and `ui.md` is ordered differently from `puzzle.md` and `storage.md`. No step updates `docs/spec/README.md`.
 
 14. **should fix**, `docs/plans/21-ui-spec-structure/README.md:5`: The Scope doesn't name the rule ids that the plan covers, as `write-a-plan.md` asks. The plan also covers no backlog item and doesn't say so. Plans 14 and 17 say that they were asked for directly. A sentence like that is enough.
 
@@ -73,7 +73,7 @@ The committed `ui.md` has 31 rules, 26 examples and 11 screenshots. All the rule
 10. Fixed in cc9066c: the table has only the colours and links to the table of valences.
 11. Fixed in cc9066c: the "Names" part is gone. The map in the intro says which rules give the names.
 12. Fixed in cc9066c: the keyboard table is Input.02 itself. Its row for Escape only links to Solution.03.
-13. Fixed in cc9066c: decision 0044 has the why, the cost and the alternatives. Step 4 updates `docs/spec/README.md`.
+13. Fixed in cc9066c: step 4 updates `docs/spec/README.md`.
 14. Fixed in cc9066c: the Scope names the rule ids, and the plan says that the user asked for it.
 15. Fixed in cc9066c: the rules of one feature stay together, in the order of their numbers. The table gives the order of the features.
 16. Fixed in cc9066c: step 9 is now under Checks, and the Design lists the new text that Stage 1 may add.

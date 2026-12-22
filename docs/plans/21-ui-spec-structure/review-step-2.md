@@ -24,5 +24,5 @@ No findings.
 - **Markdown:** This was checked by reading the source, not by rendering it. The status table comes directly after Messages.01, with a blank line on each side. Board.05 then starts a new list. The code blocks are closed, and each one is still under its own example line. `git diff --check` is clean.
 - **Links outside `ui.md`:** The anchors of Input.06 in decision 0019, Board.05 in decision 0025, and Input.01 and Input.02 in decision 0034 are right. Nothing else in `docs/decisions.md` changed. Outside the plans, no link to `ui.md#input` or `ui.md#messages` is left.
 - **Temporary section:** `### Input` has only Input.03 and Input.05 with their two examples. Step 3 moves them to the panel.
-- **Scope:** The commit changes two files, both in `docs/`. It matches decision 0044 and makes no new choice that needs a decision.
+- **Scope:** The commit changes two files, both in `docs/`. It makes no choice that needs a decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The step has no tests commit, so there were no new tests to see fail.

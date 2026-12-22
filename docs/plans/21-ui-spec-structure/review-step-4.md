@@ -39,7 +39,7 @@ No must fix.
   - The Header's pointer to its example and the Panel's pointer to Page.01 are right.
   - Apart from the map, no heading or link misleads.
 - **Stage 1, text:** The sorted diff against `10eb00b` shows only headings, changed anchors, blank lines and the new text that the Design allows.
-- **Other docs:** `docs/architecture.md` and the root `README.md` still describe the spec and the two views correctly. Decision 0044 matches the result.
+- **Other docs:** `docs/architecture.md` and the root `README.md` still describe the spec and the two views correctly.
 - **Scope:** Step 4 changes only two files, both in `docs/spec/`. It makes no choice that needs a new decision.
 - **Not repeated:** `npm run check` was not run again, as asked. The step has no tests commit, so there were no new tests to see fail. The Markdown was read as source, not rendered. The rules moved in step 3 were not compared one by one, as another reviewer does that.
 

@@ -22,7 +22,7 @@ Left out:
 
 ### The new order
 
-The page has two views, the play view and the solution view ([decision 0035](../../decisions.md#0035)). "Page" stays the word for both together. Each rule goes whole to one section ([decision 0044](../../decisions.md#0044)):
+The page has two views, the play view and the solution view ([decision 0035](../../decisions.md#0035)). "Page" stays the word for both together. Each rule goes whole to one section:
 
 | Section | Anchor | Rules, in this order |
 |---|---|---|
@@ -89,7 +89,7 @@ Review Stage 1 before Stage 2 starts.
 5. **The Board.** `[DONE]` ([review](review-step-5-7.md)) Board.01, Board.04. Also remove Board.05 from the examples of `board.png` and `board-glucose.png`, as these screenshots don't show the counts line.
 6. **The panel.** `[DONE]` ([review](review-step-5-7.md)) Panel.01.
 7. **The keys.** `[DONE]` ([review](review-step-5-7.md)) Input.02.
-8. **Finish.** `[DONE]` ([review](review-decisions.md)) No rule ids. Review Stage 2 and the decision. Then set `Status: Done` in the plan and the table.
+8. **Finish.** `[DONE]` ([review](review-decisions.md)) No rule ids. Review Stage 2 and the decisions. Then set `Status: Done` in the plan and the table.
 
 ## Checks
 

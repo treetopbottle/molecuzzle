@@ -22,7 +22,7 @@ No findings.
   - Puzzles list: List.01, List.03.
 - **Order of the examples:** Each example is in the section of the first rule it names, after the rules. In the Panel, the examples of the Panel rules come before those of the Input rules. The example of Input.05 comes before the one of Input.03, as it did before the move. The Design sets no order for this. The example of List.01 and List.02 is in the Puzzles list, and the Header links to it.
 - **Links outside `ui.md`:** The anchor of List.03 in decision 0039 is right. Nothing else in `docs/decisions.md` changed. Outside the plans, no link to `ui.md#list`, `#input`, `#messages` or `#solution` is left.
-- **Scope:** The commit changes two files, both in `docs/`. It matches decision 0044 and makes no new choice that needs a decision. `git diff --check` is clean.
+- **Scope:** The commit changes two files, both in `docs/`. It makes no choice that needs a decision. `git diff --check` is clean.
 
 ### Stage 1 moves together
 
