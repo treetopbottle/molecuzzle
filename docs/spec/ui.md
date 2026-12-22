@@ -1,16 +1,28 @@
 # UI
 
-This file describes what the Player sees and does on the one page of the game. The page shows the [Puzzle](puzzle.md)s with their rules and what [Storage](storage.md) keeps in the browser.
+This file describes what the Player sees and does on the user interface of the game. The page shows the [Puzzle](puzzle.md)s with their rules and is initialized with the data from [Storage](storage.md).
 
 The screenshots show how the page looks at 1280×800, or at 390×844 for a phone. A test compares the page with each screenshot, pixel for pixel with Playwright's default tolerance. The test runs in a container that is the same on every machine ([decision 0013](../decisions.md#0013)). Names in quotes are what a screen reader says.
 
+The page has two views, the play view and the solution view. The table shows the sections of this file. The last column has the rules that say what a screen reader calls the things in that section.
+
+| View | Section | What it is about | Names |
+|---|---|---|---|
+| Whole page | [Page](#page) | What the page shows and what it opens with | |
+| Whole page | [Layout](#layout) | Where the Board and the panel are on a wide and on a narrow screen | |
+| Whole page | [Header](#header) | The name of the game and how many Puzzles are solved | |
+| Play view | [Board](#board) | The drawing where the Player makes Bonds | [Board.04](#board) |
+| Play view | [Status box](#status-box) | The status line and the counts line, below the Board | [Board.05](#status-box) |
+| Play view | [Message](#message) | Why a Bond isn't made | |
+| Play view | [Panel](#panel) | The open Puzzle, the actions and the rules of the game | [Panel.05](#panel) |
+| Play view | [Puzzles list](#puzzles-list) | A button for each Puzzle, in the panel | [List.01](#puzzles-list), [List.03](#puzzles-list) |
+| Solution view | [Solution view](#solution-view) | The solution of the open Puzzle, and where its drawing and its card are on a wide and on a narrow screen | [Solution.02](#solution-view) |
+
 ## Page
 
-### Page
-
 - Parts (Page.01): The page has a header with "Molecuzzle" and "Solved <k> of <N>", where N is the number of Puzzles ([Puzzle.01](puzzle.md#puzzle)). Below the header is one of two views:
-  - the play view, with the Board, a box below the Board with the status line and then the counts line ([Board.05](#board)), and the panel
-  - the solution view ([Solution.01](#solution))
+  - the play view, with the Board, a box below the Board with the status line and then the counts line ([Board.05](#status-box)), and the panel
+  - the solution view ([Solution.01](#solution-view))
 
   The panel shows these in order, so that the actions are in view on a phone:
   - the number of the open Puzzle
@@ -21,7 +33,7 @@ The screenshots show how the page looks at 1280×800, or at 390×844 for a phone
   - its formula or "Bond every atom to find out what it is."
   - the rules
   - the Puzzles list
-- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#list), [Panel.01](#panel)).
+- Open (Page.02): When the page opens, it shows the open Puzzle of the Global Progress ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, it shows Puzzle 1. Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)). Its button still has ✓ and the panel still shows "✓ Solved" ([List.01](#puzzles-list), [Panel.01](#panel)).
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 42 solved.
 
@@ -57,32 +69,73 @@ Then Puzzle 1, Ethanol, is open
 ### Layout
 
 - Screens (Layout.01): If the screen is wider than 820 px, the Board is left of the panel. Otherwise, the Board is above the panel. The page never scrolls sideways.
-- Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
 
 Example (Layout.01): the page on a phone.
 
 ![The page on a phone, the Board above the panel](screenshots/page-phone.png)
 
-## Board
+### Header
 
-The Board is the drawing of the open Puzzle with its Puzzle Progress.
+- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
+
+Its example is with [List.01](#puzzles-list).
+
+## Play view
 
 ### Board
 
-- Drawing (Board.01): Each Atom is a ball with its Element's symbol: O red, N blue, C dark grey and S yellow. Its hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls, each on a short thin line from the Atom. A hydrogen is white with an H. A halogen has its Element's colour and symbol: F light green, Cl green, Br dark red and I violet. A halogen is a little larger than a hydrogen, so that two letters fit. The small balls are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there. Hydrogens and halogens can't be clicked and don't pulse with their Atom. Each Grid point has a small dot. An Atom's ball covers its dot. An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
+The Board is the drawing of the open Puzzle with its Puzzle Progress.
+
+- Drawing (Board.01): The Board shows the Atoms, the Grid points, the Slots and the Bonds:
+  - Each Atom is a ball with its Element's symbol. The ball has its Element's colour, as in the table below.
+  - The Atom's hydrogens and then its halogens ([Puzzle.07](puzzle.md#puzzle)) are small balls. Each is on a short thin line from the Atom and has its own Element's colour and symbol. A halogen is a little larger than a hydrogen, so that two letters fit.
+  - The small balls are drawn on the two diagonals below the Atom first and then on the diagonal above it on the left, as no Slot runs there.
+  - Hydrogens and halogens can't be clicked and don't pulse with their Atom.
+  - Each Grid point has a small dot. An Atom's ball covers its dot.
+  - An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
+
+| Element | Colour |
+|---|---|
+| C | dark grey |
+| N | blue |
+| O | red |
+| S | yellow |
+| H | white |
+| F | light green |
+| Cl | green |
+| Br | dark red |
+| I | violet |
+
+How many Bonds each Element needs is in the [table of valences](puzzle.md#bonding).
+
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#panel) ([decision 0025](../decisions.md#0025)).
 - Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.02](#page)) doesn't pulse either.
-- Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
-  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). If the Atom has hydrogens or halogens, ", with" and their counts come after the place. Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine. The hydrogens come first and then the halogens in alphabetical order of their symbols. The last two counts are joined by "and" and the others by commas. The name doesn't say what the Atom needs.
+  - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). The name doesn't say what the Atom needs. If the Atom has hydrogens or halogens, ", with" and their counts come after the place:
+    - Each count is "<n> <name>(s)", such as "3 hydrogens" or "1 chlorine". The names are hydrogen, fluorine, chlorine, bromine and iodine.
+    - The hydrogens come first and then the halogens in alphabetical order of their symbols.
+    - The last two counts are joined by "and" and the others by commas.
   - Each Slot is "<symbol> <place> to <symbol> <place>: <no, single, double or triple> bond". This is the same for an empty Slot and a Slot with a Bond.
+- Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
+- Keys (Input.02): The table below says what each key does. "–" means that this spec doesn't say what the key does on that view.
 
-Example (Board.01, Board.02, Board.05): Puzzle 5, Acetic acid, with C═O.
+| Key | Play view | Solution view |
+|---|---|---|
+| Tab | Reaches each Slot, empty or with a Bond | Reaches nothing on the drawing ([Solution.02](#solution-view)) |
+| Enter, Space | Works as a click on the Slot that has focus | – |
+| Backspace, Delete, `-` | Works as a right-click on the Slot that has focus | – |
+| Ctrl+Z, Cmd+Z | Works as Undo | Does nothing |
+| Escape | – | See [Solution.03](#solution-view) |
+
+- Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
+- Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
+
+Example (Board.01, Board.02): Puzzle 5, Acetic acid, with C═O.
 
 ![The Board of Acetic acid with a double Bond from C to O](screenshots/board.png)
 
-Example (Board.01, Board.02, Board.05): Puzzle 77, Glucose, with no Bonds.
+Example (Board.01, Board.02): Puzzle 77, Glucose, with no Bonds.
 
 ![The Board of Glucose, its C and O Atoms with their hydrogens](screenshots/board-glucose.png)
 
@@ -109,28 +162,6 @@ And the C at 1,2 has an H below it on the left, a dark red Br below it on the ri
 And the Atoms are "Carbon 1,1, with 3 fluorines" and "Carbon 1,2, with 1 hydrogen, 1 bromine and 1 chlorine"
 ```
 
-Example (Board.05): Puzzle 5, Acetic acid, with a Bond Budget of 4.
-
-```
-Given no Bonds
-Then the line is "Bonds 0 of 4"
-When O≡C and C─OH are made
-Then it is "Bonds 4 of 4", in the colour of the rest, although the Puzzle isn't solved
-When C─OH is made a double Bond, and CH₃─C is made
-Then it is "Bonds 6 of 4", in orange
-```
-
-### Input
-
-- Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
-- Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
-- Keys (Input.02): Tab reaches each Slot, empty or with a Bond. Enter and Space work as a click. Backspace, Delete and - work as a right-click. On the play view, Ctrl+Z and Cmd+Z work as Undo.
-- Actions (Input.03): The actions are:
-  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
-  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
-  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
-- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
-
 Example (Input.01, Input.02):
 
 ```
@@ -143,24 +174,9 @@ When the Player presses Ctrl+Z
 Then it is a double Bond
 ```
 
-Example (Input.05):
-
-```
-Given Puzzle 5, Acetic acid, with CH₃ 2,1 to C 2,2
-When the Player clicks Reset and cancels
-Then CH₃ 2,1 to C 2,2 is still there, and Undo is enabled
-When the Player clicks Reset and confirms
-Then there are no Bonds, and Undo is disabled
-```
-
-Example (Input.03): a Puzzle with Bonds and something to undo.
-
-![The Undo, Reset and Show solution buttons](screenshots/actions.png)
-
-### Messages
+### Status box
 
 - Status (Messages.01): After every change, the status line below the Board shows the text for the status ([Check](puzzle.md#check)). The texts are in the table below. The text of solved is green. The text of pieces is orange.
-- No Bond (Messages.02): When a Bond isn't made, a message shows for a moment. For `crossing` it is "Bonds can't cross." ([Bond.05](puzzle.md#bond)).
 
 | Status | Text |
 |---|---|
@@ -168,6 +184,8 @@ Example (Input.03): a Puzzle with Bonds and something to undo.
 | open | Not every atom has the right number of bonds yet. |
 | pieces | Every atom has its bonds, but they form more than one molecule. Everything must join up. |
 | solved | ✓ Solved! It's <name>. |
+
+- Counts (Board.05): The box under the Board has the line "Bonds <used> of <bond budget>" ([Puzzle.09](puzzle.md#puzzle)). It is below the text of the status line and left aligned. It is a `role="img"` named "Bonds used, of the bond budget: <used> of <bond budget>". It has the colour of the status line, but it is orange while the Player uses more than the Bond Budget. The line is the same when the Puzzle is solved. The numbers of Atoms with too few or too many Bonds are not shown. They would change with every Bond and say at once whether it is right ([decision 0025](../decisions.md#0025)).
 
 Example (Messages.01):
 
@@ -178,6 +196,21 @@ When the Player bonds CH₃ 2,1 to C 2,2
 Then it is "Not every atom has the right number of bonds yet."
 ```
 
+Example (Board.05): Puzzle 5, Acetic acid, with a Bond Budget of 4.
+
+```
+Given no Bonds
+Then the line is "Bonds 0 of 4"
+When O≡C and C─OH are made
+Then it is "Bonds 4 of 4", in the colour of the rest, although the Puzzle isn't solved
+When C─OH is made a double Bond, and CH₃─C is made
+Then it is "Bonds 6 of 4", in orange
+```
+
+### Message
+
+- No Bond (Messages.02): When a Bond isn't made, a message shows for a moment. For `crossing` it is "Bonds can't cross." ([Bond.05](puzzle.md#bond)).
+
 Example (Messages.02):
 
 ```
@@ -186,11 +219,14 @@ When the Player clicks the Slot O 1,2 to O 3,2
 Then the message is "Bonds can't cross."
 ```
 
-## Panel
-
 ### Panel
 
-- Puzzle (Panel.01): The panel shows "Puzzle <n> of <N>" between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle. If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), next to › is "✓ Solved". Otherwise it is "Unsolved". Under these is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
+The order of its parts is in [Page.01](#page).
+
+- Puzzle (Panel.01): The panel shows which Puzzle is open:
+  - "Puzzle <n> of <N>" is between ‹ and ›. These open the previous and the next Puzzle. ‹ is disabled on Puzzle 1 and › is disabled on the last Puzzle.
+  - If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), "✓ Solved" is next to ›. Otherwise, "Unsolved" is there.
+  - Under the number and the solved mark is "<Collection> · Difficulty <d>". The Collection is the one the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the panel shows "?" and "Bond every atom to find out what it is." under the heading "Mystery molecule".
 - Named (Panel.03): Once the Puzzle Progress is solved, the panel shows the Molecule's name and its formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - Rules (Panel.04): The panel lists the rules of the game, as in the screenshots. Two of them refer to other parts of the page:
@@ -198,6 +234,11 @@ Then the message is "Bonds can't cross."
   - The rule after it is on the counts: "Under the board are the bonds you use, of the bonds the solution has. You may use more, but then it isn't solved."
 - Key (Panel.05): After the rule on valence is a key of the Elements on the Grid: C, N, O and S. Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
 - New (Panel.06): If the open Puzzle is in Everyday molecules, the panel shows "New: <what it teaches>" under its Collection and difficulty ([Puzzle.11](puzzle.md#puzzle)). An example is "New: a triple bond". The line shows before and after the Puzzle is solved. A Puzzle of another Collection has no such line ([decision 0041](../decisions.md#0041)).
+- Actions (Input.03): The actions are:
+  - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
+  - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
+  - Show solution, which opens the solution view ([Help.01](puzzle.md#help))
+- Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
 
 Example (Panel.01, Panel.02, Panel.04, Panel.05, Panel.06): Puzzle 5, unsolved.
 
@@ -227,10 +268,23 @@ When the Player opens Puzzle 27
 Then "In the lab · Difficulty 2" shows, and no line says what is new
 ```
 
-### List
+Example (Input.05):
 
-- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
-- Score (List.02): The header shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
+```
+Given Puzzle 5, Acetic acid, with CH₃ 2,1 to C 2,2
+When the Player clicks Reset and cancels
+Then CH₃ 2,1 to C 2,2 is still there, and Undo is enabled
+When the Player clicks Reset and confirms
+Then there are no Bonds, and Undo is disabled
+```
+
+Example (Input.03): a Puzzle with Bonds and something to undo.
+
+![The Undo, Reset and Show solution buttons](screenshots/actions.png)
+
+### Puzzles list
+
+- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#puzzles-list)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens its Puzzle.
 - Collections (List.03): The Puzzles list is a group named "Puzzles". Each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 8–32)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
@@ -262,13 +316,11 @@ Then the group "Puzzles" has the headings, in order:
 And under "In the lab (difficulty 2–52)" are the buttons "Puzzle 27" to "Puzzle 41"
 ```
 
-## Solution
-
-### Solution
+## Solution view
 
 - View (Solution.01): The solution view has, in order:
   - the heading "The solution of Puzzle <n>"
-  - the drawing of the solution ([Solution.02](#solution))
+  - the drawing of the solution ([Solution.02](#solution-view))
   - a card with "Puzzle <n> · Difficulty <d>", the Molecule's name, its formula with subscripts, its fact, the line "Your board is kept as you left it." and the buttons "← Back to my board" and "Next puzzle →"
 
   The last Puzzle doesn't have "Next puzzle →". If the screen is wider than 820 px, the card is right of the drawing. Otherwise, the card is below the drawing. The page never scrolls sideways ([Layout.01](#layout)).

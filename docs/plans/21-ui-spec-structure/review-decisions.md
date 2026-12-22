@@ -1,0 +1,38 @@
+# Review of the decisions of plan 21
+
+Commits reviewed: `718fe3a` to `e0f64c8`, all commits after `10eb00b`. The last one is "docs: Input.02 as a table of keys for both views". Line numbers are of `e0f64c8`.
+
+## Findings
+
+No must fix.
+
+1. **should fix** `docs/plans/21-ui-spec-structure/README.md:19`: The Scope says that links to moved rules in finished plans no longer go to the right section. That isn't true. Finished plans have only three links to `ui.md`, and this plan breaks none of them:
+   - `docs/plans/02-components/README.md:9` links to the file, without a section.
+   - `docs/plans/14-solution-screen/README.md:7` links Layout.01 to `#layout`. The rule is still there.
+   - `docs/plans/14-solution-screen/README.md:35` has `ui.md#solution` in a quoted rule. That path never worked from the plan's folder.
+
+   What does change is that finished plans and reviews name old sections in words, such as `docs/plans/14-solution-screen/review-step-1.md:23`. The Scope can say that instead.
+
+2. **should fix** `docs/plans/21-ui-spec-structure/README.md:99`: `check-links.sh` is the only check that a link to a UI rule goes to the section that has the rule. The plan says that no test reads these links. After this plan, a rule's id no longer tells its section, so a wrong link is easier to make. Outside plan 21 nothing names the script, so it will be forgotten in a finished plan. Move the check into the tests or `scripts/`, or add that to the backlog in `docs/plans/README.md`.
+
+3. **should fix** `docs/plans/21-ui-spec-structure/README.md:48` and `:50`: The way to add to `ui.md` is only in the plan:
+   - The rules of one feature stay together in a section, in the order of their numbers. The feature with the name of the section comes first.
+   - An example goes to the section of the first rule it names.
+
+   `docs/spec/README.md:15` says only that a part of the page has a section. The spec doesn't say how a new rule gets its id. Four features now have rules in two sections: Board, Input, Layout and List. Messages has one rule in each of two sections, and neither section has its name. So it isn't clear whether a new rule for the header would be List.04 or Header.01. Say this briefly in `docs/spec/README.md`.
+
+## What was checked
+
+- **Decisions:** Only anchors changed, in 0019, 0022, 0025, 0034, 0035 and 0039. Each new anchor goes to the section that has the rule. The links that didn't change, such as Layout.01 in 0019 and Panel.01 in 0027 and 0041, are also right.
+- **What the decisions say about the UI:** None of the decisions that link to `ui.md` describes it wrongly now. The new table of Input.02 agrees with 0034: Backspace, Delete and `-` work as a right-click, and Input.01 says that this makes a triple Bond on an empty Slot. It also agrees with `src/ui/ui.ts:63-67` and `src/ui/board.ts:79`.
+- **Links:** `check-links.sh` prints no wrong link and counts 31 rules and 49 links. All other relative links in the Markdown files were also checked with a script. The only broken ones are in plans and their reviews, mostly in quoted text.
+- **Number of links:** It went from 52 after step 4 to 49. The fix in `1492495` took five links out of the map, and Input.02 added two. No link to a rule was lost.
+- **Choices without a decision:** The Design and the outcomes of the five reviews have no choice that needs one. The map, the table of colours and the table of keys are ways to write the spec. Messages.01 already had a table as part of a rule.
+- **Leftovers:** The missing rules for the names of ‹ and › are in the backlog. The tags in `narratives.md` were kept on purpose, and the TODO in that file covers them.
+- **Not checked:** `npm run check` was not run, as the plan changes only files in `docs/`. The wording of Stage 2 was not compared sentence by sentence with the old rules, as that belongs to the review of Stage 2.
+
+## Outcome
+
+1. Fixed in af767d7: the Scope says that some finished plans name the old sections.
+2. Fixed in af767d7: a test for these links is in the backlog. The plan itself changes no tests.
+3. Fixed in af767d7: `docs/spec/README.md` says how to add a rule to `ui.md`.
