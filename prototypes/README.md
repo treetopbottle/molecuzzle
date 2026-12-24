@@ -11,5 +11,12 @@ These are throwaway try-outs of puzzle modes and of designs, outside the spec. E
   - an overview of the Puzzles as thumbnails of their Boards (solved, in progress, solution shown, new) or as numbers
   - a Puzzle screen with the Board and its actions, an Info part (Puzzle nav, the molecule, difficulty, status) and the instructions with the key
   - a solution view, also for a solution shown beside the Player's own Board
+- [three-pages.html](three-pages.html): a playable redesign with an overview, a Puzzle page, a solution page and an instructions page, which share one menu. It uses the Puzzles, rules and Board drawing of `../src/` as they were on 2026-12-22. The Progress is made up and a reload brings it back. The browser remembers the last page and the chosen overview. `#puzzles`, `#puzzle-5`, `#solution-5` and `#how` open a page directly. The pages are:
+  - an overview of the Puzzles by Collection, as numbers or as small Boards. `OVERVIEWS` in the script sets the choices for each page width
+  - a Puzzle page with the Board
+  - a solution page that looks the same as the Puzzle page
+  - a page with the instructions
+
+  The menu has the same spots on every page. The button of the page that shows leads back to the page the Player came from. So clicking the same spot twice goes there and back.
 
 The bond grid and fill-elements puzzles were checked by trying every possibility. The bond grid has exactly one solution. In fill-elements only one molecule fits, placed either way round on its symmetric skeleton. If a mode is kept, it goes through the workflow: backlog, spec rules and a plan.
