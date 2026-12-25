@@ -165,8 +165,16 @@ describe("Menu.02, Menu.04", () => {
     ui.handlers.onBack();
     expect(ui.page()).toEqual({ kind: "puzzle", index: 4 });
     expect(browser.addresses).toEqual(["#instructions", "#puzzle-5"]); // no entry to go back to, so it adds one
+  });
+
+  test("Menu.04 the way back from a page whose address was typed while the open Puzzle shows adds an entry", () => {
+    const { ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
     browser.type("#puzzle-overview");
     expect(ui.view().turned).toBe(true);
+    ui.handlers.onBack();
+    browser.settle();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 4 });
+    expect(browser.addresses).toEqual(["#puzzle-5", "#puzzle-overview", "#puzzle-5"]);
   });
 
   test("Menu.04 there and back, twice, adds no entries: Back then opens the Puzzle before", () => {

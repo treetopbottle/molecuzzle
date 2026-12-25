@@ -41,7 +41,7 @@ The game has these pages with these components:
 - There and back (Menu.02): The buttons "Puzzle overview", "Solution" and "How to play" each open a page. If the Player goes to that page from the Puzzle page, its button turns into a way back while the page shows. It then has an arrow and the number of the open Puzzle, such as "← Puzzle 5". Clicking it leads to the Puzzle page of the open Puzzle. So clicking the same spot twice goes there and back. A screen reader says "Back to: Puzzle 5".
   - If the Player opens the page by its address, its button also turns. It leads to the open Puzzle.
   - If the Player comes from any other page, the button doesn't turn.
-- Back in the history (Menu.04): If the entry before this one in the browser's history is the page that a turned button names, the button goes back to that entry. Otherwise, it adds an entry, as any other button does.
+- Back in the history (Menu.04): If the entry before this one in the browser's history is the page that a turned button names, the button goes back to that entry. Otherwise, it adds an entry, as any other button does. It also adds an entry if the Player opened the page by its address.
 - Disabled (Menu.05): A button that can't be used is disabled:
   - ‹ and › on every page except the Puzzle page. On the Puzzle page, ‹ is disabled on the first Puzzle and › on the last.
   - "Solution" on the Puzzle overview and on How to play
