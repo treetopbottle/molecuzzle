@@ -1,7 +1,5 @@
 # UI
 
-_This specification is being rewritten. The code, the tests and the screenshots still follow the old page. The screenshots are made again when the new pages are built._
-
 This file describes the user interface of the game. The interface shows the [Puzzle](puzzle.md)s and is initialized with the data from [Storage](storage.md).
 
 This file contains screenshots of desktop (1280×800) and phone (390×844) resolutions. These are used in regression testing.

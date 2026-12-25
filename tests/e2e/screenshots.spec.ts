@@ -59,7 +59,7 @@ test.describe("at 1280×800", () => {
     await expect(page.locator("#pagePuzzle .top")).toHaveScreenshot("panel-solved.png");
   });
 
-  test("List.01 the Puzzles list, with 1 solved and 3 open", async ({ page }) => {
+  test("List.01 the Puzzle overview as numbers, with 1 solved and 3 open", async ({ page }) => {
     await start(page, { puzzles: { ethanol: "solved" }, current: "nitrogen" });
     await menu(page, "Puzzle overview").click();
     await page.getByRole("button", { name: "Numbers" }).click();

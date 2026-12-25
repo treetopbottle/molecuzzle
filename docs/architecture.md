@@ -14,7 +14,7 @@ Each diagram shows the files of one component. An arrow is an import. Arrows are
 
 ## Glue
 
-`browser.ts` is the only file that uses the browser's globals. It makes the dependencies and starts `app.ts`, which wires the components together. The type `AppDeps` in `app.ts` is what it is given: the Collections with their Puzzles, `createGame`, the store and `createUi`. Each is typed by the `api.ts` of its component.
+`browser.ts` is the only file that uses the browser's globals. It makes the dependencies and starts `app.ts`, which wires the components together. The type `AppDeps` in `app.ts` is what it is given: the Collections with their Puzzles, `createGame`, the store, `createUi` and a `Navigation`. The first four are typed by the `api.ts` of their component. `Navigation` is the browser's history as the game uses it. Its type is in `app.ts`, as `browser.ts` makes one.
 
 `tsc` checks that the types of the components fit each other where they meet:
 
@@ -24,15 +24,30 @@ Each diagram shows the files of one component. An arrow is an import. Arrows are
 - The Puzzle's `Saved` and Storage's `PuzzleProgressEntry` fit each other both ways.
 - The UI has a look for each Element of the key, which is checked in `browser.ts`.
 
-For Show solution, `app.ts` makes a second game from the Bonds of the Puzzle's solution. That game is solved, and the UI draws it on the solution view. The open game doesn't change ([decision 0035](decisions.md#0035)).
+Each page has an address in the browser's history ([decision 0045](decisions.md#0045)). `app.ts` reads the address, opens its page and adds an entry when the Player goes to another page. Each entry keeps the address of the entry before it. With that, `app.ts` knows whether a menu button is a way back.
+
+For the solution page, `app.ts` makes a second game from the Bonds of the Puzzle's solution. That game is solved, and the UI draws it on the solution page. The open game doesn't change ([decision 0035](decisions.md#0035)).
+
+For the pictures on the Puzzle overview, `app.ts` gives the UI `boardOf`. It makes the game of a Puzzle as it is when the Puzzle opens, and saves nothing.
 
 ## UI
 
 `index.html` is the page. It loads `style.css` and the Glue's `browser.ts`. Nothing imports these. `style.css` has no colours of its own. `theme.ts` holds the look ([decision 0030](decisions.md#0030)). It has the colours, font and corners, which `ui.ts` sets as CSS variables. It also has the colours and sizes of the balls, which `elements.ts` takes.
 
-`ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`. The page shows one of two views. The play view has the Board, the box with the status line and the counts, and the panel. The solution view has the drawing of the solution and a card. `solution.ts` fills the card and the view's heading.
+`ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`. `index.html` has the menu and a part for each of the four pages. `ui.ts` shows one part at a time:
 
-`board.ts` draws in two modes. The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers. The drawing of a solution has only the Atoms with their hydrogens and halogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
+- The Puzzle page has the title part, the key, the Board, the buttons and the box with the status line and the counts. `panel.ts` fills the title part.
+- The solution page has the drawing of the solution and a card. `solution.ts` fills the card and the page's heading.
+- The Puzzle overview has the Puzzles as pictures or numbers. `puzzle-list.ts` makes them. `ui.ts` keeps the Player's choice between the two.
+- How to play has the rules, from `how-to-play.ts`.
+
+`menu.ts` fills the menu. `key.ts` draws the key, for the Puzzle page and How to play. `pages.ts` turns an address into a page and a page into an address. The Glue uses it through `api.ts`.
+
+`board.ts` draws in three modes:
+
+- The Player's Board has Grid points and Slots, and it gives clicks and keys to the handlers.
+- The drawing of a solution has only the Atoms with their hydrogens and halogens, and the Bonds. Nothing on it can be clicked or reached with Tab.
+- A picture on the Puzzle overview looks like the Board. Nothing on it can be clicked or reached with Tab, and a screen reader doesn't say it.
 
 `api.ts` offers `createUi` and its `Ui`, the `Handlers` it calls and the `View` it renders. It needs a `BoardModel`, which is what the Board reads of a game. It also needs the status, counts, change result, Puzzles, Collections, Global Progress and key Elements, in the UI's terms. Its `LookSymbol` is the set of symbols that `elements.ts` has a look for. With it, `tsc` checks that the UI can draw each of the Puzzle's Elements.
 
@@ -41,23 +56,33 @@ flowchart TD
   api["<code>api.ts</code><br/>the UI's interface"]
   uijs["<code>ui.ts</code><br/>owns the page"]
   board["<code>board.ts</code><br/>the Board, or a solution, in SVG"]
-  panel["<code>panel.ts</code><br/>the open Puzzle, the rules and the key"]
-  solution["<code>solution.ts</code><br/>the heading and the card of the solution view"]
-  list["<code>puzzle-list.ts</code><br/>the list of Puzzles, by Collection"]
+  pages["<code>pages.ts</code><br/>the pages and their addresses"]
+  menu["<code>menu.ts</code><br/>the menu"]
+  panel["<code>panel.ts</code><br/>the title part of the Puzzle page"]
+  solution["<code>solution.ts</code><br/>the heading and the card of the solution page"]
+  list["<code>puzzle-list.ts</code><br/>the Puzzles, by Collection"]
+  how["<code>how-to-play.ts</code><br/>the rules"]
+  key["<code>key.ts</code><br/>the key"]
   messages["<code>messages.ts</code><br/>the texts for the Player"]
   looks["<code>elements.ts</code><br/>how Elements look"]
   theme["<code>theme.ts</code><br/>the look: colours, font, corners"]
 
   api --> uijs
   api --> looks
+  api --> pages
   uijs --> board
+  uijs --> menu
+  uijs --> how
+  uijs --> key
   uijs --> panel
   uijs --> solution
   solution --> panel
   uijs --> list
   uijs --> messages
+  list --> board
+  how --> key
   board --> looks
-  panel --> looks
+  key --> looks
   uijs --> theme
   looks --> theme
 ```
@@ -73,7 +98,7 @@ This component has the Puzzles and the rules. `game.ts` keeps the Puzzle Progres
 - Both scripts use `scripts/layout-text.ts` to print a layout as a drawing and as the lines of an entry.
 - The tests use the solver and the difficulty to check the Puzzles in `puzzles.ts`. They use `alike.ts` to check that no two Puzzles are look-alikes.
 
-The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty that the panel shows, and for the range of difficulty of each Collection in the Puzzles list.
+The Glue's `app.ts` also uses `difficulty.ts`, through `api.ts`. It needs this for the difficulty of the open Puzzle, and for the range of difficulty of each Collection on the Puzzle overview.
 
 `api.ts` offers the `Puzzle` and the `Game` that `createGame` makes of it, with its status, counts and change result. It also offers `Saved`, which is where a game was left, and the `Collection`, a group of Puzzles. It re-exports `COLLECTIONS`, `PUZZLES`, `createGame`, `ELEMENTS` and `difficulty`. It needs nothing from the others.
 
