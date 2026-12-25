@@ -26,9 +26,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16p
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; }
 #info { display: grid; justify-items: start; gap: 6px; }
 #key { flex: none; }
-.name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.name .legend { font-size: 18px; }
-#board { max-height: max(380px, 100svh - 345px); } /* at 1280×800, a Grid of 6 rows fits with the rest of the page until it is solved */
+#found { display: grid; gap: 4px; }
+#found .legend { font-size: 18px; }
+#board { max-height: max(380px, 100svh - 352px); } /* at 1280×800, a Grid of 6 rows fits with the rest of the page until it is solved */
 #pageSolution { grid-template-columns: 1fr 360px; align-items: start; }
 #solutionTitle { grid-column: 1 / -1; }
 .card h2 { margin: 0; font-size: 24px; }
@@ -144,11 +144,13 @@ p { margin: 0; }
   <div class="actions">
     <button id="btnUndo">Undo</button>
     <button id="btnReset">Reset</button>
+    <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>
   </div>
   <div id="note">
     <div id="status" role="status"></div>
     <div id="counts"></div>
   </div>
+  <div id="found"></div>
 </main>
 <main id="pageSolution" hidden>
   <h1 id="solutionTitle" tabindex="-1"></h1>
@@ -1728,33 +1730,34 @@ p { margin: 0; }
   }
   function build(panel) {
     panel.innerHTML = `
-    <div class="name">
-      <h1 id="title" tabindex="-1"></h1>
-      <span id="formula" class="legend"></span>
-    </div>
+    <h1 id="title" tabindex="-1"></h1>
     <div class="about">
       <p id="difficulty" class="legend"></p>
       <span id="badge" class="badge"></span>
     </div>
-    <p id="new" class="legend" hidden></p>
-    <p id="fact"></p>
-    <button id="nextPuzzle" class="primary" hidden>Next puzzle \u2192</button>`;
+    <p id="new" class="legend" hidden></p>`;
   }
   function renderPanel(panel, { puzzles, collections, index, progress, status, difficulty: difficulty2 }) {
     if (!panel.querySelector(".about")) build(panel);
     const $ = (id) => find(panel, `#${id}`);
-    const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
+    const puzzle = puzzles[index];
     $("difficulty").textContent = `${collectionOf(collections, index)} \xB7 Difficulty ${difficulty2}`;
     $("new").textContent = puzzle.teaches ? `New: ${puzzle.teaches}` : "";
     $("new").hidden = !puzzle.teaches;
     const state = progress.puzzles[puzzle.id];
     $("badge").textContent = BADGES[state] ?? "Unsolved";
     $("badge").className = `badge ${state ?? ""}`;
-    $("title").textContent = solved ? puzzle.name : "Mystery molecule";
-    $("formula").replaceChildren(...solved ? formulaNodes(panel.ownerDocument, puzzle.formula) : []);
-    $("fact").textContent = solved ? puzzle.fact : "Bond every atom to find out what it is.";
-    $("nextPuzzle").dataset.open = String(index + 1);
-    $("nextPuzzle").hidden = !solved || last;
+    $("title").textContent = status.kind === "solved" ? puzzle.name : "Mystery molecule";
+  }
+  function renderFound(found, next, { puzzles, index, status }) {
+    const doc = found.ownerDocument, puzzle = puzzles[index], solved = status.kind === "solved";
+    const formula = doc.createElement("p"), fact = doc.createElement("p");
+    formula.className = "legend";
+    formula.append(...formulaNodes(doc, puzzle.formula));
+    fact.textContent = solved ? puzzle.fact : "Bond every atom to find out what it is.";
+    found.replaceChildren(...solved ? [formula, fact] : [fact]);
+    next.dataset.open = String(index + 1);
+    next.hidden = !solved || index === puzzles.length - 1;
   }
   function collectionOf(collections, index) {
     let first = 0;
@@ -1911,7 +1914,7 @@ p { margin: 0; }
         step = void 0;
       });
     }
-    for (const id of ["info", "solutionCard"])
+    for (const id of ["nextPuzzle", "solutionCard"])
       $(id).addEventListener("click", (e) => {
         if (!(e.target instanceof win().Element)) return;
         if (e.target.closest("#btnBack")) return handlers.onBack();
@@ -1981,6 +1984,7 @@ p { margin: 0; }
       $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
       board.render();
       renderPanel($("info"), view);
+      renderFound($("found"), $("nextPuzzle"), view);
       renderCounts($("counts"), view.counts);
       $("status").textContent = statusText(status, puzzles[index]);
       $("note").className = STATUS_CLASS[status.kind] ?? "";
