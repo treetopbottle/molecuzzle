@@ -38,6 +38,7 @@ What the Player does and what the rules are.
 - [0042: Kitchen and fruit comes before In the lab](#0042)
 - [0043: Each Collection after the first has 15 Puzzles](#0043)
 - [0044: A solved Puzzle opens with its solution, and its Puzzle Progress isn't saved](#0044)
+- [0045: Each page has an address and is in the browser's history](#0045)
 
 ### Technical
 
@@ -431,7 +432,7 @@ Weaker wraps as stronger does: an empty Slot made weaker gets a triple Bond, unl
 <a id="0035"></a>
 ## 0035: Show solution opens a view of its own, and the Player can still solve the Puzzle
 
-Accepted (2026-12-04)
+Accepted (2026-12-04). Partly superseded by [0045](#0045): the solution is a page with an address, and it is in the browser's history. Solution.06 is gone.
 
 Show solution no longer puts the solution on the Player's Board. It opens a separate view with the solution, and the Player goes back to their own Board from there ([Help.01](spec/puzzle.md#help), [Solution.01](spec/ui.md#solution-page)). Nothing records that the solution was seen. If the Player then builds the Molecule, the Puzzle is solved ([Help.02](spec/puzzle.md#help)). Show solution no longer asks first. The solution view is not an entry in the browser's history ([Solution.06](spec/ui.md#solution-page)). This replaces [0004](#0004) and the rule of [0031](#0031) on what is saved while the solution shows. Global Progress and its key `molecuzzle-v6` stay as they are. A shown solution was never saved, so every saved entry still means the same ([0016](#0016)).
 
@@ -654,3 +655,24 @@ Solving a Puzzle removes its saved Puzzle Progress. A Puzzle that is marked solv
   - Save nothing on a Reset. This is the simplest, but the solution is back when the Player leaves the empty Board and returns.
   - Reset removes the solved mark. Nothing extra is saved, but the Player loses their ✓ by playing again.
   - A field of its own for solved Puzzles that were reset. It is easier to read in the stored data, but it is one more field to check.
+
+<a id="0045"></a>
+## 0045: Each page has an address and is in the browser's history
+
+Accepted (2026-12-25)
+
+The Puzzle page, the solution page, the Puzzle overview and How to play each have an address after the `#` ([Page.01](spec/ui.md#navigation)). Each page that the Player opens gets an entry in the browser's history ([Page.04](spec/ui.md#navigation)). This replaces the part of [0035](#0035) that kept the solution out of the history.
+
+- **Why:**
+  - The game now has four pages. A Player expects the browser's Back, and the back gesture on a phone, to go to the page before it. With [0035](#0035) it left the game.
+  - A reload shows the same page again, and a page can be bookmarked or shared.
+  - An address after the `#` needs no server. It also works in the one built file, opened from disk ([0006](#0006)).
+- **Cost:**
+  - The way back in the menu and the browser's history must stay in step. Without a rule for it, going there and back would fill the history. [Menu.04](spec/ui.md#main-menu) is that rule.
+  - Puzzle numbers change when Puzzles are added ([0039](#0039)). An old address can then open another Puzzle.
+  - An address can open a solution directly, so a shared link can give the answer away.
+- **Alternatives:**
+  - No addresses and no history, as before. This is simpler, but Back leaves the game from every page.
+  - The Puzzle's id in the address, such as `#puzzle-acetic-acid`. It stays right when the numbers change, but it gives away the name of the mystery molecule.
+  - Bonds in the history too. Back would then be a second Undo, and leaving a Puzzle would take many steps.
+  - A path for each page, such as `/puzzle/5`. It needs a server that knows the paths, and it doesn't work from disk.

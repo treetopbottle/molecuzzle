@@ -109,7 +109,7 @@ These rules hold for every page.
 | How to play | `#instructions` | Reading the rules of the game |
 
 - Open (Page.02): If the address is that of a page, that page opens. Otherwise, the Puzzle page of the open Puzzle of the Global Progress opens ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, Puzzle 1 opens. So a new Player starts on Puzzle 1. The Puzzle overview and How to play don't change which Puzzle is open.
-- History (Page.04): Each page that the Player opens gets an entry in the browser's history. The browser's Back shows the page before it. Bonds are not in the history, so Back never changes a Board. A reload shows the same page again.
+- History (Page.04): Each page that the Player opens gets an entry in the browser's history ([decision 0045](../decisions.md#0045)). The browser's Back shows the page before it. Bonds are not in the history, so Back never changes a Board. A reload shows the same page again.
 - Focus (Page.05): When the Player goes to another page, it scrolls to the top and focus goes to its heading.
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 42 solved.
