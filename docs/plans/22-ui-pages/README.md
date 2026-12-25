@@ -87,7 +87,7 @@ Each step ends with the checks and a review. A step that changes the look makes 
 8. **How to play.** [DONE] ([review](review-step-6-8.md)) Panel.04, Panel.05.
    - (a) Tests for the heading, the six rules and the place of the key.
    - (b) `how-to-play.ts`. The spec gets a screenshot of the page.
-9. **Pictures.** List.04, List.05.
+9. **Pictures.** [DONE] ([review](review-step-9.md)) List.04, List.05.
    - (a) Tests for the picture in `board.ts`, the choice, and a phone with only numbers. `list.png` is made after a click on "Numbers".
    - (b) `board.ts`, `puzzle-list.ts` and `app.ts`. The spec gets a screenshot of the pictures. If 101 pictures take more than 200 ms to draw at 1280×800, draw each one only when it scrolls into view.
 10. **Finish.** No rule ids. Update `architecture.md`. Remove the note at the top of `ui.md` that it is being rewritten. Look at every screenshot at 1280×800 and 390×844.

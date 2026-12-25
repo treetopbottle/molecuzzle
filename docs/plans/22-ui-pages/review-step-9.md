@@ -52,3 +52,12 @@ There are no must-fix findings. Findings 2, 3 and 4 come from reading the code. 
 - **Screenshots:** `pictures.png` shows Puzzle 1 with its solution, ✓ and "Ethanol", Puzzle 3 marked and Puzzle 5 with one Bond and no name. "Pictures" is chosen. `list.png` shows the same page with "Numbers" chosen, only numbers, and ✓ on Puzzle 1. Both match the spec.
 
 My two worktrees and their folder are removed.
+
+## Outcome
+
+1. Fixed in 785bee4: a test on the phone checks that there are only numbers. It also makes the screen 821 and 820 px wide while the overview shows.
+2. Fixed in 28963d5: a long name breaks. The test in 785bee4 found Puzzles 39 and 40 too wide at 821 px.
+3. Kept: no rule covers it, and it only happens when the width crosses 820 px.
+4. Kept, with the measurement in the comment since 28963d5. At 1280×800 in Chromium, opening the overview took about 210 ms until it was painted. With this line it takes about 130 ms.
+5. Fixed in 785bee4.
+6. Kept: the commits are not rewritten.
