@@ -1,6 +1,6 @@
 // Run only by the phone project (playwright.config.ts): touch and the small screen.
 import { test, expect } from "@playwright/test";
-import { start, menu, clickBond, bond, box, build, openPuzzle, status, viewport, PUZZLES } from "./helpers.ts";
+import { start, menu, clickBond, bond, box, build, openPuzzle, status, viewport, PUZZLES, openAddress } from "./helpers.ts";
 
 test("Layout.02 tapping an empty Slot bonds, as a click does", async ({ page }) => {
   await start(page);
@@ -65,4 +65,24 @@ test("Layout.01 on a phone, the longest name fits, once solved and on the soluti
   await menu(page, "Solution").click();
   await expect(page.locator("#solutionCard")).toBeVisible();
   expect(await scrollWidth()).toBeLessThanOrEqual(viewport(page).width);
+});
+
+test("Layout.01, Layout.03 on a low screen the Board stays large enough to play, and the page scrolls", async ({ page }) => {
+  await start(page);
+  for (const [width, height] of [[667, 375], [800, 280], [1280, 400]]) {
+    await page.setViewportSize({ width, height });
+    await openPuzzle(page, 83);
+    const atom = await box(page.locator("#board .atom .body").first());
+    expect(atom.width, `an Atom at ${width}×${height}`).toBeGreaterThanOrEqual(28);
+  }
+});
+
+test("Layout.01 a long name doesn't make a very narrow screen scroll sideways", async ({ page }) => {
+  const { id } = PUZZLES[39]; // Dicyclohexylcarbodiimide, one long word
+  await start(page, { puzzles: { [id]: "solved" }, current: id });
+  await page.setViewportSize({ width: 320, height: 600 });
+  for (const hash of ["#puzzle-40", "#solution-40"]) {
+    await openAddress(page, hash);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), hash).toBeLessThanOrEqual(320);
+  }
 });

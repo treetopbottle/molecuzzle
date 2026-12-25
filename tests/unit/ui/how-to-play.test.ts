@@ -28,6 +28,8 @@ test("Panel.04 the rules of the game, the one on valence pointing to the key, an
 
 test("Panel.05 the key, in the rule on valence: each Element as a ball with as many sticks as bonds, and the number", () => {
   const key = rules.querySelectorAll("li:nth-child(4) figure");
+  expect(rules.children[3].lastElementChild).toBe(rules.children[3].lastChild); // below the rule's text
+  expect(rules.children[3].lastElementChild?.className).toBe("key");
   expect([...key].map(f => f.getAttribute("aria-label"))).toEqual([
     "Carbon: 4 bonds", "Nitrogen: 3 bonds", "Oxygen: 2 bonds", "Sulfur: 2 bonds",
   ]);
