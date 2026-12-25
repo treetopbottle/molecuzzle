@@ -86,3 +86,31 @@ test("Layout.01 a long name doesn't make a very narrow screen scroll sideways", 
     expect(await page.evaluate(() => document.documentElement.scrollWidth), hash).toBeLessThanOrEqual(320);
   }
 });
+
+test("List.04 a phone has only numbers, and a screen that gets wider than 820 px has the choice", async ({ page }) => {
+  await start(page, { puzzles: { ethanol: "solved" }, current: "acetic-acid" });
+  await openAddress(page, "#puzzle-overview");
+  const choice = page.locator("#choice"), pictures = page.locator("#puzzles svg");
+  const numbersOnly = async () => {
+    await expect(choice).toBeHidden();
+    await expect(pictures).toHaveCount(0);
+    await expect(page.locator("#puzzles button").first()).toHaveText("1 ✓");
+  };
+  await numbersOnly();
+  await page.setViewportSize({ width: 821, height: 844 });
+  await expect(choice).toBeVisible();
+  await expect(pictures).toHaveCount(101);
+  await page.setViewportSize({ width: 820, height: 844 });
+  await numbersOnly();
+});
+
+test("List.04 the longest names fit their buttons with pictures", async ({ page }) => {
+  await start(page, { puzzles: Object.fromEntries(PUZZLES.map(p => [p.id, "solved"])), current: "ethanol" });
+  await openAddress(page, "#puzzle-overview");
+  for (const width of [821, 900, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator("#puzzles svg")).toHaveCount(101);
+    const tooWide = await page.locator("#puzzles li").evaluateAll(all => all.filter(li => li.scrollWidth > li.clientWidth).map(li => li.textContent));
+    expect(tooWide, `at ${width}`).toEqual([]);
+  }
+});

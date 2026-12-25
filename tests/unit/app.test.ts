@@ -141,11 +141,12 @@ test("Page.02, Page.04 an address typed by hand opens its page, and an unknown o
 });
 
 test("List.05 the Board of each Puzzle for its picture is as it is when the Puzzle opens, and asking for it saves nothing", () => {
-  const { ui, store } = start({ puzzles: { ethanol: "solved" }, current: "nitrogen", puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [] } } });
+  const { ui, store } = start({ puzzles: { ethanol: "solved", glycine: "solved" }, current: "nitrogen", puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [] }, glycine: { bonds: [], undo: [] } } });
   ui.game().change(0, 1);
   ui.handlers.onGo({ kind: "overview" });
   const writes = store.writes.length, { boardOf } = ui.view();
   expect(boardOf(0).status().kind).toBe("solved"); // marked solved, so with its solution (Puzzle.03)
+  expect(boardOf(41).order.some(Boolean)).toBe(false); // solved and then reset (GlobalProgress.07)
   expect(boardOf(4).order.filter(Boolean)).toEqual([1]);
   expect(boardOf(2).order).toEqual(ui.game().order); // the open Puzzle
   expect(boardOf(5).order.some(Boolean)).toBe(false);

@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { start, address, menu, puzzleButton, openPuzzle, clickBond, build, bond, status, colors, isGreen, isOrange, PUZZLES, viewport } from "./helpers.ts";
+import { start, address, menu, puzzleButton, openPuzzle, clickBond, build, bond, status, colors, isGreen, isOrange, PUZZLES } from "./helpers.ts";
 
 test.beforeEach(async ({ page }) => {
   await start(page);
@@ -185,24 +185,19 @@ test("Panel.04, Panel.05 How to play has its heading, the 6 rules, and the key a
     await expect(rules.nth(3).getByRole("img", { name })).toBeVisible();
 });
 
-test("List.04, List.05 pictures or numbers on a wide screen, and only numbers on a phone", async ({ page }) => {
+test("List.04, List.05 pictures or numbers on a wide screen", async ({ page }) => {
   await start(page, { puzzles: { ethanol: "solved" }, current: "acetic-acid" });
   await clickBond(page, "2,1", "2,2");
   await menu(page, "Puzzle overview").click();
   const pictures = page.getByRole("button", { name: "Pictures" }), numbers = page.getByRole("button", { name: "Numbers" });
   const first = page.getByRole("button", { name: "Puzzle 1: Ethanol, solved" }), fifth = page.locator("#puzzles").getByRole("button", { name: "Puzzle 5", exact: true });
-  if (viewport(page).width > 820) {
-    await expect(pictures).toHaveAttribute("aria-pressed", "true");
-    await expect(first.locator(".label")).toHaveText("1 ✓ Ethanol");
-    await expect(first.locator("svg .vis")).toHaveCount(2);
-    await expect(fifth.locator(".label")).toHaveText("5");
-    await expect(fifth.locator("svg .vis")).toHaveCount(1);
-    await numbers.click();
-    await expect(numbers).toHaveAttribute("aria-pressed", "true");
-  } else {
-    await expect(pictures).toBeHidden();
-    await expect(numbers).toBeHidden();
-  }
+  await expect(pictures).toHaveAttribute("aria-pressed", "true");
+  await expect(first.locator(".label")).toHaveText("1 ✓ Ethanol");
+  await expect(first.locator("svg .vis")).toHaveCount(2);
+  await expect(fifth.locator(".label")).toHaveText("5");
+  await expect(fifth.locator("svg .vis")).toHaveCount(1);
+  await numbers.click();
+  await expect(numbers).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#puzzles svg")).toHaveCount(0);
   await expect(first).toHaveText("1 ✓");
   await expect(fifth).toHaveText("5");
