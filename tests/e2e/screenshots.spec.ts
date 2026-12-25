@@ -102,8 +102,8 @@ test.describe("at 1280×800", () => {
 test.describe("on a phone, at 390×844", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test("Layout.01 the Board above the panel", async ({ page }) => {
+  test("Layout.01 the menu at the bottom of the screen", async ({ page }) => {
     await start(page);
-    await expect(page).toHaveScreenshot("page-phone.png", { fullPage: true });
+    await expect(page).toHaveScreenshot("page-phone.png");
   });
 });

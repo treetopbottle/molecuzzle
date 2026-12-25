@@ -1,14 +1,45 @@
-import { test, expect } from "@playwright/test";
-import { start, box, menu, openPuzzle, viewport } from "./helpers.ts";
+import { test, expect, type Page } from "@playwright/test";
+import { start, box, menu, openAddress, openPuzzle, viewport } from "./helpers.ts";
 
-test("Layout.01 wide screens have the Board left of the panel, narrow ones above it", async ({ page }) => {
+/** The places of the menu's buttons on the screen, rounded to whole pixels. */
+const places = (page: Page) => page.getByRole("navigation", { name: "Menu" }).getByRole("button")
+  .evaluateAll(buttons => buttons.map(b => {
+    const { x, y, width, height } = b.getBoundingClientRect();
+    return [x, y, width, height].map(Math.round);
+  }));
+
+test("Layout.01, Menu.01 wide screens have the menu at the top, narrow ones at the bottom of the screen, also after a scroll, on every page", async ({ page }) => {
   await start(page);
-  const board = await box(page.locator("#pagePuzzle .stage"));
-  const panel = await box(page.locator(".panel"));
-  const width = viewport(page).width;
-  if (width > 820) expect(board.x + board.width).toBeLessThanOrEqual(panel.x);
-  else expect(board.y + board.height).toBeLessThanOrEqual(panel.y);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  const { width, height } = viewport(page), nav = page.getByRole("navigation", { name: "Menu" });
+  for (const hash of ["#puzzle-83", "#solution-83", "#puzzle-overview", "#instructions"]) {
+    await openAddress(page, hash);
+    await expect(page.locator("header")).toContainText("Molecuzzle");
+    await expect(page.locator("#score")).toHaveText("Solved 0 of 101");
+    const place = await box(nav);
+    if (width > 820) {
+      const main = await box(page.locator("main:visible"));
+      expect(place.y + place.height).toBeLessThanOrEqual(main.y);
+    } else {
+      expect(Math.round(place.y + place.height)).toBe(height);
+      await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      expect(await box(nav)).toEqual(place);
+      const last = await page.locator("main:visible").evaluate(m => m.getBoundingClientRect().bottom);
+      expect(last).toBeLessThanOrEqual(place.y); // the menu hides nothing at the end of the page
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
+test("Menu.03 the buttons stay in the same spot on every page and with any number, and their texts fit", async ({ page }) => {
+  await start(page);
+  const first = await places(page);
+  expect(first).toHaveLength(6);
+  for (const hash of ["#solution-1", "#puzzle-overview", "#instructions", "#puzzle-101", "#solution-101", "#puzzle-overview"]) {
+    await openAddress(page, hash);
+    expect(await places(page), hash).toEqual(first);
+    const tooWide = await page.locator("#menu button").evaluateAll(all => all.filter(b => b.scrollWidth > b.clientWidth).map(b => b.textContent));
+    expect(tooWide, hash).toEqual([]);
+  }
 });
 
 test("Solution.01 wide screens have the card of the solution view right of the drawing, narrow ones below it", async ({ page }) => {

@@ -1,8 +1,5 @@
 // @vitest-environment happy-dom
 import { beforeEach, describe, expect, test, vi, type Mock } from "vitest";
-import { readFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createUi } from "../../../src/ui/ui.ts";
 import { createGame } from "../../../src/puzzle/game.ts";
 import { difficulty } from "../../../src/puzzle/difficulty.ts";
@@ -10,14 +7,10 @@ import { COLLECTIONS, PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import type { ChangeResult, Game, Puzzle } from "../../../src/puzzle/api.ts";
 import type { GlobalProgress } from "../../../src/storage/api.ts";
 import type { Handlers, Page } from "../../../src/ui/api.ts";
-import { attr, one } from "../../helpers/dom.ts";
+import { attr, indexBody, one } from "../../helpers/dom.ts";
 import { build } from "../../helpers/draw.ts";
 
-// The page's body, from index.html, without its script.
-const page = resolve(dirname(fileURLToPath(import.meta.url)), "../../../src/ui/index.html");
-const html = readFileSync(page, "utf8").match(/<body>([\s\S]*)<\/body>/);
-if (!html) throw new Error("index.html has no body");
-const body = html[1].replace(/<script[\s\S]*?<\/script>/g, "");
+const body = indexBody();
 
 const puzzlePage = (index: number): Page => ({ kind: "puzzle", index });
 let handlers: Record<keyof Handlers, Mock>;
