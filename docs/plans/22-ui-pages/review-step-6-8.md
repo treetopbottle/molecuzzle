@@ -45,3 +45,14 @@ Line numbers are those at `311bdce`.
 
 - I worked in my own worktree outside the repository and have removed it. For the measurements I used a temporary test file there, which is gone too.
 - **A mistake of mine, now undone:** I first chose the path `scratchpad/wt`, where another worktree (at `242b388`) already existed. My `ln -s` followed its `node_modules` link and put a stray link, `node_modules/node_modules`, in the repository's real `node_modules` at 21:35:12. I removed that link soon after. I changed nothing else there and didn't use that worktree for the review.
+
+## Outcome
+
+The review at the end of the plan also checks these fixes.
+
+1. Fixed in 34fa398, also for the solved Puzzle page: a long name breaks. The test is in ffc2f93.
+2. Fixed in ffc2f93.
+3. Kept: the counts come from the same game as the Board.
+4. Fixed in ffc2f93.
+5. Kept: the commits are not rewritten.
+6. Kept: the test is for the example in the spec.

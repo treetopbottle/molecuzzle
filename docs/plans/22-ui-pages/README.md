@@ -75,16 +75,16 @@ Each step ends with the checks and a review. A step that changes the look makes 
 4. **There and back.** [DONE] ([review](review-step-4.md)) Menu.02, Menu.04 and the last point of Menu.05.
    - (a) Tests for each example of the menu, for a page opened by its address and after a reload. A turned button stays in the same place.
    - (b) `onBack()` in `app.ts` and the turned button in `menu.ts`.
-5. **Puzzle page.** Layout.03, Panel.01–03, Panel.05, Panel.06, Input.03, Input.05.
+5. **Puzzle page.** [DONE] ([review](review-step-5.md)) Layout.03, Panel.01–03, Panel.05, Panel.06, Input.03, Input.05.
    - (a) Tests for the title part, the key, the two buttons and the order of the page. The phone tests measure Layout.03 on Puzzle 100, with 6 rows and 5 columns.
    - (b) `panel.ts`, `key.ts` and the layout.
-6. **Solution page.** Solution.01–04, Input.02.
+6. **Solution page.** [DONE] ([review](review-step-6-8.md)) Solution.01–04, Input.02.
    - (a) Tests for the heading, the card and Escape.
    - (b) `solution.ts` and `ui.ts`.
-7. **Puzzle overview with numbers.** List.01, List.03.
+7. **Puzzle overview with numbers.** [DONE] ([review](review-step-6-8.md)) List.01, List.03.
    - (a) Tests for the heading, the group and the buttons.
    - (b) `puzzle-list.ts` and the layout.
-8. **How to play.** Panel.04, Panel.05.
+8. **How to play.** [DONE] ([review](review-step-6-8.md)) Panel.04, Panel.05.
    - (a) Tests for the heading, the six rules and the place of the key.
    - (b) `how-to-play.ts`. The spec gets a screenshot of the page.
 9. **Pictures.** List.04, List.05.

@@ -81,3 +81,14 @@ All six fixes work. Finding 7 of that review was kept for this step, and Layout.
 ## How I measured
 
 I ran a throwaway test file in my own worktree of `242b388`, and the tests commit in a second worktree. Both were outside the repository folder, and I removed both. A worktree `review-steps-6-8` in the same scratch folder isn't mine, so I left it.
+
+## Outcome
+
+The review at the end of the plan also checks these fixes.
+
+1. Fixed in 34fa398: the Board has a minimum height of 380 px on a narrow screen too, and the page scrolls. The test is in ffc2f93.
+2. Kept: Layout.03 and Panel.03 put the fact and "Next puzzle →" above the Board. This is a question for the user.
+3. Fixed in 34fa398.
+4. Partly fixed: the test in ffc2f93 holds the minimum on both kinds of screen. Nothing tests the fit at 1280×800, as the spec doesn't ask for it.
+5. Fixed in 34fa398: the insets are gone.
+6. Fixed in 34fa398: the limits use `svh`, so the Board keeps its size when the address bar hides.
