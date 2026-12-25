@@ -35,7 +35,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     if (!view) throw new Error("the page has no window");
     return view;
   }
-  const { confirm = (question: string) => win().confirm(question), elements = [] } = options;
+  const { confirm = (question: string) => win().confirm(question), elements = [], wide } = options;
   applyTheme(doc.documentElement);
   /** The page's element with this id, of the kind it is; for the developer, it throws if the page has none. */
   function $<E extends Element = HTMLElement>(id: string): E {
@@ -44,6 +44,8 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     return e;
   }
   let board: { render(): void } | undefined, drawn: BoardModel | undefined, page: Page | undefined, toastTimer: number | undefined;
+  let last: View | undefined; // the last view
+  let numbers = false; // the Player chose numbers, not pictures (List.04)
   let index = 0; // the open Puzzle, of the last view
   let turned = false; // whether the button of the page is a way back, in the last view
   let arrived = false; // another page was opened, and not yet rendered
@@ -73,6 +75,9 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
       const button = e.target.closest<HTMLButtonElement>("button[data-open]");
       if (button) handlers.onGo({ kind: "puzzle", index: Number(button.dataset.open) });
     });
+  for (const [id, to] of [["asPictures", false], ["asNumbers", true]] as const)
+    $(id).addEventListener("click", () => { numbers = to; renderOverview(); });
+  wide?.onChange(() => renderOverview());
   $("btnUndo").addEventListener("click", () => handlers.onUndo());
   $("btnReset").addEventListener("click", () => {
     if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
@@ -106,9 +111,21 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     (step && !step.disabled ? step : $(`${PARTS[kind]} h1`)).focus({ preventScroll: true });
   }
 
+  /** The Puzzles as pictures or as numbers, if the Puzzle overview shows. A narrow screen has only numbers (List.04). */
+  function renderOverview(): void {
+    if (page?.kind !== "overview" || !last) return;
+    const { puzzles, collections, progress, boardOf } = last;
+    $("choice").hidden = !wide?.matches;
+    $("asPictures").setAttribute("aria-pressed", String(!numbers));
+    $("asNumbers").setAttribute("aria-pressed", String(numbers));
+    renderPuzzleList($("puzzles"), puzzles, collections, progress, index, i => handlers.onGo({ kind: "puzzle", index: i }),
+      wide?.matches && !numbers ? boardOf : undefined);
+  }
+
   function render(view: View): void {
     const { puzzles, progress, status } = view;
     if (!board || !page) throw new Error("render before open");
+    last = view;
     index = view.index;
     turned = view.turned;
     renderMenu($("menu"), { page, index, count: puzzles.length, turned });
@@ -123,8 +140,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     $<HTMLButtonElement>("btnUndo").disabled = !view.canUndo;
     $<HTMLButtonElement>("btnReset").disabled = !view.hasBonds && !view.canUndo;
     if (page.kind === "solution") renderSolution($("solutionTitle"), $("solutionCard"), view);
-    if (page.kind === "overview")
-      renderPuzzleList($("puzzles"), puzzles, view.collections, progress, index, i => handlers.onGo({ kind: "puzzle", index: i }));
+    renderOverview();
     if (arrived) arrive(page);
   }
 

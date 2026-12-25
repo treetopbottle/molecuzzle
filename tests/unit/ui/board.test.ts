@@ -279,7 +279,7 @@ describe("Solution", () => {
 
 describe("Picture", () => {
   const glycine = puzzle("glycine");
-  const picture = (bonds: [number, number, number][]) => createBoard(svg, createGame(glycine, { bonds }), { picture: true });
+  const picture = (bonds: typeof glycine.solution) => createBoard(svg, createGame(glycine, { bonds }), { picture: true });
 
   test("List.05 a picture has the Atoms, the Grid points, the Bonds and the empty Slots, as on the Board", () => {
     const counts = () => [".atom", ".hydrogen", ".cell", ".vis", ".maybe"].map(s => svg.querySelectorAll(s).length);

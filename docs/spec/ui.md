@@ -480,7 +480,11 @@ And under "In the lab (difficulty 2–52)" are the buttons "Puzzle 27" to "Puzzl
   If the screen is wider than 820 px, the buttons "Pictures" and "Numbers" are above the Collections, and the Player can switch between them. Pictures show first. The choice lasts until the page is reloaded or closed. Otherwise, the Puzzle overview shows numbers and doesn't have these two buttons.
 - Picture (List.05): The picture shows the Board as it is when the Puzzle opens ([Page.03](#puzzle-page)). It has the Atoms, the Grid points, the Bonds and the empty Slots, drawn as on the Board ([Board.01](#board)). Nothing in the picture can be clicked or reached with Tab on its own, and it doesn't pulse. A screen reader doesn't say it, as the button already has a name ([List.01](#links-to-puzzles)).
 
-Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
+Example (List.04, List.05): Puzzle 1 is solved, Puzzle 3 is open and Puzzle 5 has one Bond.
+
+![The Puzzles as pictures of their Boards, with 1 solved and 3 marked](screenshots/pictures.png)
+
+Example (List.01, List.04): the same Puzzles as numbers. Puzzle 1 is solved and Puzzle 3 is open.
 
 ![The Puzzles under the headings of the Collections, with 1 solved and 3 marked](screenshots/list.png)
 

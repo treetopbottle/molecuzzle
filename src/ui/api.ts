@@ -89,6 +89,8 @@ export interface View {
   difficulty: number;
   canUndo: boolean;
   hasBonds: boolean;
+  /** The Board of a Puzzle as it is when the Puzzle opens, for its picture (List.05). */
+  boardOf: (index: number) => BoardModel;
   /** Whether the menu's button of the page that shows is a way back to the open Puzzle (Menu.02). */
   turned: boolean;
 }
@@ -104,10 +106,17 @@ export interface Ui {
   say(result: SayResult): void;
 }
 
-/** confirm asks the Player; elements is the key, in its order. */
+/** Whether the screen is wider than 820 px (List.04). onChange calls the listener when that changes. */
+export interface Wide {
+  readonly matches: boolean;
+  onChange(listener: () => void): void;
+}
+
+/** confirm asks the Player; elements is the key, in its order. Without wide, the screen counts as narrow. */
 export interface UiOptions {
   confirm?: (question: string) => boolean;
   elements?: KeyElement[];
+  wide?: Wide;
 }
 
 export { createUi } from "./ui.ts";

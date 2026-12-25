@@ -141,7 +141,7 @@ test("Page.02, Page.04 an address typed by hand opens its page, and an unknown o
 });
 
 test("List.05 the Board of each Puzzle for its picture is as it is when the Puzzle opens, and asking for it saves nothing", () => {
-  const { ui, store } = start({ puzzles: { ethanol: "solved" }, current: "nitrogen", puzzleProgress: { "acetic-acid": { bonds: [[0, 1, 1]], undo: [] } } });
+  const { ui, store } = start({ puzzles: { ethanol: "solved" }, current: "nitrogen", puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [] } } });
   ui.game().change(0, 1);
   ui.handlers.onGo({ kind: "overview" });
   const writes = store.writes.length, { boardOf } = ui.view();

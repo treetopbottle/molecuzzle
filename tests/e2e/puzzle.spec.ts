@@ -78,7 +78,8 @@ test("List.03 the Puzzles are under the headings of their Collections, with thei
     "Sugars (difficulty 11–57)",
     "Nature's signals (difficulty 11–69)",
   ]);
-  await expect(group.getByRole("list", { name: "In the lab (difficulty 2–52)" }).getByRole("button")).toHaveText(Array.from({ length: 15 }, (_, i) => `${27 + i}`));
+  const names = await group.getByRole("list", { name: "In the lab (difficulty 2–52)" }).getByRole("button").evaluateAll(all => all.map(b => b.getAttribute("aria-label")));
+  expect(names).toEqual(Array.from({ length: 15 }, (_, i) => `Puzzle ${27 + i}`));
 });
 
 test("Panel.06 Nitrogen says what it teaches, also once solved, and Acetonitrile says nothing of it", async ({ page }) => {

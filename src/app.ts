@@ -148,6 +148,7 @@ export function startApp({ collections, createGame, store, navigation, createUi 
     ui.render({
       puzzles, collections: infos, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
       canUndo: game.canUndo, hasBonds: game.order.some(Boolean), turned: turned(),
+      boardOf: i => i === index ? game : resume(puzzles[i]),
     });
   }
 

@@ -17,8 +17,13 @@ const navigation: Navigation = {
   replace(address) { history.replaceState(null, "", address); },
   onChange(listener) { window.addEventListener("popstate", listener); },
 };
+const wideScreen = window.matchMedia("(min-width: 821px)"); // the same limit as in style.css
+const wide = {
+  get matches() { return wideScreen.matches; },
+  onChange(listener: () => void) { wideScreen.addEventListener("change", listener); },
+};
 history.scrollRestoration = "manual"; // each page shows from its top (Page.05)
 
 let storage: Storage | undefined;
 try { storage = window.localStorage; } catch { /* blocked: play without saving */ }
-startApp({ collections: COLLECTIONS, createGame, store: createGlobalProgressStore(storage), navigation, createUi: handlers => createUi(document, handlers, { elements: KEY }) });
+startApp({ collections: COLLECTIONS, createGame, store: createGlobalProgressStore(storage), navigation, createUi: handlers => createUi(document, handlers, { elements: KEY, wide }) });

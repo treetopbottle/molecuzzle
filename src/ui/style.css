@@ -55,6 +55,12 @@ p { margin: 0; }
 .puzzle-list { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .puzzle-list button { min-width: 44px; padding: 6px 8px; font-size: 14px; }
 .puzzle-list button[aria-current] { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+#choice { display: flex; gap: 6px; }
+#choice [aria-pressed=true] { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+.puzzle-list.pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.pictures li { display: grid; }
+.pictures button { display: flex; flex-direction: column; gap: 6px; padding: 8px; text-align: left; }
+.pictures svg { content-visibility: auto; /* the browser draws it only near the screen */ width: 100%; height: 120px; background: var(--stage); border-radius: var(--radius); }
 #note { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-note); padding: 10px 12px; }
 #note.good { border-color: var(--good-line); color: var(--good-text); }
 #note.warn { border-color: var(--warn-line); color: var(--warn-text); }
@@ -65,7 +71,7 @@ p { margin: 0; }
 
 .cell { fill: var(--cell); }
 .edge { outline: none; }
-.edge .maybe { stroke: var(--slot); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
+.edge .maybe, .bond .maybe { stroke: var(--slot); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; }
 .edge .vis, .bond .vis { stroke: var(--bond); stroke-width: 3.4; stroke-linecap: round; }
 .edge .hit { fill: transparent; cursor: pointer; }
 .edge:hover .maybe, .edge:focus-visible .maybe { stroke: var(--slot-hover); }
