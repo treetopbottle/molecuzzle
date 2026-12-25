@@ -23,7 +23,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
 - Bonded from the start (Puzzle.07): An Element with a valence of 1 is never on the Grid. Its Atoms are bonded to an Atom on the Grid from the start, as that Atom's hydrogens and halogens. No change touches them ([decisions 0023](../decisions.md#0023) and [0036](../decisions.md#0036)).
 - Bond Budget (Puzzle.09): A Puzzle's Bond Budget is the number of Bonds that its solution makes. A double Bond counts as 2 and a triple Bond as 3. The Bonds used of a Puzzle Progress are counted in the same way. The Bond Budget isn't a limit, as the Player can use more Bonds ([decision 0025](../decisions.md#0025)).
 - Unlike the others (Puzzle.10): No two Puzzles are look-alikes ([Generate.06](#generate), [decisions 0020](../decisions.md#0020) and [0038](../decisions.md#0038)).
-- Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039)). Each Puzzle of Everyday molecules says what it teaches, in the words of the Teaches column of its table. The panel shows these words ([Panel.06](ui.md#panel)). The Puzzles of the other Collections say nothing of what they teach.
+- Collections (Puzzle.11): Every Puzzle is in exactly one Collection, and every Collection has at least one Puzzle. The Collections are in the order of the tables below. The Puzzles are numbered from 1, through the Collections in order ([decision 0039](../decisions.md#0039)). Each Puzzle of Everyday molecules says what it teaches, in the words of the Teaches column of its table. The panel shows these words ([Panel.06](ui.md#title)). The Puzzles of the other Collections say nothing of what they teach.
 
 #### Everyday molecules
 
@@ -705,7 +705,7 @@ Then the status is solved
 
 ### Help
 
-- Show solution (Help.01): Show solution shows the solution of the Puzzle in a view of its own ([Solution.01](ui.md#solution-view)). It changes nothing in the Puzzle Progress. Its Bonds, its undo history and its status stay as they were ([decision 0035](../decisions.md#0035)).
+- Show solution (Help.01): Show solution shows the solution of the Puzzle in a view of its own ([Solution.01](ui.md#solution-page)). It changes nothing in the Puzzle Progress. Its Bonds, its undo history and its status stay as they were ([decision 0035](../decisions.md#0035)).
 - Afterwards (Help.02): After the Player has seen the solution, building the Molecule solves the Puzzle as usual ([Check.04](#check)).
 
 Example (Help.01, Help.02):
