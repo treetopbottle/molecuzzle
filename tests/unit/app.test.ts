@@ -260,6 +260,15 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
   });
 
+  test("GlobalProgress.01, GlobalProgress.06 a solved entry of a Puzzle that isn't marked solved opens as solved, and is replaced by the mark", () => {
+    const { store, ui } = start({
+      puzzles: {}, current: "acetonitrile",
+      puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] } },
+    });
+    expect(ui.view()).toMatchObject({ status: { kind: "solved" }, progress: { puzzles: { acetonitrile: "solved" } } });
+    expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
+  });
+
   test("GlobalProgress.05 an entry whose Bonds can't be on the Grid is removed when its Puzzle opens", () => {
     const { store } = start({ puzzles: {}, current: "acetonitrile", puzzleProgress: { acetonitrile: { bonds: [[0, 2, 1]], undo: [] } } });
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
