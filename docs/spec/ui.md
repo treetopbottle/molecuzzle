@@ -18,45 +18,62 @@ The game has these pages with these components:
 - [The puzzle solution page](#solution-page)
   - [Main menu](#main-menu)
   - The solved puzzle
-- [The puzzle overview page](#overview)
+- [The Puzzle overview](#puzzle-overview)
   - [Main menu](#main-menu)
   - [Collections](#collections)
-  - Links to puzzles
+  - [Links to Puzzles](#links-to-puzzles), as numbers or as pictures
 - [The instruction page](#how-to-play)
   - [Main menu](#main-menu)
   - Puzzle instructions, with the [valence key](#valence-key)
 
-## Title and menu
+## Main menu
 
 - Parts (Menu.01): Every page has the game title, the number of solved puzzles, and a menu.
 - Score (List.02): The menu shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
-- The menu buttons stay on the same spot between pages, but two things differ: some buttons turn into a way back ([Menu.02](#main-menu)) and some buttons are disabled ([Menu.05](#main-menu)).
-- The menu consists of these buttons:
-  - Overview, that opens the puzzle overview page
-  - Previous puzzle, that opens the previous puzzle. This is greyed out on a all pages except for the puzzle page
-  - Current puzzle, that opens the current puzzle.
-  - Next puzzle, that opens the next puzzle. This is greyed out on a all pages except for the puzzle page
-  - Solution, that opens the solution page ([Help.01](puzzle.md#help))
-  - How to play, that opens the instruction page
+- Buttons (Menu.03): The menu has these buttons, in order. They stay in the same spot on every page:
+  - "Puzzle overview" opens the Puzzle overview
+  - ‹, named "Previous puzzle", opens the previous Puzzle
+  - "Puzzle <n>" opens the Puzzle page of the open Puzzle, where n is its number. On that page, the button is marked as the current page.
+  - ›, named "Next puzzle", opens the next Puzzle
+  - "Solution" opens the solution page of the open Puzzle ([Help.01](puzzle.md#help))
+  - "How to play" opens How to play
 - Screens (Layout.01): If the screen is wider than 820 px, the menu is at the top of the page. Otherwise, its buttons are at the bottom of the screen and stay there when the page scrolls. The page never scrolls sideways.
-- There and back (Menu.02): The buttons Puzzles, Solution and How to play each open a page. While that page shows, its button turns into a way back to the puzzle, but only if you navigate to that page from a puzzle page. It stays in the same spot, but it now has an arrow and the name of the page the Player came from, such as "← Puzzle 5". Clicking it leads back to that page. So clicking the same spot twice goes there and back. A screen reader says "Back to: Puzzle 5".
+- There and back (Menu.02): The buttons "Puzzle overview", "Solution" and "How to play" each open a page. If the Player goes to that page from the Puzzle page, its button turns into a way back while the page shows. It then has an arrow and the name of the Puzzle, such as "← Puzzle 5". Clicking it leads back to the Puzzle page. So clicking the same spot twice goes there and back. A screen reader says "Back to: Puzzle 5".
+  - If the Player opens the page by its address, its button also turns. It leads to the open Puzzle.
+  - If the Player comes from any other page, the button doesn't turn.
 - Back in the history (Menu.04): If the entry before this one in the browser's history is the page that a turned button names, the button goes back to that entry. Otherwise, it adds an entry, as any other button does.
-- Disabled (Menu.05): A button that can't be used is disabled.
+- Disabled (Menu.05): A button that can't be used is disabled:
+  - ‹ and › on every page except the Puzzle page. On the Puzzle page, ‹ is disabled on the first Puzzle and › on the last.
+  - "Solution" on the Puzzle overview and on How to play
+  - "Puzzle overview" and "How to play" on their own page, if they aren't turned into a way back
 
 Example (Layout.01): the page on a phone.
 
 ![The Puzzle page on a phone](screenshots/page-phone.png)
 
-Example (Menu.02, Menu.03):
+Example (Menu.02, Menu.03, Menu.05): only a page opened from the Puzzle page has a way back.
 
 ```
 Given Puzzle 5 is open
-When the Player clicks "Puzzles" and then "How to play"
-Then How to play shows, and its button is "← Puzzles"
-When the Player clicks "← Puzzles"
-Then the overview shows, and its button is "← Puzzle 5"
+Then the buttons are "Puzzle overview", ‹, "Puzzle 5", ›, "Solution" and "How to play"
+When the Player clicks "Puzzle overview"
+Then the Puzzle overview shows, and its button is "← Puzzle 5"
+When the Player clicks "How to play"
+Then How to play shows, and its button is "How to play" and is disabled
+When the Player clicks "Puzzle 5"
+Then Puzzle 5 is open
+When the Player clicks "How to play"
+Then How to play shows, and its button is "← Puzzle 5"
 When the Player clicks "← Puzzle 5"
-Then Puzzle 5 is open, and the buttons are "Puzzles", "Solution" and "How to play"
+Then Puzzle 5 is open, and the button is "How to play" again
+```
+
+Example (Menu.02): How to play is opened by its address.
+
+```
+Given Puzzle 5 is the open Puzzle of the Global Progress
+When the Player opens the game with #instructions
+Then How to play shows, and its button is "← Puzzle 5"
 ```
 
 Example (Menu.04): switching back and forth adds no entries for Back.
@@ -74,7 +91,7 @@ Given Puzzle 1 is open
 Then ‹ is disabled
 When the Player opens Puzzle 101
 Then › is disabled
-When the Player clicks "Puzzles"
+When the Player clicks "Puzzle overview"
 Then ‹, › and "Solution" are disabled
 ```
 
@@ -88,10 +105,10 @@ These rules hold for every page.
 |---|---|---|
 | Puzzle page | `#puzzle-<n>` | Solving the Puzzle on its Board |
 | Solution page | `#solution-<n>` | Seeing the solution of the Puzzle |
-| Overview | `#puzzles` | Choosing a Puzzle |
+| Puzzle overview | `#puzzle-overview` | Choosing a Puzzle |
 | How to play | `#instructions` | Reading the rules of the game |
 
-- Open (Page.02): If the address is that of a page, that page opens. Otherwise, the Puzzle page of the open Puzzle of the Global Progress opens ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, Puzzle 1 opens. So a new Player starts on Puzzle 1. The overview and How to play don't change which Puzzle is open.
+- Open (Page.02): If the address is that of a page, that page opens. Otherwise, the Puzzle page of the open Puzzle of the Global Progress opens ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, Puzzle 1 opens. So a new Player starts on Puzzle 1. The Puzzle overview and How to play don't change which Puzzle is open.
 - History (Page.04): Each page that the Player opens gets an entry in the browser's history. The browser's Back shows the page before it. Bonds are not in the history, so Back never changes a Board. A reload shows the same page again.
 - Focus (Page.05): When the Player goes to another page, it scrolls to the top and focus goes to its heading.
 
@@ -152,7 +169,7 @@ Then it has no Bonds, and the menu still shows "Solved 1 of 101"
 
 The title and the information on the Molecule are at the top of the page.
 
-- Puzzle (Panel.01): The page shows which Puzzle is open. Its number is in the menu ([Menu.01](#main-menu)).
+- Puzzle (Panel.01): The page shows which Puzzle is open. Its number is in the menu ([Menu.03](#main-menu)).
   - The line "<Collection> · Difficulty <d>" shows the Collection that the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
   - If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), "✓ Solved" is next to that line. Otherwise, "Unsolved" is there.
 - Mystery (Panel.02): Until the Puzzle Progress is solved, the heading of the page is "Mystery molecule". Below it is "Bond every atom to find out what it is."
@@ -402,17 +419,17 @@ When the Player opens its solution page
 Then there is no "Next puzzle →"
 ```
 
-## Overview
+## Puzzle overview
 
 ### Collections
 
-- Collections (List.03): The overview has the heading "Puzzles". Below it is a group with the same name. In the group, each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 8–32)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
+- Collections (List.03): The page has the heading "Puzzle overview". Below it is a group with the same name. In the group, each Collection ([Puzzle.11](puzzle.md#puzzle)) has a heading with its name and its range of difficulty, such as "Kitchen and fruit (difficulty 8–32)". The range is from its easiest Puzzle to its hardest ([Puzzle.05](puzzle.md#puzzle)). If they are the same, it is one number, such as "(difficulty 12)". The buttons of the Collection's Puzzles are under its heading. Their list is named by the heading.
 
 Example (List.03):
 
 ```
-When the Player opens the overview
-Then the group "Puzzles" has the headings, in order:
+When the Player opens the Puzzle overview
+Then the group "Puzzle overview" has the headings, in order:
   Everyday molecules (difficulty 1–24)
   Kitchen and fruit (difficulty 8–32)
   In the lab (difficulty 2–52)
@@ -425,7 +442,13 @@ And under "In the lab (difficulty 2–52)" are the buttons "Puzzle 27" to "Puzzl
 
 ### Links to Puzzles
 
-- Buttons (List.01): Each Puzzle has a button with its number. The buttons are under the headings of their Collections ([List.03](#collections)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens the Puzzle page of its Puzzle.
+- Buttons (List.01): Each Puzzle has a button with its number. The button is a number or a picture ([List.04](#links-to-puzzles)). The buttons are under the headings of their Collections ([List.03](#collections)). If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), the button also has ✓. The button is named "Puzzle <n>". If the Puzzle is marked solved, it is named "Puzzle <n>: <name>, solved" instead. The button of the open Puzzle is marked. Clicking a button opens the Puzzle page of its Puzzle.
+- Numbers or pictures (List.04): The Puzzle overview shows the Puzzles in one of two ways:
+  - Numbers: each button has only the number and ✓. This takes little space.
+  - Pictures: each button also has a small drawing of the Puzzle's Board. If the Puzzle is marked solved, the Molecule's name is next to the number.
+
+  If the screen is wider than 820 px, the buttons "Pictures" and "Numbers" are above the Collections, and the Player can switch between them. Pictures show first. The choice lasts until the page is reloaded or closed. Otherwise, the Puzzle overview shows numbers and doesn't have these two buttons.
+- Picture (List.05): The picture shows the Board as it is when the Puzzle opens ([Page.03](#puzzle-page)). It has the Atoms, the Bonds and the empty Slots, drawn as on the Board ([Board.01](#board)). Nothing in the picture can be clicked or reached with Tab on its own, and it doesn't pulse. A screen reader doesn't say it, as the button already has a name ([List.01](#links-to-puzzles)).
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
 
@@ -435,10 +458,30 @@ Example (List.01, List.02):
 
 ```
 Given Puzzle 1 is solved
-When the Player opens the overview
+When the Player opens the Puzzle overview
 Then it has "Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3", and the menu shows "Solved 1 of 101"
 When the Player clicks "Puzzle 32"
 Then the Puzzle page of Puzzle 32 opens
+```
+
+Example (List.04, List.05):
+
+```
+Given a screen of 1280×800, Puzzle 1 is solved, and Puzzle 5 has a Bond CH₃ 2,1 to C 2,2
+When the Player opens the Puzzle overview
+Then "Pictures" is chosen
+And the picture of Puzzle 1 shows its solution, with "Ethanol" and ✓
+And the picture of Puzzle 5 shows that Bond, and no name
+When the Player clicks "Numbers"
+Then the buttons have only their numbers, and Puzzle 1 also has ✓
+```
+
+Example (List.04): a phone has only numbers.
+
+```
+Given a screen of 390×844
+When the Player opens the Puzzle overview
+Then the buttons have only their numbers, and there is no button "Pictures" or "Numbers"
 ```
 
 ## How to play
