@@ -11,10 +11,7 @@ test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open 
   await expect(page.locator("#counter")).toHaveText("Puzzle 5 of 101");
   await expect(page.getByRole("button", { name: "Puzzle 27: Acetonitrile, solved" })).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("Click a slot between two atoms to bond them.");
-  expect(await storedGlobalProgress(page)).toEqual({
-    puzzles: { acetonitrile: "solved" }, current: "acetic-acid",
-    puzzleProgress: { acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] } },
-  });
+  expect(await storedGlobalProgress(page)).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetic-acid" });
 });
 
 test("GlobalProgress.03, Page.02 wrong data is left out, and Puzzle 1 opens when the open one is left out", async ({ page }) => {
@@ -79,7 +76,7 @@ test("GlobalProgress.05, Solution.06 showing the solution saves nothing new, and
   await expect(page.locator("#score")).toHaveText("Solved 0 of 101");
 });
 
-test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is Global Progress", async ({ page }) => {
+test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.07 what is stored is Global Progress", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 5);
   await clickBond(page, "2,1", "2,2");
@@ -87,15 +84,17 @@ test("GlobalProgress.03, GlobalProgress.05, GlobalProgress.06 what is stored is 
   await page.getByRole("button", { name: "Undo" }).click();
   await openPuzzle(page, 27);
   await build(page, PUZZLES[26]);
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Reset" }).click();
   const stored = await storedGlobalProgress(page);
   expect(stored?.puzzleProgress).toEqual({
     "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] },
-    acetonitrile: { bonds: [[0, 1, 1], [1, 2, 3]], undo: [] },
+    acetonitrile: { bonds: [], undo: [] },
   });
   expect(schemaErrors("global-progress.schema.json", stored)).toEqual([]);
 });
 
-test("Page.02, GlobalProgress.06, GlobalProgress.07 a solved Puzzle opens again solved; after a reset it has no Bonds, is still marked solved, and only the mark is stored", async ({ page }) => {
+test("Page.03, GlobalProgress.06, GlobalProgress.07 a solved Puzzle opens again solved; after a reset it has no Bonds, also after a reload, and is still marked solved", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 27);
   await build(page, PUZZLES[26]);
@@ -110,9 +109,13 @@ test("Page.02, GlobalProgress.06, GlobalProgress.07 a solved Puzzle opens again 
   page.once("dialog", dialog => dialog.accept());
   await page.getByRole("button", { name: "Reset" }).click();
   await openPuzzle(page, 5);
+  await page.reload();
   await openPuzzle(page, 27);
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
   await expect(page.getByRole("button", { name: "Puzzle 27: Acetonitrile, solved" })).toBeVisible();
-  expect(await storedGlobalProgress(page)).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
+  expect(await storedGlobalProgress(page)).toEqual({
+    puzzles: { acetonitrile: "solved" }, current: "acetonitrile",
+    puzzleProgress: { acetonitrile: { bonds: [], undo: [] } },
+  });
 });
