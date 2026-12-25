@@ -47,3 +47,12 @@ I read and ran both in a separate worktree, which is now removed. Line numbers a
 **Design and comments**
 - The interfaces follow the plan: `onBack`, `turned` and the `Navigation`. No decision is missing.
 - I found no untrue comment in `src/`.
+
+## Outcome
+
+Only the spec and a test changed, so there is no second round.
+
+1. Fixed in e1a51ce: Menu.04 says that a page opened by its address adds an entry. A test types the address while the open Puzzle shows.
+2. Kept: it couldn't be made to happen, and the other buttons still work.
+3. Kept: the browser goes back before a person can click again.
+4. Kept: the commits are not rewritten.

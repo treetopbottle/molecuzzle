@@ -72,7 +72,7 @@ Each step ends with the checks and a review. A step that changes the look makes 
 3. **Menu.** [DONE] ([review](review-step-3.md)) Menu.01, Menu.03, Menu.05, List.02, Layout.01.
    - (a) Tests for `menu.ts`. End to end, each button has the same place on every page, also with Puzzle 101 open.
    - (b) `menu.ts` and its layout, at the top or at the bottom. It replaces the row of buttons.
-4. **There and back.** Menu.02, Menu.04 and the last point of Menu.05.
+4. **There and back.** [DONE] ([review](review-step-4.md)) Menu.02, Menu.04 and the last point of Menu.05.
    - (a) Tests for each example of the menu, for a page opened by its address and after a reload. A turned button stays in the same place.
    - (b) `onBack()` in `app.ts` and the turned button in `menu.ts`.
 5. **Puzzle page.** Layout.03, Panel.01–03, Panel.05, Panel.06, Input.03, Input.05.
