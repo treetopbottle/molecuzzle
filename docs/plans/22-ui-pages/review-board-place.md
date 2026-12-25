@@ -35,3 +35,12 @@ At 1280×800 and 390×844 the Board does not move when a Puzzle is solved. It do
 - **Screenshots:** page-solved, page-start, page-phone, panel-solved, panel-mystery, found and actions match the spec. I looked at them and did not run the screenshot tests.
 
 I removed my worktrees. The repository is unchanged.
+
+## Outcome
+
+1. Fixed in e3d89df: both texts of the badge have the same width, and below 380 px the heading is smaller. Layout.03 says that the rule holds from 320 px.
+2. Fixed in 9dc883a: a test compares the height of the title part of all 101 Puzzles, before and after solving, at five widths from 320 px.
+3. Fixed in e3d89df.
+4. Fixed in e3d89df.
+5. Fixed in e3d89df: the Board is a little smaller there, and the comment says when it fits.
+6. Kept: the rule is about solving. After Reset at the end of the page, the browser has to scroll.
