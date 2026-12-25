@@ -103,3 +103,31 @@ I read the plan, the spec, the decisions, `src/` and the tests. I ran `npm run t
 - **End-to-end tests:** they do run the built file from disk, as the plan says.
 
 I did not reopen the five points that the user decided.
+
+## Outcome
+
+All findings are fixed in bace5ee. Only docs changed, so there is no second review.
+
+1. Fixed: `Handlers` gets `onBack()` for the turned button, "← Back to my board" and Escape.
+2. Fixed: Page.02 says that the page's own address replaces the address in the same entry, with an example. Step 2 changes `start()`.
+3. Fixed: a turned button always names the open Puzzle and leads to it (Menu.02), with the example of the finding.
+4. Fixed: Input.02 has a column for the Puzzle overview and How to play. Ctrl+Z does nothing there.
+5. Fixed: Layout.03 is new and says the order of the Puzzle page.
+6. Fixed: Layout.03 says what must fit on a phone. Steps 3 and 5 measure it.
+7. Fixed: Menu.03 says that a button keeps its width. Steps 3 and 4 compare the places of the buttons.
+8. Fixed: step 2 is split into pages and addresses, and the menu.
+9. Fixed: step 2 makes the headings, changes the narrative with its test and deals with the tests that name Solution.05 and Solution.06.
+10. Fixed: `View` gets `boardOf(index)`, and the UI keeps the choice and the width of the screen.
+11. Fixed: `src/ui/api.ts` re-exports the functions of `pages.ts`, and the type of `Navigation` is in `app.ts`.
+12. Fixed: focus stays on ‹ and › (Page.05). Opening the page that already shows adds no entry (Page.04).
+13. Fixed: Board.03 says that the Atoms don't pulse again on the way back. It is in step 2.
+14. Fixed: the backlog item now has only the small picture of the Player's Board on the solution page.
+15. Fixed: Page.02 says that the solution page also makes its Puzzle the open one, and `storage.md` follows it.
+16. Fixed: the Design says how `app.ts` tells a wrong entry from a Reset.
+17. Fixed: `Navigation` also tells about an address typed by hand.
+18. Fixed: Help.01 and Help.02 are in the scope and in step 2.
+19. Fixed: `puzzle.md` uses the new words. The narrative follows in step 2, with its test.
+20. Fixed: List.05 says that a picture has the Grid points.
+21. Fixed: step 9 clicks "Numbers" for `list.png`. Steps 8 and 9 add the missing screenshots.
+22. Fixed: the overview is drawn only while it shows. Step 9 has a limit of 200 ms and says what to do above it.
+23. Fixed: decision 0045 names this cost.
