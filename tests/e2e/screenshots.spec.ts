@@ -62,7 +62,16 @@ test.describe("at 1280×800", () => {
   test("List.01 the Puzzles list, with 1 solved and 3 open", async ({ page }) => {
     await start(page, { puzzles: { ethanol: "solved" }, current: "nitrogen" });
     await menu(page, "Puzzle overview").click();
+    await page.getByRole("button", { name: "Numbers" }).click();
+    await page.mouse.move(0, 0);
     await expect(page.locator("#puzzles").locator("..")).toHaveScreenshot("list.png");
+  });
+
+  test("List.04, List.05 the Puzzles as pictures, with 1 solved, a Bond in 5 and 3 open", async ({ page }) => {
+    await start(page, { puzzles: { ethanol: "solved" }, current: "nitrogen", puzzleProgress: { "acetic-acid": { bonds: [[1, 2, 1]], undo: [] } } });
+    await menu(page, "Puzzle overview").click();
+    await page.mouse.move(0, 0);
+    await expect(page).toHaveScreenshot("pictures.png");
   });
 
   test("Panel.04, Panel.05 How to play, with the key after the fourth rule", async ({ page }) => {

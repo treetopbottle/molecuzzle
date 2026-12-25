@@ -24,7 +24,7 @@ const collections = COLLECTIONS.map(c => {
   return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
 });
 const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }, turned = false) => ({
-  turned,
+  turned, boardOf: (i: number) => createGame(PUZZLES[i], progress.puzzles[PUZZLES[i].id] ? { bonds: PUZZLES[i].solution } : undefined),
   puzzles: PUZZLES, collections, index, progress, difficulty: difficulty(PUZZLES[index]),
   status: game.status(), counts: game.counts(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
 });
@@ -191,6 +191,62 @@ function overview(index: number, progress?: GlobalProgress) {
   ui.open({ kind: "overview" }, game);
   ui.render(view(index, game, progress));
 }
+
+describe("List.04", () => {
+  /** The Puzzle overview with Puzzle 1 solved, on a screen that can change its width. */
+  function overviewOn(wide: boolean) {
+    let listener = () => {};
+    const screen = { matches: wide, onChange(f: () => void) { listener = f; } };
+    const progress: GlobalProgress = { puzzles: { ethanol: "solved" }, current: "acetic-acid" };
+    const ui = createUi(document, handlers, { wide: screen });
+    const game = createGame(PUZZLES[4]), shown = view(4, game, progress), boardOf = vi.fn(shown.boardOf);
+    const visit = (page: Page) => { ui.open(page, game); ui.render({ ...shown, boardOf }); };
+    visit({ kind: "overview" });
+    return { visit, boardOf, resize(to: boolean) { screen.matches = to; listener(); } };
+  }
+  const pictures = () => document.querySelectorAll("#puzzles button svg").length;
+  const pressed = () => ["Pictures", "Numbers"].map(name => button(name).getAttribute("aria-pressed"));
+  const choice = () => one<HTMLElement>(document, "#choice");
+  const first = () => one(document, "#puzzles button");
+
+  test("List.04 a wide screen shows pictures first, with the name of a solved Puzzle, and can switch to numbers and back", () => {
+    overviewOn(true);
+    expect(choice().hidden).toBe(false);
+    expect(pressed()).toEqual(["true", "false"]);
+    expect(pictures()).toBe(101);
+    expect(one(first(), ".label").textContent).toBe("1 ✓ Ethanol");
+    expect(one(button("Puzzle 5"), ".label").textContent).toBe("5");
+    expect(attr(first(), "aria-label")).toBe("Puzzle 1: Ethanol, solved");
+    button("Numbers").click();
+    expect(pressed()).toEqual(["false", "true"]);
+    expect(pictures()).toBe(0);
+    expect(first().textContent).toBe("1 ✓");
+    button("Pictures").click();
+    expect(pictures()).toBe(101);
+  });
+
+  test("List.04 the choice stays while the page isn't reloaded", () => {
+    const { visit } = overviewOn(true);
+    button("Numbers").click();
+    visit(puzzlePage(4));
+    visit({ kind: "overview" });
+    expect(pressed()).toEqual(["false", "true"]);
+    expect(pictures()).toBe(0);
+  });
+
+  test("List.04 a narrow screen has only numbers and no choice, also when the screen gets narrow", () => {
+    const { boardOf, resize } = overviewOn(false);
+    expect(choice().hidden).toBe(true);
+    expect(pictures()).toBe(0);
+    expect(boardOf).not.toHaveBeenCalled();
+    resize(true);
+    expect(choice().hidden).toBe(false);
+    expect(pictures()).toBe(101);
+    resize(false);
+    expect(choice().hidden).toBe(true);
+    expect(pictures()).toBe(0);
+  });
+});
 
 test("List.03 the page shows the headings of the Collections in the group Puzzle overview, each naming the list of its buttons", () => {
   overview(0);
