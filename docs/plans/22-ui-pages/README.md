@@ -46,7 +46,7 @@ Left out:
 ### Interfaces
 
 - `Handlers`: `onGo(page)` replaces `onOpen` and `onShowSolution`. It adds an entry. `onBack()` is new, for a turned button, "← Back to my board" and Escape. It follows Menu.04.
-- `View`: gets `page`, the page that shows, and `turned`, which says if its button is a way back. It also gets `boardOf(index)`, which gives the `BoardModel` of a Puzzle as it opens. The UI calls it only when it draws the pictures.
+- `View`: gets `turned`, which says if the button of the page that shows is a way back. The page itself comes with `open`. `View` also gets `boardOf(index)`, which gives the `BoardModel` of a Puzzle as it opens. The UI calls it only when it draws the pictures.
 - `Ui`: `showSolution` goes. `open` gets the page, and the model of the solution if it is the solution page.
 - `UiOptions`: gets `wide`, which says if the screen is wider than 820 px and tells when that changes. The UI keeps the choice between pictures and numbers itself.
 - `AppDeps`: gets the `Navigation`. Its type is in `app.ts`, as `browser.ts` makes one.
@@ -68,7 +68,7 @@ Each step ends with the checks and a review. A step that changes the look makes 
    - (b) `app.ts`.
 2. **Pages and addresses.** Page.01, Page.02, Page.04, Page.05, Board.03, Input.02 for Ctrl+Z, Help.01, Help.02.
    - (a) Tests for `pages.ts`, for `app.ts` with a fake `Navigation`, and end to end for Back, a reload and focus. The four tests that name Solution.05 and Solution.06 go or get the new rules. `start()` in `tests/e2e/helpers.ts` stores Global Progress before the game opens, as a reload now keeps the address.
-   - (b) `pages.ts`, `Navigation` and the four parts of `index.html`, each with the heading of its page. The parts of the old page move to their own pages. A simple row of buttons opens the pages, so the game stays playable. The narrative and its test follow the new pages.
+   - (b) `pages.ts`, `Navigation` and the four parts of `index.html`, each with the heading of its page. The parts of the old page move to their own pages. A simple row of buttons opens the pages, so the game stays playable. The narrative and its test follow the new pages. The rules and the key move to `how-to-play.ts` and `key.ts`, as they are on their own page now.
 3. **Menu.** Menu.01, Menu.03, Menu.05, List.02, Layout.01.
    - (a) Tests for `menu.ts`. End to end, each button has the same place on every page, also with Puzzle 101 open.
    - (b) `menu.ts` and its layout, at the top or at the bottom. It replaces the row of buttons.

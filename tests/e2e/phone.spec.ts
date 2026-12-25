@@ -21,12 +21,6 @@ test("Panel.05 the key shows every Element's number of bonds, and fits a phone w
   expect(last.x + last.width).toBeLessThanOrEqual(width);
 });
 
-test("Page.01 on a phone, the actions end within the screen", async ({ page }) => {
-  await start(page);
-  const actions = await box(page.locator(".actions"));
-  expect(actions.y + actions.height).toBeLessThanOrEqual(viewport(page).height);
-});
-
 for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [24, "Citric acid's", "Board, 6 by 3"], [81, "N-Acetylglucosamine's", "Board, 5 by 5"], [83, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [100, "Prostaglandin E2's, with 25 Atoms", "Board, 6 by 5"]] as const)
   test(`Layout.01, Puzzle.04 on a phone, the largest Grids fit: ${name}, with no sideways scroll, and the Board, its status line and its counts fit the screen`, async ({ page }) => {
     await start(page);

@@ -10,9 +10,17 @@
 <body>
 <header>
   <b>Molecuzzle</b>
+  <nav id="menu" aria-label="Menu">
+    <button id="goOverview">Puzzle overview</button>
+    <button id="goPrevious" aria-label="Previous puzzle">‹</button>
+    <button id="goPuzzle"></button>
+    <button id="goNext" aria-label="Next puzzle">›</button>
+    <button id="goSolution">Solution</button>
+    <button id="goHow">How to play</button>
+  </nav>
   <span id="score" class="legend"></span>
 </header>
-<main id="play">
+<main id="pagePuzzle">
   <section>
     <div class="stage"><svg id="board"></svg></div>
     <div id="note">
@@ -25,18 +33,21 @@
     <div class="actions">
       <button id="btnUndo">Undo</button>
       <button id="btnReset">Reset</button>
-      <button id="btnSolve">Show solution</button>
-    </div>
-    <div>
-      <h2 id="puzzlesHeading" class="eyebrow">Puzzles</h2>
-      <div id="puzzles" role="group" aria-labelledby="puzzlesHeading"></div>
     </div>
   </aside>
 </main>
-<main id="solution" hidden>
-  <h2 id="solutionTitle"></h2>
+<main id="pageSolution" hidden>
+  <h1 id="solutionTitle" tabindex="-1"></h1>
   <div class="stage"><svg id="solutionBoard"></svg></div>
   <section id="solutionCard" class="card"></section>
+</main>
+<main id="pageOverview" hidden>
+  <h1 id="overviewTitle" tabindex="-1">Puzzle overview</h1>
+  <div id="puzzles" role="group" aria-labelledby="overviewTitle"></div>
+</main>
+<main id="pageHow" hidden>
+  <h1 tabindex="-1">How to play</h1>
+  <ol id="rules" class="rules"></ol>
 </main>
 <div id="toast" role="alert"></div>
 <script type="module" src="browser.ts"></script>

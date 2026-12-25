@@ -1,26 +1,46 @@
-// Wires the Puzzles, the open game, Global Progress and the UI. No DOM:
+// Wires the Puzzles, the open game, Global Progress, the pages and the UI. No DOM:
 // browser.ts makes the dependencies and passes them in.
 import { markSolved, type GlobalProgress, type Store } from "./storage/api.ts";
 import { difficulty, type Collection, type CreateGame, type Game, type Puzzle, type Saved } from "./puzzle/api.ts";
-import type { CollectionInfo, Handlers, Ui } from "./ui/api.ts";
+import { addressOf, pageAt, type CollectionInfo, type Handlers, type Page, type Ui } from "./ui/api.ts";
+
+/**
+ * The browser's history, as the game uses it. An address is the part of the
+ * page's address from the # on, or "" for none.
+ */
+export interface Navigation {
+  /** The address of the entry that shows. */
+  readonly address: string;
+  /** Adds an entry with this address, and shows it. */
+  add(address: string): void;
+  /** Gives the entry that shows this address. */
+  replace(address: string): void;
+  /** Calls listener when the browser shows another entry: by Back, Forward or an address typed by hand. Not after add or replace. */
+  onChange(listener: () => void): void;
+}
 
 /** What the Glue is given: the Puzzles in their Collections, and each component's part. */
 export interface AppDeps {
   collections: Collection[];
   createGame: CreateGame;
   store: Store;
+  navigation: Navigation;
   createUi: (handlers: Handlers) => Ui;
 }
 
-export function startApp({ collections, createGame, store, createUi }: AppDeps): void {
+export function startApp({ collections, createGame, store, navigation, createUi }: AppDeps): void {
   const puzzles = collections.flatMap(c => c.puzzles);
   const infos: CollectionInfo[] = collections.map(c => {
     const scores = c.puzzles.map(difficulty);
     return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
   });
   let progress = store.load();
-  let index = Math.max(0, puzzles.findIndex(p => p.id === progress.current));
   let game: Game;
+
+  /** The page at the address that shows, or null if it isn't a page's. */
+  const pageNow = () => pageAt(navigation.address, puzzles.length);
+  const first = pageNow();
+  let index = first && "index" in first ? first.index : Math.max(0, puzzles.findIndex(p => p.id === progress.current));
 
   const ui = createUi({
     onChange(k, dir) {
@@ -28,10 +48,13 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
       ui.say(result);
       if (result.changed) keep();
     },
-    onOpen: open,
+    onGo(page) {
+      if (addressOf(page) === navigation.address) return; // it already shows (Page.04)
+      navigation.add(addressOf(page));
+      show();
+    },
     onUndo() { if (game.undo()) keep(); },
     onReset() { if (game.reset()) keep(); },
-    onShowSolution() { ui.showSolution(createGame(puzzles[index], { bonds: puzzles[index].solution })); }, // the game stays as it is (Help.01)
   });
 
   /**
@@ -83,7 +106,18 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
     index = i;
     game = resume(puzzles[i]);
     progress = store.update(p => withEntry({ ...p, current: puzzles[i].id }));
-    ui.open(game);
+  }
+
+  /**
+   * Shows the page at the address. If it isn't a page's, that is the Puzzle page
+   * of the open Puzzle, whose address then replaces it (Page.02). The game of the
+   * open Puzzle stays as it is, also on the solution page (Help.01).
+   */
+  function show(): void {
+    const page: Page = pageNow() ?? { kind: "puzzle", index };
+    if (addressOf(page) !== navigation.address) navigation.replace(addressOf(page));
+    if ("index" in page && page.index !== index) open(page.index);
+    ui.open(page, game, page.kind === "solution" ? createGame(puzzles[index], { bonds: puzzles[index].solution }) : undefined);
     update();
   }
 
@@ -96,4 +130,6 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
   }
 
   open(index);
+  show();
+  navigation.onChange(show);
 }

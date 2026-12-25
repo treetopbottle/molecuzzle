@@ -273,9 +273,10 @@ describe("Pages", () => {
   test("Page.05 the first page, and a change on it, leave focus where it is", () => {
     const { ui, game } = show(43);
     expect(focused()).toBe(document.body);
-    button("Reset").focus();
+    button("How to play").focus();
+    game.change(1, 1);
     ui.render(view(43, game));
-    expect(focused()).toBe(button("Reset"));
+    expect(focused()).toBe(button("How to play"));
   });
 
   test("Page.05 focus stays on ‹ or › that the Player used, until it is disabled", () => {

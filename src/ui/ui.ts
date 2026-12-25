@@ -1,9 +1,10 @@
-// The UI: owns the page, and gives it the theme. The play view, with the
-// Board, the panel, the Puzzles list, the status line, the message, the
-// buttons and Ctrl+Z, and the solution view, with Escape. What the Player does
-// goes to the handlers; what to show comes in as a view.
+// The UI: owns the four pages and the menu, and gives them the theme. One page
+// shows at a time. What the Player does goes to the handlers; what to show comes
+// in as a page and a view.
 import type { BoardModel, Counts, Handlers, SayResult, Status, Ui, UiOptions, View } from "./api.ts";
 import { createBoard } from "./board.ts";
+import { fillHowToPlay } from "./how-to-play.ts";
+import type { Page } from "./pages.ts";
 import { renderPanel } from "./panel.ts";
 import { renderPuzzleList } from "./puzzle-list.ts";
 import { renderSolution } from "./solution.ts";
@@ -11,6 +12,9 @@ import { statusText, reasonText } from "./messages.ts";
 import { applyTheme } from "./theme.ts";
 
 const STATUS_CLASS: Partial<Record<Status["kind"], string>> = { solved: "good", pieces: "warn" };
+
+/** The part of index.html of each page. */
+const PARTS: Record<Page["kind"], string> = { puzzle: "pagePuzzle", solution: "pageSolution", overview: "pageOverview", how: "pageHow" };
 
 /** The counts line of Board.05: the Bonds used of the Bond Budget; not which Atoms are right. */
 function renderCounts(line: HTMLElement, { used, bondBudget }: Counts): void {
@@ -37,71 +41,84 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     if (!e) throw new Error(`no #${id} in the page`);
     return e;
   }
-  let board: { render(): void } | undefined, last: View | undefined, toastTimer: number | undefined;
-  const solutionShows = () => !$("solution").hidden;
+  let board: { render(): void } | undefined, drawn: BoardModel | undefined, page: Page | undefined, toastTimer: number | undefined;
+  let index = 0; // the open Puzzle, of the last view
+  let arrived = false; // another page was opened, and not yet rendered
+  let step: HTMLButtonElement | undefined; // ‹ or ›, while its click is handled
 
-  /** Shows the play view; if the solution view was showing, focus goes to Show solution (Solution.03, Solution.04). */
-  function backToPlay(): void {
-    if (!solutionShows()) return;
-    $("solution").hidden = true;
-    $("play").hidden = false;
-    $("btnSolve").focus();
+  const go = (id: string, to: () => Page) => $(id).addEventListener("click", () => handlers.onGo(to()));
+  go("goOverview", () => ({ kind: "overview" }));
+  go("goPuzzle", () => ({ kind: "puzzle", index }));
+  go("goSolution", () => ({ kind: "solution", index }));
+  go("goHow", () => ({ kind: "how" }));
+  for (const [id, by] of [["goPrevious", -1], ["goNext", 1]] as const) {
+    const button = $<HTMLButtonElement>(id);
+    button.addEventListener("click", () => {
+      step = button;
+      handlers.onGo({ kind: "puzzle", index: index + by });
+      step = undefined;
+    });
   }
-
-  for (const id of ["info", "solution"])
+  for (const id of ["info", "solutionCard"])
     $(id).addEventListener("click", e => {
       if (!(e.target instanceof win().Element)) return;
-      if (e.target.closest("#btnBack")) return backToPlay();
+      if (e.target.closest("#btnBack")) return handlers.onGo({ kind: "puzzle", index });
       const button = e.target.closest<HTMLButtonElement>("button[data-open]");
-      if (button && !button.disabled) handlers.onOpen(Number(button.dataset.open));
+      if (button) handlers.onGo({ kind: "puzzle", index: Number(button.dataset.open) });
     });
   $("btnUndo").addEventListener("click", () => handlers.onUndo());
   $("btnReset").addEventListener("click", () => {
     if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
   });
-  $("btnSolve").addEventListener("click", () => handlers.onShowSolution());
   doc.addEventListener("keydown", e => {
-    if (solutionShows()) {
-      if (e.key === "Escape") { e.preventDefault(); backToPlay(); }
-    } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
+    if (page?.kind === "solution" && e.key === "Escape") { e.preventDefault(); handlers.onGo({ kind: "puzzle", index }); }
+    if (page?.kind === "puzzle" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
   });
-
-  /** Shows a game's Board on the play view, for the Puzzle just opened. */
-  function open(game: BoardModel): void {
-    backToPlay();
-    board = createBoard($<SVGSVGElement>("board"), game, { onChange: handlers.onChange });
-  }
+  fillHowToPlay($("rules"), elements);
 
   /**
-   * Opens the solution view with the drawing of this model, for the Puzzle of
-   * the last view. The Board stops its pulse, so it doesn't pulse again on
-   * the way back; it still knows it was solved, so it doesn't start again.
+   * Shows a page. The Board is drawn again only for another game. When the
+   * Player leaves it, it stops its pulse, so it doesn't pulse again on the way
+   * back; it still knows it was solved, so it doesn't start again (Board.03).
    */
-  function showSolution(model: BoardModel): void {
-    if (!last) throw new Error("showSolution before render");
+  function open(to: Page, model: BoardModel, solution?: BoardModel): void {
     $("board").classList.remove("pulse");
-    createBoard($<SVGSVGElement>("solutionBoard"), model, { solution: true });
-    renderSolution($("solutionTitle"), $("solutionCard"), last);
-    $("play").hidden = true;
-    $("solution").hidden = false;
+    if (model !== drawn) board = createBoard($<SVGSVGElement>("board"), model, { onChange: handlers.onChange });
+    drawn = model;
+    if (solution) createBoard($<SVGSVGElement>("solutionBoard"), solution, { solution: true });
+    arrived = page !== undefined;
+    page = to;
+    for (const [kind, id] of Object.entries(PARTS)) $(id).hidden = kind !== to.kind;
+  }
+
+  /** On another page: to its top, with focus on its heading, or still on ‹ or › if the Player can use it again (Page.05). */
+  function arrive({ kind }: Page): void {
+    arrived = false;
     win().scrollTo(0, 0);
-    $("btnBack").focus({ preventScroll: true });
+    (step && !step.disabled ? step : $(`${PARTS[kind]} h1`)).focus({ preventScroll: true });
   }
 
   function render(view: View): void {
-    const { puzzles, index, progress, status } = view;
-    if (!board) throw new Error("render before open");
-    last = view;
+    const { puzzles, progress, status } = view;
+    if (!board || !page) throw new Error("render before open");
+    index = view.index;
+    $("goPuzzle").textContent = `Puzzle ${index + 1}`;
+    $<HTMLButtonElement>("goPrevious").disabled = index === 0;
+    $<HTMLButtonElement>("goNext").disabled = index === puzzles.length - 1;
+    const solved = puzzles.filter(p => progress.puzzles[p.id] === "solved").length;
+    $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
+
     board.render();
-    renderPanel($("info"), { ...view, elements });
+    renderPanel($("info"), view);
     renderCounts($("counts"), view.counts);
     $("status").textContent = statusText(status, puzzles[index]);
     $("note").className = STATUS_CLASS[status.kind] ?? "";
     $<HTMLButtonElement>("btnUndo").disabled = !view.canUndo;
     $<HTMLButtonElement>("btnReset").disabled = !view.hasBonds && !view.canUndo;
-    const solved = puzzles.filter(p => progress.puzzles[p.id] === "solved").length;
-    $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
-    renderPuzzleList($("puzzles"), puzzles, view.collections, progress, index, handlers.onOpen);
+    if (page.kind === "solution") renderSolution($("solutionTitle"), $("solutionCard"), view);
+    if (page.kind === "overview")
+      renderPuzzleList($("puzzles"), puzzles, view.collections, progress, index, i => handlers.onGo({ kind: "puzzle", index: i }));
+    if (arrived) arrive(page);
   }
 
   /** Shows for a moment why a change made no Bond, if it has a reason. */
@@ -115,5 +132,5 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     toastTimer = win().setTimeout(() => (toast.className = ""), 1800);
   }
 
-  return { open, render, say, showSolution };
+  return { open, render, say };
 }
