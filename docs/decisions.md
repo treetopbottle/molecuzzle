@@ -669,6 +669,7 @@ The Puzzle page, the solution page, the Puzzle overview and How to play each hav
   - An address after the `#` needs no server. It also works in the one built file, opened from disk ([0006](#0006)).
 - **Cost:**
   - The way back in the menu and the browser's history must stay in step. Without a rule for it, going there and back would fill the history. [Menu.04](spec/ui.md#main-menu) is that rule.
+  - Every Puzzle that the Player opens adds an entry. After 20 Puzzles, Back takes 20 clicks to leave the game.
   - Puzzle numbers change when Puzzles are added ([0039](#0039)). An old address can then open another Puzzle.
   - An address can open a solution directly, so a shared link can give the answer away.
 - **Alternatives:**

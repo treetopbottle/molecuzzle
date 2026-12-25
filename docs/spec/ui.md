@@ -30,7 +30,7 @@ The game has these pages with these components:
 
 - Parts (Menu.01): Every page has the game title, the number of solved puzzles, and a menu.
 - Score (List.02): The menu shows "Solved <k> of <N>", where k is the number of Puzzles in the game that are marked solved.
-- Buttons (Menu.03): The menu has these buttons, in order. They stay in the same spot on every page:
+- Buttons (Menu.03): The menu has these buttons, in order. They stay in the same spot on every page. A button keeps its width when its text changes:
   - "Puzzle overview" opens the Puzzle overview
   - ‹, named "Previous puzzle", opens the previous Puzzle
   - "Puzzle <n>" opens the Puzzle page of the open Puzzle, where n is its number. On that page, the button is marked as the current page.
@@ -38,7 +38,7 @@ The game has these pages with these components:
   - "Solution" opens the solution page of the open Puzzle ([Help.01](puzzle.md#help))
   - "How to play" opens How to play
 - Screens (Layout.01): If the screen is wider than 820 px, the menu is at the top of the page. Otherwise, its buttons are at the bottom of the screen and stay there when the page scrolls. The page never scrolls sideways.
-- There and back (Menu.02): The buttons "Puzzle overview", "Solution" and "How to play" each open a page. If the Player goes to that page from the Puzzle page, its button turns into a way back while the page shows. It then has an arrow and the name of the Puzzle, such as "← Puzzle 5". Clicking it leads back to the Puzzle page. So clicking the same spot twice goes there and back. A screen reader says "Back to: Puzzle 5".
+- There and back (Menu.02): The buttons "Puzzle overview", "Solution" and "How to play" each open a page. If the Player goes to that page from the Puzzle page, its button turns into a way back while the page shows. It then has an arrow and the number of the open Puzzle, such as "← Puzzle 5". Clicking it leads to the Puzzle page of the open Puzzle. So clicking the same spot twice goes there and back. A screen reader says "Back to: Puzzle 5".
   - If the Player opens the page by its address, its button also turns. It leads to the open Puzzle.
   - If the Player comes from any other page, the button doesn't turn.
 - Back in the history (Menu.04): If the entry before this one in the browser's history is the page that a turned button names, the button goes back to that entry. Otherwise, it adds an entry, as any other button does.
@@ -76,6 +76,14 @@ When the Player opens the game with #instructions
 Then How to play shows, and its button is "← Puzzle 5"
 ```
 
+Example (Menu.02, Menu.04): the turned button names the open Puzzle, also after the browser's Back.
+
+```
+Given Puzzle 5 is open
+When the Player clicks "Puzzle overview", opens Puzzle 27 there and clicks the browser's Back
+Then the Puzzle overview shows, and its button is "← Puzzle 27"
+```
+
 Example (Menu.04): switching back and forth adds no entries for Back.
 
 ```
@@ -108,9 +116,9 @@ These rules hold for every page.
 | Puzzle overview | `#puzzle-overview` | Choosing a Puzzle |
 | How to play | `#instructions` | Reading the rules of the game |
 
-- Open (Page.02): If the address is that of a page, that page opens. Otherwise, the Puzzle page of the open Puzzle of the Global Progress opens ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, Puzzle 1 opens. So a new Player starts on Puzzle 1. The Puzzle overview and How to play don't change which Puzzle is open.
-- History (Page.04): Each page that the Player opens gets an entry in the browser's history ([decision 0045](../decisions.md#0045)). The browser's Back shows the page before it. Bonds are not in the history, so Back never changes a Board. A reload shows the same page again.
-- Focus (Page.05): When the Player goes to another page, it scrolls to the top and focus goes to its heading.
+- Open (Page.02): If the address is that of a page, that page opens. Otherwise, the Puzzle page of the open Puzzle of the Global Progress opens ([GlobalProgress.01](storage.md#global-progress)). If that is missing or unknown, Puzzle 1 opens. So a new Player starts on Puzzle 1. The page's own address then replaces the address in the same entry of the browser's history. The Puzzle page and the solution page of a Puzzle make it the open Puzzle. The Puzzle overview and How to play don't change which Puzzle is open.
+- History (Page.04): Each page that the Player opens gets an entry in the browser's history ([decision 0045](../decisions.md#0045)). If the page already shows, opening it again adds no entry. The browser's Back shows the page before it. Bonds are not in the history, so Back never changes a Board. A reload shows the same page again.
+- Focus (Page.05): When the Player goes to another page, it scrolls to the top and focus goes to its heading. If the Player uses ‹ or › in the menu, focus stays on that button, so they can press it again. If the button is then disabled, focus goes to the heading.
 
 Example (Page.01): Puzzle 1 at the start and Puzzle 42 solved.
 
@@ -134,6 +142,26 @@ When the Player opens the game with #puzzle-27
 Then Puzzle 27 is open
 When the Player opens the game with #puzzle-999
 Then Puzzle 27 is open, as it is now the open Puzzle
+```
+
+Example (Page.02, Page.04): Back works from the first page on.
+
+```
+Given a new browser
+When the Player opens the game without an address after the #
+Then Puzzle 1 is open, and the address ends in #puzzle-1
+When the Player opens Puzzle 2 with › and clicks the browser's Back
+Then Puzzle 1 is open
+```
+
+Example (Page.05):
+
+```
+Given Puzzle 99 is open
+When the Player opens Puzzle 100 with ›
+Then focus is on ›
+When the Player opens Puzzle 101 with ›
+Then › is disabled, and focus is on the heading "Mystery molecule"
 ```
 
 Example (Page.04):
@@ -164,6 +192,8 @@ Then it is solved, with the Bonds of its solution, and Undo is disabled
 When the Player resets it, opens Puzzle 5 and opens Puzzle 27
 Then it has no Bonds, and the menu still shows "Solved 1 of 101"
 ```
+
+- Order (Layout.03): The Puzzle page has, from top to bottom, the title, the [valence key](#valence-key), the Board, the buttons and the status box. If the screen is wider than 820 px, the key is right of the title. On a phone of 390×844, the Board, the buttons and the status box fit on the screen together, between the top of the screen and the menu. This also holds for a Grid of 6 rows and 5 columns.
 
 ### Title
 
@@ -236,7 +266,7 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
 
     How many Bonds each Element needs is in the [table of valences](puzzle.md#bonding).
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#valence-key) ([decision 0025](../decisions.md#0025)).
-- Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.03](#puzzle-page)) doesn't pulse either.
+- Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.03](#puzzle-page)) doesn't pulse either. The Atoms also don't pulse again when the Player comes back to the Puzzle page from another page.
 - Names (Board.04): A screen reader says these names:
   - The Board is "Board, <rows> by <cols>".
   - Each Atom is "<Element> <place>", with the Element's name (Oxygen, Nitrogen, Carbon, Sulfur). The name doesn't say what the Atom needs. If the Atom has hydrogens or halogens, ", with" and their counts come after the place:
@@ -247,13 +277,13 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
 - Click (Input.01): Clicking a Slot makes it stronger ([Bond.01–03](puzzle.md#bond)). Right-clicking it makes it weaker ([Bond.06](puzzle.md#bond)), so a right-click on an empty Slot makes a triple Bond. The Slot can be empty or have a Bond.
 - Keys (Input.02): The table below says what each key does. "–" means that this spec doesn't say what the key does on that page.
 
-| Key | Puzzle page | Solution page |
-|---|---|---|
-| Tab | Reaches each Slot, empty or with a Bond | Reaches nothing on the drawing ([Solution.02](#solution-page)) |
-| Enter, Space | Works as a click on the Slot that has focus | – |
-| Backspace, Delete, `-` | Works as a right-click on the Slot that has focus | – |
-| Ctrl+Z, Cmd+Z | Works as Undo | Does nothing |
-| Escape | – | See [Solution.03](#solution-page) |
+| Key | Puzzle page | Solution page | Puzzle overview and How to play |
+|---|---|---|---|
+| Tab | Reaches each Slot, empty or with a Bond | Reaches nothing on the drawing ([Solution.02](#solution-page)) | – |
+| Enter, Space | Works as a click on the Slot that has focus | – | – |
+| Backspace, Delete, `-` | Works as a right-click on the Slot that has focus | – | – |
+| Ctrl+Z, Cmd+Z | Works as Undo | Does nothing | Does nothing |
+| Escape | – | See [Solution.03](#solution-page) | – |
 
 - Atoms (Input.06): Clicking, right-clicking or tapping an Atom doesn't change any Bond. A Slot runs to the middle of its two Atoms, but the part under their balls can't be clicked. Pointing at an Atom doesn't highlight a Slot. Right-clicking an Atom on the Board doesn't open the browser's menu.
 - Touch (Layout.02): Tapping a Slot works as a click. The Slot can be empty or have a Bond.
@@ -448,7 +478,7 @@ And under "In the lab (difficulty 2–52)" are the buttons "Puzzle 27" to "Puzzl
   - Pictures: each button also has a small drawing of the Puzzle's Board. If the Puzzle is marked solved, the Molecule's name is next to the number.
 
   If the screen is wider than 820 px, the buttons "Pictures" and "Numbers" are above the Collections, and the Player can switch between them. Pictures show first. The choice lasts until the page is reloaded or closed. Otherwise, the Puzzle overview shows numbers and doesn't have these two buttons.
-- Picture (List.05): The picture shows the Board as it is when the Puzzle opens ([Page.03](#puzzle-page)). It has the Atoms, the Bonds and the empty Slots, drawn as on the Board ([Board.01](#board)). Nothing in the picture can be clicked or reached with Tab on its own, and it doesn't pulse. A screen reader doesn't say it, as the button already has a name ([List.01](#links-to-puzzles)).
+- Picture (List.05): The picture shows the Board as it is when the Puzzle opens ([Page.03](#puzzle-page)). It has the Atoms, the Grid points, the Bonds and the empty Slots, drawn as on the Board ([Board.01](#board)). Nothing in the picture can be clicked or reached with Tab on its own, and it doesn't pulse. A screen reader doesn't say it, as the button already has a name ([List.01](#links-to-puzzles)).
 
 Example (List.01): Puzzle 1 is solved and Puzzle 3 is open.
 

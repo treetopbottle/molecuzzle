@@ -6,7 +6,7 @@ This file says what the game stores, when it saves it, where and how it is store
 
 - What (GlobalProgress.01): Global Progress contains:
   - which Puzzles are marked solved
-  - the open Puzzle, which is the one the Player sees on the page
+  - the open Puzzle, which is the one the Player opened last
   - the Puzzle Progress of each Puzzle that is in progress (GlobalProgress.05)
 
   A Puzzle is marked solved when it is solved ([Check.04](puzzle.md#check)). The mark is never removed. When a Puzzle opens, the game saves it as the open Puzzle.
