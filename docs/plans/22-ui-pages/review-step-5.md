@@ -87,7 +87,7 @@ I ran a throwaway test file in my own worktree of `242b388`, and the tests commi
 The review at the end of the plan also checks these fixes.
 
 1. Fixed in 34fa398: the Board has a minimum height of 380 px on a narrow screen too, and the page scrolls. The test is in ffc2f93.
-2. Kept: Layout.03 and Panel.03 put the fact and "Next puzzle →" above the Board. This is a question for the user.
+2. Fixed in 8e6881c, after the user said that the Board must not jump. The spec now has the formula and the fact below the status box, and "Next puzzle →" next to Reset.
 3. Fixed in 34fa398.
 4. Partly fixed: the test in ffc2f93 holds the minimum on both kinds of screen. Nothing tests the fit at 1280×800, as the spec doesn't ask for it.
 5. Fixed in 34fa398: the insets are gone.
