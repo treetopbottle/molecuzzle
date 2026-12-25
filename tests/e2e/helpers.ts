@@ -64,6 +64,8 @@ export const address = (page: Page): Promise<string> => page.evaluate(() => loca
 /** Opens the page at an address, as if the Player types it. */
 export async function openAddress(page: Page, hash: string): Promise<void> {
   await page.evaluate(to => { location.hash = to; }, hash);
+  const part = { "#puzzle-overview": "pageOverview", "#instructions": "pageHow" }[hash] ?? (hash.startsWith("#solution") ? "pageSolution" : "pagePuzzle");
+  await expect(page.locator("main:visible")).toHaveId(part);
 }
 
 /** The menu's button of the open Puzzle, which has its number. */

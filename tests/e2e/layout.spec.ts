@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { start, box, menu, openAddress, openPuzzle, viewport } from "./helpers.ts";
+import { start, box, menu, openAddress, openPuzzle, viewport, PUZZLES } from "./helpers.ts";
 
 /** The places of the menu's buttons on the screen, rounded to whole pixels. */
 const places = (page: Page) => page.getByRole("navigation", { name: "Menu" }).getByRole("button")
@@ -41,6 +41,39 @@ test("Menu.03 the buttons stay in the same spot on every page and with any numbe
     const tooWide = await page.locator("#menu button").evaluateAll(all => all.filter(b => b.scrollWidth > b.clientWidth).map(b => b.textContent));
     expect(tooWide, hash).toEqual([]);
   }
+});
+
+test("Layout.01 the menu is at the bottom up to 820 px wide and at the top from 821 px, and its texts and the score fit", async ({ page }) => {
+  await start(page, { puzzles: Object.fromEntries(PUZZLES.map(p => [p.id, "solved"])), current: "anandamide" });
+  const nav = page.getByRole("navigation", { name: "Menu" });
+  for (const width of [320, 360, 820, 821, 900]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const hash of ["#puzzle-101", "#solution-101", "#puzzle-overview", "#instructions"]) {
+      await openAddress(page, hash);
+      const place = await box(nav);
+      if (width > 820) expect(place.y).toBeLessThan(20);
+      else expect(Math.round(place.y + place.height)).toBe(640);
+      const tooLarge = await page.locator("#menu button").evaluateAll(all => all.filter(b => b.scrollWidth > b.clientWidth || b.scrollHeight > b.clientHeight).map(b => b.textContent));
+      expect(tooLarge, `${hash} at ${width}`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect((await box(page.locator("#score"))).height, `one line at ${width}`).toBeLessThan(30);
+    }
+  }
+});
+
+test("Layout.01 on a narrow screen, what has focus isn't behind the menu", async ({ page }) => {
+  await start(page);
+  await page.setViewportSize({ width: 390, height: 640 });
+  await openAddress(page, "#puzzle-overview");
+  const top = (await box(page.getByRole("navigation", { name: "Menu" }))).y;
+  const buttons = page.locator("#puzzles button");
+  await buttons.first().focus();
+  for (let n = 1; n < 101; n++) {
+    await page.keyboard.press("Tab");
+    const bottom = await page.evaluate(() => document.activeElement?.getBoundingClientRect().bottom ?? 0);
+    expect(bottom, `Puzzle ${n + 1}`).toBeLessThanOrEqual(top);
+  }
+  await expect(buttons.last()).toBeFocused();
 });
 
 test("Layout.03 the Puzzle page has, from top to bottom, the title, the key, the Board, the buttons and the status box, with the key right of the title on a wide screen", async ({ page }) => {
