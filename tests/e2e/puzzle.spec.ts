@@ -8,8 +8,8 @@ test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hi
     - heading "Mystery molecule" [level=1]
     - paragraph: Building blocks of life · Difficulty 7
     - text: Unsolved
-    - paragraph: Bond every atom to find out what it is.
   `);
+  await expect(page.locator("#found")).toHaveText("Bond every atom to find out what it is.");
   await expect(page.getByRole("group", { name: "Board, 3 by 2" })).toMatchAriaSnapshot(`
     - 'button "O 1,1 to N 1,2: no bond"'
     - 'button "O 1,1 to C 2,1: no bond"'

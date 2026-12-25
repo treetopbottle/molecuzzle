@@ -1,7 +1,7 @@
 // The screenshots of docs/spec/ui.md, compared pixel for pixel. Only
 // scripts/screenshots.sh runs these, in Playwright's image (decision 0013).
 import { test, expect } from "@playwright/test";
-import { start, menu, openPuzzle, clickBond, build, PUZZLES } from "./helpers.ts";
+import { start, box, menu, openPuzzle, clickBond, build, PUZZLES } from "./helpers.ts";
 
 test.describe("at 1280×800", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
@@ -57,6 +57,8 @@ test.describe("at 1280×800", () => {
     await build(page, PUZZLES[41]);
     await page.mouse.move(0, 0);
     await expect(page.locator("#pagePuzzle .top")).toHaveScreenshot("panel-solved.png");
+    const { y } = await box(page.locator(".actions")), end = await box(page.locator("#found")), { x, width } = end;
+    await expect(page).toHaveScreenshot("found.png", { fullPage: true, clip: { x, y, width, height: end.y + end.height - y } });
   });
 
   test("List.01 the Puzzle overview as numbers, with 1 solved and 3 open", async ({ page }) => {

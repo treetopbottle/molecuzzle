@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { start, box, menu, openAddress, openPuzzle, viewport, PUZZLES } from "./helpers.ts";
+import { start, box, menu, openAddress, openPuzzle, viewport, PUZZLES, build, bond } from "./helpers.ts";
 
 /** The places of the menu's buttons on the screen, rounded to whole pixels. */
 const places = (page: Page) => page.getByRole("navigation", { name: "Menu" }).getByRole("button")
@@ -76,10 +76,10 @@ test("Layout.01 on a narrow screen, what has focus isn't behind the menu", async
   await expect(buttons.last()).toBeFocused();
 });
 
-test("Layout.03 the Puzzle page has, from top to bottom, the title, the key, the Board, the buttons and the status box, with the key right of the title on a wide screen", async ({ page }) => {
+test("Layout.03 the Puzzle page has, from top to bottom, the title, the key, the Board, the buttons, the status box and what is found out, with the key right of the title on a wide screen", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 5);
-  const [title, key, board, actions, note] = await Promise.all(["#info", "#key", "#pagePuzzle .stage", ".actions", "#note"].map(s => box(page.locator(s).first())));
+  const [title, key, board, actions, note, found] = await Promise.all(["#info", "#key", "#pagePuzzle .stage", ".actions", "#note", "#found"].map(s => box(page.locator(s).first())));
   const under = (a: typeof title, b: typeof title) => expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
   if (viewport(page).width > 820) expect(key.x).toBeGreaterThanOrEqual(title.x + title.width);
   else under(title, key);
@@ -87,6 +87,35 @@ test("Layout.03 the Puzzle page has, from top to bottom, the title, the key, the
   under(key, board);
   under(board, actions);
   under(actions, note);
+  under(note, found);
+});
+
+test("Layout.03 the Board stays in its place when a Puzzle is solved, and Next puzzle is next to Reset", async ({ page }) => {
+  for (const [number, id] of [[1, "ethanol"], [42, "glycine"], [83, "n-acetylneuraminic-acid"]] as const) {
+    const puzzle = PUZZLES[number - 1];
+    expect(puzzle.id).toBe(id);
+    await start(page, { puzzles: {}, current: id });
+    const stage = page.locator("#pagePuzzle .stage");
+    await stage.evaluate(e => e.scrollIntoView({ block: "start" }));
+    await build(page, { ...puzzle, solution: puzzle.solution.slice(0, -1) });
+    const before = await box(stage);
+    const [a, b, o] = puzzle.solution[puzzle.solution.length - 1], at = (i: number) => `${puzzle.atoms[i][1] + 1},${puzzle.atoms[i][2] + 1}`;
+    for (let n = 0; n < o; n++) await bond(page, at(a), at(b)).press("Enter");
+    await expect(page.getByRole("status")).toContainText("Solved!");
+    expect(await box(stage), `Puzzle ${number}`).toEqual(before);
+    const next = await box(page.getByRole("button", { name: "Next puzzle →" })), reset = await box(page.getByRole("button", { name: "Reset" }));
+    expect(next.y).toBe(reset.y);
+    expect(next.x).toBeGreaterThan(reset.x);
+  }
+});
+
+test("Layout.03 no name makes the title taller than Mystery molecule", async ({ page }) => {
+  await start(page);
+  const taller = await page.locator("#title").evaluate((title, names) => {
+    const height = title.getBoundingClientRect().height;
+    return names.filter(name => { title.textContent = name; return title.getBoundingClientRect().height > height; });
+  }, PUZZLES.map(p => p.name));
+  expect(taller).toEqual([]);
 });
 
 test("Solution.01 wide screens have the card of the solution page right of the drawing, narrow ones below it", async ({ page }) => {

@@ -29,17 +29,10 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
   await expect(page.locator("#board")).toHaveClass(/\bsolved\b/);
   await expect(page.locator("#info")).toMatchAriaSnapshot(`
     - heading "Glycine" [level=1]
-    - text: C
-    - subscript: "2"
-    - text: H
-    - subscript: "5"
-    - text: "NO"
-    - subscript: "2"
     - paragraph: Building blocks of life · Difficulty 7
     - text: ✓ Solved
-    - paragraph: Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.
-    - button "Next puzzle →"
   `);
+  await expect(page.locator("#found p")).toHaveText(["C2H5NO2", PUZZLES[41].fact]);
   await expect(page.locator("#score")).toHaveText("Solved 1 of 101");
   await page.getByRole("button", { name: "Next puzzle →" }).click();
   await expect(puzzleButton(page)).toHaveText("Puzzle 43");

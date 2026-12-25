@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { beforeEach, expect, test } from "vitest";
-import { renderPanel, formulaNodes } from "../../../src/ui/panel.ts";
+import { renderPanel, renderFound, formulaNodes } from "../../../src/ui/panel.ts";
 import { one } from "../../helpers/dom.ts";
 
 const puzzles = Array.from({ length: 13 }, (_, i) => ({ id: `p${i + 1}`, name: `Molecule ${i + 1}`, formula: "H2O", fact: `Fact ${i + 1}.` }));
@@ -10,23 +10,19 @@ const withTeaches: { id: string; name: string; formula: string; fact: string; te
 // The first 3 Puzzles in a tutorial, the other 10 in one more Collection.
 const collections = [{ name: "Everyday molecules", size: 3, easiest: 1, hardest: 2 }, { name: "Sweet", size: 10, easiest: 7, hardest: 67 }];
 
-let panel: HTMLElement;
+let panel: HTMLElement, found: HTMLElement, next: HTMLButtonElement;
 beforeEach(() => {
-  document.body.innerHTML = '<div id="panel"></div>';
+  document.body.innerHTML = '<div id="panel"></div><button id="next"></button><div id="found"></div>';
   panel = one(document, "#panel");
+  found = one(document, "#found");
+  next = one(document, "#next");
 });
 
 const view = (index: number, { solved = [], status = "open", difficulty = 7 }: { solved?: string[]; status?: "open" | "solved"; difficulty?: number } = {}) => ({
   puzzles: withTeaches, collections, index, difficulty, status: { kind: status },
   progress: { puzzles: Object.fromEntries(solved.map(id => [id, "solved"])), current: puzzles[index].id },
 });
-const button = (name: string) => {
-  const found = panel.querySelector<HTMLButtonElement>(`button[aria-label="${name}"]`) ?? [...panel.querySelectorAll("button")].find(b => b.textContent === name);
-  if (!found) throw new Error(`no button ${name}`);
-  return found;
-};
-const shown = (el: HTMLElement | undefined) => el && !el.hidden;
-const fact = () => [...panel.querySelectorAll("p")].find(p => p.textContent === "Glycine is the simplest amino acid.");
+const show = (v: ReturnType<typeof view>) => { renderPanel(panel, v); renderFound(found, next, v); };
 
 /** The line of the Collection and difficulty, with whether the Puzzle is solved next to it. */
 const about = () => one(panel, ".about");
@@ -71,26 +67,23 @@ test("Panel.01 next to it, whether the Puzzle is marked solved", () => {
 });
 
 test("Panel.02 until it is solved, a mystery molecule", () => {
-  renderPanel(panel, view(10));
+  show(view(10));
   expect(one(panel, "h1").textContent).toBe("Mystery molecule");
-  expect(one(panel, "#formula").textContent).toBe("");
-  expect(panel.textContent).toContain("Bond every atom to find out what it is.");
-  expect(shown(fact())).toBeFalsy();
-  expect(shown(button("Next puzzle →"))).toBeFalsy();
+  expect(found.textContent).toBe("Bond every atom to find out what it is.");
+  expect(next.hidden).toBe(true);
 });
 
-test("Panel.03 once it is, its name, its formula with subscripts, its fact and Next puzzle", () => {
-  renderPanel(panel, view(10, { solved: ["glycine"], status: "solved" }));
+test("Panel.03 once it is, its name as the title, its formula with subscripts and its fact below, and Next puzzle", () => {
+  show(view(10, { solved: ["glycine"], status: "solved" }));
   expect(one(panel, "h1").textContent).toBe("Glycine");
-  expect(panel.textContent).not.toContain("Mystery molecule");
-  expect(panel.textContent).not.toContain("Bond every atom to find out what it is.");
-  expect(panel.innerHTML).toContain("C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>");
-  expect(shown(fact())).toBe(true);
-  expect(shown(button("Next puzzle →"))).toBe(true);
-  expect(button("Next puzzle →").dataset.open).toBe("11");
-
-  renderPanel(panel, view(12, { status: "solved" }));
-  expect(shown(button("Next puzzle →"))).toBeFalsy();
+  expect(panel.textContent).not.toContain("Glycine is"); // so the title doesn't get taller (Layout.03)
+  expect([...found.children].map(e => e.innerHTML)).toEqual(["C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>", "Glycine is the simplest amino acid."]);
+  expect(next.hidden).toBe(false);
+  expect(next.dataset.open).toBe("11");
+  show(view(12, { status: "solved" }));
+  expect(next.hidden).toBe(true); // the last Puzzle
+  show(view(10));
+  expect(found.textContent).toBe("Bond every atom to find out what it is.");
 });
 
 test("Panel.03 formulas show their numbers as subscripts", () => {
