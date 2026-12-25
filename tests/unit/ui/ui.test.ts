@@ -195,7 +195,7 @@ function overview(index: number, progress?: GlobalProgress) {
 test("List.03 the page shows the headings of the Collections in the group Puzzle overview, each naming the list of its buttons", () => {
   overview(0);
   const group = puzzlesGroup();
-  const headings = [...group.querySelectorAll("h3")];
+  const headings = [...group.querySelectorAll("h2")];
   expect(headings.map(h => h.textContent)).toEqual([
     "Everyday molecules (difficulty 1–24)",
     "Kitchen and fruit (difficulty 8–32)",

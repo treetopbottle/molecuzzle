@@ -532,3 +532,5 @@ When the Player clicks "How to play"
 Then the heading is "How to play", and the 6 rules show
 And the key after the fourth rule has "Carbon: 4 bonds", "Nitrogen: 3 bonds", "Oxygen: 2 bonds" and "Sulfur: 2 bonds"
 ```
+
+![How to play, with its 6 rules and the key after the fourth](screenshots/how-to-play.png)

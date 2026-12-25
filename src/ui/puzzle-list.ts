@@ -12,13 +12,13 @@ export function renderPuzzleList(group: HTMLElement, puzzles: Pick<PuzzleInfo, "
   const doc = group.ownerDocument;
   let first = 0;
   group.replaceChildren(...collections.flatMap((c, k) => {
-    const h3 = doc.createElement("h3");
-    h3.className = "collection";
-    h3.id = `collection-${k + 1}`;
-    h3.textContent = heading(c);
+    const h2 = doc.createElement("h2");
+    h2.className = "collection";
+    h2.id = `collection-${k + 1}`;
+    h2.textContent = heading(c);
     const list = doc.createElement("ol");
     list.className = "puzzle-list";
-    list.setAttribute("aria-labelledby", h3.id);
+    list.setAttribute("aria-labelledby", h2.id);
     list.append(...puzzles.slice(first, first + c.size).map((p, j) => {
       const i = first + j, solved = progress.puzzles[p.id] === "solved";
       const li = doc.createElement("li");
@@ -33,6 +33,6 @@ export function renderPuzzleList(group: HTMLElement, puzzles: Pick<PuzzleInfo, "
       return li;
     }));
     first += c.size;
-    return [h3, list];
+    return [h2, list];
   }));
 }
