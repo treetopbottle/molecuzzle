@@ -63,7 +63,7 @@ The change is in `app.ts`. The schema and the key `molecuzzle-v6` stay.
 
 Each step ends with the checks and a review. A step that changes the look makes its screenshots again in the same step.
 
-1. **Solved Puzzles.** Puzzle.03, Page.03, GlobalProgress.01, GlobalProgress.05–07.
+1. **Solved Puzzles.** [DONE] ([review](review-step-1.md), [round 2](review-step-1-2.md)) Puzzle.03, Page.03, GlobalProgress.01, GlobalProgress.05–07.
    - (a) Tests in `app.test.ts` and `global-progress.spec.ts`: solve, reset, replay, Undo back to no Bonds, an entry whose Bonds can't be on the Grid, and a solved entry of the current release.
    - (b) `app.ts`.
 2. **Pages and addresses.** Page.01, Page.02, Page.04, Page.05, Board.03, Input.02 for Ctrl+Z, Help.01, Help.02.
