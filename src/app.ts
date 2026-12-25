@@ -1,7 +1,7 @@
 // Wires the Puzzles, the open game, Global Progress and the UI. No DOM:
 // browser.ts makes the dependencies and passes them in.
 import { markSolved, type GlobalProgress, type Store } from "./storage/api.ts";
-import { difficulty, type Collection, type CreateGame, type Game, type Saved } from "./puzzle/api.ts";
+import { difficulty, type Collection, type CreateGame, type Game, type Puzzle, type Saved } from "./puzzle/api.ts";
 import type { CollectionInfo, Handlers, Ui } from "./ui/api.ts";
 
 /** What the Glue is given: the Puzzles in their Collections, and each component's part. */
@@ -34,9 +34,20 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
     onShowSolution() { ui.showSolution(createGame(puzzles[index], { bonds: puzzles[index].solution })); }, // the game stays as it is (Help.01)
   });
 
-  /** Global Progress with the open Puzzle's saved() in puzzleProgress, or without its entry when that is null. */
+  /**
+   * The open Puzzle's entry in puzzleProgress, or null for none. A solved one
+   * has none (GlobalProgress.06). One that is marked solved but isn't solved
+   * now was reset: it has an entry, also with no Bonds, so that it doesn't
+   * open with its solution (GlobalProgress.07).
+   */
+  function entry(p: GlobalProgress): Saved | null {
+    if (game.status().kind === "solved") return null;
+    return game.saved() ?? (p.puzzles[puzzles[index].id] === "solved" ? { bonds: [], undo: [] } : null);
+  }
+
+  /** Global Progress with the open Puzzle's entry in puzzleProgress, or without it when there is none. */
   function withEntry(p: GlobalProgress): GlobalProgress {
-    const id = puzzles[index].id, saved = game.saved();
+    const id = puzzles[index].id, saved = entry(p);
     const { puzzleProgress = {}, ...rest } = p;
     const { [id]: _, ...others } = puzzleProgress;
     const next = saved ? { ...others, [id]: saved } : others;
@@ -49,11 +60,24 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
     update();
   }
 
-  /** Opens a Puzzle where it was left, and saves its entry again as saved() gives it, so one createGame couldn't use is removed. */
+  /**
+   * The game of a Puzzle where it was left. If it is marked solved, and has no
+   * entry or one that createGame can't use, it has its solution (Puzzle.03).
+   * createGame starts with nothing when it can't use an entry. An entry with
+   * nothing in it is a Reset, and stays.
+   */
+  function resume(puzzle: Puzzle): Game {
+    const left: Saved | undefined = progress.puzzleProgress?.[puzzle.id]; // so a PuzzleProgressEntry is checked as a whole Saved
+    const resumed = createGame(puzzle, left);
+    const wasReset = left && !left.bonds.length && !left.undo.length;
+    return progress.puzzles[puzzle.id] === "solved" && !resumed.saved() && !wasReset
+      ? createGame(puzzle, { bonds: puzzle.solution }) : resumed;
+  }
+
+  /** Opens a Puzzle where it was left, and saves its entry again, so one createGame couldn't use is removed. */
   function open(i: number): void {
     index = i;
-    const left: Saved | undefined = progress.puzzleProgress?.[puzzles[i].id]; // so a PuzzleProgressEntry is checked as a whole Saved
-    game = createGame(puzzles[i], left);
+    game = resume(puzzles[i]);
     progress = store.update(p => withEntry({ ...p, current: puzzles[i].id }));
     ui.open(game);
     update();
