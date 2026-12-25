@@ -18,9 +18,9 @@ main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16p
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px 32px; }
 #info { display: grid; justify-items: start; gap: 6px; }
 #key { flex: none; }
-.name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
-.name .legend { font-size: 18px; }
-#board { max-height: max(380px, 100svh - 345px); } /* at 1280×800, a Grid of 6 rows fits with the rest of the page until it is solved */
+#found { display: grid; gap: 4px; }
+#found .legend { font-size: 18px; }
+#board { max-height: max(380px, 100svh - 352px); } /* at 1280×800, a Grid of 6 rows fits with the rest of the page until it is solved */
 #pageSolution { grid-template-columns: 1fr 360px; align-items: start; }
 #solutionTitle { grid-column: 1 / -1; }
 .card h2 { margin: 0; font-size: 24px; }

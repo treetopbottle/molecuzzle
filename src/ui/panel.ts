@@ -1,8 +1,9 @@
-// The title part of the Puzzle page: "Mystery molecule" or the Molecule's name
-// and formula, the open Puzzle's Collection and difficulty, whether it is
-// solved, what it teaches, and once it is solved its fact and "Next puzzle →".
-// That button carries data-open, the index of the Puzzle it opens: whoever owns
-// the page listens for clicks on it.
+// The title part of the Puzzle page: "Mystery molecule" or the Molecule's name,
+// the open Puzzle's Collection and difficulty, whether it is solved and what it
+// teaches. And what the Player finds out by solving it: the formula, the fact and
+// "Next puzzle →". Those are below the Board, so that it stays in its place
+// (Layout.03). The button carries data-open, the index of the Puzzle it opens:
+// whoever owns the page listens for clicks on it.
 import type { View } from "./api.ts";
 
 const BADGES: Partial<Record<string, string>> = { solved: "✓ Solved" };
@@ -16,17 +17,12 @@ function find<E extends Element = HTMLElement>(panel: HTMLElement, selector: str
 
 function build(panel: HTMLElement): void {
   panel.innerHTML = `
-    <div class="name">
-      <h1 id="title" tabindex="-1"></h1>
-      <span id="formula" class="legend"></span>
-    </div>
+    <h1 id="title" tabindex="-1"></h1>
     <div class="about">
       <p id="difficulty" class="legend"></p>
       <span id="badge" class="badge"></span>
     </div>
-    <p id="new" class="legend" hidden></p>
-    <p id="fact"></p>
-    <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>`;
+    <p id="new" class="legend" hidden></p>`;
 }
 
 /** Fills the panel, the first time from nothing, after that in place, so what has focus keeps it. */
@@ -34,7 +30,7 @@ export function renderPanel(panel: HTMLElement,
   { puzzles, collections, index, progress, status, difficulty }: Pick<View, "puzzles" | "collections" | "index" | "progress" | "status" | "difficulty">): void {
   if (!panel.querySelector(".about")) build(panel);
   const $ = (id: string) => find(panel, `#${id}`);
-  const puzzle = puzzles[index], last = index === puzzles.length - 1, solved = status.kind === "solved";
+  const puzzle = puzzles[index];
 
   $("difficulty").textContent = `${collectionOf(collections, index)} · Difficulty ${difficulty}`;
   $("new").textContent = puzzle.teaches ? `New: ${puzzle.teaches}` : "";
@@ -43,11 +39,19 @@ export function renderPanel(panel: HTMLElement,
   $("badge").textContent = BADGES[state] ?? "Unsolved";
   $("badge").className = `badge ${state ?? ""}`;
 
-  $("title").textContent = solved ? puzzle.name : "Mystery molecule";
-  $("formula").replaceChildren(...solved ? formulaNodes(panel.ownerDocument, puzzle.formula) : []);
-  $("fact").textContent = solved ? puzzle.fact : "Bond every atom to find out what it is.";
-  $("nextPuzzle").dataset.open = String(index + 1);
-  $("nextPuzzle").hidden = !solved || last;
+  $("title").textContent = status.kind === "solved" ? puzzle.name : "Mystery molecule";
+}
+
+/** Fills the part below the status box, and shows "Next puzzle →", once the Puzzle is solved (Panel.02, Panel.03). */
+export function renderFound(found: HTMLElement, next: HTMLElement, { puzzles, index, status }: Pick<View, "puzzles" | "index" | "status">): void {
+  const doc = found.ownerDocument, puzzle = puzzles[index], solved = status.kind === "solved";
+  const formula = doc.createElement("p"), fact = doc.createElement("p");
+  formula.className = "legend";
+  formula.append(...formulaNodes(doc, puzzle.formula));
+  fact.textContent = solved ? puzzle.fact : "Bond every atom to find out what it is.";
+  found.replaceChildren(...solved ? [formula, fact] : [fact]);
+  next.dataset.open = String(index + 1);
+  next.hidden = !solved || index === puzzles.length - 1;
 }
 
 /** The name of the Collection that holds the Puzzle at index: the Collections hold the Puzzles in order. */

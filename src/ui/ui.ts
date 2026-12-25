@@ -7,7 +7,7 @@ import { fillHowToPlay } from "./how-to-play.ts";
 import { keyOf } from "./key.ts";
 import { renderMenu } from "./menu.ts";
 import type { Page } from "./pages.ts";
-import { renderPanel } from "./panel.ts";
+import { renderFound, renderPanel } from "./panel.ts";
 import { renderPuzzleList } from "./puzzle-list.ts";
 import { renderSolution } from "./solution.ts";
 import { statusText, reasonText } from "./messages.ts";
@@ -68,7 +68,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
       step = undefined;
     });
   }
-  for (const id of ["info", "solutionCard"])
+  for (const id of ["nextPuzzle", "solutionCard"])
     $(id).addEventListener("click", e => {
       if (!(e.target instanceof win().Element)) return;
       if (e.target.closest("#btnBack")) return handlers.onBack();
@@ -134,6 +134,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
 
     board.render();
     renderPanel($("info"), view);
+    renderFound($("found"), $("nextPuzzle"), view);
     renderCounts($("counts"), view.counts);
     $("status").textContent = statusText(status, puzzles[index]);
     $("note").className = STATUS_CLASS[status.kind] ?? "";

@@ -36,7 +36,7 @@ For the pictures on the Puzzle overview, `app.ts` gives the UI `boardOf`. It mak
 
 `ui.ts` owns all the interface components on the webpage. When the Player does something, it calls the handlers provided by `app.ts`. `index.html` has the menu and a part for each of the four pages. `ui.ts` shows one part at a time:
 
-- The Puzzle page has the title part, the key, the Board, the buttons and the box with the status line and the counts. `panel.ts` fills the title part.
+- The Puzzle page has the title part, the key, the Board, the buttons and the box with the status line and the counts. `panel.ts` fills the title part, and the formula and the fact below the status box.
 - The solution page has the drawing of the solution and a card. `solution.ts` fills the card and the page's heading.
 - The Puzzle overview has the Puzzles as pictures or numbers. `puzzle-list.ts` makes them. `ui.ts` keeps the Player's choice between the two.
 - How to play has the rules, from `how-to-play.ts`.
@@ -58,7 +58,7 @@ flowchart TD
   board["<code>board.ts</code><br/>the Board, or a solution, in SVG"]
   pages["<code>pages.ts</code><br/>the pages and their addresses"]
   menu["<code>menu.ts</code><br/>the menu"]
-  panel["<code>panel.ts</code><br/>the title part of the Puzzle page"]
+  panel["<code>panel.ts</code><br/>the title part, the formula and the fact"]
   solution["<code>solution.ts</code><br/>the heading and the card of the solution page"]
   list["<code>puzzle-list.ts</code><br/>the Puzzles, by Collection"]
   how["<code>how-to-play.ts</code><br/>the rules"]

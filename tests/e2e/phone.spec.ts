@@ -35,7 +35,7 @@ for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [24, "C
     });
     await page.locator("#pagePuzzle .stage").evaluate(e => e.scrollIntoView({ block: "start" }));
     const [stage, actions, note, bar] = await Promise.all(["#pagePuzzle .stage", ".actions", "#note", "#menu"].map(s => box(page.locator(s).first())));
-    expect(stage.y).toBeGreaterThanOrEqual(0);
+    expect(stage.y).toBeGreaterThan(-1); // the browser scrolls to whole pixels
     expect(actions.y).toBeGreaterThanOrEqual(stage.y + stage.height);
     expect(note.y + note.height).toBeLessThanOrEqual(bar.y);
     const atom = await box(page.locator("#board .atom .body").first());

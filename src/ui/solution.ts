@@ -1,7 +1,7 @@
 // The solution page's words: its heading, and a card with the Puzzle's
 // number, difficulty, name, formula and fact, and the buttons back to the
-// Board and to the next Puzzle. "Next puzzle →" carries data-open, as in the
-// panel: whoever owns the page listens for clicks on it.
+// Board and to the next Puzzle. "Next puzzle →" carries data-open, as on
+// the Puzzle page: whoever owns the page listens for clicks on it.
 import type { View } from "./api.ts";
 import { formulaNodes } from "./panel.ts";
 

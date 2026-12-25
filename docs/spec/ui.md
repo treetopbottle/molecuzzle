@@ -336,6 +336,7 @@ Then it is a double Bond
 - Actions (Input.03): The Puzzle has these buttons, in order:
   - Undo ([Bond.08](puzzle.md#bond)), which is disabled if there is nothing to undo
   - Reset ([Bond.09](puzzle.md#bond)), which is disabled if there are no Bonds and nothing to undo
+  - "Next puzzle →" ([Panel.03](#title)), which shows only once the Puzzle is solved
 - Confirm reset (Input.05): Reset asks "Reset this puzzle? Its bonds and undo history are removed." The Puzzle is reset only after OK, because a reset can't be undone ([Bond.09](puzzle.md#bond)).
 
 Example (Input.03): a Puzzle with Bonds and something to undo.
