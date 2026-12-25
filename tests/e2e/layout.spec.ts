@@ -1,5 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { start, box, menu, openAddress, openPuzzle, viewport, PUZZLES, build, bond } from "./helpers.ts";
+import { COLLECTIONS } from "../../src/puzzle/puzzles.ts";
+import { difficulty } from "../../src/puzzle/difficulty.ts";
 
 /** The places of the menu's buttons on the screen, rounded to whole pixels. */
 const places = (page: Page) => page.getByRole("navigation", { name: "Menu" }).getByRole("button")
@@ -109,13 +111,26 @@ test("Layout.03 the Board stays in its place when a Puzzle is solved, and Next p
   }
 });
 
-test("Layout.03 no name makes the title taller than Mystery molecule", async ({ page }) => {
+test("Layout.03 the title part of every Puzzle keeps its height when it is solved, from 320 px wide", async ({ page }) => {
   await start(page);
-  const taller = await page.locator("#title").evaluate((title, names) => {
-    const height = title.getBoundingClientRect().height;
-    return names.filter(name => { title.textContent = name; return title.getBoundingClientRect().height > height; });
-  }, PUZZLES.map(p => p.name));
-  expect(taller).toEqual([]);
+  const puzzles = COLLECTIONS.flatMap(c => c.puzzles.map(p => ({ name: p.name, line: `${c.name} · Difficulty ${difficulty(p)}` })));
+  for (const width of [320, 360, 390, 821, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const moved = await page.locator("#info").evaluate((info, all) => {
+      const part = (id: string) => info.querySelector(`#${id}`) as HTMLElement;
+      const height = (title: string, badge: string, look: string) => {
+        part("title").textContent = title;
+        part("badge").textContent = badge;
+        part("badge").className = look;
+        return info.getBoundingClientRect().height;
+      };
+      return all.filter(({ name, line }) => {
+        part("difficulty").textContent = line;
+        return height("Mystery molecule", "Unsolved", "badge ") !== height(name, "✓ Solved", "badge solved");
+      }).map(p => p.name);
+    }, puzzles);
+    expect(moved, `at ${width}`).toEqual([]);
+  }
 });
 
 test("Solution.01 wide screens have the card of the solution page right of the drawing, narrow ones below it", async ({ page }) => {
