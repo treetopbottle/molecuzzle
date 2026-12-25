@@ -72,8 +72,8 @@ test("Panel.01 next to it, whether the Puzzle is marked solved", () => {
 
 test("Panel.02 until it is solved, a mystery molecule", () => {
   renderPanel(panel, view(10));
-  expect(panel.textContent).toContain("Mystery molecule");
-  expect(one(panel, "h1").textContent).toBe("?");
+  expect(one(panel, "h1").textContent).toBe("Mystery molecule");
+  expect(one(panel, "#formula").textContent).toBe("");
   expect(panel.textContent).toContain("Bond every atom to find out what it is.");
   expect(shown(fact())).toBeFalsy();
   expect(shown(button("Next puzzle →"))).toBeFalsy();
@@ -82,6 +82,7 @@ test("Panel.02 until it is solved, a mystery molecule", () => {
 test("Panel.03 once it is, its name, its formula with subscripts, its fact and Next puzzle", () => {
   renderPanel(panel, view(10, { solved: ["glycine"], status: "solved" }));
   expect(one(panel, "h1").textContent).toBe("Glycine");
+  expect(panel.textContent).not.toContain("Mystery molecule");
   expect(panel.textContent).not.toContain("Bond every atom to find out what it is.");
   expect(panel.innerHTML).toContain("C<sub>2</sub>H<sub>5</sub>NO<sub>2</sub>");
   expect(shown(fact())).toBe(true);

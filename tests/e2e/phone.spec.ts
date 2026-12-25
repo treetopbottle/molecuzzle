@@ -10,28 +10,36 @@ test("Layout.02 tapping an empty Slot bonds, as a click does", async ({ page }) 
 
 test("Panel.05 the key shows every Element's number of bonds, and fits a phone with no sideways scroll", async ({ page }) => {
   await start(page);
-  await menu(page, "How to play").click();
-  const key = page.locator("#pageHow figure");
-  await expect(key).toHaveCount(4);
-  await expect(page.getByRole("img", { name: "Carbon: 4 bonds" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Sulfur: 2 bonds" })).toBeVisible();
-  const { width } = viewport(page);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  const last = await box(key.last());
-  expect(last.x + last.width).toBeLessThanOrEqual(width);
+  for (const id of ["pagePuzzle", "pageHow"]) {
+    if (id === "pageHow") await menu(page, "How to play").click();
+    const key = page.locator(`#${id} figure`);
+    await expect(key).toHaveCount(4);
+    await expect(page.getByRole("img", { name: "Carbon: 4 bonds" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "Sulfur: 2 bonds" })).toBeVisible();
+    const { width } = viewport(page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const last = await box(key.last());
+    expect(last.x + last.width).toBeLessThanOrEqual(width);
+  }
 });
 
 for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [24, "Citric acid's", "Board, 6 by 3"], [81, "N-Acetylglucosamine's", "Board, 5 by 5"], [83, "N-Acetylneuraminic acid's", "Board, 6 by 5"], [100, "Prostaglandin E2's, with 25 Atoms", "Board, 6 by 5"]] as const)
-  test(`Layout.01, Puzzle.04 on a phone, the largest Grids fit: ${name}, with no sideways scroll, and the Board, its status line and its counts fit the screen`, async ({ page }) => {
+  test(`Layout.01, Layout.03, Puzzle.04 on a phone, the largest Grids fit: ${name}, with no sideways scroll, and the Board, the buttons and the status box fit above the menu`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);
     await expect(page.getByRole("group", { name: board })).toBeVisible();
-    const { width, height } = viewport(page);
+    const { width } = viewport(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const stage = await box(page.locator("#pagePuzzle .stage"));
-    const status = await box(page.getByRole("status")), counts = await box(page.locator("#counts"));
-    expect(counts.y).toBeGreaterThanOrEqual(status.y + status.height);
-    expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);
+    await page.locator("#status").evaluate(e => { // the longest text that it can have (Messages.01)
+      e.textContent = "Every atom has its bonds, but they form more than one molecule. Everything must join up.";
+    });
+    await page.locator("#pagePuzzle .stage").evaluate(e => e.scrollIntoView({ block: "start" }));
+    const [stage, actions, note, bar] = await Promise.all(["#pagePuzzle .stage", ".actions", "#note", "#menu"].map(s => box(page.locator(s).first())));
+    expect(stage.y).toBeGreaterThanOrEqual(0);
+    expect(actions.y).toBeGreaterThanOrEqual(stage.y + stage.height);
+    expect(note.y + note.height).toBeLessThanOrEqual(bar.y);
+    const atom = await box(page.locator("#board .atom .body").first());
+    expect(atom.width).toBeGreaterThanOrEqual(34); // still large enough to tap next to (decision 0019)
   });
 
 for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [100, "Prostaglandin E2's, with 25 Atoms", "Board, 6 by 5"]] as const)

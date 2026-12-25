@@ -7,7 +7,7 @@ test("First day", async ({ page }) => {
   // column, a C with three small hydrogens, a C with two and an O with one.
   await start(page);
   await expect(puzzleButton(page)).toHaveText("Puzzle 1");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("?");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mystery molecule");
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.getByRole("group", { name: "Board, 3 by 1" })).toMatchAriaSnapshot(`
     - 'button "C 1,1 to C 2,1: no bond"'

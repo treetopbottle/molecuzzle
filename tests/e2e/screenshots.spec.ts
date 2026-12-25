@@ -44,19 +44,19 @@ test.describe("at 1280×800", () => {
     await expect(page.locator(".actions")).toHaveScreenshot("actions.png");
   });
 
-  test("Panel.01, Panel.02, Panel.06 the panel of Puzzle 5, unsolved", async ({ page }) => {
+  test("Panel.01, Panel.02, Panel.05, Panel.06 the title and the key of Puzzle 5, unsolved", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 5);
-    await page.mouse.move(0, 0); // no button hovered when the panel scrolls into view
-    await expect(page.locator(".panel")).toHaveScreenshot("panel-mystery.png");
+    await page.mouse.move(0, 0); // no button hovered in the screenshot
+    await expect(page.locator("#pagePuzzle .top")).toHaveScreenshot("panel-mystery.png");
   });
 
-  test("Panel.01, Panel.03 the panel of Puzzle 42, solved", async ({ page }) => {
+  test("Panel.01, Panel.03 the title and the key of Puzzle 42, solved", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 42);
     await build(page, PUZZLES[41]);
     await page.mouse.move(0, 0);
-    await expect(page.locator(".panel")).toHaveScreenshot("panel-solved.png");
+    await expect(page.locator("#pagePuzzle .top")).toHaveScreenshot("panel-solved.png");
   });
 
   test("List.01 the Puzzles list, with 1 solved and 3 open", async ({ page }) => {

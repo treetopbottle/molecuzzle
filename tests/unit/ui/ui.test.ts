@@ -132,7 +132,8 @@ test("Panel.05 createUi gives the Elements it was made with to the key", () => {
   const game = createGame(PUZZLES[4]);
   ui.open(puzzlePage(4), game);
   ui.render(view(4, game));
-  expect([...document.querySelectorAll("#pageHow figure")].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
+  for (const id of ["pagePuzzle", "pageHow"]) // both pages show it
+    expect([...document.querySelectorAll(`#${id} figure`)].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
 });
 
 test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing on which Atoms are right", () => {

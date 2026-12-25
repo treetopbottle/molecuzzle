@@ -127,6 +127,7 @@ test("Page.05 another page shows from its top with focus on its heading, and ›
   await expect(menu(page, "Next puzzle")).toBeFocused();
   await menu(page, "Next puzzle").click();
   await expect(menu(page, "Next puzzle")).toBeDisabled();
+  await expect(heading(page)).toHaveText("Mystery molecule");
   await expect(heading(page)).toBeFocused();
   await menu(page, "Puzzle overview").click();
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight));

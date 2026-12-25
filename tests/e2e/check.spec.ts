@@ -28,8 +28,6 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
   await expect(status(page)).toHaveText("✓ Solved! It's Glycine.");
   await expect(page.locator("#board")).toHaveClass(/\bsolved\b/);
   await expect(page.locator("#info")).toMatchAriaSnapshot(`
-    - paragraph: Building blocks of life · Difficulty 7
-    - text: ✓ Solved Mystery molecule
     - heading "Glycine" [level=1]
     - text: C
     - subscript: "2"
@@ -37,6 +35,8 @@ test("Board.03, Messages.01, Panel.01, Panel.03, List.02, GlobalProgress.01 buil
     - subscript: "5"
     - text: "NO"
     - subscript: "2"
+    - paragraph: Building blocks of life · Difficulty 7
+    - text: ✓ Solved
     - paragraph: Glycine is the simplest amino acid, one of the building blocks of proteins. Traces have even been found in samples from comets.
     - button "Next puzzle →"
   `);

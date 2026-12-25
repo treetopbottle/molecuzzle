@@ -5,10 +5,10 @@ test("Board.04, Panel.01, Panel.02 a puzzle starts with no Bonds and its name hi
   await start(page);
   await openPuzzle(page, 42);
   await expect(page.locator("#info")).toMatchAriaSnapshot(`
+    - heading "Mystery molecule" [level=1]
     - paragraph: Building blocks of life · Difficulty 7
-    - text: Unsolved Mystery molecule
-    - heading "?" [level=1]
-    - text: Bond every atom to find out what it is.
+    - text: Unsolved
+    - paragraph: Bond every atom to find out what it is.
   `);
   await expect(page.getByRole("group", { name: "Board, 3 by 2" })).toMatchAriaSnapshot(`
     - 'button "O 1,1 to N 1,2: no bond"'

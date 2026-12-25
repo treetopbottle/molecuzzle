@@ -43,6 +43,19 @@ test("Menu.03 the buttons stay in the same spot on every page and with any numbe
   }
 });
 
+test("Layout.03 the Puzzle page has, from top to bottom, the title, the key, the Board, the buttons and the status box, with the key right of the title on a wide screen", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 5);
+  const [title, key, board, actions, note] = await Promise.all(["#info", "#key", "#pagePuzzle .stage", ".actions", "#note"].map(s => box(page.locator(s).first())));
+  const under = (a: typeof title, b: typeof title) => expect(b.y).toBeGreaterThanOrEqual(a.y + a.height);
+  if (viewport(page).width > 820) expect(key.x).toBeGreaterThanOrEqual(title.x + title.width);
+  else under(title, key);
+  under(title, board);
+  under(key, board);
+  under(board, actions);
+  under(actions, note);
+});
+
 test("Solution.01 wide screens have the card of the solution page right of the drawing, narrow ones below it", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 101);
