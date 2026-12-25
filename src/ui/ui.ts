@@ -4,6 +4,7 @@
 import type { BoardModel, Counts, Handlers, SayResult, Status, Ui, UiOptions, View } from "./api.ts";
 import { createBoard } from "./board.ts";
 import { fillHowToPlay } from "./how-to-play.ts";
+import { renderMenu } from "./menu.ts";
 import type { Page } from "./pages.ts";
 import { renderPanel } from "./panel.ts";
 import { renderPuzzleList } from "./puzzle-list.ts";
@@ -102,9 +103,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     const { puzzles, progress, status } = view;
     if (!board || !page) throw new Error("render before open");
     index = view.index;
-    $("goPuzzle").textContent = `Puzzle ${index + 1}`;
-    $<HTMLButtonElement>("goPrevious").disabled = index === 0;
-    $<HTMLButtonElement>("goNext").disabled = index === puzzles.length - 1;
+    renderMenu($("menu"), { page, index, count: puzzles.length });
     const solved = puzzles.filter(p => progress.puzzles[p.id] === "solved").length;
     $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
 

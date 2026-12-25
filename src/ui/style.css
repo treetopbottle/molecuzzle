@@ -1,5 +1,6 @@
 /* The page's colours, font and corners are CSS variables, set from the theme in theme.ts. */
 * { box-sizing: border-box; }
+html { scrollbar-gutter: stable; } /* the menu stays in its spot, also on a page that doesn't scroll */
 [hidden] { display: none !important; } /* a page's display: grid would beat the hidden attribute */
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
 button { font: inherit; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; cursor: pointer; }
@@ -8,8 +9,9 @@ button:disabled { opacity: .4; cursor: default; }
 button.primary { background: var(--primary); border-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
 sub { font-size: .72em; line-height: 0; }
-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
 header b { font-size: 18px; }
+#score { text-align: right; }
 main { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
 #pagePuzzle { grid-template-columns: 1fr 320px; }
 #pageSolution { grid-template-columns: 1fr 360px; align-items: start; }
@@ -21,7 +23,12 @@ svg { max-width: 100%; height: auto; display: block; touch-action: manipulation;
 .panel, .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-box); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
 h1 { margin: 0; font-size: 24px; }
 h1:focus { outline: none; } /* it has focus only to say where the Player is (Page.05) */
-#menu { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Each button has a width for its longest text, so that all stay in the same spot (Menu.03). */
+#menu { display: flex; gap: 6px; }
+#menu button { width: 122px; padding: 6px 2px; white-space: nowrap; }
+#menu #goPrevious, #menu #goNext { width: 40px; }
+#menu #goPuzzle { width: 96px; }
+#menu [aria-current] { border-color: var(--accent-2); }
 p { margin: 0; }
 .info { display: contents; }
 .panel > *, .info > * { order: 4; } /* the Collection and difficulty, what it teaches and the mystery molecule's title, then the actions, then the rest, so the actions stay in view on a phone */
@@ -71,4 +78,11 @@ p { margin: 0; }
 @keyframes pulse { 50% { transform: scale(1.2); } }
 @media (prefers-reduced-motion: reduce) { .pulse .atom .body { animation: none; } }
 
-@media (max-width: 820px) { #pagePuzzle, #pageSolution { grid-template-columns: 1fr; } }
+@media (max-width: 820px) {
+  #pagePuzzle, #pageSolution { grid-template-columns: 1fr; }
+  header { grid-template-columns: 1fr auto; }
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); } /* room for the menu, which is on top of the end of the page */
+  #menu { position: fixed; z-index: 1; left: 0; right: 0; bottom: 0; gap: 4px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
+  #menu button, #menu #goPuzzle { flex: 1 1 0; width: auto; min-width: 0; height: 47px; padding: 0 2px; font-size: 13px; line-height: 1.25; white-space: normal; }
+  #menu #goPrevious, #menu #goNext { flex: 0 0 38px; font-size: 18px; }
+}

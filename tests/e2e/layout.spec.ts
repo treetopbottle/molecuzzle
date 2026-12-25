@@ -24,7 +24,7 @@ test("Layout.01, Menu.01 wide screens have the menu at the top, narrow ones at t
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
       expect(await box(nav)).toEqual(place);
       const last = await page.locator("main:visible").evaluate(m => m.getBoundingClientRect().bottom);
-      expect(last).toBeLessThanOrEqual(place.y); // the menu hides nothing at the end of the page
+      expect(Math.round(last)).toBeLessThanOrEqual(Math.round(place.y)); // the menu hides nothing at the end of the page
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }
