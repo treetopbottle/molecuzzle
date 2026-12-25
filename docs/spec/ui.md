@@ -11,7 +11,7 @@ The game has these pages with these components:
 - [The puzzle page](#puzzle-page)
   - [Main menu](#main-menu)
   - Puzzle title and molecule information
-  - ¿Visual of the valence per atom?
+  - [Valence key](#valence-key)
   - The Puzzle itself
     - Atoms and bonds
     - Buttons: undo, reset
@@ -20,11 +20,11 @@ The game has these pages with these components:
   - The solved puzzle
 - [The puzzle overview page](#overview)
   - [Main menu](#main-menu)
-  - Themes
+  - [Collections](#collections)
   - Links to puzzles
 - [The instruction page](#how-to-play)
   - [Main menu](#main-menu)
-  - Puzzle instructions
+  - Puzzle instructions, with the [valence key](#valence-key)
 
 ## Title and menu
 
@@ -129,7 +129,7 @@ Then Puzzle 5 is open and still has that Bond
 
 ## Puzzle page
 
-- Progress (Page.03): Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). So a solved Puzzle opens as solved and shows the Molecule the Player built. If a Puzzle is marked solved but has no saved Puzzle Progress, it shows no Bonds ([decision 0017](../decisions.md#0017)).
+- Progress (Page.03): Each Puzzle that opens shows its saved Puzzle Progress ([Puzzle.03](puzzle.md#puzzle)). If a Puzzle is marked solved and has no saved Puzzle Progress, it opens as solved and shows the Bonds of its solution ([decision 0044](../decisions.md#0044)). If the Player reset a solved Puzzle, it opens with the Bonds made since then, or with no Bonds ([GlobalProgress.07](storage.md#global-progress)).
 
 Example (Page.03, Page.04): the open Puzzle and the solved Puzzles are kept after a reload.
 
@@ -138,7 +138,7 @@ Given a new browser
 When the Player solves Puzzle 27, opens Puzzle 5 and reloads the page
 Then Puzzle 5 is open, with no Bonds, and the menu shows "Solved 1 of 101"
 When the Player opens Puzzle 27
-Then it is solved, as it was built, and Undo is disabled
+Then it is solved, with the Bonds of its solution, and Undo is disabled
   CH₃
   │
   C
@@ -189,9 +189,7 @@ Then "In the lab · Difficulty 2" shows, and no line says what is new
 
 ### Valence key
 
-_TODO: Decide if the Puzzle page shows this key, or only How to play._
-
-- Key (Panel.05): The key shows how many Bonds each Element on the Grid needs: C, N, O and S. It is on the Puzzle page, and on How to play after the rule on valence ([Panel.04](#how-to-play)). Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
+- Key (Panel.05): The key shows how many Bonds each Element on the Grid needs: C, N, O and S. Both the Puzzle page and How to play show the key. On How to play it is after the rule on valence ([Panel.04](#how-to-play)). Each Element is a ball with its symbol, drawn as on the Board. Around it are as many short sticks as its number of bonds: 4, 3, 2 and 2. That number is beside it. Each is named "<Element>: <n> bond(s)" ([table of valences](puzzle.md#bonding)). The key gets its numbers from the Glue and draws that many sticks. On a phone the key wraps.
 
 ### Puzzle
 
@@ -207,20 +205,19 @@ The Board is the drawing of the open Puzzle with its Puzzle Progress.
   - Each Grid point has a small dot. An Atom's ball covers its dot.
   - An empty Slot is drawn as a dotted line. A single Bond is one line, a double Bond two lines and a triple Bond three lines.
 
-| Element | Colour |
-|---|---|
-| C | dark grey |
-| N | blue |
-| O | red |
-| S | yellow |
-| H | white |
-| F | light green |
-| Cl | green |
-| Br | dark red |
-| I | violet |
+    | Element | Colour |
+    |---|---|
+    | C | dark grey |
+    | N | blue |
+    | O | red |
+    | S | yellow |
+    | H | white |
+    | F | light green |
+    | Cl | green |
+    | Br | dark red |
+    | I | violet |
 
-How many Bonds each Element needs is in the [table of valences](puzzle.md#bonding).
-
+    How many Bonds each Element needs is in the [table of valences](puzzle.md#bonding).
 - Hidden (Board.02): An Atom doesn't show what it needs ([Valence.01](puzzle.md#valence)). It has no badge and it doesn't glow when it is complete ([Valence.02](puzzle.md#valence)). The Player counts its Bonds, hydrogens and halogens against the key of [Panel.05](#valence-key) ([decision 0025](../decisions.md#0025)).
 - Solved (Board.03): When the Player solves the Puzzle ([Check.04](puzzle.md#check)), the Atoms pulse. If the browser asks for reduced motion, they don't pulse. A Puzzle that opens as solved ([Page.03](#puzzle-page)) doesn't pulse either.
 - Names (Board.04): A screen reader says these names:

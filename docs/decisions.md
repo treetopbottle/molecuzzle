@@ -37,6 +37,7 @@ What the Player does and what the rules are.
 - [0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches](#0041)
 - [0042: Kitchen and fruit comes before In the lab](#0042)
 - [0043: Each Collection after the first has 15 Puzzles](#0043)
+- [0044: A solved Puzzle opens with its solution, and its Puzzle Progress isn't saved](#0044)
 
 ### Technical
 
@@ -209,7 +210,7 @@ The [UI spec](spec/ui.md) shows the page and its parts as screenshots. Playwrigh
 <a id="0015"></a>
 ## 0015: Every Puzzle in progress is kept, until it is solved or reset
 
-Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history. Partly superseded by [0031](#0031): whether the solution was shown isn't kept, and nothing is kept while it is shown. Since [0035](#0035), Show solution doesn't change the Puzzle Progress. There is no shown solution to keep.
+Accepted (2026-11-15). Partly superseded by [0017](#0017): solving keeps the Bonds, but still ends the undo history. Since [0044](#0044), solving removes the saved Bonds again, and resetting a solved Puzzle saves an entry with no Bonds. Partly superseded by [0031](#0031): whether the solution was shown isn't kept, and nothing is kept while it is shown. Since [0035](#0035), Show solution doesn't change the Puzzle Progress. There is no shown solution to keep.
 
 Global Progress keeps, for every Puzzle in progress, its Bonds, whether the solution was shown, and its undo history, after every change. Solving or resetting a Puzzle removes them, and its undo history in the game too: Reset can't be undone. Show solution now writes to Global Progress, but never a solved mark: the Global Progress of [0004](#0004) is the solved marks.
 
@@ -231,7 +232,7 @@ Global Progress stays under its key when a change only adds an optional field to
 <a id="0017"></a>
 ## 0017: A solved Puzzle keeps its Puzzle Progress, until it is reset
 
-Accepted (2026-11-21)
+Superseded by [0044](#0044). Accepted (2026-11-21)
 
 Solving a Puzzle keeps its Puzzle Progress in Global Progress, with nothing to undo, so it opens again solved; only Reset removes it. A Puzzle marked solved with no Puzzle Progress kept opens with no Bonds.
 
@@ -630,3 +631,26 @@ Accepted (2026-12-05)
   - 10 in each Collection. Less work and fewer facts to check, but only 76 Puzzles.
   - 20 in each Collection. More to play, but 131 Puzzles, and not every theme has that many good Molecules at hand.
   - Sizes that follow the candidates. The best Molecules would all get in, but some Collections would be twice as long as others.
+
+<a id="0044"></a>
+## 0044: A solved Puzzle opens with its solution, and its Puzzle Progress isn't saved
+
+Accepted (2026-12-25)
+
+Solving a Puzzle removes its saved Puzzle Progress. A Puzzle that is marked solved opens with the Bonds of its `solution` ([Page.03](spec/ui.md#puzzle-page), [GlobalProgress.06](spec/storage.md#global-progress)). If the Player resets it, the game saves an entry with no Bonds, so that it opens empty ([GlobalProgress.07](spec/storage.md#global-progress)). This replaces [0017](#0017).
+
+- **Why:**
+  - A Puzzle has exactly one solution ([0008](#0008)). So the saved Bonds of a solved Puzzle only repeat what the game already has.
+  - Every Puzzle that is marked solved now shows its Molecule, also when its Bonds were never saved.
+  - A Reset stays in effect after a reload. The Player can start again later without seeing the solution first.
+  - The entry with no Bonds fits the schema as it is, so Global Progress needs no new field. The key stays `molecuzzle-v6` ([0016](#0016)). An entry that an older build saved for a solved Puzzle has the Bonds of the solution, so it still opens as solved.
+- **Cost:**
+  - An entry with no Bonds now means something: the Player reset a solved Puzzle. The code must not drop it as empty.
+  - If a new layout changes a Puzzle's solution, its solved mark stays and the Player sees the new solution. It isn't the one they built.
+  - A solved Puzzle that was reset before this change has no entry, so it opens with its solution once more.
+  - An older build on the same origin ([0009](#0009)) removes the entry with no Bonds when it opens that Puzzle. The solution then shows again in the new build.
+- **Alternatives:**
+  - Keep the Bonds of a solved Puzzle, as [0017](#0017) did. Reset then needs no entry, but every solved Puzzle does.
+  - Save nothing on a Reset. This is the simplest, but the solution is back when the Player leaves the empty Board and returns.
+  - Reset removes the solved mark. Nothing extra is saved, but the Player loses their ✓ by playing again.
+  - A field of its own for solved Puzzles that were reset. It is easier to read in the stored data, but it is one more field to check.

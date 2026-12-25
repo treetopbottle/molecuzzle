@@ -12,7 +12,7 @@ This file describes the Puzzles and the rules of the game: where Bonds can go, h
   - gives each Atom its own point on the Grid
   - has exactly one solution ([decision 0008](../decisions.md#0008))
 - Start (Puzzle.02): A Puzzle starts with no Bonds.
-- Continue (Puzzle.03): A Puzzle continues where the Player left it. It starts with its saved Bonds and its undo history. If the saved state of the puzzle is invalid the state is ignored, also see [GlobalProgress.03](./storage.md#global-progress). A saved state is invalid when any of the Bonds are invalid. A Bond is invalid if:
+- Continue (Puzzle.03): A Puzzle continues where the Player left it. It starts with its saved Bonds and its undo history. If it is marked solved and has no saved state, it starts as solved, with the Bonds of its solution and nothing to undo ([decision 0044](../decisions.md#0044)). If the saved state of the puzzle is invalid the state is ignored, also see [GlobalProgress.03](./storage.md#global-progress). A saved state is invalid when any of the Bonds are invalid. A Bond is invalid if:
   - a Bond isn't in a Slot
   - a pair of Atoms is bonded twice, that is a bond is duplicated
   - Bonds cross
