@@ -56,3 +56,12 @@ There is no must-fix finding. Line numbers are those at `df3179a`. Four commits 
 
 - `phone.spec.ts` and `layout.spec.ts` pass at `df3179a`, all 24 tests. I didn't run the other suites or the screenshot tests, as asked, and I didn't look at the screenshots.
 - I worked in my own worktree outside the repository, with a temporary test for the measurements. Both are gone.
+
+## Outcome
+
+1. Fixed in 96102dd.
+2. Fixed in 96102dd: decision 0046.
+3. Fixed in 96102dd: the diagram has both arrows.
+4. Fixed in 96102dd.
+5. Kept: the user decides on the backlog. They are asked about these three items.
+6. Kept: the notes at the top of 0035 correct it.
