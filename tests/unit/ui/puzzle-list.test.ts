@@ -27,8 +27,8 @@ test("List.03 each Collection has a heading with its range of difficulty, and a 
   const group = one(document, "div"), onPick = vi.fn();
   const collections = [{ name: "In the lab", size: 2, easiest: 2, hardest: 9 }, { name: "Sweet", size: 1, easiest: 12, hardest: 12 }];
   renderPuzzleList(group, puzzles, collections, { puzzles: {} }, 0, onPick);
-  expect([...group.children].map(e => e.tagName)).toEqual(["H3", "OL", "H3", "OL"]);
-  const headings = [...group.querySelectorAll("h3")];
+  expect([...group.children].map(e => e.tagName)).toEqual(["H2", "OL", "H2", "OL"]);
+  const headings = [...group.querySelectorAll("h2")];
   expect(headings.map(h => h.textContent)).toEqual(["In the lab (difficulty 2–9)", "Sweet (difficulty 12)"]);
   const lists = [...group.querySelectorAll("ol")];
   expect(lists.map(l => [...l.querySelectorAll("button")].map(b => b.textContent))).toEqual([["1", "2"], ["3"]]);

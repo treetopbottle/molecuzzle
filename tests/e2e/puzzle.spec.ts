@@ -69,7 +69,7 @@ test("List.03 the Puzzles are under the headings of their Collections, with thei
   await start(page);
   await menu(page, "Puzzle overview").click();
   const group = page.getByRole("group", { name: "Puzzle overview" });
-  await expect(group.getByRole("heading", { level: 3 })).toHaveText([
+  await expect(group.getByRole("heading", { level: 2 })).toHaveText([
     "Everyday molecules (difficulty 1–24)",
     "Kitchen and fruit (difficulty 8–32)",
     "In the lab (difficulty 2–52)",

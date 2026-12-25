@@ -65,6 +65,13 @@ test.describe("at 1280×800", () => {
     await expect(page.locator("#puzzles").locator("..")).toHaveScreenshot("list.png");
   });
 
+  test("Panel.04, Panel.05 How to play, with the key after the fourth rule", async ({ page }) => {
+    await start(page);
+    await menu(page, "How to play").click();
+    await page.mouse.move(0, 0);
+    await expect(page.locator("#pageHow")).toHaveScreenshot("how-to-play.png");
+  });
+
   test("Solution.01, Solution.02 the solution page of Serine", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 44);

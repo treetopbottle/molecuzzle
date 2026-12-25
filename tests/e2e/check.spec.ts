@@ -173,3 +173,15 @@ test("Board.03 a solved Puzzle that opens again doesn't pulse, also right after 
   await expect(page.locator("#board")).toHaveClass(/\bsolved\b/);
   await expect(page.locator("#board")).not.toHaveClass(/\bpulse\b/);
 });
+
+test("Panel.04, Panel.05 How to play has its heading, the 6 rules, and the key after the fourth rule", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 5);
+  await menu(page, "How to play").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("How to play");
+  const rules = page.locator("#pageHow").getByRole("listitem");
+  await expect(rules).toHaveCount(6);
+  await expect(rules.nth(3).getByRole("img")).toHaveCount(4);
+  for (const name of ["Carbon: 4 bonds", "Nitrogen: 3 bonds", "Oxygen: 2 bonds", "Sulfur: 2 bonds"])
+    await expect(rules.nth(3).getByRole("img", { name })).toBeVisible();
+});
