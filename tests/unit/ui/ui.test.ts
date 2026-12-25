@@ -9,7 +9,7 @@ import { difficulty } from "../../../src/puzzle/difficulty.ts";
 import { COLLECTIONS, PUZZLES } from "../../../src/puzzle/puzzles.ts";
 import type { ChangeResult, Game, Puzzle } from "../../../src/puzzle/api.ts";
 import type { GlobalProgress } from "../../../src/storage/api.ts";
-import type { Handlers } from "../../../src/ui/api.ts";
+import type { Handlers, Page } from "../../../src/ui/api.ts";
 import { attr, one } from "../../helpers/dom.ts";
 import { build } from "../../helpers/draw.ts";
 
@@ -19,10 +19,11 @@ const html = readFileSync(page, "utf8").match(/<body>([\s\S]*)<\/body>/);
 if (!html) throw new Error("index.html has no body");
 const body = html[1].replace(/<script[\s\S]*?<\/script>/g, "");
 
+const puzzlePage = (index: number): Page => ({ kind: "puzzle", index });
 let handlers: Record<keyof Handlers, Mock>;
 beforeEach(() => {
   document.body.innerHTML = body;
-  handlers = { onChange: vi.fn(), onOpen: vi.fn(), onUndo: vi.fn(), onReset: vi.fn(), onShowSolution: vi.fn() };
+  handlers = { onChange: vi.fn(), onGo: vi.fn(), onUndo: vi.fn(), onReset: vi.fn() };
 });
 
 const collections = COLLECTIONS.map(c => {
@@ -36,7 +37,7 @@ const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {
 function show(index: number, { progress, confirm }: { progress?: GlobalProgress; confirm?: () => boolean } = {}) {
   const ui = createUi(document, handlers, { confirm: confirm ?? (() => true) });
   const game = createGame(PUZZLES[index]);
-  ui.open(game);
+  ui.open(puzzlePage(index), game);
   ui.render(view(index, game, progress));
   return { ui, game };
 }
@@ -67,7 +68,6 @@ test("Input.03 Undo is disabled with nothing to undo, Reset with no Bonds and no
   const { ui, game } = show(4);
   expect(button("Undo").disabled).toBe(true);
   expect(button("Reset").disabled).toBe(true);
-  expect(button("Show solution").disabled).toBe(false);
   game.change(0, 1);
   ui.render(view(4, game));
   expect(button("Undo").disabled).toBe(false);
@@ -82,21 +82,13 @@ test("Input.03 Reset is enabled with no Bonds but something to undo", () => {
   expect(button("Reset").disabled).toBe(false);
 });
 
-test("Input.03 Show solution calls onShowSolution at once, and asks nothing", () => {
-  const confirm = vi.fn(() => false);
-  show(43, { confirm });
-  button("Show solution").click();
-  expect(handlers.onShowSolution).toHaveBeenCalledTimes(1);
-  expect(confirm).not.toHaveBeenCalled();
-});
-
 test("Input.05 with no confirm of its own, createUi asks with the page's window", () => {
   const confirm = vi.fn(() => true);
   vi.stubGlobal("confirm", confirm); // happy-dom's window has none
   try {
     const ui = createUi(document, handlers);
     const game = createGame(PUZZLES[4]);
-    ui.open(game);
+    ui.open(puzzlePage(4), game);
     game.change(0, 1);
     ui.render(view(4, game));
     button("Reset").click();
@@ -127,7 +119,7 @@ test("Messages.02 say words why a Bond isn't made, and says nothing without a re
   };
   const ui = createUi(document, handlers, { confirm: () => true });
   const game = createGame(crossing);
-  ui.open(game);
+  ui.open(puzzlePage(0), game);
   const message = () => one(document, '[role="alert"]');
   const result = (r: ChangeResult) => r; // as the game gives it
   game.change(game.slots.findIndex(e => e.horizontal), 1); // CH₂ 2,1 to CH₂ 2,3
@@ -144,9 +136,9 @@ test("Messages.02 say words why a Bond isn't made, and says nothing without a re
 test("Panel.05 createUi gives the Elements it was made with to the key", () => {
   const ui = createUi(document, handlers, { confirm: () => true, elements: [{ symbol: "C", valence: 4 }, { symbol: "O", valence: 2 }] });
   const game = createGame(PUZZLES[4]);
-  ui.open(game);
+  ui.open(puzzlePage(4), game);
   ui.render(view(4, game));
-  expect([...document.querySelectorAll("#info figure")].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
+  expect([...document.querySelectorAll("#pageHow figure")].map(f => f.getAttribute("aria-label"))).toEqual(["Carbon: 4 bonds", "Oxygen: 2 bonds"]);
 });
 
 test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing on which Atoms are right", () => {
@@ -174,7 +166,7 @@ test("Board.05 the counts line: the Bonds used of the Bond Budget, and nothing o
 test("Board.05 the line is the same when the Puzzle is solved", () => {
   const game = createGame(PUZZLES[4]);
   const ui = createUi(document, handlers, { confirm: () => true });
-  ui.open(game);
+  ui.open(puzzlePage(4), game);
   build(game);
   ui.render(view(4, game));
   expect(game.status().kind).toBe("solved");
@@ -182,25 +174,31 @@ test("Board.05 the line is the same when the Puzzle is solved", () => {
   expect(document.querySelector("#counts .warn")).toBeNull();
 });
 
-test("Panel.01, Panel.03 ‹, › and Next puzzle → open their Puzzle", () => {
+test("Panel.03 ‹, › and Next puzzle → open their Puzzle", () => {
   const { ui, game } = show(4);
   button("Previous puzzle").click();
   button("Next puzzle").click();
   build(game);
   ui.render(view(4, game));
   button("Next puzzle →").click();
-  expect(handlers.onOpen.mock.calls).toEqual([[3], [5], [5]]);
+  expect(handlers.onGo.mock.calls).toEqual([[puzzlePage(3)], [puzzlePage(5)], [puzzlePage(5)]]);
 });
 
-/** The group named "Puzzles" by its heading. */
+/** The Puzzle overview, and its group named by its heading. */
 function puzzlesGroup(): HTMLElement {
   const group = one(document, '[role="group"][aria-labelledby]');
-  expect(document.getElementById(attr(group, "aria-labelledby"))?.textContent).toBe("Puzzles");
+  expect(document.getElementById(attr(group, "aria-labelledby"))?.textContent).toBe("Puzzle overview");
   return group;
 }
 
-test("List.03 the page shows the headings of the Collections in the group Puzzles, each naming the list of its buttons", () => {
-  show(0);
+function overview(index: number, progress?: GlobalProgress) {
+  const { ui, game } = show(index, { progress });
+  ui.open({ kind: "overview" }, game);
+  ui.render(view(index, game, progress));
+}
+
+test("List.03 the page shows the headings of the Collections in the group Puzzle overview, each naming the list of its buttons", () => {
+  overview(0);
   const group = puzzlesGroup();
   const headings = [...group.querySelectorAll("h3")];
   expect(headings.map(h => h.textContent)).toEqual([
@@ -217,7 +215,7 @@ test("List.03 the page shows the headings of the Collections in the group Puzzle
 });
 
 test("List.01, List.02 a button per Puzzle opens it, and the header shows the score", () => {
-  show(2, { progress: { puzzles: { ethanol: "solved" }, current: "nitrogen" } });
+  overview(2, { puzzles: { ethanol: "solved" }, current: "nitrogen" });
   const list = puzzlesGroup();
   expect([...list.querySelectorAll("button")].slice(0, 3).map(b => b.getAttribute("aria-label")))
     .toEqual(["Puzzle 1: Ethanol, solved", "Puzzle 2", "Puzzle 3"]);
@@ -225,99 +223,131 @@ test("List.01, List.02 a button per Puzzle opens it, and the header shows the sc
   expect(attr(one(list, '[aria-current="true"]'), "aria-label")).toBe("Puzzle 3");
   expect(one(document, "header").textContent).toContain("Solved 1 of 101");
   button("Puzzle 32").click();
-  expect(handlers.onOpen).toHaveBeenCalledWith(31);
+  expect(handlers.onGo).toHaveBeenCalledWith(puzzlePage(31));
 });
 
-describe("Solution", () => {
-  const shows = (id: string) => !one(document, `#${id}`).hidden;
-  const focused = () => document.activeElement?.id;
-  /** Serine, with a Bond NH₂ 1,1 to CH 2,1, and its solution view open. */
-  function solution() {
+describe("Pages", () => {
+  const shows = () => [...document.querySelectorAll("main")].filter(m => !m.hidden).map(m => m.id);
+  const focused = () => document.activeElement;
+  const heading = (id: string) => one(document, `#${id} h1`);
+  const solutionOf = (index: number) => createGame(PUZZLES[index], { bonds: PUZZLES[index].solution });
+  /** Goes from the Puzzle page of Serine, with a Bond NH₂ 1,1 to CH 2,1, to another page. */
+  function go(to: Page) {
     const { ui, game } = show(43);
     game.change(1, 1);
     ui.render(view(43, game));
     const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
-    ui.showSolution(createGame(PUZZLES[43], { bonds: PUZZLES[43].solution }));
+    scrollTo.mockClear();
+    ui.open(to, game, to.kind === "solution" ? solutionOf(43) : undefined);
+    ui.render(view(43, game));
     return { ui, game, scrollTo };
   }
+  const solution: Page = { kind: "solution", index: 43 };
 
-  test("Page.01, Solution.01 the page opens on the play view, and showSolution shows the solution view instead", () => {
+  test("Page.01 one page shows at a time, each with its heading and the menu", () => {
+    for (const [to, id, text] of [[puzzlePage(43), "pagePuzzle", null], [solution, "pageSolution", "The solution of Puzzle 44"],
+      [{ kind: "overview" }, "pageOverview", "Puzzle overview"], [{ kind: "how" }, "pageHow", "How to play"]] satisfies [Page, string, string | null][]) {
+      document.body.innerHTML = body;
+      go(to);
+      expect(shows()).toEqual([id]);
+      if (text) expect(heading(id).textContent).toBe(text);
+      expect(one(document, "header nav").closest("[hidden]")).toBeNull();
+    }
+  });
+
+  test("Page.01 the menu's buttons open their pages", () => {
     show(43);
-    expect([shows("play"), shows("solution")]).toEqual([true, false]);
-    solution();
-    expect([shows("play"), shows("solution")]).toEqual([false, true]);
-    expect(one(document, "#solutionTitle").textContent).toBe("The solution of Puzzle 44");
+    for (const name of ["Puzzle overview", "Puzzle 44", "Solution", "How to play"]) button(name).click();
+    expect(handlers.onGo.mock.calls).toEqual([[{ kind: "overview" }], [puzzlePage(43)], [solution], [{ kind: "how" }]]);
+  });
+
+  test("Page.05 going to another page scrolls to the top, and focus goes to its heading", () => {
+    for (const [to, id] of [[solution, "pageSolution"], [{ kind: "overview" }, "pageOverview"], [{ kind: "how" }, "pageHow"], [puzzlePage(44), "pagePuzzle"]] satisfies [Page, string][]) {
+      document.body.innerHTML = body;
+      const { scrollTo } = go(to);
+      expect(scrollTo).toHaveBeenCalledWith(0, 0);
+      expect(focused()).toBe(heading(id));
+    }
+  });
+
+  test("Page.05 the first page, and a change on it, leave focus where it is", () => {
+    const { ui, game } = show(43);
+    expect(focused()).toBe(document.body);
+    button("Reset").focus();
+    ui.render(view(43, game));
+    expect(focused()).toBe(button("Reset"));
+  });
+
+  test("Page.05 focus stays on ‹ or › that the Player used, until it is disabled", () => {
+    const { ui } = show(98);
+    handlers.onGo.mockImplementation((to: { index: number }) => { // as app.ts does
+      const next = createGame(PUZZLES[to.index]);
+      ui.open(puzzlePage(to.index), next);
+      ui.render(view(to.index, next));
+    });
+    const next = button("Next puzzle");
+    next.focus();
+    next.click();
+    expect(focused()).toBe(next);
+    next.click();
+    expect(next.disabled).toBe(true);
+    expect(focused()).toBe(heading("pagePuzzle"));
+    button("Previous puzzle").click();
+    expect(focused()).toBe(button("Previous puzzle"));
+  });
+
+  test("Solution.01 the solution page has the drawing and the card", () => {
+    go(solution);
     expect(one(document, "#solutionCard").textContent).toContain("Puzzle 44 · Difficulty 12");
     expect(attr(one(document, "#solutionBoard"), "aria-label")).toBe("Solution, 4 by 2");
     expect(document.querySelectorAll("#solutionBoard .bond")).toHaveLength(6);
   });
 
-  test("Solution.05 the page scrolls to the top, and focus goes to Back to my board", () => {
-    const { scrollTo } = solution();
-    expect(scrollTo).toHaveBeenCalledWith(0, 0);
-    expect(focused()).toBe("btnBack");
-    expect(button("← Back to my board").id).toBe("btnBack");
-  });
-
-  test("Input.02 on the solution view, Ctrl+Z and Cmd+Z do nothing", () => {
-    solution();
-    key({ key: "z", ctrlKey: true });
-    key({ key: "z", metaKey: true });
+  test("Input.02 Ctrl+Z and Cmd+Z do nothing on every page but the Puzzle page", () => {
+    for (const to of [solution, { kind: "overview" }, { kind: "how" }] satisfies Page[]) {
+      document.body.innerHTML = body;
+      go(to);
+      key({ key: "z", ctrlKey: true });
+      key({ key: "z", metaKey: true });
+    }
     expect(handlers.onUndo).not.toHaveBeenCalled();
   });
 
-  test("Solution.03 Back to my board shows the play view as it was, with focus on Show solution", () => {
-    const { game } = solution();
+  test("Solution.03 Back to my board and Escape open the Puzzle page, and Escape only on the solution page", () => {
+    const { ui, game } = go(solution);
     button("← Back to my board").click();
-    expect([shows("play"), shows("solution")]).toEqual([true, false]);
-    expect(focused()).toBe("btnSolve");
-    expect(game.bonds()).toEqual([[0, 2, 1]]);
-    expect(button("Undo").disabled).toBe(false);
+    key({ key: "Escape" });
+    expect(handlers.onGo.mock.calls).toEqual([[puzzlePage(43)], [puzzlePage(43)]]);
+    ui.open(puzzlePage(43), game);
+    ui.render(view(43, game));
+    key({ key: "Escape" });
+    expect(handlers.onGo).toHaveBeenCalledTimes(2);
     expect(attr(one(document, '#board .edge[data-order="1"]'), "aria-label")).toBe("N 1,1 to C 2,1: single bond");
-    expect(handlers.onUndo).not.toHaveBeenCalled();
+    expect(button("Undo").disabled).toBe(false);
   });
 
-  test("Solution.03 Escape shows the play view, and only on the solution view", () => {
-    solution();
-    key({ key: "Escape" });
-    expect([shows("play"), shows("solution")]).toEqual([true, false]);
-    expect(focused()).toBe("btnSolve");
-    button("Undo").focus();
-    key({ key: "Escape" });
-    expect(focused()).toBe("btnUndo");
+  test("Board.03 a Board that was solved doesn't pulse again when the Player comes back from any page", () => {
+    for (const to of [{ kind: "solution", index: 26 }, { kind: "overview" }, { kind: "how" }] satisfies Page[]) {
+      document.body.innerHTML = body;
+      const { ui, game } = show(26); // Acetonitrile
+      build(game);
+      ui.render(view(26, game));
+      const board = one(document, "#board");
+      expect(board.classList.contains("pulse")).toBe(true);
+      ui.open(to, game, to.kind === "solution" ? solutionOf(26) : undefined);
+      ui.render(view(26, game));
+      ui.open(puzzlePage(26), game);
+      ui.render(view(26, game));
+      expect(board.classList.contains("pulse")).toBe(false);
+      expect(board.classList.contains("solved")).toBe(true);
+    }
   });
 
-  test("Solution.03 a Board that was solved doesn't pulse again after Back", () => {
-    const { ui, game } = show(26); // Acetonitrile
-    build(game);
-    ui.render(view(26, game));
-    const board = one(document, "#board");
-    expect(board.classList.contains("pulse")).toBe(true);
-    ui.showSolution(createGame(PUZZLES[26], { bonds: PUZZLES[26].solution }));
-    button("← Back to my board").click();
-    ui.render(view(26, game));
-    expect(board.classList.contains("pulse")).toBe(false);
-    expect(board.classList.contains("solved")).toBe(true);
-  });
-
-  test("Solution.04 Next puzzle → goes to onOpen, and open shows the play view with focus on Show solution", () => {
-    const { ui } = solution();
-    // The card's own button: the panel's hidden one comes first on the page.
-    const card = one(document, "#solutionCard button[data-open]");
-    expect(card.textContent).toBe("Next puzzle →");
-    card.click();
-    expect(handlers.onOpen).toHaveBeenCalledWith(44);
-    const next = createGame(PUZZLES[44]);
-    ui.open(next);
-    ui.render(view(44, next));
-    expect([shows("play"), shows("solution")]).toEqual([true, false]);
-    expect(focused()).toBe("btnSolve");
-  });
-
-  test("Solution.04 open on the play view leaves focus where it is", () => {
-    const { ui } = show(43);
-    button("Next puzzle").focus();
-    ui.open(createGame(PUZZLES[44]));
-    expect(focused()).toBe("next");
+  test("Solution.04 Next puzzle → on the card opens the next Puzzle", () => {
+    go(solution);
+    const next = one(document, "#solutionCard button[data-open]");
+    expect(next.textContent).toBe("Next puzzle →");
+    next.click();
+    expect(handlers.onGo).toHaveBeenCalledWith(puzzlePage(44));
   });
 });

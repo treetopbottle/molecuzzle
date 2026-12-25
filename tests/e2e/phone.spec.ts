@@ -1,6 +1,6 @@
 // Run only by the phone project (playwright.config.ts): touch and the small screen.
 import { test, expect } from "@playwright/test";
-import { start, clickBond, bond, box, build, openPuzzle, status, viewport, PUZZLES } from "./helpers.ts";
+import { start, menu, clickBond, bond, box, build, openPuzzle, status, viewport, PUZZLES } from "./helpers.ts";
 
 test("Layout.02 tapping an empty Slot bonds, as a click does", async ({ page }) => {
   await start(page);
@@ -10,7 +10,8 @@ test("Layout.02 tapping an empty Slot bonds, as a click does", async ({ page }) 
 
 test("Panel.05 the key shows every Element's number of bonds, and fits a phone with no sideways scroll", async ({ page }) => {
   await start(page);
-  const key = page.locator("#info figure");
+  await menu(page, "How to play").click();
+  const key = page.locator("#pageHow figure");
   await expect(key).toHaveCount(4);
   await expect(page.getByRole("img", { name: "Carbon: 4 bonds" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Sulfur: 2 bonds" })).toBeVisible();
@@ -33,7 +34,7 @@ for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [24, "C
     await expect(page.getByRole("group", { name: board })).toBeVisible();
     const { width, height } = viewport(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    const stage = await box(page.locator("#play .stage"));
+    const stage = await box(page.locator("#pagePuzzle .stage"));
     const status = await box(page.getByRole("status")), counts = await box(page.locator("#counts"));
     expect(counts.y).toBeGreaterThanOrEqual(status.y + status.height);
     expect(counts.y + counts.height - stage.y).toBeLessThanOrEqual(height);
@@ -44,7 +45,7 @@ for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [100, "
     await start(page);
     await openPuzzle(page, number);
     await expect(page.getByRole("group", { name: board })).toBeVisible();
-    await page.getByRole("button", { name: "Show solution" }).click();
+    await menu(page, "Solution").click();
     await expect(page.locator("#solutionCard")).toBeVisible();
     const { width } = viewport(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -59,7 +60,7 @@ test("Layout.01 on a phone, the longest name fits, once solved and on the soluti
   await expect(status(page)).toHaveText("✓ Solved! It's Dicyclohexylcarbodiimide.");
   const scrollWidth = () => page.evaluate(() => document.documentElement.scrollWidth);
   expect(await scrollWidth()).toBeLessThanOrEqual(viewport(page).width);
-  await page.getByRole("button", { name: "Show solution" }).click();
+  await menu(page, "Solution").click();
   await expect(page.locator("#solutionCard")).toBeVisible();
   expect(await scrollWidth()).toBeLessThanOrEqual(viewport(page).width);
 });

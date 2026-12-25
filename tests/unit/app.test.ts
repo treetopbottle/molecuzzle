@@ -1,10 +1,10 @@
 import { describe, expect, test } from "vitest";
-import { startApp } from "../../src/app.ts";
+import { startApp, type Navigation } from "../../src/app.ts";
 import { createGame } from "../../src/puzzle/game.ts";
 import { COLLECTIONS, PUZZLES } from "../../src/puzzle/puzzles.ts";
 import type { Game, Saved } from "../../src/puzzle/api.ts";
 import type { PuzzleProgressEntry, GlobalProgress, Store } from "../../src/storage/api.ts";
-import type { BoardModel, Handlers, SayResult, Ui, View } from "../../src/ui/api.ts";
+import type { BoardModel, Handlers, Page, SayResult, Ui, View } from "../../src/ui/api.ts";
 
 /** The last of a list, which must have one. */
 function last<T>(list: T[]): T {
@@ -13,37 +13,58 @@ function last<T>(list: T[]): T {
   return item;
 }
 
+/** The browser's history, as a list of addresses. Its back() and type() tell the listener, as the browser does. */
+function history(address: string) {
+  const entries = [address];
+  let at = 0, listener = () => {};
+  const navigation: Navigation = {
+    get address() { return entries[at]; },
+    add(next) { entries.splice(++at, Infinity, next); },
+    replace(next) { entries[at] = next; },
+    onChange(f) { listener = f; },
+  };
+  return {
+    navigation, entries,
+    back() { at--; listener(); },
+    /** The Player types an address by hand. */
+    type(next: string) { entries.splice(++at, Infinity, next); listener(); },
+  };
+}
+
 /**
- * A store in memory, and a UI that records what it is asked to do. Both are
+ * A store in memory, a history, and a UI that records what it is asked to do. All are
  * typed as what startApp is given, so tsc checks they fit, as the real ones
  * must; the UI's open keeps the Game it is given, which a method allows.
  */
-function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
+function start(stored: GlobalProgress = { puzzles: {}, current: null }, address = "") {
   const store: Store & { saved: GlobalProgress; writes: GlobalProgress[] } = {
     saved: stored, writes: [],
     load: () => store.saved,
     update(change) { store.saved = change(store.saved); store.writes.push(store.saved); return store.saved; },
   };
-  const opened: Game[] = [], views: View[] = [], said: SayResult[] = [], solutions: BoardModel[] = [];
+  const browser = history(address);
+  const opened: Game[] = [], pages: Page[] = [], views: View[] = [], said: SayResult[] = [], solutions: BoardModel[] = [];
   const created: [string, Partial<Saved> | undefined][] = [];
   let handlers: Handlers | undefined;
   startApp({
-    collections: COLLECTIONS, store,
+    collections: COLLECTIONS, store, navigation: browser.navigation,
     createGame(puzzle, saved) { created.push([puzzle.id, saved]); return createGame(puzzle, saved); },
     createUi(given) {
       handlers = given;
       const ui: Ui = {
-        open(game: Game) { opened.push(game); },
+        open(page, game: Game, solution) { pages.push(page); opened.push(game); if (solution) solutions.push(solution); },
         render(view) { views.push(view); },
         say(result) { said.push(result); },
-        showSolution(model) { solutions.push(model); },
       };
       return ui;
     },
   });
   if (!handlers) throw new Error("startApp made no UI");
-  const ui = { handlers, opened, views, said, solutions, created, view: () => last(views), game: () => last(opened) };
-  return { store, ui };
+  const { onGo } = handlers;
+  /** Opens the Puzzle page, or the solution page, of the Puzzle at index. */
+  const openPuzzle = (index: number) => onGo({ kind: "puzzle", index }), openSolution = (index: number) => onGo({ kind: "solution", index });
+  const ui = { handlers, openPuzzle, openSolution, opened, pages, views, said, solutions, created, view: () => last(views), game: () => last(opened), page: () => last(pages) };
+  return { store, ui, browser };
 }
 
 test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unknown", () => {
@@ -51,6 +72,74 @@ test("Page.02 it opens the stored Puzzle, or Puzzle 1 if that is missing or unkn
   expect(start({ puzzles: {}, current: "1-4-benzoquinone" }).ui.game().puzzle.id).toBe("1-4-benzoquinone");
   expect(start({ puzzles: {}, current: null }).ui.view().index).toBe(0);
   expect(start({ puzzles: {}, current: "no-such-puzzle" }).ui.view().index).toBe(0);
+});
+
+test("Page.02 the address counts before the open Puzzle, and makes its Puzzle the open one", () => {
+  const { store, ui } = start({ puzzles: {}, current: "acetic-acid" }, "#puzzle-27");
+  expect(ui.page()).toEqual({ kind: "puzzle", index: 26 });
+  expect(store.saved.current).toBe("acetonitrile");
+  expect(start(store.saved, "#puzzle-999").ui.page()).toEqual({ kind: "puzzle", index: 26 });
+  const solution = start({ puzzles: {}, current: "acetic-acid" }, "#solution-44");
+  expect(solution.ui.page()).toEqual({ kind: "solution", index: 43 });
+  expect(solution.ui.solutions).toHaveLength(1);
+  expect(solution.store.saved.current).toBe("serine");
+});
+
+test("Page.02 the Puzzle overview and How to play open by their address, and don't change which Puzzle is open", () => {
+  for (const [address, kind] of [["#puzzle-overview", "overview"], ["#instructions", "how"]]) {
+    const { store, ui, browser } = start({ puzzles: {}, current: "acetic-acid" }, address);
+    expect(ui.page()).toEqual({ kind });
+    expect(ui.view().index).toBe(4);
+    expect(store.saved.current).toBe("acetic-acid");
+    expect(browser.entries).toEqual([address]);
+  }
+});
+
+test("Page.02 with no address or an unknown one, the page's own address replaces it in the same entry", () => {
+  for (const address of ["", "#puzzle-999", "#nothing"]) {
+    const { ui, browser } = start(undefined, address);
+    expect(browser.entries).toEqual(["#puzzle-1"]);
+    ui.openPuzzle(1);
+    browser.back();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 0 });
+  }
+});
+
+test("Page.04 each page the Player opens gets an entry, except the page that shows, and Back shows the page before it with its Bonds", () => {
+  const { store, ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
+  ui.handlers.onChange(1, 1); // CH₃─C
+  ui.openPuzzle(4);
+  expect(browser.entries).toEqual(["#puzzle-5"]);
+  ui.openPuzzle(5);
+  ui.handlers.onGo({ kind: "overview" });
+  ui.handlers.onGo({ kind: "how" });
+  expect(browser.entries).toEqual(["#puzzle-5", "#puzzle-6", "#puzzle-overview", "#instructions"]);
+  browser.back();
+  expect(ui.page()).toEqual({ kind: "overview" });
+  expect(ui.view().index).toBe(5);
+  browser.back();
+  browser.back();
+  expect(ui.page()).toEqual({ kind: "puzzle", index: 4 });
+  expect(ui.game().bonds()).toEqual([[1, 2, 1]]);
+  expect(ui.view().canUndo).toBe(true);
+  expect(store.saved.current).toBe("acetic-acid");
+});
+
+test("Page.02, Page.04 an address typed by hand opens its page, and an unknown one the open Puzzle", () => {
+  const { ui, browser } = start();
+  browser.type("#solution-44");
+  expect(ui.page()).toEqual({ kind: "solution", index: 43 });
+  browser.type("#nothing");
+  expect(ui.page()).toEqual({ kind: "puzzle", index: 43 });
+  expect(browser.entries).toEqual(["#puzzle-1", "#solution-44", "#puzzle-44"]);
+});
+
+test("Page.04 going to another page and back keeps the same game", () => {
+  const { ui } = start();
+  const game = ui.game();
+  ui.handlers.onGo({ kind: "how" });
+  ui.openPuzzle(0);
+  expect(ui.game()).toBe(game);
 });
 
 test("List.03 the view has the Puzzles in order, and the Collections with their sizes and ranges of difficulty", () => {
@@ -70,14 +159,14 @@ test("List.03 the view has the Puzzles in order, and the Collections with their 
 test("Panel.01 the view has the open Puzzle's difficulty", () => {
   const { ui } = start();
   expect(ui.view().difficulty).toBe(2); // Ethanol
-  ui.handlers.onOpen(100);
+  ui.openPuzzle(100);
   expect(ui.view().difficulty).toBe(69); // Anandamide
 });
 
 test("GlobalProgress.01 the open Puzzle is saved", () => {
   const { store, ui } = start();
   expect(store.saved.current).toBe("ethanol");
-  ui.handlers.onOpen(4);
+  ui.openPuzzle(4);
   expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   expect(ui.game().puzzle.id).toBe("acetic-acid");
   expect(ui.view()).toMatchObject({ index: 4, progress: store.saved });
@@ -99,7 +188,7 @@ test("GlobalProgress.01 a Puzzle not yet solved isn't marked", () => {
   expect(store.saved.puzzles).toEqual({});
 });
 
-test("Input.01, Input.03 changes, Undo and Reset go to the game, the UI shows the result, and Show solution goes to the UI", () => {
+test("Input.01, Input.03 changes, Undo and Reset go to the game, and the UI shows the result", () => {
   const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
   ui.handlers.onChange(1, 1); // CH₃─C
   expect(ui.said.at(-1)).toEqual({ changed: true });
@@ -110,8 +199,6 @@ test("Input.01, Input.03 changes, Undo and Reset go to the game, the UI shows th
   ui.handlers.onChange(1, 1);
   ui.handlers.onReset();
   expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
-  ui.handlers.onShowSolution();
-  expect(ui.solutions).toHaveLength(1);
   expect(store.saved.puzzles).toEqual({});
 });
 
@@ -119,11 +206,12 @@ describe("Help.01, Help.02", () => {
   // Serine's Slots: 0 NH₂─OH, 1 NH₂─CH, 2 OH─CH₂, 3 CH─CH₂, 4 CH─C, 5 CH₂─OH, 6 C─OH, 7 C═O.
   const SOLUTION = [0, 1, 1, 1, 1, 0, 1, 2];
 
-  test("Help.01 Show solution gives the UI the solution, and leaves the Puzzle Progress and Global Progress as they were", () => {
+  test("Help.01 the solution page gets the solution, and leaves the Puzzle Progress and Global Progress as they were", () => {
     const { store, ui } = start({ puzzles: {}, current: "serine" });
     ui.handlers.onChange(1, 1); // NH₂ 1,1 to CH 2,1
-    const saved = structuredClone(store.saved), views = ui.views.length;
-    ui.handlers.onShowSolution();
+    const saved = structuredClone(store.saved);
+    ui.openSolution(43);
+    expect(ui.page()).toEqual({ kind: "solution", index: 43 });
     const shown = last(ui.solutions);
     expect(shown.order).toEqual(SOLUTION);
     expect(shown.status().kind).toBe("solved");
@@ -131,8 +219,8 @@ describe("Help.01, Help.02", () => {
     expect(ui.game().bonds()).toEqual([[0, 2, 1]]);
     expect(ui.game().canUndo).toBe(true);
     expect(ui.game().status().kind).toBe("open");
-    expect(ui.views).toHaveLength(views); // nothing to show again: nothing changed
     expect(store.saved).toEqual(saved);
+    ui.openPuzzle(43);
     ui.handlers.onUndo();
     expect(ui.game().bonds()).toEqual([]); // the undo history is as it was
   });
@@ -140,7 +228,8 @@ describe("Help.01, Help.02", () => {
   test("Help.02 after the solution is shown, building Serine solves it and marks it solved", () => {
     const { store, ui } = start({ puzzles: {}, current: "serine" });
     ui.handlers.onChange(1, 1);
-    ui.handlers.onShowSolution();
+    ui.openSolution(43);
+    ui.openPuzzle(43);
     SOLUTION.forEach((o, k) => { for (let n = k === 1 ? 1 : 0; n < o; n++) ui.handlers.onChange(k, 1); });
     expect(ui.view()).toMatchObject({ status: { kind: "solved" } });
     expect(store.saved.puzzles).toEqual({ serine: "solved" });
@@ -164,10 +253,10 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
     ui.handlers.onChange(1, 1);
-    ui.handlers.onShowSolution();
+    ui.openSolution(4);
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid", puzzleProgress: { "acetic-acid": before } });
-    ui.handlers.onOpen(26);
-    ui.handlers.onOpen(4);
+    ui.openPuzzle(26);
+    ui.openPuzzle(4);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", before]);
     expect(ui.view()).toMatchObject({ status: { kind: "open" }, canUndo: true });
     expect(aceticAcid(store)).toEqual(before);
@@ -176,12 +265,14 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
   test("GlobalProgress.05, GlobalProgress.07 after the solution is shown, a change, Undo and Reset are kept as before", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     ui.handlers.onChange(1, 1);
-    ui.handlers.onShowSolution();
+    ui.openSolution(4);
+    ui.openPuzzle(4);
     ui.handlers.onChange(0, 1);
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[0, 2, 1], [1, 2, 1]], undo: [[], [[1, 2, 1]]] } });
     ui.handlers.onUndo();
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": { bonds: [[1, 2, 1]], undo: [[]] } });
-    ui.handlers.onShowSolution();
+    ui.openSolution(4);
+    ui.openPuzzle(4);
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: {}, current: "acetic-acid" });
   });
@@ -201,8 +292,8 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onChange(0, 1);
     for (let n = 0; n < 3; n++) ui.handlers.onChange(1, 1);
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
-    ui.handlers.onOpen(4);
-    ui.handlers.onOpen(26);
+    ui.openPuzzle(4);
+    ui.openPuzzle(26);
     expect(ui.game().bonds()).toEqual([[0, 1, 1], [1, 2, 3]]);
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
@@ -222,8 +313,8 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     ui.handlers.onReset();
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile", puzzleProgress: { acetonitrile: reset } });
     expect(ui.view()).toMatchObject({ status: { kind: "empty" }, hasBonds: false, progress: { puzzles: { acetonitrile: "solved" } } });
-    ui.handlers.onOpen(4);
-    ui.handlers.onOpen(26);
+    ui.openPuzzle(4);
+    ui.openPuzzle(26);
     expect(ui.view()).toMatchObject({ status: { kind: "empty" }, canUndo: false, hasBonds: false });
     expect(entry("acetonitrile")(store)).toEqual(reset);
   });
@@ -233,8 +324,8 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     const acetonitrile = entry("acetonitrile");
     ui.handlers.onChange(0, 1);
     expect(acetonitrile(store)).toEqual({ bonds: [[0, 1, 1]], undo: [[]] });
-    ui.handlers.onOpen(4);
-    ui.handlers.onOpen(26);
+    ui.openPuzzle(4);
+    ui.openPuzzle(26);
     expect(ui.game().bonds()).toEqual([[0, 1, 1]]);
     ui.handlers.onUndo();
     expect(acetonitrile(store)).toEqual(reset);
@@ -278,11 +369,11 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], undo: [[]] };
     const { store, ui } = start({ puzzles: {}, current: "glycine", puzzleProgress: { "acetic-acid": kept } });
     expect(ui.created).toEqual([["glycine", undefined]]);
-    ui.handlers.onOpen(4);
+    ui.openPuzzle(4);
     expect(ui.created.at(-1)).toEqual(["acetic-acid", kept]);
     expect(ui.game().bonds()).toEqual([[1, 2, 1]]);
     expect(ui.view().canUndo).toBe(true);
-    ui.handlers.onOpen(26);
+    ui.openPuzzle(26);
     ui.handlers.onChange(0, 1);
     expect(store.saved.puzzleProgress).toEqual({ "acetic-acid": kept, acetonitrile: { bonds: [[0, 1, 1]], undo: [[]] } });
   });

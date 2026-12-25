@@ -9,12 +9,17 @@ import { STORAGE_KEY } from "../../src/storage/global-progress.ts";
 export { PUZZLES, STORAGE_KEY };
 export const GAME_URL = pathToFileURL(resolve("dist/index.html")).href;
 
-/** Opens the game, with this Global Progress stored first, if given: also data that isn't one, as the tests of wrong data store. */
+/**
+ * Opens the game, with this Global Progress stored first, if given: also data
+ * that isn't one, as the tests of wrong data store. The game opens anew after
+ * storing it, since a reload would keep the address of the page that showed.
+ */
 export async function start(page: Page, progress?: unknown): Promise<void> {
   await page.goto(GAME_URL);
   if (progress) {
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, JSON.stringify(progress)]);
-    await page.reload();
+    await page.goto("about:blank");
+    await page.goto(GAME_URL);
   }
 }
 
@@ -48,9 +53,25 @@ export async function build(page: Page, puzzle: Puzzle): Promise<void> {
   for (const [a, b, o] of puzzle.solution) await clickBond(page, place(puzzle, a), place(puzzle, b), { times: o });
 }
 
+/** The address of the page that shows, from the # on. */
+export const address = (page: Page): Promise<string> => page.evaluate(() => location.hash);
+
+/** Opens the page at an address, as if the Player types it. */
+export async function openAddress(page: Page, hash: string): Promise<void> {
+  await page.evaluate(to => { location.hash = to; }, hash);
+}
+
+/** The menu's button of the open Puzzle, which has its number. */
+export const puzzleButton = (page: Page): Locator => page.locator("#goPuzzle");
+
+/** A button of the menu. */
+export const menu = (page: Page, name: string): Locator =>
+  page.getByRole("navigation", { name: "Menu" }).getByRole("button", { name, exact: true });
+
 export async function openPuzzle(page: Page, number: number): Promise<void> {
-  await page.getByRole("group", { name: "Puzzles" }).getByRole("button", { name: new RegExp(`^Puzzle ${number}\\b`) }).click();
-  await expect(page.locator("#counter")).toHaveText(`Puzzle ${number} of ${PUZZLES.length}`);
+  await openAddress(page, `#puzzle-${number}`);
+  await expect(puzzleButton(page)).toHaveText(`Puzzle ${number}`);
+  await expect(page.locator("#pagePuzzle")).toBeVisible();
 }
 
 /** Where an element is on the page; it must be visible. */

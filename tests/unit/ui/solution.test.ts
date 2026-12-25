@@ -7,7 +7,7 @@ import { one } from "../../helpers/dom.ts";
 
 let title: HTMLElement, card: HTMLElement;
 beforeEach(() => {
-  document.body.innerHTML = '<h2 id="title"></h2><section id="card"></section>';
+  document.body.innerHTML = '<h1 id="title"></h1><section id="card"></section>';
   title = one(document, "#title");
   card = one(document, "#card");
 });

@@ -1,7 +1,7 @@
 // The screenshots of docs/spec/ui.md, compared pixel for pixel. Only
 // scripts/screenshots.sh runs these, in Playwright's image (decision 0013).
 import { test, expect } from "@playwright/test";
-import { start, openPuzzle, clickBond, build, PUZZLES } from "./helpers.ts";
+import { start, menu, openPuzzle, clickBond, build, PUZZLES } from "./helpers.ts";
 
 test.describe("at 1280×800", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
@@ -22,19 +22,19 @@ test.describe("at 1280×800", () => {
     await start(page);
     await openPuzzle(page, 5);
     await clickBond(page, "1,2", "2,2", { times: 2 });
-    await expect(page.locator("#play .stage")).toHaveScreenshot("board.png");
+    await expect(page.locator("#pagePuzzle .stage")).toHaveScreenshot("board.png");
   });
 
   test("Board.01, Board.02 Glucose with no Bonds", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 77);
-    await expect(page.locator("#play .stage")).toHaveScreenshot("board-glucose.png");
+    await expect(page.locator("#pagePuzzle .stage")).toHaveScreenshot("board-glucose.png");
   });
 
   test("Board.01, Board.02 Halomon with no Bonds: its halogens beside its Atoms", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 61);
-    await expect(page.locator("#play .stage")).toHaveScreenshot("board-halomon.png");
+    await expect(page.locator("#pagePuzzle .stage")).toHaveScreenshot("board-halomon.png");
   });
 
   test("Input.03 the actions, with Bonds and something to undo", async ({ page }) => {
@@ -44,7 +44,7 @@ test.describe("at 1280×800", () => {
     await expect(page.locator(".actions")).toHaveScreenshot("actions.png");
   });
 
-  test("Panel.01, Panel.02, Panel.04, Panel.05, Panel.06 the panel of Puzzle 5, unsolved", async ({ page }) => {
+  test("Panel.01, Panel.02, Panel.06 the panel of Puzzle 5, unsolved", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 5);
     await page.mouse.move(0, 0); // no button hovered when the panel scrolls into view
@@ -61,13 +61,14 @@ test.describe("at 1280×800", () => {
 
   test("List.01 the Puzzles list, with 1 solved and 3 open", async ({ page }) => {
     await start(page, { puzzles: { ethanol: "solved" }, current: "nitrogen" });
+    await menu(page, "Puzzle overview").click();
     await expect(page.locator("#puzzles").locator("..")).toHaveScreenshot("list.png");
   });
 
-  test("Solution.01, Solution.02 the solution view of Serine", async ({ page }) => {
+  test("Solution.01, Solution.02 the solution page of Serine", async ({ page }) => {
     await start(page);
     await openPuzzle(page, 44);
-    await page.getByRole("button", { name: "Show solution" }).click();
+    await menu(page, "Solution").click();
     await page.mouse.move(0, 0);
     await expect(page).toHaveScreenshot("solution.png", { fullPage: true });
   });
