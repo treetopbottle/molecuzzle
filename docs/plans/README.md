@@ -26,7 +26,7 @@ The bond grid game, its tests and the move to the GAAD template's latest layout 
 | [19: Review of the Collection and what a tutorial Puzzle teaches in the panel](19-review-panel-collection/README.md) | Done (2026-12-05) |
 | [20: Review of Atoms that can't be clicked](20-review-atom-clicks/README.md) | Done (2026-12-05) |
 | [21: Organize the UI spec by views and components](21-ui-spec-structure/README.md) | Done (2026-12-21) |
-| [22: Four pages and one menu](22-ui-pages/README.md) | Draft |
+| [22: Four pages and one menu](22-ui-pages/README.md) | Active |
 
 ## Backlog
 
