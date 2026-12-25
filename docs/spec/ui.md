@@ -191,17 +191,17 @@ When the Player resets it, opens Puzzle 5 and opens Puzzle 27
 Then it has no Bonds, and the menu still shows "Solved 1 of 101"
 ```
 
-- Order (Layout.03): The Puzzle page has, from top to bottom, the title, the [valence key](#valence-key), the Board, the buttons and the status box. If the screen is wider than 820 px, the key is right of the title. On a phone of 390×844, the Board, the buttons and the status box fit on the screen together, between the top of the screen and the menu. This also holds for a Grid of 6 rows and 5 columns.
+- Order (Layout.03): The Puzzle page has, from top to bottom, the title, the [valence key](#valence-key), the Board, the buttons, the status box and what the Player finds out about the Molecule. If the screen is wider than 820 px, the key is right of the title. On a phone of 390×844, the Board, the buttons and the status box fit on the screen together, between the top of the screen and the menu. This also holds for a Grid of 6 rows and 5 columns. The Board stays in its place when the Puzzle is solved. So everything that appears then is below the Board, except the name.
 
 ### Title
 
-The title and the information on the Molecule are at the top of the page.
+The title is at the top of the page. What the Player finds out about the Molecule is at the end of the page, below the status box.
 
 - Puzzle (Panel.01): The page shows which Puzzle is open. Its number is in the menu ([Menu.03](#main-menu)).
   - The line "<Collection> · Difficulty <d>" shows the Collection that the open Puzzle is in ([Puzzle.11](puzzle.md#puzzle)). The number d is its difficulty ([Puzzle.05](puzzle.md#puzzle), decisions [0027](../decisions.md#0027) and [0041](../decisions.md#0041)).
   - If the Puzzle is marked solved ([GlobalProgress.01](storage.md#global-progress)), "✓ Solved" is next to that line. Otherwise, "Unsolved" is there.
-- Mystery (Panel.02): Until the Puzzle Progress is solved, the heading of the page is "Mystery molecule". Below it is "Bond every atom to find out what it is."
-- Named (Panel.03): Once the Puzzle Progress is solved, the heading of the page is the Molecule's name. Next to it is the Molecule's formula with subscripts in their place. Below them are its fact and "Next puzzle →", which opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
+- Mystery (Panel.02): Until the Puzzle Progress is solved, the heading of the page is "Mystery molecule". Below the status box is "Bond every atom to find out what it is."
+- Named (Panel.03): Once the Puzzle Progress is solved, the heading of the page is the Molecule's name. Below the status box are the Molecule's formula, with subscripts in their place, and its fact. "Next puzzle →" is next to Undo and Reset ([Input.03](#buttons)), and opens the next Puzzle. The last Puzzle doesn't have "Next puzzle →".
 - New (Panel.06): If the open Puzzle is in Everyday molecules, the page shows "New: <what it teaches>" under its Collection and difficulty ([Puzzle.11](puzzle.md#puzzle)). An example is "New: a triple bond". The line shows before and after the Puzzle is solved. A Puzzle of another Collection has no such line ([decision 0041](../decisions.md#0041)).
 
 Example (Panel.01, Panel.02, Panel.06): Puzzle 5, unsolved.
@@ -210,7 +210,9 @@ Example (Panel.01, Panel.02, Panel.06): Puzzle 5, unsolved.
 
 Example (Panel.01, Panel.03): Puzzle 42, solved.
 
-![Puzzle 42, Glycine, with its formula and fact](screenshots/panel-solved.png)
+![The title of Puzzle 42, Glycine](screenshots/panel-solved.png)
+
+![The buttons, the status box, the formula and the fact of Puzzle 42](screenshots/found.png)
 
 Example (Panel.01):
 
