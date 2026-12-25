@@ -66,7 +66,7 @@ Each step ends with the checks and a review. A step that changes the look makes 
 1. **Solved Puzzles.** [DONE] ([review](review-step-1.md), [round 2](review-step-1-2.md)) Puzzle.03, Page.03, GlobalProgress.01, GlobalProgress.05–07.
    - (a) Tests in `app.test.ts` and `global-progress.spec.ts`: solve, reset, replay, Undo back to no Bonds, an entry whose Bonds can't be on the Grid, and a solved entry of the current release.
    - (b) `app.ts`.
-2. **Pages and addresses.** Page.01, Page.02, Page.04, Page.05, Board.03, Input.02 for Ctrl+Z, Help.01, Help.02.
+2. **Pages and addresses.** [DONE] ([review](review-step-2.md)) Page.01, Page.02, Page.04, Page.05, Board.03, Input.02 for Ctrl+Z, Help.01, Help.02.
    - (a) Tests for `pages.ts`, for `app.ts` with a fake `Navigation`, and end to end for Back, a reload and focus. The four tests that name Solution.05 and Solution.06 go or get the new rules. `start()` in `tests/e2e/helpers.ts` stores Global Progress before the game opens, as a reload now keeps the address.
    - (b) `pages.ts`, `Navigation` and the four parts of `index.html`, each with the heading of its page. The parts of the old page move to their own pages. A simple row of buttons opens the pages, so the game stays playable. The narrative and its test follow the new pages. The rules and the key move to `how-to-play.ts` and `key.ts`, as they are on their own page now.
 3. **Menu.** Menu.01, Menu.03, Menu.05, List.02, Layout.01.

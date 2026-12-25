@@ -39,3 +39,15 @@ Line numbers are those at `06a934f`. No must-fix findings.
 - **Design:** the interfaces follow the plan. The feat commit also changes the plan's Design: the page comes with `open` and not in `View`. The code matches that.
 
 I removed my two worktrees and changed nothing in the repository.
+
+## Outcome
+
+Only tests and docs changed, so there is no second round.
+
+1. Fixed in e4f4c49: the narrative test closes the game and opens it again without an address.
+2. Fixed in e4f4c49, in the same way.
+3. Kept: the rule is Layout.03 now. Step 5 tests it.
+4. Kept: with the game in two tabs, the last one to save wins. [Decision 0015](../../decisions.md#0015) accepts this.
+5. Kept: the browser itself adds the entry for an address typed by hand. One extra Back after an unknown address does no harm.
+6. Fixed in e4f4c49.
+7. Fixed in e4f4c49.
