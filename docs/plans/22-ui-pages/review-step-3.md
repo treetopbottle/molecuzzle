@@ -61,3 +61,15 @@ For step 4: the text "← Puzzle 101" fits the turned buttons at 360 px and wide
 ## How I measured
 
 I ran a throwaway test file, `tests/e2e/probe.spec.ts`, in my own worktree. It was never in the repository folder. I removed it together with my two worktrees. A worktree `wt4` in the same scratch folder isn't mine, so I left it.
+
+## Outcome
+
+The review of step 5 also checks these fixes.
+
+1. Fixed in 242b388: the page scrolls to above the menu for what gets focus. A test goes through the Puzzle overview with Tab.
+2. Fixed in 242b388: `viewport-fit=cover` is gone, so the browser keeps the page clear of the notch.
+3. Fixed in 242b388: `openAddress` waits for the page of the address.
+4. Fixed in 242b388: below 380 px the texts are smaller. A test checks 320 and 360 px.
+5. Fixed in 242b388: from 821 to 920 px the buttons and the score are smaller, so the score stays on one line.
+6. Fixed in 242b388: a test checks 320, 360, 820, 821 and 900 px.
+7. Kept: step 5 tests Layout.03 with the real page.

@@ -69,7 +69,7 @@ Each step ends with the checks and a review. A step that changes the look makes 
 2. **Pages and addresses.** [DONE] ([review](review-step-2.md)) Page.01, Page.02, Page.04, Page.05, Board.03, Input.02 for Ctrl+Z, Help.01, Help.02.
    - (a) Tests for `pages.ts`, for `app.ts` with a fake `Navigation`, and end to end for Back, a reload and focus. The four tests that name Solution.05 and Solution.06 go or get the new rules. `start()` in `tests/e2e/helpers.ts` stores Global Progress before the game opens, as a reload now keeps the address.
    - (b) `pages.ts`, `Navigation` and the four parts of `index.html`, each with the heading of its page. The parts of the old page move to their own pages. A simple row of buttons opens the pages, so the game stays playable. The narrative and its test follow the new pages. The rules and the key move to `how-to-play.ts` and `key.ts`, as they are on their own page now.
-3. **Menu.** Menu.01, Menu.03, Menu.05, List.02, Layout.01.
+3. **Menu.** [DONE] ([review](review-step-3.md)) Menu.01, Menu.03, Menu.05, List.02, Layout.01.
    - (a) Tests for `menu.ts`. End to end, each button has the same place on every page, also with Puzzle 101 open.
    - (b) `menu.ts` and its layout, at the top or at the bottom. It replaces the row of buttons.
 4. **There and back.** Menu.02, Menu.04 and the last point of Menu.05.
