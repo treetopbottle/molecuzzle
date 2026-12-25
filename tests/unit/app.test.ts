@@ -13,21 +13,27 @@ function last<T>(list: T[]): T {
   return item;
 }
 
-/** The browser's history, as a list of addresses. Its back() and type() tell the listener, as the browser does. */
+/** The browser's history, as a list of entries. When another entry shows, it tells the listener, as the browser does. */
 function history(address: string) {
-  const entries = [address];
-  let at = 0, listener = () => {};
+  const entries: { address: string; before: string | null }[] = [{ address, before: null }];
+  let at = 0, listener = () => {}, backs = 0;
+  const add = (next: string, before: string | null) => entries.splice(++at, Infinity, { address: next, before });
   const navigation: Navigation = {
-    get address() { return entries[at]; },
-    add(next) { entries.splice(++at, Infinity, next); },
-    replace(next) { entries[at] = next; },
+    get address() { return entries[at].address; },
+    get before() { return entries[at].before; },
+    add(next) { add(next, entries[at].address); },
+    replace(next) { entries[at].address = next; },
+    back() { backs++; }, // the browser goes back later: see settle
     onChange(f) { listener = f; },
   };
+  const back = () => { at--; listener(); };
   return {
-    navigation, entries,
-    back() { at--; listener(); },
+    navigation, back,
+    get addresses() { return entries.map(e => e.address); },
+    /** Carries out the calls of back(), as the browser does after the click. */
+    settle() { for (; backs; backs--) back(); },
     /** The Player types an address by hand. */
-    type(next: string) { entries.splice(++at, Infinity, next); listener(); },
+    type(next: string) { add(next, null); listener(); },
   };
 }
 
@@ -91,14 +97,14 @@ test("Page.02 the Puzzle overview and How to play open by their address, and don
     expect(ui.page()).toEqual({ kind });
     expect(ui.view().index).toBe(4);
     expect(store.saved.current).toBe("acetic-acid");
-    expect(browser.entries).toEqual([address]);
+    expect(browser.addresses).toEqual([address]);
   }
 });
 
 test("Page.02 with no address or an unknown one, the page's own address replaces it in the same entry", () => {
   for (const address of ["", "#puzzle-999", "#nothing"]) {
     const { ui, browser } = start(undefined, address);
-    expect(browser.entries).toEqual(["#puzzle-1"]);
+    expect(browser.addresses).toEqual(["#puzzle-1"]);
     ui.openPuzzle(1);
     browser.back();
     expect(ui.page()).toEqual({ kind: "puzzle", index: 0 });
@@ -109,11 +115,11 @@ test("Page.04 each page the Player opens gets an entry, except the page that sho
   const { store, ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
   ui.handlers.onChange(1, 1); // CH₃─C
   ui.openPuzzle(4);
-  expect(browser.entries).toEqual(["#puzzle-5"]);
+  expect(browser.addresses).toEqual(["#puzzle-5"]);
   ui.openPuzzle(5);
   ui.handlers.onGo({ kind: "overview" });
   ui.handlers.onGo({ kind: "how" });
-  expect(browser.entries).toEqual(["#puzzle-5", "#puzzle-6", "#puzzle-overview", "#instructions"]);
+  expect(browser.addresses).toEqual(["#puzzle-5", "#puzzle-6", "#puzzle-overview", "#instructions"]);
   browser.back();
   expect(ui.page()).toEqual({ kind: "overview" });
   expect(ui.view().index).toBe(5);
@@ -131,7 +137,78 @@ test("Page.02, Page.04 an address typed by hand opens its page, and an unknown o
   expect(ui.page()).toEqual({ kind: "solution", index: 43 });
   browser.type("#nothing");
   expect(ui.page()).toEqual({ kind: "puzzle", index: 43 });
-  expect(browser.entries).toEqual(["#puzzle-1", "#solution-44", "#puzzle-44"]);
+  expect(browser.addresses).toEqual(["#puzzle-1", "#solution-44", "#puzzle-44"]);
+});
+
+describe("Menu.02, Menu.04", () => {
+  const overview: Page = { kind: "overview" }, how: Page = { kind: "how" };
+
+  test("Menu.02 a page opened from the Puzzle page has a way back, and one opened from another page hasn't", () => {
+    const { ui } = start({ puzzles: {}, current: "acetic-acid" });
+    expect(ui.view().turned).toBe(false);
+    for (const page of [overview, how, { kind: "solution", index: 4 }] satisfies Page[]) {
+      ui.openPuzzle(4);
+      ui.handlers.onGo(page);
+      expect(ui.view().turned).toBe(true);
+    }
+    ui.handlers.onGo(how); // from the solution page
+    expect(ui.view().turned).toBe(false);
+    ui.handlers.onGo(overview);
+    expect(ui.view().turned).toBe(false);
+    ui.openPuzzle(4);
+    expect(ui.view().turned).toBe(false);
+  });
+
+  test("Menu.02 a page opened by its address has a way back to the open Puzzle", () => {
+    const { ui, browser } = start({ puzzles: {}, current: "acetic-acid" }, "#instructions");
+    expect(ui.view()).toMatchObject({ turned: true, index: 4 });
+    ui.handlers.onBack();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 4 });
+    expect(browser.addresses).toEqual(["#instructions", "#puzzle-5"]); // no entry to go back to, so it adds one
+    browser.type("#puzzle-overview");
+    expect(ui.view().turned).toBe(true);
+  });
+
+  test("Menu.04 there and back, twice, adds no entries: Back then opens the Puzzle before", () => {
+    const { ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
+    ui.openPuzzle(5);
+    for (let n = 0; n < 2; n++) {
+      ui.openSolution(5);
+      ui.handlers.onBack();
+      browser.settle();
+      expect(ui.page()).toEqual({ kind: "puzzle", index: 5 });
+    }
+    expect(browser.addresses).toEqual(["#puzzle-5", "#puzzle-6", "#solution-6"]);
+    browser.back();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 4 });
+  });
+
+  test("Menu.02, Menu.04 after Back to the Puzzle overview, the way back leads to the Puzzle opened from it, as a new entry", () => {
+    const { ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
+    ui.handlers.onGo(overview);
+    ui.openPuzzle(26);
+    browser.back();
+    expect(ui.page()).toEqual(overview);
+    expect(ui.view()).toMatchObject({ turned: true, index: 26 });
+    ui.handlers.onBack();
+    browser.settle();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 26 });
+    expect(browser.addresses).toEqual(["#puzzle-5", "#puzzle-overview", "#puzzle-27"]);
+  });
+
+  test("Menu.04 two quick clicks on a way back go back once", () => {
+    const { ui, browser } = start({ puzzles: {}, current: "acetic-acid" });
+    ui.openPuzzle(5);
+    ui.handlers.onGo(how);
+    ui.handlers.onBack();
+    ui.handlers.onBack();
+    browser.settle();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 5 });
+    ui.handlers.onGo(how);
+    ui.handlers.onBack();
+    browser.settle();
+    expect(ui.page()).toEqual({ kind: "puzzle", index: 5 });
+  });
 });
 
 test("Page.04 going to another page and back keeps the same game", () => {

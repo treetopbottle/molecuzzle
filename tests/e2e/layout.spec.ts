@@ -34,8 +34,9 @@ test("Menu.03 the buttons stay in the same spot on every page and with any numbe
   await start(page);
   const first = await places(page);
   expect(first).toHaveLength(6);
-  for (const hash of ["#solution-1", "#puzzle-overview", "#instructions", "#puzzle-101", "#solution-101", "#puzzle-overview"]) {
-    await openAddress(page, hash);
+  for (const hash of ["#solution-1", "#puzzle-overview", "#instructions", "#puzzle-101", "#solution-101", "#puzzle-overview", "#instructions"]) {
+    await openAddress(page, hash); // opened by its address, so its button is turned (Menu.02)
+    await expect(page.locator("#menu")).toContainText(hash.startsWith("#puzzle-1") ? "Puzzle 101" : "←");
     expect(await places(page), hash).toEqual(first);
     const tooWide = await page.locator("#menu button").evaluateAll(all => all.filter(b => b.scrollWidth > b.clientWidth).map(b => b.textContent));
     expect(tooWide, hash).toEqual([]);

@@ -16,14 +16,15 @@ const puzzlePage = (index: number): Page => ({ kind: "puzzle", index });
 let handlers: Record<keyof Handlers, Mock>;
 beforeEach(() => {
   document.body.innerHTML = body;
-  handlers = { onChange: vi.fn(), onGo: vi.fn(), onUndo: vi.fn(), onReset: vi.fn() };
+  handlers = { onChange: vi.fn(), onGo: vi.fn(), onBack: vi.fn(), onUndo: vi.fn(), onReset: vi.fn() };
 });
 
 const collections = COLLECTIONS.map(c => {
   const scores = c.puzzles.map(difficulty);
   return { name: c.name, size: c.puzzles.length, easiest: Math.min(...scores), hardest: Math.max(...scores) };
 });
-const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }) => ({
+const view = (index: number, game: Game, progress: GlobalProgress = { puzzles: {}, current: PUZZLES[index].id }, turned = false) => ({
+  turned,
   puzzles: PUZZLES, collections, index, progress, difficulty: difficulty(PUZZLES[index]),
   status: game.status(), counts: game.counts(), canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
 });
@@ -307,17 +308,22 @@ describe("Pages", () => {
     expect(handlers.onUndo).not.toHaveBeenCalled();
   });
 
-  test("Solution.03 Back to my board and Escape open the Puzzle page, and Escape only on the solution page", () => {
+  test("Solution.03, Menu.02 Back to my board, Escape and the turned button go back, and Escape only on the solution page", () => {
     const { ui, game } = go(solution);
+    ui.render(view(43, game, undefined, true));
     button("← Back to my board").click();
     key({ key: "Escape" });
-    expect(handlers.onGo.mock.calls).toEqual([[puzzlePage(43)], [puzzlePage(43)]]);
+    button("Back to: Puzzle 44").click();
+    expect(handlers.onBack).toHaveBeenCalledTimes(3);
     ui.open(puzzlePage(43), game);
     ui.render(view(43, game));
     key({ key: "Escape" });
-    expect(handlers.onGo).toHaveBeenCalledTimes(2);
+    expect(handlers.onBack).toHaveBeenCalledTimes(3);
+    expect(handlers.onGo).not.toHaveBeenCalled();
     expect(attr(one(document, '#board .edge[data-order="1"]'), "aria-label")).toBe("N 1,1 to C 2,1: single bond");
     expect(button("Undo").disabled).toBe(false);
+    button("Solution").click();
+    expect(handlers.onGo).toHaveBeenCalledWith(solution);
   });
 
   test("Board.03 a Board that was solved doesn't pulse again when the Player comes back from any page", () => {

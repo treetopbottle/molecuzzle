@@ -59,10 +59,65 @@ test("Page.04 Back shows the page before it, with its Bonds, and a reload shows 
 
 test("Page.04 opening the page that shows adds no entry", async ({ page }) => {
   await start(page);
-  await menu(page, "How to play").click();
   const entries = await page.evaluate(() => history.length);
-  await menu(page, "How to play").click();
+  await puzzleButton(page).click();
   expect(await page.evaluate(() => history.length)).toBe(entries);
+});
+
+test("Menu.02, Menu.03, Menu.05 only a page opened from the Puzzle page has a way back", async ({ page }) => {
+  await start(page, { puzzles: {}, current: "acetic-acid" });
+  const buttons = page.getByRole("navigation", { name: "Menu" }).getByRole("button");
+  await expect(buttons).toHaveText(["Puzzle overview", "‹", "Puzzle 5", "›", "Solution", "How to play"]);
+  await menu(page, "Puzzle overview").click();
+  await expect(heading(page)).toHaveText("Puzzle overview");
+  await expect(buttons.nth(0)).toHaveText("← Puzzle 5");
+  await menu(page, "How to play").click();
+  await expect(heading(page)).toHaveText("How to play");
+  await expect(menu(page, "How to play")).toBeDisabled();
+  await menu(page, "Puzzle 5").click();
+  await menu(page, "How to play").click();
+  await menu(page, "Back to: Puzzle 5").click();
+  await expect(page.locator("#pagePuzzle")).toBeVisible();
+  await expect(menu(page, "How to play")).toBeEnabled();
+});
+
+test("Menu.02, Menu.04 a page opened by its address leads to the open Puzzle, and a way back still works after a reload", async ({ page }) => {
+  await start(page, { puzzles: {}, current: "acetic-acid" });
+  await page.goto("about:blank");
+  await page.goto(`${GAME_URL}#instructions`);
+  await menu(page, "Back to: Puzzle 5").click();
+  await expect(page.locator("#pagePuzzle")).toBeVisible();
+  await menu(page, "Puzzle overview").click();
+  await page.reload();
+  const entries = await page.evaluate(() => history.length);
+  await menu(page, "Back to: Puzzle 5").click();
+  await expect(page.locator("#pagePuzzle")).toBeVisible();
+  expect(await page.evaluate(() => history.length)).toBe(entries);
+  await page.goBack(); // the overview is after the Puzzle page now, so this is How to play
+  await expect(heading(page)).toHaveText("How to play");
+});
+
+test("Menu.02, Menu.04 the turned button names the open Puzzle, also after the browser's Back", async ({ page }) => {
+  await start(page, { puzzles: {}, current: "acetic-acid" });
+  await menu(page, "Puzzle overview").click();
+  await page.locator("#puzzles").getByRole("button", { name: "Puzzle 27", exact: true }).click();
+  await page.goBack();
+  await expect(heading(page)).toHaveText("Puzzle overview");
+  await expect(menu(page, "Back to: Puzzle 27")).toHaveText("← Puzzle 27");
+});
+
+test("Menu.04 switching back and forth adds no entries for Back", async ({ page }) => {
+  await start(page);
+  await openPuzzle(page, 5);
+  await openPuzzle(page, 6);
+  for (let n = 0; n < 2; n++) {
+    await menu(page, "Solution").click();
+    await menu(page, "Back to: Puzzle 6").click();
+    await expect(page.locator("#pagePuzzle")).toBeVisible();
+  }
+  await expect(puzzleButton(page)).toHaveText("Puzzle 6");
+  await page.goBack();
+  await expect(puzzleButton(page)).toHaveText("Puzzle 5");
 });
 
 test("Page.05 another page shows from its top with focus on its heading, and › keeps focus until it is disabled", async ({ page }) => {

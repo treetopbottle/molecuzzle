@@ -15,7 +15,7 @@ beforeEach(() => {
 const buttons = () => [...menu.querySelectorAll("button")];
 const names = () => buttons().map(b => b.getAttribute("aria-label") ?? b.textContent);
 const disabled = () => buttons().filter(b => b.disabled).map(b => b.getAttribute("aria-label") ?? b.textContent);
-const render = (page: Page, index = 4) => renderMenu(menu, { page, index, count: 101 });
+const render = (page: Page, index = 4, turned = false) => renderMenu(menu, { page, index, count: 101, turned });
 
 test("Menu.03 the buttons, in order, with the number of the open Puzzle", () => {
   render({ kind: "puzzle", index: 4 });
@@ -51,5 +51,29 @@ test("Menu.05 ‹ and › are disabled on every other page, and Solution on the 
     render({ kind });
     expect(disabled()).toEqual(expect.arrayContaining(["Previous puzzle", "Next puzzle", "Solution"]));
     expect(disabled()).not.toContain("Puzzle 5");
+  }
+});
+
+test("Menu.05 Puzzle overview and How to play are disabled on their own page, unless they are turned", () => {
+  render({ kind: "overview" });
+  expect(disabled()).toEqual(["Puzzle overview", "Previous puzzle", "Next puzzle", "Solution"]);
+  render({ kind: "overview" }, 4, true);
+  expect(disabled()).toEqual(["Previous puzzle", "Next puzzle", "Solution"]);
+  render({ kind: "how" });
+  expect(disabled()).toEqual(["Previous puzzle", "Next puzzle", "Solution", "How to play"]);
+  render({ kind: "how" }, 4, true);
+  expect(disabled()).toEqual(["Previous puzzle", "Next puzzle", "Solution"]);
+});
+
+test("Menu.02 the button of the page turns into a way back to the open Puzzle, and back into itself", () => {
+  const texts = () => buttons().map(b => b.textContent);
+  for (const [page, at, name] of [[{ kind: "overview" }, 0, "Puzzle overview"], [{ kind: "solution", index: 4 }, 4, "Solution"], [{ kind: "how" }, 5, "How to play"]] satisfies [Page, number, string][]) {
+    render(page, 4, true);
+    expect(texts()[at]).toBe("← Puzzle 5");
+    expect(names()[at]).toBe("Back to: Puzzle 5");
+    expect(texts().filter(t => t.startsWith("←"))).toHaveLength(1);
+    render({ kind: "puzzle", index: 4 });
+    expect(texts()[at]).toBe(name);
+    expect(names()[at]).toBe(name);
   }
 });
