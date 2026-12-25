@@ -8,11 +8,12 @@ The game has these pages with these components:
 
 - [The puzzle page](#puzzle-page)
   - [Main menu](#main-menu)
-  - Puzzle title and molecule information
+  - Puzzle title
   - [Valence key](#valence-key)
   - The Puzzle itself
     - Atoms and bonds
-    - Buttons: undo, reset
+    - Buttons: undo, reset, next puzzle
+  - What the Player finds out about the Molecule
 - [The puzzle solution page](#solution-page)
   - [Main menu](#main-menu)
   - The solved puzzle
@@ -191,7 +192,7 @@ When the Player resets it, opens Puzzle 5 and opens Puzzle 27
 Then it has no Bonds, and the menu still shows "Solved 1 of 101"
 ```
 
-- Order (Layout.03): The Puzzle page has, from top to bottom, the title, the [valence key](#valence-key), the Board, the buttons, the status box and what the Player finds out about the Molecule. If the screen is wider than 820 px, the key is right of the title. On a phone of 390×844, the Board, the buttons and the status box fit on the screen together, between the top of the screen and the menu. This also holds for a Grid of 6 rows and 5 columns. The Board stays in its place when the Puzzle is solved. So everything that appears then is below the Board, except the name.
+- Order (Layout.03): The Puzzle page has, from top to bottom, the title, the [valence key](#valence-key), the Board, the buttons, the status box and what the Player finds out about the Molecule. If the screen is wider than 820 px, the key is right of the title. On a phone of 390×844, the Board, the buttons and the status box fit on the screen together, between the top of the screen and the menu. This also holds for a Grid of 6 rows and 5 columns. The Board stays in its place when the Puzzle is solved. This holds for screens from 320 px wide. Above the Board only the name and "✓ Solved" change, and they take no more room than before. Everything else that appears is below the Board.
 
 ### Title
 
