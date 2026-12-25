@@ -4,6 +4,7 @@
 import type { BoardModel, Counts, Handlers, SayResult, Status, Ui, UiOptions, View } from "./api.ts";
 import { createBoard } from "./board.ts";
 import { fillHowToPlay } from "./how-to-play.ts";
+import { keyOf } from "./key.ts";
 import { renderMenu } from "./menu.ts";
 import type { Page } from "./pages.ts";
 import { renderPanel } from "./panel.ts";
@@ -80,6 +81,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     if (page?.kind === "solution" && e.key === "Escape") { e.preventDefault(); handlers.onBack(); }
     if (page?.kind === "puzzle" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
   });
+  $("key").append(keyOf(doc, elements));
   fillHowToPlay($("rules"), elements);
 
   /**

@@ -21,20 +21,19 @@
   <span id="score" class="legend"></span>
 </header>
 <main id="pagePuzzle">
-  <section>
-    <div class="stage"><svg id="board"></svg></div>
-    <div id="note">
-      <div id="status" role="status"></div>
-      <div id="counts"></div>
-    </div>
-  </section>
-  <aside class="panel">
-    <div id="info" class="info"></div>
-    <div class="actions">
-      <button id="btnUndo">Undo</button>
-      <button id="btnReset">Reset</button>
-    </div>
-  </aside>
+  <div class="top">
+    <div id="info"></div>
+    <div id="key"></div>
+  </div>
+  <div class="stage"><svg id="board"></svg></div>
+  <div class="actions">
+    <button id="btnUndo">Undo</button>
+    <button id="btnReset">Reset</button>
+  </div>
+  <div id="note">
+    <div id="status" role="status"></div>
+    <div id="counts"></div>
+  </div>
 </main>
 <main id="pageSolution" hidden>
   <h1 id="solutionTitle" tabindex="-1"></h1>

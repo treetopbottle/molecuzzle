@@ -1,7 +1,8 @@
-// The title part of the Puzzle page: the open Puzzle's Collection and
-// difficulty, whether it is solved, what it teaches, and the mystery molecule or
-// its name, formula and fact. "Next puzzle →" carries data-open, the index of
-// the Puzzle it opens: whoever owns the page listens for clicks on it.
+// The title part of the Puzzle page: "Mystery molecule" or the Molecule's name
+// and formula, the open Puzzle's Collection and difficulty, whether it is
+// solved, what it teaches, and once it is solved its fact and "Next puzzle →".
+// That button carries data-open, the index of the Puzzle it opens: whoever owns
+// the page listens for clicks on it.
 import type { View } from "./api.ts";
 
 const BADGES: Partial<Record<string, string>> = { solved: "✓ Solved" };
@@ -15,17 +16,16 @@ function find<E extends Element = HTMLElement>(panel: HTMLElement, selector: str
 
 function build(panel: HTMLElement): void {
   panel.innerHTML = `
+    <div class="name">
+      <h1 id="title" tabindex="-1"></h1>
+      <span id="formula" class="legend"></span>
+    </div>
     <div class="about">
       <p id="difficulty" class="legend"></p>
       <span id="badge" class="badge"></span>
     </div>
     <p id="new" class="legend" hidden></p>
-    <div class="mystery">
-      <div class="eyebrow">Mystery molecule</div>
-      <h1 id="title" tabindex="-1"></h1>
-    </div>
-    <div id="formula" class="legend"></div>
-    <p id="fact" class="legend" hidden></p>
+    <p id="fact"></p>
     <button id="nextPuzzle" class="primary" hidden>Next puzzle →</button>`;
 }
 
@@ -43,11 +43,9 @@ export function renderPanel(panel: HTMLElement,
   $("badge").textContent = BADGES[state] ?? "Unsolved";
   $("badge").className = `badge ${state ?? ""}`;
 
-  $("title").textContent = solved ? puzzle.name : "?";
-  if (solved) $("formula").replaceChildren(...formulaNodes(panel.ownerDocument, puzzle.formula));
-  else $("formula").textContent = "Bond every atom to find out what it is.";
-  $("fact").textContent = puzzle.fact;
-  $("fact").hidden = !solved;
+  $("title").textContent = solved ? puzzle.name : "Mystery molecule";
+  $("formula").replaceChildren(...solved ? formulaNodes(panel.ownerDocument, puzzle.formula) : []);
+  $("fact").textContent = solved ? puzzle.fact : "Bond every atom to find out what it is.";
   $("nextPuzzle").dataset.open = String(index + 1);
   $("nextPuzzle").hidden = !solved || last;
 }
