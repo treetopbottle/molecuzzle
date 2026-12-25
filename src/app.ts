@@ -11,6 +11,10 @@ import { addressOf, pageAt, type CollectionInfo, type Handlers, type Page, type 
 export interface Navigation {
   /** The address of the entry that shows. */
   readonly address: string;
+  /** The address that the entry before it had when the game added the one that shows, or null if the Player opened it by its address. */
+  readonly before: string | null;
+  /** Goes back to the entry before it. This takes a moment, and then the listener is called. */
+  back(): void;
   /** Adds an entry with this address, and shows it. */
   add(address: string): void;
   /** Gives the entry that shows this address. */
@@ -42,16 +46,27 @@ export function startApp({ collections, createGame, store, navigation, createUi 
   const first = pageNow();
   let index = first && "index" in first ? first.index : Math.max(0, puzzles.findIndex(p => p.id === progress.current));
 
+  let goingBack = false; // the browser was asked to go back, and hasn't yet
+  /** Shows a page, as a new entry in the browser's history unless it already shows (Page.04). */
+  function go(page: Page): void {
+    if (addressOf(page) === navigation.address) return;
+    navigation.add(addressOf(page));
+    show();
+  }
+
   const ui = createUi({
     onChange(k, dir) {
       const result = game.change(k, dir);
       ui.say(result);
       if (result.changed) keep();
     },
-    onGo(page) {
-      if (addressOf(page) === navigation.address) return; // it already shows (Page.04)
-      navigation.add(addressOf(page));
-      show();
+    onGo: go,
+    onBack() {
+      const page: Page = { kind: "puzzle", index };
+      if (navigation.before !== addressOf(page)) return go(page);
+      if (goingBack) return; // a second click must not go back twice
+      goingBack = true;
+      navigation.back();
     },
     onUndo() { if (game.undo()) keep(); },
     onReset() { if (game.reset()) keep(); },
@@ -114,6 +129,7 @@ export function startApp({ collections, createGame, store, navigation, createUi 
    * open Puzzle stays as it is, also on the solution page (Help.01).
    */
   function show(): void {
+    goingBack = false;
     const page: Page = pageNow() ?? { kind: "puzzle", index };
     if (addressOf(page) !== navigation.address) navigation.replace(addressOf(page));
     if ("index" in page && page.index !== index) open(page.index);
@@ -121,11 +137,17 @@ export function startApp({ collections, createGame, store, navigation, createUi 
     update();
   }
 
+  /** Whether the button of the page that shows is a way back: the Player came from the Puzzle page, or opened the page by its address (Menu.02). */
+  function turned(): boolean {
+    const { before } = navigation;
+    return pageNow()?.kind !== "puzzle" && (before === null || pageAt(before, puzzles.length)?.kind === "puzzle");
+  }
+
   function update() {
     const puzzle = puzzles[index], status = game.status();
     ui.render({
       puzzles, collections: infos, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
-      canUndo: game.canUndo, hasBonds: game.order.some(Boolean),
+      canUndo: game.canUndo, hasBonds: game.order.some(Boolean), turned: turned(),
     });
   }
 

@@ -11,7 +11,9 @@ const KEY = (["C", "N", "O", "S"] as const).map(symbol => ({ symbol, valence: EL
 // popstate comes with Back, Forward and an address typed by hand, and not with pushState or replaceState.
 const navigation: Navigation = {
   get address() { return location.hash; },
-  add(address) { history.pushState(null, "", address); },
+  get before() { return (history.state as { before?: string } | null)?.before ?? null; }, // kept with its entry, also after a reload
+  back() { history.back(); },
+  add(address) { history.pushState({ before: location.hash }, "", address); },
   replace(address) { history.replaceState(null, "", address); },
   onChange(listener) { window.addEventListener("popstate", listener); },
 };

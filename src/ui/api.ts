@@ -71,6 +71,8 @@ export interface Handlers {
   onChange: (k: number, dir: 1 | -1) => void;
   /** The Player opens a page. */
   onGo: (page: Page) => void;
+  /** The Player goes back to the Puzzle page of the open Puzzle (Menu.04). */
+  onBack: () => void;
   onUndo: () => void;
   onReset: () => void;
 }
@@ -87,6 +89,8 @@ export interface View {
   difficulty: number;
   canUndo: boolean;
   hasBonds: boolean;
+  /** Whether the menu's button of the page that shows is a way back to the open Puzzle (Menu.02). */
+  turned: boolean;
 }
 
 /**

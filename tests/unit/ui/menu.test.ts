@@ -45,7 +45,7 @@ test("Menu.05 on the Puzzle page, ‹ is disabled on the first Puzzle and › on
 });
 
 test("Menu.05 ‹ and › are disabled on every other page, and Solution on the Puzzle overview and How to play", () => {
-  render({ kind: "solution", index: 4 });
+  render({ kind: "solution", index: 4 }, 4, true); // it always has a way back
   expect(disabled()).toEqual(["Previous puzzle", "Next puzzle"]);
   for (const kind of ["overview", "how"] as const) {
     render({ kind });

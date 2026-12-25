@@ -44,10 +44,15 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
   }
   let board: { render(): void } | undefined, drawn: BoardModel | undefined, page: Page | undefined, toastTimer: number | undefined;
   let index = 0; // the open Puzzle, of the last view
+  let turned = false; // whether the button of the page is a way back, in the last view
   let arrived = false; // another page was opened, and not yet rendered
   let step: HTMLButtonElement | undefined; // ‹ or ›, while its click is handled
 
-  const go = (id: string, to: () => Page) => $(id).addEventListener("click", () => handlers.onGo(to()));
+  /** A button of the menu that opens a page, or goes back while it is turned (Menu.02). */
+  const go = (id: string, to: () => Page) => $(id).addEventListener("click", () => {
+    if (turned && page?.kind === to().kind) handlers.onBack();
+    else handlers.onGo(to());
+  });
   go("goOverview", () => ({ kind: "overview" }));
   go("goPuzzle", () => ({ kind: "puzzle", index }));
   go("goSolution", () => ({ kind: "solution", index }));
@@ -63,7 +68,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
   for (const id of ["info", "solutionCard"])
     $(id).addEventListener("click", e => {
       if (!(e.target instanceof win().Element)) return;
-      if (e.target.closest("#btnBack")) return handlers.onGo({ kind: "puzzle", index });
+      if (e.target.closest("#btnBack")) return handlers.onBack();
       const button = e.target.closest<HTMLButtonElement>("button[data-open]");
       if (button) handlers.onGo({ kind: "puzzle", index: Number(button.dataset.open) });
     });
@@ -72,7 +77,7 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     if (confirm("Reset this puzzle? Its bonds and undo history are removed.")) handlers.onReset();
   });
   doc.addEventListener("keydown", e => {
-    if (page?.kind === "solution" && e.key === "Escape") { e.preventDefault(); handlers.onGo({ kind: "puzzle", index }); }
+    if (page?.kind === "solution" && e.key === "Escape") { e.preventDefault(); handlers.onBack(); }
     if (page?.kind === "puzzle" && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); handlers.onUndo(); }
   });
   fillHowToPlay($("rules"), elements);
@@ -103,7 +108,8 @@ export function createUi(doc: Document, handlers: Handlers, options: UiOptions =
     const { puzzles, progress, status } = view;
     if (!board || !page) throw new Error("render before open");
     index = view.index;
-    renderMenu($("menu"), { page, index, count: puzzles.length });
+    turned = view.turned;
+    renderMenu($("menu"), { page, index, count: puzzles.length, turned });
     const solved = puzzles.filter(p => progress.puzzles[p.id] === "solved").length;
     $("score").textContent = `Solved ${solved} of ${puzzles.length}`;
 

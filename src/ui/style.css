@@ -28,7 +28,7 @@ h1:focus { outline: none; } /* it has focus only to say where the Player is (Pag
 #menu button { width: 122px; padding: 6px 2px; white-space: nowrap; }
 #menu #goPrevious, #menu #goNext { width: 40px; }
 #menu #goPuzzle { width: 96px; }
-#menu [aria-current] { border-color: var(--accent-2); }
+#menu [aria-current], #menu .turned { border-color: var(--accent-2); }
 p { margin: 0; }
 .info { display: contents; }
 .panel > *, .info > * { order: 4; } /* the Collection and difficulty, what it teaches and the mystery molecule's title, then the actions, then the rest, so the actions stay in view on a phone */
