@@ -44,3 +44,8 @@ No must-fix findings. The behaviour matches the spec and decision 0044.
 **Scope.** The code changes only `src/app.ts` and one comment in `src/storage/api.ts`. No interface, schema or storage key changed, as the plan's Design says. Decision 0044 covers the choices.
 
 **Comments.** The changed comments are true. The comments on `saved()` and `createGame` in `src/puzzle/` still hold, as those functions didn't change.
+
+## Outcome
+
+1. Fixed in 053eb8b: the two tests now name Page.03.
+2. Fixed in 053eb8b: the solved mark is saved in the same write that removes the entry. A new test checks that solving writes once.
