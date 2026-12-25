@@ -35,7 +35,7 @@ for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [24, "C
   });
 
 for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [100, "Prostaglandin E2's, with 25 Atoms", "Board, 6 by 5"]] as const)
-  test(`Solution.01 on a phone, the solution view of ${name} doesn't scroll sideways`, async ({ page }) => {
+  test(`Solution.01 on a phone, the solution page of ${name} doesn't scroll sideways`, async ({ page }) => {
     await start(page);
     await openPuzzle(page, number);
     await expect(page.getByRole("group", { name: board })).toBeVisible();
@@ -47,7 +47,7 @@ for (const [number, name, board] of [[77, "Glucose's", "Board, 3 by 5"], [100, "
     expect(card.x + card.width).toBeLessThanOrEqual(width);
   });
 
-test("Layout.01 on a phone, the longest name fits, once solved and on the solution view, with no sideways scroll", async ({ page }) => {
+test("Layout.01 on a phone, the longest name fits, once solved and on the solution page, with no sideways scroll", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 40);
   await build(page, PUZZLES[39]);

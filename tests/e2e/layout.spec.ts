@@ -43,7 +43,7 @@ test("Menu.03 the buttons stay in the same spot on every page and with any numbe
   }
 });
 
-test("Solution.01 wide screens have the card of the solution view right of the drawing, narrow ones below it", async ({ page }) => {
+test("Solution.01 wide screens have the card of the solution page right of the drawing, narrow ones below it", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 101);
   await menu(page, "Solution").click();

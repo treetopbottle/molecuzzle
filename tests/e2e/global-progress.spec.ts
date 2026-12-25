@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
-import { start, menu, puzzleButton, openPuzzle, clickBond, bond, build, status, storedGlobalProgress, PUZZLES, GAME_URL } from "./helpers.ts";
+import { start, reopen, menu, puzzleButton, openPuzzle, clickBond, bond, build, status, storedGlobalProgress, PUZZLES, GAME_URL } from "./helpers.ts";
 import { schemaErrors } from "../helpers/schemas.ts";
 
-test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open puzzle are kept over a reload", async ({ page }) => {
+test("GlobalProgress.01, GlobalProgress.03, Page.02 solved puzzles and the open puzzle are kept when the game opens again", async ({ page }) => {
   await start(page);
   await openPuzzle(page, 27);
   await build(page, PUZZLES[26]);
   await openPuzzle(page, 5);
-  await page.reload();
+  await reopen(page);
   await expect(puzzleButton(page)).toHaveText("Puzzle 5");
   await expect(page.getByRole("status")).toHaveText("Click a slot between two atoms to bond them.");
   await menu(page, "Puzzle overview").click();

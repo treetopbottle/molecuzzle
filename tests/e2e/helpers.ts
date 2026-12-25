@@ -18,9 +18,14 @@ export async function start(page: Page, progress?: unknown): Promise<void> {
   await page.goto(GAME_URL);
   if (progress) {
     await page.evaluate(([key, value]) => localStorage.setItem(key, value), [STORAGE_KEY, JSON.stringify(progress)]);
-    await page.goto("about:blank");
-    await page.goto(GAME_URL);
+    await reopen(page);
   }
+}
+
+/** Closes the game and opens it again without an address, so it opens the open Puzzle (Page.02). */
+export async function reopen(page: Page): Promise<void> {
+  await page.goto("about:blank");
+  await page.goto(GAME_URL);
 }
 
 /** The Bond between the Atoms at two places, "row,col" counted from 1. */

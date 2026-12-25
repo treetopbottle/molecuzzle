@@ -1,6 +1,6 @@
 // The "First day" narrative from docs/spec/narratives.md, end to end.
 import { test, expect } from "@playwright/test";
-import { start, menu, puzzleButton, clickBond, build, status, bond, PUZZLES } from "./helpers.ts";
+import { start, reopen, menu, puzzleButton, clickBond, build, status, bond, PUZZLES } from "./helpers.ts";
 
 test("First day", async ({ page }) => {
   // Noor opens Molecuzzle: Puzzle 1, a mystery molecule of three atoms in a
@@ -57,7 +57,7 @@ test("First day", async ({ page }) => {
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
 
   // The next day, in the same browser, the game opens on Puzzle 44, still showing Serine.
-  await page.reload();
+  await reopen(page);
   await expect(puzzleButton(page)).toHaveText("Puzzle 44");
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
   await expect(page.locator("#score")).toHaveText("Solved 3 of 101");

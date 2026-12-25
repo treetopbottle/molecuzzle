@@ -168,7 +168,7 @@ test("Board.05 the line is the same when the Puzzle is solved", () => {
   expect(document.querySelector("#counts .warn")).toBeNull();
 });
 
-test("Panel.03 ‹, › and Next puzzle → open their Puzzle", () => {
+test("Menu.03, Panel.03 ‹, › and Next puzzle → open their Puzzle", () => {
   const { ui, game } = show(4);
   button("Previous puzzle").click();
   button("Next puzzle").click();
