@@ -45,10 +45,14 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
     return game.saved() ?? (p.puzzles[puzzles[index].id] === "solved" ? { bonds: [], undo: [] } : null);
   }
 
-  /** Global Progress with the open Puzzle's entry in puzzleProgress, or without it when there is none. */
+  /**
+   * Global Progress with the open Puzzle's entry in puzzleProgress, or without
+   * it when there is none. If the Puzzle is solved, it is also marked solved, so
+   * the mark is saved in the same write that removes the entry.
+   */
   function withEntry(p: GlobalProgress): GlobalProgress {
     const id = puzzles[index].id, saved = entry(p);
-    const { puzzleProgress = {}, ...rest } = p;
+    const { puzzleProgress = {}, ...rest } = game.status().kind === "solved" ? markSolved(p, id) : p;
     const { [id]: _, ...others } = puzzleProgress;
     const next = saved ? { ...others, [id]: saved } : others;
     return Object.keys(next).length ? { ...rest, puzzleProgress: next } : rest;
@@ -85,8 +89,6 @@ export function startApp({ collections, createGame, store, createUi }: AppDeps):
 
   function update() {
     const puzzle = puzzles[index], status = game.status();
-    if (status.kind === "solved" && progress.puzzles[puzzle.id] !== "solved")
-      progress = store.update(p => markSolved(p, puzzle.id));
     ui.render({
       puzzles, collections: infos, index, progress, status, counts: game.counts(), difficulty: difficulty(puzzle),
       canUndo: game.canUndo, hasBonds: game.order.some(Boolean),

@@ -19,10 +19,10 @@ function last<T>(list: T[]): T {
  * must; the UI's open keeps the Game it is given, which a method allows.
  */
 function start(stored: GlobalProgress = { puzzles: {}, current: null }) {
-  const store: Store & { saved: GlobalProgress } = {
-    saved: stored,
+  const store: Store & { saved: GlobalProgress; writes: GlobalProgress[] } = {
+    saved: stored, writes: [],
     load: () => store.saved,
-    update(change) { store.saved = change(store.saved); return store.saved; },
+    update(change) { store.saved = change(store.saved); store.writes.push(store.saved); return store.saved; },
   };
   const opened: Game[] = [], views: View[] = [], said: SayResult[] = [], solutions: BoardModel[] = [];
   const created: [string, Partial<Saved> | undefined][] = [];
@@ -160,7 +160,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(aceticAcid(store)).toEqual({ bonds: [[1, 2, 1]], undo: [[]] });
   });
 
-  test("GlobalProgress.05, Page.02 showing the solution saves nothing new, and the Puzzle opens again as it was", () => {
+  test("GlobalProgress.05, Page.03 showing the solution saves nothing new, and the Puzzle opens again as it was", () => {
     const { store, ui } = start({ puzzles: {}, current: "acetic-acid" });
     const aceticAcid = entry("acetic-acid"), before = { bonds: [[1, 2, 1]], undo: [[]] };
     ui.handlers.onChange(1, 1);
@@ -206,6 +206,15 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(ui.game().bonds()).toEqual([[0, 1, 1], [1, 2, 3]]);
     expect(ui.view()).toMatchObject({ status: { kind: "solved" }, canUndo: false, hasBonds: true });
     expect(store.saved).toEqual({ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" });
+  });
+
+  test("GlobalProgress.06 solving marks the Puzzle solved and removes its Puzzle Progress in one write", () => {
+    const { store, ui } = start({ puzzles: {}, current: "acetonitrile" });
+    ui.handlers.onChange(0, 1);
+    for (let n = 0; n < 2; n++) ui.handlers.onChange(1, 1);
+    const writes = store.writes.length;
+    ui.handlers.onChange(1, 1);
+    expect(store.writes.slice(writes)).toEqual([{ puzzles: { acetonitrile: "solved" }, current: "acetonitrile" }]);
   });
 
   test("GlobalProgress.07, Page.03 after Reset, a Puzzle marked solved has an entry with no Bonds, and opens again with no Bonds", () => {
@@ -256,7 +265,7 @@ describe("GlobalProgress.05, GlobalProgress.06, GlobalProgress.07", () => {
     expect(store.saved).toEqual({ puzzles: {}, current: "acetonitrile" });
   });
 
-  test("Page.02, GlobalProgress.05 opening a Puzzle goes on where it was left, and another Puzzle's Puzzle Progress stays kept", () => {
+  test("Page.03, GlobalProgress.05 opening a Puzzle goes on where it was left, and another Puzzle's Puzzle Progress stays kept", () => {
     const kept: PuzzleProgressEntry = { bonds: [[1, 2, 1]], undo: [[]] };
     const { store, ui } = start({ puzzles: {}, current: "glycine", puzzleProgress: { "acetic-acid": kept } });
     expect(ui.created).toEqual([["glycine", undefined]]);
