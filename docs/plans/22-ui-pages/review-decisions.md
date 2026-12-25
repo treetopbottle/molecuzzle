@@ -63,5 +63,5 @@ There is no must-fix finding. Line numbers are those at `df3179a`. Four commits 
 2. Fixed in 96102dd: decision 0046.
 3. Fixed in 96102dd: the diagram has both arrows.
 4. Fixed in 96102dd.
-5. Kept: the user decides on the backlog. They are asked about these three items.
+5. Fixed: the user asked to remove these three items from the backlog.
 6. Kept: the notes at the top of 0035 correct it.

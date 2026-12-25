@@ -1,6 +1,6 @@
 # Plan 22: Four pages and one menu
 
-Status: Active
+Status: Done (2026-12-25)
 
 Asked by the user. It covers most of the last backlog item, the redesign in `prototypes/ui-redesign.html`. The game is now one page with a panel, and a solution view. This plan builds the pages of [ui.md](../../spec/ui.md): the Puzzle page, the solution page, the Puzzle overview and How to play. They share one menu.
 
