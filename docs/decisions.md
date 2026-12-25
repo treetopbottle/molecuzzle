@@ -39,6 +39,7 @@ What the Player does and what the rules are.
 - [0043: Each Collection after the first has 15 Puzzles](#0043)
 - [0044: A solved Puzzle opens with its solution, and its Puzzle Progress isn't saved](#0044)
 - [0045: Each page has an address and is in the browser's history](#0045)
+- [0046: The menu's buttons stay in one spot, and one turns into the way back](#0046)
 
 ### Technical
 
@@ -344,7 +345,7 @@ The search for layouts, `findLayout`, places each Atom in line with its partners
 <a id="0027"></a>
 ## 0027: The panel shows the open Puzzle's difficulty, as a number
 
-Accepted (2026-11-24). Since [0039](#0039) the list is in Collections, so the difficulty falls between two Collections and inside Everyday molecules. The Puzzles list shows the range of each Collection. Partly superseded by [0041](#0041): the line also names the Collection, as "<Collection> · Difficulty <d>".
+Accepted (2026-11-24). Since [0039](#0039) the list is in Collections, so the difficulty falls between two Collections and inside Everyday molecules. The Puzzles list shows the range of each Collection. Partly superseded by [0041](#0041): the line also names the Collection, as "<Collection> · Difficulty <d>". Since [0046](#0046) the number of the Puzzle is in the menu, and the difficulty is under the title of the Puzzle page.
 
 Under "Puzzle <n> of <N>" the panel shows "Difficulty <d>", the open Puzzle's difficulty ([Puzzle.05](spec/puzzle.md#puzzle), [Panel.01](spec/ui.md#title)).
 
@@ -577,7 +578,7 @@ The developer copies each candidate's SMILES from PubChem, from its field `SMILE
 <a id="0041"></a>
 ## 0041: The panel names the open Puzzle's Collection, and what a tutorial Puzzle teaches
 
-Accepted (2026-12-05)
+Accepted (2026-12-05). Since [0045](#0045) the Puzzles list and the rules are on pages of their own. The headings of the Collections are still out of sight while the Player uses ‹ and ›. The line on what is new now pushes down the Board and its buttons.
 
 The panel shows the Collection of the open Puzzle next to its difficulty, as "Everyday molecules · Difficulty 2" ([Panel.01](spec/ui.md#title)). A Puzzle of Everyday molecules also shows what it teaches, as "New: a triple bond" ([Panel.06](spec/ui.md#title)).
 
@@ -677,3 +678,23 @@ The Puzzle page, the solution page, the Puzzle overview and How to play each hav
   - The Puzzle's id in the address, such as `#puzzle-acetic-acid`. It stays right when the numbers change, but it gives away the name of the mystery molecule.
   - Bonds in the history too. Back would then be a second Undo, and leaving a Puzzle would take many steps.
   - A path for each page, such as `/puzzle/5`. It needs a server that knows the paths, and it doesn't work from disk.
+
+<a id="0046"></a>
+## 0046: The menu's buttons stay in one spot, and one turns into the way back
+
+Accepted (2026-12-25)
+
+Every page has the same menu. Its buttons stay in the same spot when the Player goes to another page ([Menu.03](spec/ui.md#main-menu)). If the Player opens a page from the Puzzle page, the button that they clicked turns into the way back to that Puzzle ([Menu.02](spec/ui.md#main-menu)). On a narrow screen the menu is at the bottom of the screen ([Layout.01](spec/ui.md#main-menu)).
+
+- **Why:**
+  - The Player often looks something up and goes back, such as a rule on How to play. With the way back in the same spot, that is two clicks without moving the mouse or the finger.
+  - A Player who comes from another page than the Puzzle page didn't leave a Puzzle just now. A way back there would be a surprise, and "Puzzle <n>" in the menu still opens the Puzzle.
+  - On a phone the bottom of the screen is the easiest to reach with a thumb.
+- **Cost:**
+  - The menu always takes 56 px of a phone's screen, so less is left for the Board.
+  - Each button is as wide as its longest text, "← Puzzle 101" included. On the narrowest phones the texts are small.
+  - The same button has two names. The Player has to notice that it changed.
+- **Alternatives:**
+  - A separate back button. It always means the same, but it needs room on a phone, and it isn't where the Player just clicked.
+  - Only the browser's Back. It needs no button, but it isn't easy to find for every Player.
+  - A menu that opens from one button. It takes less room, but each page is then one click further away.

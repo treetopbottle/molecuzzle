@@ -72,6 +72,8 @@ flowchart TD
   api --> pages
   uijs --> board
   uijs --> menu
+  uijs --> pages
+  menu --> pages
   uijs --> how
   uijs --> key
   uijs --> panel
