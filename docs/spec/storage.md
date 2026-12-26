@@ -6,23 +6,23 @@ This file says what the game stores, when it saves it, where and how it is store
 
 - What (GlobalProgress.01): Global Progress contains:
   - which Puzzles are marked solved
-  - the open Puzzle, which is the one the Player sees on the page
-  - the Puzzle Progress of each Puzzle that is in progress (GlobalProgress.05) or solved (GlobalProgress.06)
+  - the open Puzzle, which is the one the Player opened last
+  - the Puzzle Progress of each Puzzle that is in progress (GlobalProgress.05)
 
   A Puzzle is marked solved when it is solved ([Check.04](puzzle.md#check)). The mark is never removed. When a Puzzle opens, the game saves it as the open Puzzle.
 - No storage (GlobalProgress.02): If the browser can't store data persistently, the game still works. It then keeps changes to the Global Progress only in memory. They are lost when the Player reloads or closes the page.
 - How (GlobalProgress.03): Global Progress is stored in the browser's `localStorage` under the key `molecuzzle-v6`. Its format is described in [Global Progress](schemas.md#global-progress). If the value is missing or unreadable, it counts as empty. If a field or a Puzzle's entry doesn't fit the schema, only that part is left out.
 - Who (GlobalProgress.04): Only the Player's browser has the Global Progress. The page sends nothing over the network. Pages from the same origin share the Global Progress. On GitHub Pages, this means that the build of `main` and every branch build read and write the same Global Progress.
-- In progress (GlobalProgress.05): A Puzzle is in progress if it has Bonds or something to undo, and its status isn't solved ([Check.04](puzzle.md#check)). After every change and Undo, the game saves its Bonds and its undo history ([decision 0015](../decisions.md#0015)). The saved Bonds and undo history stay after a reload, a closed browser or a crash.
-- Solved (GlobalProgress.06): If the status of a Puzzle is solved ([Check.04](puzzle.md#check)), the game keeps its Bonds ([decision 0017](../decisions.md#0017)). The undo history is saved as empty, because solving removes it ([Bond.10](puzzle.md#bond)).
-- Reset (GlobalProgress.07): When the Player resets a Puzzle ([Bond.09](puzzle.md#bond)), the game removes its saved Puzzle Progress ([decision 0015](../decisions.md#0015)). Reset doesn't remove the solved mark ([decision 0017](../decisions.md#0017)).
+- In progress (GlobalProgress.05): A Puzzle is in progress if it has Bonds or something to undo, and its status isn't solved ([Check.04](puzzle.md#check)). A Puzzle that is marked solved is also in progress from a Reset until it is solved again, even if it has no Bonds and nothing to undo. After every change and Undo, the game saves its Bonds and its undo history ([decision 0015](../decisions.md#0015)). The saved Bonds and undo history stay after a reload, a closed browser or a crash.
+- Solved (GlobalProgress.06): If the status of a Puzzle is solved ([Check.04](puzzle.md#check)), the game marks it solved and removes its saved Puzzle Progress. When the Puzzle opens again, it shows the Bonds of its solution ([Puzzle.03](puzzle.md#puzzle), [decision 0044](../decisions.md#0044)).
+- Reset (GlobalProgress.07): When the Player resets a Puzzle ([Bond.09](puzzle.md#bond)), the game removes its saved Puzzle Progress ([decision 0015](../decisions.md#0015)). Reset doesn't remove the solved mark. If the Puzzle is marked solved, the game saves a Puzzle Progress with no Bonds and an empty undo history instead. So the Puzzle opens with no Bonds and not with its solution ([decision 0044](../decisions.md#0044)).
 
 Example (GlobalProgress.01): the solved mark and the open Puzzle are saved.
 
 ```
 Given a new browser
 When the Player solves Puzzle 27, Acetonitrile, and opens Puzzle 5, Acetic acid
-Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetic-acid","puzzleProgress":{"acetonitrile":{"bonds":[[0,1,1],[1,2,3]],"undo":[]}}}
+Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetic-acid"}
 ```
 
 Example (GlobalProgress.03): wrong data is left out and the rest still loads.
@@ -58,12 +58,12 @@ When the Player shows the solution and goes back to the Board
 Then the browser still stores {"puzzles":{},"current":"acetic-acid","puzzleProgress":{"acetic-acid":{"bonds":[[1,2,1]],"undo":[[]]}}}
 ```
 
-Example (GlobalProgress.06): a solved Puzzle keeps its Bonds.
+Example (GlobalProgress.06): a solved Puzzle keeps only its mark.
 
 ```
 Given a new browser
 When the Player solves Puzzle 27, Acetonitrile
-Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile","puzzleProgress":{"acetonitrile":{"bonds":[[0,1,1],[1,2,3]],"undo":[]}}}
+Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile"}
 ```
 
 Example (GlobalProgress.07): Reset removes the Bonds of a solved Puzzle, but not its mark.
@@ -71,5 +71,5 @@ Example (GlobalProgress.07): Reset removes the Bonds of a solved Puzzle, but not
 ```
 Given a new browser
 When the Player solves Puzzle 27, Acetonitrile, and resets it
-Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile"}
+Then the browser stores {"puzzles":{"acetonitrile":"solved"},"current":"acetonitrile","puzzleProgress":{"acetonitrile":{"bonds":[],"undo":[]}}}
 ```

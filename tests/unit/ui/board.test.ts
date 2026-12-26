@@ -276,3 +276,28 @@ describe("Solution", () => {
     expect(svg.classList.contains("pulse")).toBe(false);
   });
 });
+
+describe("Picture", () => {
+  const glycine = puzzle("glycine");
+  const picture = (bonds: typeof glycine.solution) => createBoard(svg, createGame(glycine, { bonds }), { picture: true });
+
+  test("List.05 a picture has the Atoms, the Grid points, the Bonds and the empty Slots, as on the Board", () => {
+    const counts = () => [".atom", ".hydrogen", ".cell", ".vis", ".maybe"].map(s => svg.querySelectorAll(s).length);
+    createBoard(svg, createGame(glycine, { bonds: glycine.solution }), { onChange: vi.fn() });
+    const board = counts();
+    picture(glycine.solution);
+    expect(counts()).toEqual(board);
+    expect(counts()).toEqual([5, 5, 6, 5, 1]);
+    picture([]);
+    expect(counts()).toEqual([5, 5, 6, 0, 5]);
+  });
+
+  test("List.05 nothing in a picture can be clicked or reached with Tab, a screen reader doesn't say it, and it doesn't pulse", () => {
+    svg.classList.add("pulse");
+    picture(glycine.solution).render();
+    expect(svg.querySelectorAll("[tabindex], .hit, .edge, [role], [aria-label]")).toHaveLength(0);
+    expect(svg.getAttribute("aria-hidden")).toBe("true");
+    expect(svg.hasAttribute("role") || svg.hasAttribute("aria-label")).toBe(false);
+    expect(svg.classList.contains("pulse")).toBe(false);
+  });
+});

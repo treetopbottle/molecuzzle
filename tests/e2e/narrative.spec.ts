@@ -1,13 +1,13 @@
 // The "First day" narrative from docs/spec/narratives.md, end to end.
 import { test, expect } from "@playwright/test";
-import { start, openPuzzle, clickBond, build, status, bond, PUZZLES } from "./helpers.ts";
+import { start, reopen, menu, puzzleButton, clickBond, build, status, bond, PUZZLES } from "./helpers.ts";
 
 test("First day", async ({ page }) => {
   // Noor opens Molecuzzle: Puzzle 1, a mystery molecule of three atoms in a
   // column, a C with three small hydrogens, a C with two and an O with one.
   await start(page);
-  await expect(page.locator("#counter")).toHaveText("Puzzle 1 of 101");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("?");
+  await expect(puzzleButton(page)).toHaveText("Puzzle 1");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mystery molecule");
   await expect(status(page)).toHaveText("Click a slot between two atoms to bond them.");
   await expect(page.getByRole("group", { name: "Board, 3 by 1" })).toMatchAriaSnapshot(`
     - 'button "C 1,1 to C 2,1: no bond"'
@@ -34,8 +34,11 @@ test("First day", async ({ page }) => {
   await expect(bond(page, "1,1", "2,1")).toHaveAccessibleName("C 1,1 to C 2,1: double bond");
   await expect(status(page)).toHaveText("✓ Solved! It's Ethylene.");
 
-  // On Serine, an OH can be bonded twice, which gives it one bond too many.
-  await openPuzzle(page, 44);
+  // Noor picks Puzzle 44 on the Puzzle overview. On Serine, an OH can be
+  // bonded twice, which gives it one bond too many.
+  await menu(page, "Puzzle overview").click();
+  await expect(page.getByRole("button", { name: "Puzzle 2: Ethylene, solved" })).toBeVisible();
+  await page.locator("#puzzles").getByRole("button", { name: "Puzzle 44", exact: true }).click();
   await clickBond(page, "1,2", "2,2");
   await clickBond(page, "1,1", "1,2");
   await expect(page.getByRole("alert")).toHaveText("");
@@ -43,8 +46,8 @@ test("First day", async ({ page }) => {
 
   // Stuck, Noor reads the solution. Back on the board, Noor removes the extra
   // bond on the OH and builds the rest of Serine, which marks it solved.
-  await page.getByRole("button", { name: "Show solution" }).click();
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText("The solution of Puzzle 44");
+  await menu(page, "Solution").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The solution of Puzzle 44");
   await expect(page.getByRole("heading", { name: "Serine" })).toBeVisible();
   await page.getByRole("button", { name: "← Back to my board" }).click();
   await expect(bond(page, "1,1", "1,2")).toHaveAccessibleName("N 1,1 to O 1,2: single bond");
@@ -54,8 +57,8 @@ test("First day", async ({ page }) => {
   await expect(page.locator("#badge")).toHaveText("✓ Solved");
 
   // The next day, in the same browser, the game opens on Puzzle 44, still showing Serine.
-  await page.reload();
-  await expect(page.locator("#counter")).toHaveText("Puzzle 44 of 101");
+  await reopen(page);
+  await expect(puzzleButton(page)).toHaveText("Puzzle 44");
   await expect(status(page)).toHaveText("✓ Solved! It's Serine.");
   await expect(page.locator("#score")).toHaveText("Solved 3 of 101");
 });

@@ -1,6 +1,7 @@
 // The UI's interface: what it offers the Glue, and what it needs from the
 // others, in its own terms (decision 0028).
 import type { ELEMENTS } from "./elements.ts";
+import type { Page } from "./pages.ts";
 
 /** An Element the UI has a look for. */
 export type LookSymbol = keyof typeof ELEMENTS;
@@ -36,7 +37,7 @@ export interface PuzzleInfo {
   teaches?: string;
 }
 
-/** A Collection: its name, the number of its Puzzles, and their lowest and highest difficulty, for the Puzzles list (List.03) and the panel (Panel.01). */
+/** A Collection: its name, the number of its Puzzles, and their lowest and highest difficulty, for the Puzzle overview (List.03) and the Puzzle page (Panel.01). */
 export interface CollectionInfo {
   name: string;
   size: number;
@@ -55,7 +56,7 @@ export interface Counts {
   bondBudget: number;
 }
 
-/** An Element of the key in the panel, with the number of Bonds it needs. */
+/** An Element of the key, with the number of Bonds it needs. */
 export interface KeyElement {
   symbol: LookSymbol;
   valence: number;
@@ -68,10 +69,12 @@ export interface KeyElement {
  */
 export interface Handlers {
   onChange: (k: number, dir: 1 | -1) => void;
-  onOpen: (index: number) => void;
+  /** The Player opens a page. */
+  onGo: (page: Page) => void;
+  /** The Player goes back to the Puzzle page of the open Puzzle (Menu.04). */
+  onBack: () => void;
   onUndo: () => void;
   onReset: () => void;
-  onShowSolution: () => void;
 }
 
 /** What to show, beside the Board. */
@@ -86,24 +89,35 @@ export interface View {
   difficulty: number;
   canUndo: boolean;
   hasBonds: boolean;
+  /** The Board of a Puzzle as it is when the Puzzle opens, for its picture (List.05). */
+  boardOf: (index: number) => BoardModel;
+  /** Whether the menu's button of the page that shows is a way back to the open Puzzle (Menu.02). */
+  turned: boolean;
 }
 
 /**
- * The page: open shows a game's Board, render what to show, say why a change
- * made no Bond, and showSolution opens the solution view with the drawing of
- * that model, for the Puzzle of the last view.
+ * The pages: open shows a page, for the Puzzle of this game, and render what to
+ * show on it. Each open is followed by a render. solution is the game to draw
+ * on the solution page. say tells why a change made no Bond.
  */
 export interface Ui {
-  open(model: BoardModel): void;
+  open(page: Page, model: BoardModel, solution?: BoardModel): void;
   render(view: View): void;
   say(result: SayResult): void;
-  showSolution(model: BoardModel): void;
 }
 
-/** confirm asks the Player; elements is the key of the panel, in its order. */
+/** Whether the screen is wider than 820 px (List.04). onChange calls the listener when that changes. */
+export interface Wide {
+  readonly matches: boolean;
+  onChange(listener: () => void): void;
+}
+
+/** confirm asks the Player; elements is the key, in its order. Without wide, the screen counts as narrow. */
 export interface UiOptions {
   confirm?: (question: string) => boolean;
   elements?: KeyElement[];
+  wide?: Wide;
 }
 
 export { createUi } from "./ui.ts";
+export { addressOf, pageAt, type Page } from "./pages.ts";
