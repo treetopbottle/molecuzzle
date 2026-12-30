@@ -10,7 +10,7 @@ export interface PuzzleProgressEntry {
   undo: Bond[][];
 }
 
-/** Which Puzzles are solved, by id; the open Puzzle, null for none; and the Puzzle Progress of Puzzles in progress or solved. */
+/** Which Puzzles are solved, by id; the open Puzzle, null for none; and the Puzzle Progress of Puzzles in progress. */
 export interface GlobalProgress {
   puzzles: Record<string, "solved">;
   current: string | null;

@@ -1,7 +1,7 @@
 // The Board: draws a game's Atoms and Slots as SVG, and turns
 // clicks and keys on a Slot into onChange(slot, +1 or -1). It also draws the
-// solution of a Puzzle. That drawing has no Grid points or empty Slots, and it
-// can't be clicked.
+// solution of a Puzzle, which has no Grid points or empty Slots, and the small
+// pictures of the Puzzle overview. Neither of those can be clicked.
 import type { BoardModel, LookSymbol } from "./api.ts";
 import { ELEMENTS } from "./elements.ts";
 
@@ -39,12 +39,17 @@ function el(tag: string, attrs: Record<string, string | number>, parent: Element
 /** Where an Atom is, for people: row and column counted from 1. */
 export const place = (a: Point): string => `${a.r + 1},${a.c + 1}`;
 
-/** The Player's Board gives its clicks and keys to onChange; the drawing of a solution has nothing to click. */
-export type BoardOptions = { onChange: (slot: number, dir: 1 | -1) => void } | { solution: true };
+/**
+ * The Player's Board gives its clicks and keys to onChange. The drawing of a
+ * solution and a picture on the Puzzle overview have nothing to click, and a
+ * screen reader doesn't say a picture.
+ */
+export type BoardOptions = { onChange: (slot: number, dir: 1 | -1) => void } | { solution: true } | { picture: true };
 
 export function createBoard(svg: SVGSVGElement, game: BoardModel, options: BoardOptions): { render(): void } {
   const { puzzle, atoms, slots } = game;
   const onChange = "onChange" in options ? options.onChange : undefined;
+  const solution = "solution" in options, picture = "picture" in options;
   const xy = (a: Point): [number, number] => [PAD + a.c * CELL, PAD + a.r * CELL];
   svg.replaceChildren();
   svg.classList.remove("solved", "pulse");
@@ -52,18 +57,21 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
   const width = PAD * 2 + (puzzle.cols - 1) * CELL, height = PAD * 2 + (puzzle.rows - 1) * CELL;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("width", String(width * SCALE));
-  svg.setAttribute("role", "group");
-  svg.setAttribute("aria-label", `${onChange ? "Board" : "Solution"}, ${puzzle.rows} by ${puzzle.cols}`);
+  if (picture) svg.setAttribute("aria-hidden", "true");
+  else {
+    svg.setAttribute("role", "group");
+    svg.setAttribute("aria-label", `${solution ? "Solution" : "Board"}, ${puzzle.rows} by ${puzzle.cols}`);
+  }
 
   const cells = el("g", { "aria-hidden": "true" }, svg), edgesLayer = el("g", {}, svg), atomsLayer = el("g", {}, svg);
-  if (onChange)
+  if (!solution)
     for (let r = 0; r < puzzle.rows; r++)
       for (let c = 0; c < puzzle.cols; c++) el("circle", { class: "cell", cx: PAD + c * CELL, cy: PAD + r * CELL, r: 2.5 }, cells);
 
   const edgeEls = slots.map((e, k) => {
-    if (!onChange) { // a Bond of the solution: its lines only, and nothing for an empty Slot
-      if (!game.order[k]) return undefined;
-      const g = el("g", { class: "bond", role: "img" }, edgesLayer);
+    if (!onChange) { // its lines only, and in the solution nothing for an empty Slot
+      if (solution && !game.order[k]) return undefined;
+      const g = el("g", { class: "bond", ...!picture && { role: "img" } }, edgesLayer);
       return { g, lines: g };
     }
     const g = el("g", { class: "edge", role: "button", tabindex: 0, "data-slot": k }, edgesLayer);
@@ -83,7 +91,7 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
 
   const atomEls = atoms.map(a => {
     const E = ELEMENTS[a.el], [x, y] = xy(a);
-    const g = el("g", { class: "atom", role: "img", transform: `translate(${x},${y})` }, atomsLayer);
+    const g = el("g", { class: "atom", ...!picture && { role: "img" }, transform: `translate(${x},${y})` }, atomsLayer);
     if (onChange) g.addEventListener("contextmenu", ev => ev.preventDefault()); // as on a Slot, so a missed right-click opens no menu
     // Its hydrogens and then its halogens, already bonded: inside the Atom's
     // group, so not clickable, and drawn first, under it. They aren't .body, so
@@ -115,18 +123,18 @@ export function createBoard(svg: SVGSVGElement, game: BoardModel, options: Board
       for (const d of OFFSETS[o])
         el("line", { class: "vis", x1: x1 + nx * d, y1: y1 + ny * d, x2: x2 + nx * d, y2: y2 + ny * d }, lines);
       g.setAttribute("data-order", String(o));
-      g.setAttribute("aria-label", `${A.el} ${place(A)} to ${B.el} ${place(B)}: ${ORDER_NAMES[o]}`);
+      if (!picture) g.setAttribute("aria-label", `${A.el} ${place(A)} to ${B.el} ${place(B)}: ${ORDER_NAMES[o]}`);
     });
     atoms.forEach((a, i) => {
       const { g } = atomEls[i];
       const small = smallOf(a);
-      g.setAttribute("aria-label", `${ELEMENTS[a.el].name} ${place(a)}${small.length ? `, with ${countsOf(small)}` : ""}`);
+      if (!picture) g.setAttribute("aria-label", `${ELEMENTS[a.el].name} ${place(a)}${small.length ? `, with ${countsOf(small)}` : ""}`);
     });
     const solved = game.status().kind === "solved";
     svg.classList.toggle("solved", solved);
     // Pulses when a render finds it solved and the one before didn't; stays until it isn't solved.
     if (!solved) svg.classList.remove("pulse");
-    else if (!wasSolved) svg.classList.add("pulse"); // so the drawing of a solution, created solved, never pulses
+    else if (!wasSolved) svg.classList.add("pulse"); // so a solution or a picture, created solved, never pulses
     wasSolved = solved;
   }
 
